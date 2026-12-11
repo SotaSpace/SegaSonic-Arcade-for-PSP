@@ -1,0 +1,178 @@
+# chips.txt: the chips' set-up: the YM3438 and RF5C68 register writes at start, the voices' channels, the
+# registers a patch and a level write
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== fm_global_init (000273, z80_fm_register_pairs) ========
+# YM3438 register, value pairs init_fm_chips writes in order: fm_global_init to part I of both chips,
+# fm_operator_init to all four parts (channels 1-3 are a part's own: part II's are channels 4-6)
+# REGISTER = VALUE, hex; the comment says what the register is and what the value sets
+22 = 0A    # LFO: on, rate 2
+24 = E6    # timer A, high 8 bits
+25 = 01    # timer A, low 2 bits
+26 = FF    # timer B
+28 = 00    # key on/off: channel 1, all operators off
+28 = 01    # key on/off: channel 2, all operators off
+28 = 02    # key on/off: channel 3, all operators off
+28 = 04    # key on/off: channel 4, all operators off
+28 = 05    # key on/off: channel 5, all operators off
+28 = 06    # key on/off: channel 6, all operators off
+2B = 00    # DAC enable: off
+
+======== fm_operator_init (000289, z80_fm_register_pairs) ========
+# YM3438 register, value pairs init_fm_chips writes in order: fm_global_init to part I of both chips,
+# fm_operator_init to all four parts (channels 1-3 are a part's own: part II's are channels 4-6)
+# REGISTER = VALUE, hex; the comment says what the register is and what the value sets
+40 = 7F    # TL, channel 1 operator 1: TL 127 (silent)
+41 = 7F    # TL, channel 2 operator 1: TL 127 (silent)
+42 = 7F    # TL, channel 3 operator 1: TL 127 (silent)
+44 = 7F    # TL, channel 1 operator 3: TL 127 (silent)
+45 = 7F    # TL, channel 2 operator 3: TL 127 (silent)
+46 = 7F    # TL, channel 3 operator 3: TL 127 (silent)
+48 = 7F    # TL, channel 1 operator 2: TL 127 (silent)
+49 = 7F    # TL, channel 2 operator 2: TL 127 (silent)
+4A = 7F    # TL, channel 3 operator 2: TL 127 (silent)
+4C = 7F    # TL, channel 1 operator 4: TL 127 (silent)
+4D = 7F    # TL, channel 2 operator 4: TL 127 (silent)
+4E = 7F    # TL, channel 3 operator 4: TL 127 (silent)
+80 = FF    # SL/RR, channel 1 operator 1: SL 15, RR 15
+81 = FF    # SL/RR, channel 2 operator 1: SL 15, RR 15
+82 = FF    # SL/RR, channel 3 operator 1: SL 15, RR 15
+84 = FF    # SL/RR, channel 1 operator 3: SL 15, RR 15
+85 = FF    # SL/RR, channel 2 operator 3: SL 15, RR 15
+86 = FF    # SL/RR, channel 3 operator 3: SL 15, RR 15
+88 = FF    # SL/RR, channel 1 operator 2: SL 15, RR 15
+89 = FF    # SL/RR, channel 2 operator 2: SL 15, RR 15
+8A = FF    # SL/RR, channel 3 operator 2: SL 15, RR 15
+8C = FF    # SL/RR, channel 1 operator 4: SL 15, RR 15
+8D = FF    # SL/RR, channel 2 operator 4: SL 15, RR 15
+8E = FF    # SL/RR, channel 3 operator 4: SL 15, RR 15
+90 = 00    # SSG-EG, channel 1 operator 1: off
+91 = 00    # SSG-EG, channel 2 operator 1: off
+92 = 00    # SSG-EG, channel 3 operator 1: off
+94 = 00    # SSG-EG, channel 1 operator 3: off
+95 = 00    # SSG-EG, channel 2 operator 3: off
+96 = 00    # SSG-EG, channel 3 operator 3: off
+98 = 00    # SSG-EG, channel 1 operator 2: off
+99 = 00    # SSG-EG, channel 2 operator 2: off
+9A = 00    # SSG-EG, channel 3 operator 2: off
+9C = 00    # SSG-EG, channel 1 operator 4: off
+9D = 00    # SSG-EG, channel 2 operator 4: off
+9E = 00    # SSG-EG, channel 3 operator 4: off
+
+======== pcm_register_init (00031B, z80_pcm_register_pairs) ========
+# RF5C68 register, value pairs init_pcm_chip writes in order (registers 0-6 are those of the channel
+# register 7 selects; channels 0-7, 8 KB of wave memory each)
+# REGISTER = VALUE, hex; the comment says what the register is and what the value sets
+08 = FF    # channels on/off: all off (a set bit is off)
+07 = C0    # control: sound on, registers 0-6 address channel 0
+00 = 00    # ENV (volume): level 0
+06 = 00    # ST (start address, high): start at 0000
+05 = 10    # LSH (loop address, high): loop at 10xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C1    # control: sound on, registers 0-6 address channel 1
+00 = 00    # ENV (volume): level 0
+06 = 20    # ST (start address, high): start at 2000
+05 = 30    # LSH (loop address, high): loop at 30xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C2    # control: sound on, registers 0-6 address channel 2
+00 = 00    # ENV (volume): level 0
+06 = 40    # ST (start address, high): start at 4000
+05 = 50    # LSH (loop address, high): loop at 50xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C3    # control: sound on, registers 0-6 address channel 3
+00 = 00    # ENV (volume): level 0
+06 = 60    # ST (start address, high): start at 6000
+05 = 70    # LSH (loop address, high): loop at 70xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C4    # control: sound on, registers 0-6 address channel 4
+00 = 00    # ENV (volume): level 0
+06 = 80    # ST (start address, high): start at 8000
+05 = 90    # LSH (loop address, high): loop at 90xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C5    # control: sound on, registers 0-6 address channel 5
+00 = 00    # ENV (volume): level 0
+06 = A0    # ST (start address, high): start at A000
+05 = B0    # LSH (loop address, high): loop at B0xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C6    # control: sound on, registers 0-6 address channel 6
+00 = 00    # ENV (volume): level 0
+06 = C0    # ST (start address, high): start at C000
+05 = F0    # LSH (loop address, high): loop at F0xx
+04 = 00    # LSL (loop address, low): loop at xx00
+07 = C7    # control: sound on, registers 0-6 address channel 7
+00 = 00    # ENV (volume): level 0
+06 = E0    # ST (start address, high): start at E000
+05 = F0    # LSH (loop address, high): loop at F0xx
+04 = 00    # LSL (loop address, low): loop at xx00
+
+======== voice_chip_channels (000387, z80_voice_chip_channels) ========
+# The chip channel of each voice: init_track_channels copies these, in order, into the chip_channel
+# (+01) of the 20 voices, 12h bytes apart: E400-E48F the 8 sample voices, E490-E567 the 12 FM voices.
+# pcm N: RF5C68 channel N (0-7); fm CHIP CHANNEL: YM3438 #CHIP (1-2), its channel 1-6 (4-6 on part II)
+voice E400: pcm 0
+voice E412: pcm 1
+voice E424: pcm 2
+voice E436: pcm 3
+voice E448: pcm 4
+voice E45A: pcm 5
+voice E46C: pcm 6
+voice E47E: pcm 7
+voice E490: fm 1 1
+voice E4A2: fm 1 2
+voice E4B4: fm 1 3
+voice E4C6: fm 1 4
+voice E4D8: fm 1 5
+voice E4EA: fm 1 6
+voice E4FC: fm 2 1
+voice E50E: fm 2 2
+voice E520: fm 2 3
+voice E532: fm 2 4
+voice E544: fm 2 5
+voice E556: fm 2 6
+
+======== pcm_channel_bits (0006F1, z80_pcm_channel_bits) ========
+# By RF5C68 channel (0-7), its bit in pcm_channels_on and in register 8 (where a set bit is off):
+# 'bit N', or 'mask 0xNN' for a value that is not one bit
+channel 0: bit 0
+channel 1: bit 1
+channel 2: bit 2
+channel 3: bit 3
+channel 4: bit 4
+channel 5: bit 5
+channel 6: bit 6
+channel 7: bit 7
+
+======== fm_patch_registers (00134B, z80_fm_register_list) ========
+# YM3438 registers, one a line, in the order the driver writes a patch's bytes to them (it adds the
+# channel within the part: these are channel 1's)
+30    # DT/MUL, channel 1 operator 1
+34    # DT/MUL, channel 1 operator 3
+38    # DT/MUL, channel 1 operator 2
+3C    # DT/MUL, channel 1 operator 4
+50    # KS/AR, channel 1 operator 1
+54    # KS/AR, channel 1 operator 3
+58    # KS/AR, channel 1 operator 2
+5C    # KS/AR, channel 1 operator 4
+60    # AM/D1R, channel 1 operator 1
+64    # AM/D1R, channel 1 operator 3
+68    # AM/D1R, channel 1 operator 2
+6C    # AM/D1R, channel 1 operator 4
+70    # D2R, channel 1 operator 1
+74    # D2R, channel 1 operator 3
+78    # D2R, channel 1 operator 2
+7C    # D2R, channel 1 operator 4
+80    # SL/RR, channel 1 operator 1
+84    # SL/RR, channel 1 operator 3
+88    # SL/RR, channel 1 operator 2
+8C    # SL/RR, channel 1 operator 4
+B0    # FB/ALG, channel 1
+
+======== fm_level_registers (001360, z80_fm_register_list) ========
+# YM3438 registers, one a line, in the order the driver writes a patch's bytes to them (it adds the
+# channel within the part: these are channel 1's)
+40    # TL, channel 1 operator 1
+44    # TL, channel 1 operator 3
+48    # TL, channel 1 operator 2
+4C    # TL, channel 1 operator 4

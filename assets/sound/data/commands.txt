@@ -1,0 +1,622 @@
+# commands.txt: the sound commands: the table the driver jumps through for a playlist's commands, the groups
+# the V60's commands pick from, the playlists, the songs table and the song records
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== playlist_command_table (004706, z80_jump_table) ========
+# by index, where the driver jumps (JP (HL)): the code there is the C's, only the address goes back
+00  0x46B4  playlist_jump
+01  0x46BC  playlist_chosen_song_1
+02  0x46C5  playlist_chosen_song_2
+03  0x46B4  playlist_jump
+04  0x46B4  playlist_jump
+05  0x46B4  playlist_jump
+06  0x46B4  playlist_jump
+07  0x46B4  playlist_jump
+08  0x46B4  playlist_jump
+09  0x46B4  playlist_jump
+0A  0x46B4  playlist_jump
+0B  0x46B4  playlist_jump
+0C  0x46B4  playlist_jump
+0D  0x46B4  playlist_jump
+0E  0x46CE  playlist_clear_player
+0F  0x46DF  playlist_clear_all_players
+
+======== sound_groups (004A78, z80_sound_groups) ========
+# sound_groups (poll_sound_command, 48E0): by sound_command_group & 7F, the address of the group's list.
+# A list: its last number (a command above it plays nothing), then by number the address of the sound's
+# header. Entries past the last number are never played. A name after '#' is where an address points.
+group 0x80  0x4A80
+group 0x81  0x4A89
+group 0x82  0x4AC8
+group 0x83  0x4BCD
+
+list 0x80  last 0x03
+  0x00  0x52AB  # control_stop_all_voices
+  0x01  0x4DAC  # playlist_reset_music
+  0x02  0x52B3  # unsent_stop_all_voices
+  0x03  0x4E01  # playlist_stop_all
+
+list 0x81  last 0x09
+  0x00  0x4D66  # playlist_stages_b_to_f
+  0x01  0x4D6B  # playlist_stage_3
+  0x02  0x4D71  # playlist_stages_4_8
+  0x03  0x4D77  # playlist_map
+  0x04  0x4D7C  # playlist_stages_5_6
+  0x05  0x4D81  # playlist_escape
+  0x06  0x4D84  # playlist_stage_clear
+  0x07  0x4D87  # playlist_stage_a
+  0x08  0x4D8D  # playlist_stages_9_10
+  0x09  0x4D93  # playlist_ending
+  0x0A  0x4D96  # unplayed_music_playlists, past the last number
+  0x0B  0x4D9D  # unplayed_music_playlists+0x7, past the last number
+  0x0C  0x4DA0  # unplayed_music_playlists+0xA, past the last number
+  0x0D  0x4DA4  # unplayed_music_playlists+0xE, past the last number
+  0x0E  0x4DA8  # unplayed_music_playlists+0x12, past the last number
+  0x0F  0x4DB0  # unplayed_music_playlists_2, past the last number
+  0x10  0x4DC7  # unplayed_music_playlists_2+0x17, past the last number
+  0x11  0x4DCD  # unplayed_music_playlists_2+0x1D, past the last number
+  0x12  0x4DD1  # unplayed_music_playlists_2+0x21, past the last number
+  0x13  0x4DD5  # unplayed_music_playlists_2+0x25, past the last number
+  0x14  0x4DD9  # unplayed_music_playlists_2+0x29, past the last number
+  0x15  0x4DDD  # unplayed_music_playlists_2+0x2D, past the last number
+  0x16  0x4DE1  # unplayed_music_playlists_2+0x31, past the last number
+  0x17  0x4DE5  # unplayed_music_playlists_2+0x35, past the last number
+  0x18  0x4DE9  # unplayed_music_playlists_2+0x39, past the last number
+  0x19  0x4DED  # unplayed_music_playlists_2+0x3D, past the last number
+  0x1A  0x4DF1  # unplayed_music_playlists_2+0x41, past the last number
+  0x1B  0x4DF5  # unplayed_music_playlists_2+0x45, past the last number
+  0x1C  0x4DF9  # unplayed_music_playlists_2+0x49, past the last number
+  0x1D  0x4DFD  # unplayed_music_playlists_2+0x4D, past the last number
+  0x1E  0x4E01  # playlist_stop_all, past the last number
+
+list 0x82  last 0x31
+  0x00  0x4EAF  # sfx_00
+  0x01  0x4EB7  # sfx_crash
+  0x02  0x4EBF  # sfx_explosion
+  0x03  0x4ECB  # sfx_saw
+  0x04  0x4ED3  # sfx_fire
+  0x05  0x4EDF  # sfx_blast
+  0x06  0x4EE7  # sfx_rumble
+  0x07  0x4EEF  # sfx_gate_move
+  0x08  0x4EF7  # sfx_alarm
+  0x09  0x4F03  # sfx_crumble
+  0x0A  0x4F0B  # sfx_0a
+  0x0B  0x4F13  # sfx_quake
+  0x0C  0x4F1B  # sfx_flow
+  0x0D  0x4F23  # sfx_0d
+  0x0E  0x4F2B  # sfx_0e
+  0x0F  0x4F33  # sfx_ice_block_shake
+  0x10  0x4F3B  # sfx_10
+  0x11  0x4F43  # sfx_fall
+  0x12  0x4F4B  # sfx_12
+  0x13  0x4F53  # sfx_electric_shock
+  0x14  0x4F5B  # sfx_14
+  0x15  0x4F63  # sfx_15
+  0x16  0x4F6B  # sfx_16
+  0x17  0x4F73  # sfx_launch
+  0x18  0x4F7B  # sfx_18
+  0x19  0x4F83  # sfx_jump
+  0x1A  0x4F8B  # sfx_land
+  0x1B  0x4F93  # sfx_hit
+  0x1C  0x4F9B  # sfx_1c
+  0x1D  0x4FA3  # sfx_stuck
+  0x1E  0x4FAB  # sfx_underwater_explosion
+  0x1F  0x4FB3  # sfx_bounce
+  0x20  0x4FBB  # sfx_break_free
+  0x21  0x4FC3  # sfx_skid
+  0x22  0x4FCB  # sfx_22
+  0x23  0x4FD3  # sfx_23
+  0x24  0x4FDB  # sfx_ice_block_fall
+  0x25  0x4FE3  # sfx_ring
+  0x26  0x4FEB  # sfx_26
+  0x27  0x4FF3  # sfx_coin
+  0x28  0x4FFB  # sfx_tally_tick
+  0x29  0x5003  # sfx_29
+  0x2A  0x500B  # sfx_you_failed
+  0x2B  0x5013  # sfx_2b
+  0x2C  0x501B  # sfx_2c
+  0x2D  0x5023  # sfx_tally_bonus
+  0x2E  0x502B  # sfx_tally_no_bonus
+  0x2F  0x5033  # sfx_2f
+  0x30  0x5D55  # sfx_30
+  0x31  0x5D74  # sfx_31
+  0x32  0x503B  # unplayed_sfx_32, past the last number
+  0x33  0x5043  # unplayed_sfx_33, past the last number
+  0x34  0x504B  # unplayed_sfx_34, past the last number
+  0x35  0x5053  # unplayed_sfx_35, past the last number
+  0x36  0x505B  # unplayed_sfx_36, past the last number
+  0x37  0x5063  # unplayed_sfx_37, past the last number
+  0x38  0x506B  # unplayed_sfx_38, past the last number
+  0x39  0x5073  # unplayed_sfx_39, past the last number
+  0x3A  0x507B  # unplayed_sfx_3a, past the last number
+  0x3B  0x5083  # unplayed_sfx_3b, past the last number
+  0x3C  0x508B  # unplayed_sfx_3c, past the last number
+  0x3D  0x5093  # unplayed_sfx_3d, past the last number
+  0x3E  0x509B  # unplayed_sfx_3e, past the last number
+  0x3F  0x50A3  # unplayed_sfx_3f, past the last number
+  0x40  0x50AB  # unplayed_sfx_40, past the last number
+  0x41  0x50B3  # unplayed_sfx_41, past the last number
+  0x42  0x50BB  # unplayed_sfx_42, past the last number
+  0x43  0x50C3  # unplayed_sfx_43, past the last number
+  0x44  0x50CB  # unplayed_sfx_44, past the last number
+  0x45  0x50D3  # unplayed_sfx_45, past the last number
+  0x46  0x50DB  # unplayed_sfx_46, past the last number
+  0x47  0x50E3  # unplayed_sfx_47, past the last number
+  0x48  0x50EB  # unplayed_sfx_48, past the last number
+  0x49  0x50F3  # unplayed_sfx_49, past the last number
+  0x4A  0x50FB  # unplayed_sfx_4a, past the last number
+  0x4B  0x5103  # unplayed_sfx_4b, past the last number
+  0x4C  0x510B  # unplayed_sfx_4c, past the last number
+  0x4D  0x5113  # unplayed_sfx_4d, past the last number
+  0x4E  0x511B  # unplayed_sfx_4e, past the last number
+  0x4F  0x5123  # unplayed_sfx_4f, past the last number
+  0x50  0x512B  # unplayed_sfx_50, past the last number
+  0x51  0x5133  # unplayed_sfx_51, past the last number
+  0x52  0x513B  # unplayed_sfx_52, past the last number
+  0x53  0x5143  # unplayed_sfx_53, past the last number
+  0x54  0x514B  # unplayed_sfx_54, past the last number
+  0x55  0x5153  # unplayed_sfx_55, past the last number
+  0x56  0x515B  # unplayed_sfx_56, past the last number
+  0x57  0x5163  # unplayed_sfx_57, past the last number
+  0x58  0x516B  # unplayed_sfx_58, past the last number
+  0x59  0x5173  # unplayed_sfx_59, past the last number
+  0x5A  0x517B  # unplayed_sfx_5a, past the last number
+  0x5B  0x5183  # unplayed_sfx_5b, past the last number
+  0x5C  0x518B  # unplayed_sfx_5c, past the last number
+  0x5D  0x5193  # unplayed_sfx_5d, past the last number
+  0x5E  0x519B  # unplayed_sfx_5e, past the last number
+  0x5F  0x51A3  # unplayed_sfx_5f, past the last number
+  0x60  0x51AB  # unplayed_sfx_60, past the last number
+  0x61  0x51B3  # unplayed_sfx_61, past the last number
+  0x62  0x51BB  # unplayed_sfx_62, past the last number
+  0x63  0x51C3  # unplayed_sfx_63, past the last number
+  0x64  0x51CB  # unplayed_sfx_64, past the last number
+  0x65  0x51D3  # unplayed_sfx_65, past the last number
+  0x66  0x51DB  # unplayed_sfx_66, past the last number
+  0x67  0x51E3  # unplayed_sfx_67, past the last number
+  0x68  0x51EB  # unplayed_sfx_68, past the last number
+  0x69  0x51F3  # unplayed_sfx_69, past the last number
+  0x6A  0x51FB  # unplayed_sfx_6a, past the last number
+  0x6B  0x5203  # unplayed_sfx_6b, past the last number
+  0x6C  0x520B  # unplayed_sfx_6c, past the last number
+  0x6D  0x5213  # unplayed_sfx_6d, past the last number
+  0x6E  0x521B  # unplayed_sfx_6e, past the last number
+  0x6F  0x5223  # unplayed_sfx_6f, past the last number
+  0x70  0x522B  # unplayed_sfx_70, past the last number
+  0x71  0x5233  # unplayed_sfx_71, past the last number
+  0x72  0x523B  # unplayed_load_part_template_00, past the last number
+  0x73  0x5243  # unplayed_load_part_template_01, past the last number
+  0x74  0x524B  # unplayed_load_part_template_02, past the last number
+  0x75  0x5253  # unplayed_load_part_template_03, past the last number
+  0x76  0x525B  # unplayed_load_part_template_04, past the last number
+  0x77  0x5263  # unplayed_load_part_template_05, past the last number
+  0x78  0x526B  # unplayed_load_part_template_06, past the last number
+  0x79  0x5273  # unplayed_load_part_template_07, past the last number
+  0x7A  0x527B  # unplayed_load_part_template_08, past the last number
+  0x7B  0x5283  # unplayed_load_part_template_09, past the last number
+  0x7C  0x528B  # unplayed_load_part_template_0a, past the last number
+  0x7D  0x5293  # unplayed_load_part_template_0b, past the last number
+  0x7E  0x529B  # unplayed_channel_10_notes_off, past the last number
+  0x7F  0x52A3  # unplayed_channel_10_volume, past the last number
+  0x80  0x52AB  # control_stop_all_voices, past the last number
+  0x81  0x52B3  # unsent_stop_all_voices, past the last number
+
+list 0x83  last 0x4B
+  0x00  0x52BB  # voice_sonic_scream
+  0x01  0x52C3  # voice_eggman_01
+  0x02  0x52CF  # voice_ray_struggle
+  0x03  0x52D7  # voice_eggman_03
+  0x04  0x52E3  # voice_04
+  0x05  0x52EF  # voice_05
+  0x06  0x52FB  # voice_sonic_struggle
+  0x07  0x5303  # voice_sonic_cry
+  0x08  0x530B  # voice_ray_scream
+  0x09  0x5313  # voice_sonic_teeter
+  0x0A  0x531B  # voice_sonic_screen_edge
+  0x0B  0x5323  # voice_sonic_tumble
+  0x0C  0x532B  # voice_eggman_0c
+  0x0D  0x5337  # voice_ray_teeter
+  0x0E  0x533F  # voice_mighty_struggle
+  0x0F  0x5347  # voice_eggman_0f
+  0x10  0x5353  # voice_sonic_caged
+  0x11  0x535F  # voice_mighty_caged
+  0x12  0x536B  # voice_eggman_booth
+  0x13  0x5377  # voice_13
+  0x14  0x537F  # voice_ray_screen_edge
+  0x15  0x5387  # voice_mighty_teeter
+  0x16  0x538F  # voice_16
+  0x17  0x5397  # voice_ray_cry
+  0x18  0x539F  # voice_sonic_over_edge
+  0x19  0x53A7  # voice_sonic_19
+  0x1A  0x53AF  # voice_mighty_1a
+  0x1B  0x53B7  # voice_ray_hurt
+  0x1C  0x53BF  # voice_ray_chooser
+  0x1D  0x53C7  # voice_mighty_screen_edge
+  0x1E  0x53CF  # voice_1e
+  0x1F  0x53D7  # voice_ray_stage_b
+  0x20  0x53DF  # voice_ray_over_edge
+  0x21  0x53E7  # voice_sonic_join
+  0x22  0x53EF  # voice_mighty_entry
+  0x23  0x53F7  # voice_mighty_restart
+  0x24  0x53FF  # voice_sonic_chooser
+  0x25  0x5407  # voice_25
+  0x26  0x540F  # voice_sonic_hurt
+  0x27  0x5417  # voice_mighty_cry
+  0x28  0x541F  # voice_sonic_28
+  0x29  0x5427  # voice_sonic_stage_b
+  0x2A  0x542F  # voice_2a
+  0x2B  0x5437  # voice_2b
+  0x2C  0x543F  # voice_mighty_hurt
+  0x2D  0x5447  # voice_ray_caged
+  0x2E  0x5453  # voice_sonic_restart
+  0x2F  0x545B  # voice_2f
+  0x30  0x5463  # voice_30
+  0x31  0x546B  # voice_mighty_stage_b
+  0x32  0x5473  # voice_ray_tumble
+  0x33  0x547B  # voice_mighty_join
+  0x34  0x5483  # voice_34
+  0x35  0x548B  # voice_sonic_entry
+  0x36  0x5493  # voice_ray_36
+  0x37  0x549B  # voice_37
+  0x38  0x54A3  # voice_mighty_over_edge
+  0x39  0x54AB  # voice_ray_restart
+  0x3A  0x54B3  # voice_3a
+  0x3B  0x54BB  # voice_3b
+  0x3C  0x54C3  # voice_ray_entry
+  0x3D  0x54CB  # voice_mighty_3d
+  0x3E  0x54D3  # voice_ray_3e
+  0x3F  0x54DB  # voice_mighty_tumble
+  0x40  0x54E3  # voice_ray_join
+  0x41  0x54EB  # voice_eggman_41
+  0x42  0x54F7  # voice_42
+  0x43  0x5503  # voice_eggman_43
+  0x44  0x550F  # voice_44
+  0x45  0x551B  # voice_eggman_45
+  0x46  0x5527  # voice_eggman_46
+  0x47  0x5533  # voice_47
+  0x48  0x553F  # voice_mighty_scream
+  0x49  0x5547  # voice_49
+  0x4A  0x5553  # voice_4a
+  0x4B  0x555B  # voice_eggman_4b
+
+======== songs (004C66, z80_songs) ========
+# songs (start_song, 4919): by song number, the address of the song's record {20h, bank, address of the
+# sequence}; playlists name songs by these numbers. A name after '#' is where an address points.
+song 0x00  0x4E54  # song_records
+song 0x01  0x4E54  # song_records
+song 0x02  0x4E58  # song_records+0x4
+song 0x03  0x4E58  # song_records+0x4
+song 0x04  0x4E5C  # song_records+0x8
+song 0x05  0x4E60  # song_records+0xC
+song 0x06  0x4E64  # song_records+0x10
+song 0x07  0x4E68  # song_records+0x14
+song 0x08  0x4E6C  # song_records+0x18
+song 0x09  0x4E70  # song_records+0x1C
+song 0x0A  0x4E74  # song_records+0x20
+song 0x0B  0x4E78  # song_records+0x24
+song 0x0C  0x4E7C  # song_records+0x28
+song 0x0D  0x4E80  # song_records+0x2C
+song 0x0E  0x4E84  # song_records+0x30
+song 0x0F  0x4E88  # song_records+0x34
+song 0x10  0x4E8C  # song_records+0x38
+song 0x11  0x4E90  # song_records+0x3C
+songs 0x12-0x7F  0x4E94  # song_records+0x40
+
+======== playlist_stages_b_to_f (004D66, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x04
+jump 0x4D67  # playlist_stages_b_to_f+0x1
+
+======== playlist_stage_3 (004D6B, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x05
+song 0x06
+jump 0x4D6D  # playlist_stage_3+0x2
+
+======== playlist_stages_4_8 (004D71, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x07
+song 0x08
+jump 0x4D73  # playlist_stages_4_8+0x2
+
+======== playlist_map (004D77, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x09
+jump 0x4D78  # playlist_map+0x1
+
+======== playlist_stages_5_6 (004D7C, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x0A
+jump 0x4D7D  # playlist_stages_5_6+0x1
+
+======== playlist_escape (004D81, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x0B
+end
+
+======== playlist_stage_clear (004D84, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x0C
+end
+
+======== playlist_stage_a (004D87, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x0D
+song 0x0E
+jump 0x4D89  # playlist_stage_a+0x2
+
+======== playlist_stages_9_10 (004D8D, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x10
+song 0x0F
+jump 0x4D8F  # playlist_stages_9_10+0x2
+
+======== playlist_ending (004D93, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x11
+end
+
+======== unplayed_music_playlists (004D96, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x0E
+song 0x0F
+song 0x10
+jump 0x4D98  # unplayed_music_playlists+0x2
+
+playlist flags 0x10  first 0x0F
+end
+
+playlist flags 0x10  first 0x03
+stop_player
+end
+
+playlist flags 0x10  first 0x03
+stop_player
+end
+
+playlist flags 0x10  first 0x11
+stop_all_players
+end
+
+======== playlist_reset_music (004DAC, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x01
+stop_player
+end
+
+======== unplayed_music_playlists_2 (004DB0, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x5E
+song 0x56
+song 0x56
+song 0x57
+song 0x59
+song 0x58
+song 0x59
+song 0x5A
+song 0x5C
+song 0x56
+song 0x56
+song 0x5F
+song 0x59
+song 0x5B
+song 0x5D
+song 0x56
+song 0x56
+song 0x59
+song 0x59
+jump 0x4DBE  # unplayed_music_playlists_2+0xE
+
+playlist flags 0x10  first 0x6F
+song 0x70
+jump 0x4DC9  # unplayed_music_playlists_2+0x19
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+======== playlist_stop_all (004E01, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x03
+stop_all_players
+end
+
+======== unlisted_music_playlists (004E05, z80_playlists) ========
+# playlists (poll_sound_command 48E0 starts the first song; step_player's end_of_sequence reads on when a
+# song ends): 'playlist flags F first S' is the sound header (flags with bits 7-5 clear) and the first song;
+# then song N (start_song), jump ADDRESS (F0: the playlist goes on there, the song there plays next; F3-FD
+# do the same: 'command'), chosen_song_1 / chosen_song_2 (F1/F2: song 90h + E709/E70A & 7), stop_player
+# (FE), stop_all_players (FF), end (00: the player stops).
+
+playlist flags 0x10  first 0x6B
+end
+
+playlist flags 0x10  first 0x6D
+jump 0x4E09  # unlisted_music_playlists+0x4
+
+playlist flags 0x10  first 0x63
+jump 0x4E0E  # unlisted_music_playlists+0x9
+
+playlist flags 0x10  first 0x64
+jump 0x4E13  # unlisted_music_playlists+0xE
+
+playlist flags 0x10  first 0x69
+song 0x68
+jump 0x4E19  # unlisted_music_playlists+0x14
+
+playlist flags 0x10  first 0x62
+jump 0x4E1E  # unlisted_music_playlists+0x19
+
+playlist flags 0x10  first 0x66
+jump 0x4E23  # unlisted_music_playlists+0x1E
+
+playlist flags 0x10  first 0x6C
+jump 0x4E28  # unlisted_music_playlists+0x23
+
+playlist flags 0x10  first 0x60
+jump 0x4E2D  # unlisted_music_playlists+0x28
+
+playlist flags 0x10  first 0x6A
+jump 0x4E32  # unlisted_music_playlists+0x2D
+
+playlist flags 0x10  first 0x61
+jump 0x4E37  # unlisted_music_playlists+0x32
+
+playlist flags 0x10  first 0x67
+jump 0x4E3C  # unlisted_music_playlists+0x37
+
+playlist flags 0x10  first 0x6E
+jump 0x4E41  # unlisted_music_playlists+0x3C
+
+playlist flags 0x10  first 0x65
+jump 0x4E46  # unlisted_music_playlists+0x41
+
+playlist flags 0x10  first 0x71
+jump 0x4E4B  # unlisted_music_playlists+0x46
+
+playlist flags 0x10  first 0x72
+jump 0x4E50  # unlisted_music_playlists+0x4B
+
+======== song_records (004E54, z80_song_records) ========
+# song records (start_sequence, 4937; songs points at them): the flags of a sound header (20h: a song
+# record), then the sequence: by name for a song of the banked part ('sequence NAME': the build gives the
+# bank and the address of wherever it lays the song out, so a song may change size), else its bank and
+# address (A000-BFFF: in the bank's window; below A000: the fixed part, the bank is not used). After
+# '#': where the sequence is in the chip, and its name.
+record flags 0x20  bank 0x00  address 0x4E98  # 004E98 stop_music_sequence
+record flags 0x20  bank 0x00  address 0x4EA9  # 004EA9 stop_all_voices_sequence
+record flags 0x20  sequence music_stages_b_to_f  # bank 0x08, address 0xBDFD: 011DFD
+record flags 0x20  sequence music_stage_3_intro  # bank 0x0B, address 0xB4B3: 0174B3
+record flags 0x20  sequence music_stage_3  # bank 0x0B, address 0xBD26: 017D26
+record flags 0x20  sequence music_stages_4_8_intro  # bank 0x0D, address 0xA40D: 01A40D
+record flags 0x20  sequence music_stages_4_8  # bank 0x0D, address 0xB5B8: 01B5B8
+record flags 0x20  sequence music_map  # bank 0x0E, address 0xBB9A: 01DB9A
+record flags 0x20  sequence music_stages_5_6  # bank 0x08, address 0xA000: 010000
+record flags 0x20  sequence music_escape  # bank 0x0F, address 0xADE7: 01EDE7
+record flags 0x20  sequence music_stage_clear  # bank 0x10, address 0xA373: 020373
+record flags 0x20  sequence music_stage_a_intro  # bank 0x10, address 0xA6B2: 0206B2
+record flags 0x20  sequence music_stage_a  # bank 0x10, address 0xB276: 021276
+record flags 0x20  sequence music_stages_9_10  # bank 0x13, address 0xB0AB: 0270AB
+record flags 0x20  sequence music_stages_9_10_intro  # bank 0x16, address 0xA7F5: 02C7F5
+record flags 0x20  sequence music_ending  # bank 0x16, address 0xAD18: 02CD18
+record flags 0x20  sequence music_stages_5_6  # bank 0x08, address 0xA000: 010000

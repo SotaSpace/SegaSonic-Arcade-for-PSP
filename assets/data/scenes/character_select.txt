@@ -1,0 +1,128 @@
+# scenes/character_select.txt: choosing a character: the choosers' positions, portraits and texts
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== countdown_second_texts (08F08E, c_string) ========
+# strings ended by a 0, one a line
+" 0"
+" 1"
+" 2"
+" 3"
+" 4"
+" 5"
+" 6"
+" 7"
+" 8"
+" 9"
+"10"
+"11"
+"12"
+"13"
+"14"
+"15"
+"16"
+"17"
+"18"
+"19"
+"20"
+""
+""
+
+======== chooser_idle_steps (09031D, chooser_idle_steps) ========
+# chooser_idle_steps (character_chooser_wait): the idle portrait's step by field 80 (0-3).
+step  pose 0  # field 80 = 0
+step  pose 1  # field 80 = 1
+step  pose 2  # field 80 = 2
+step  pose 1  # field 80 = 3
+
+======== chooser_portrait_frames (090321, chooser_portrait_frames) ========
+# chooser_portrait_frames: [character x 4 + step] the portrait's sprite frame; step 3 is the chosen pose.
+00: character_select/portraits[12]  # Sonic step 0
+01: character_select/portraits[13]  # Sonic step 1
+02: character_select/portraits[14]  # Sonic step 2
+03: character_select/portraits[15]  # Sonic step 3
+04: character_select/portraits[16]  # Ray step 0
+05: character_select/portraits[17]  # Ray step 1
+06: character_select/portraits[18]  # Ray step 2
+07: character_select/portraits[19]  # Ray step 3
+08: character_select/portraits[4]  # Mighty step 0
+09: character_select/portraits[5]  # Mighty step 1
+0A: character_select/portraits[6]  # Mighty step 2
+0B: character_select/portraits[7]  # Mighty step 3
+
+======== chooser_portrait_palettes (090339, palette_table) ========
+# Sprite palette words (sprite_palette: the palette, the mixer group above
+# it), one a line, by index.
+palette  word 0x8130  # index 00
+palette  word 0x8140  # index 01
+palette  word 0x8150  # index 02
+
+======== chooser_x_by_player (09033F, screen_x_by_player) ========
+# Screen x by player: [player] for 3 players, then [player + 3] for 2-player cabinets.
+player  x  56  # 1 of 3
+player  x 160  # 2 of 3
+player  x 264  # 3 of 3
+player  x  80  # 1 of 2
+player  x 240  # 2 of 2
+player  x 240  # 3 of 2
+
+======== chooser_trackball_offsets (09034B, player_variable_offsets) ========
+# Per player, the offset from 208000 (R25) of a variable (the name symbols.txt gives it).
+player  variable 0x20F062 trackball_1_x  # player 00
+player  variable 0x20F066 trackball_2_x  # player 01
+player  variable 0x20F06A trackball_3_x  # player 02
+
+======== chooser_button_bits (090351, input_bits) ========
+# By player, the bit of the trackball button in the inputs (inputs_pressed).
+player  bit 0x10  # player 00
+player  bit 0x18  # player 01
+player  bit 0x12  # player 02
+
+======== character_taken_bits (090354, character_taken_bits) ========
+# character_taken_bits: by character (0 Sonic, 1 Ray, 2 Mighty) its bit in characters_taken.
+character  bit 0  # character 00
+character  bit 1  # character 01
+character  bit 2  # character 02
+
+======== chooser_player_labels (090357, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: character_select/labels[0]
+01: character_select/labels[1]
+02: character_select/labels[2]
+
+======== character_name_sprites (09035D, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: character_select/labels[3]
+01: character_select/labels[5]
+02: character_select/labels[4]
+
+======== join_chooser_portraits (090363, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: character_select/join_portraits[0]
+01: character_select/join_portraits[2]
+02: character_select/join_portraits[1]
+
+======== chooser_voice_sounds (09036F, chooser_voice_sounds) ========
+# chooser_voice_sounds: [character x 4 + random 0-3], the voice the character chooser plays for the one
+# chosen (a sound id).
+voice  sound 0x50  # Sonic 0
+voice  sound 0x5D  # Sonic 1
+voice  sound 0x48  # Sonic 2
+voice  sound 0x53  # Sonic 3
+voice  sound 0x6F  # Ray 0
+voice  sound 0x4B  # Ray 1
+voice  sound 0x68  # Ray 2
+voice  sound 0x4F  # Ray 3
+voice  sound 0x62  # Mighty 0
+voice  sound 0x49  # Mighty 1
+voice  sound 0x67  # Mighty 2
+voice  sound 0x6C  # Mighty 3
+
+======== join_chooser_blocks (090395, ram_addresses) ========
+# Work RAM addresses, one a line by player (the name symbols.txt gives each).
+player  address 0x20CE7A  # player 00
+player  address 0x20CF4A  # player 01
+player  address 0x20D01A  # player 02
+# no reader of this piece reads these bytes: kept as they are
+bytes 00

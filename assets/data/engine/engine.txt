@@ -1,0 +1,825 @@
+# engine/engine.txt: the object system's data: the object types and kinds, spawn tables, contacts, projection
+# and math tables, animation tables, the sprite palettes
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== bridge_sag_curve (002471, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 00 03 06 09 0C 0F 12 15 18 1B 1E 20 22 24 26 28
+10: 2A 2C 2E 30 32 33 34 35 36 37 38 39 3A 3B 3C 3D
+20: 3E
+
+======== object_climb_animation_sonic (009CB3, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/object_climb[0]
+   1 sonic/object_climb[1]
+   2 sonic/object_climb[2]
+   3 sonic/object_climb[3]
+   4 sonic/object_climb[4]
+   5 sonic/object_climb[5]
+
+======== object_climb_animation_ray_2 (009CC1, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/object_climb[0]
+   1 ray/object_climb[1]
+   2 ray/object_climb[2]
+   3 ray/object_climb[3]
+   4 ray/object_climb[4]
+   5 ray/object_climb[5]
+
+======== object_climb_animation_ray (009CCF, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/object_climb[6]
+   1 ray/object_climb[7]
+   2 ray/object_climb[8]
+   3 ray/object_climb[9]
+   4 ray/object_climb[10]
+   5 ray/object_climb[11]
+
+======== object_climb_animation_mighty (009CDD, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/object_climb[0]
+   1 mighty/object_climb[1]
+   2 mighty/object_climb[2]
+   3 mighty/object_climb[3]
+   4 mighty/object_climb[4]
+   5 mighty/object_climb[5]
+
+======== player_state_held_still_padding (009CEB, bytes) ========
+00
+
+======== move_object_to_next_stage_slot_padding (00A607, bytes) ========
+00
+
+======== object_pair_templates (082250, object_pair_templates) ========
+# object_pair_templates (catapult_wait_for_platform_setup): by the catapult's field 34 (0 x, 1A y): its
+# handler, animation (catapult_x/y_animation), sprite offsets 64/65 and launch kind (field 36); then the
+# second object it makes, the catapult's arm: hitbox sizes and offsets, handler and animation.
+template  handler 0x08104E catapult_update  animation 0x0821E2 catapult_x_animation  offset_x 21  offset_y -9  launch_kind 6  unused 0x00  part_box_x 28  part_box_y 24  part_box_offset_x -20  part_box_offset_y 12  part_handler 0x0811DD catapult_base_update  part_animation 0x082230 catapult_y_animation+0x34  # +00
+template  handler 0x08104E catapult_update  animation 0x0821FC catapult_y_animation  offset_x  8  offset_y 11  launch_kind 7  unused 0x00  part_box_x 28  part_box_y 24  part_box_offset_x -20  part_box_offset_y 12  part_handler 0x0811DD catapult_base_update  part_animation 0x082216 catapult_y_animation+0x1A  # +1A
+
+======== object_steps (08340D, back_zones) ========
+# Back zones (object_steps: spawn_chaser_back_zone by record, spawn_roller_back_zone by the roller kind's
+# back_zone): 'limit' goes to field 80 (the zone is removed once scroll_position reaches it), 'handler'
+# the zone's handler (records 3-7, the roller's, have none: 0).
+zone  limit 0x6780  handler 0x082ED3 chaser_back_zone_update        # record 00
+zone  limit 0x5400  handler 0x082ED3 chaser_back_zone_update        # record 01
+zone  limit 0x3800  handler 0x082EBE chaser_back_zone_check_parent  # record 02
+
+======== roller_back_zone_limits (08341F, bytes) ========
+A0 10 00 00 00 00 4B F7 00 00 00 00 F0 0A 00 00
+00 00 63 FA 00 00 00 00 50 06 00 00 00 00 00
+
+======== object_kinds (084FB5, object_kinds) ========
+# object_kinds (sign_start, by field 04): z, then init_sign_from_kind's record: sprite frame, how long it
+# shows (field 34, frames), its palette cycle (an offset from sign_palette_lists, field 80) and the
+# handler.
+kind  z    0  frame objects/signs[5]   duration  300  palettes 0x08514D sign_palette_lists       handler 0x084CC6 sign_show                      # kind 00
+kind  z  -80  frame objects/signs[0]   duration 1200  palettes 0x085165 sign_palette_lists+0x18  handler 0x084C82 sign_show_until_goal_unlocked  # kind 01
+kind  z  -62  frame objects/signs[16]  duration 1200  palettes 0x085165 sign_palette_lists+0x18  handler 0x084CAC sign_show_until_cage_bar_hit   # kind 02
+kind  z    0  frame objects/signs[5]   duration 1200  palettes 0x08514D sign_palette_lists       handler 0x084CB8 sign_show_unless_stage_0       # kind 03
+kind  z  -62  frame objects/signs[18]  duration 1200  palettes 0x085165 sign_palette_lists+0x18  handler 0x084CE6 sign_follow_parent             # kind 04
+kind  z    0  frame objects/signs[15]  duration  600  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 05
+kind  z    0  frame objects/signs[1]   duration  180  palettes 0x085165 sign_palette_lists+0x18  handler 0x084CC6 sign_show                      # kind 06
+kind  z    0  frame objects/signs[1]   duration    2  palettes 0x085165 sign_palette_lists+0x18  handler 0x084CC6 sign_show                      # kind 07
+kind  z    0  frame objects/signs[5]   duration 1200  palettes 0x08514D sign_palette_lists       handler 0x084CA0 sign_show_until_gate_closed    # kind 08
+kind  z  -62  frame objects/signs[16]  duration 1200  palettes 0x085165 sign_palette_lists+0x18  handler 0x084CA0 sign_show_until_gate_closed    # kind 09
+kind  z  -80  frame objects/signs[0]   duration  300  palettes 0x085165 sign_palette_lists+0x18  handler 0x084CC6 sign_show                      # kind 0A
+kind  z    0  frame objects/signs[18]  duration  600  palettes 0x085165 sign_palette_lists+0x18  handler 0x084D2B sign_follow_player             # kind 0B
+kind  z    0  frame objects/signs[19]  duration  300  palettes 0x085165 sign_palette_lists+0x18  handler 0x084C8E sign_show_while_parent_still   # kind 0C
+kind  z    0  frame objects/signs[17]  duration  300  palettes 0x085165 sign_palette_lists+0x18  handler 0x084C52 sign_show_while_player_busy    # kind 0D
+kind  z    0  frame objects/signs[12]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 0E
+kind  z    0  frame objects/signs[13]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 0F
+kind  z 1064  frame objects/signs[10]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 10
+kind  z 1088  frame objects/signs[11]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 11
+kind  z  512  frame objects/signs[12]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 12
+kind  z  512  frame objects/signs[13]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 13
+kind  z    0  frame objects/signs[18]  duration  300  palettes 0x085165 sign_palette_lists+0x18  handler 0x084C52 sign_show_while_player_busy    # kind 14
+kind  z    0  frame objects/signs[12]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 15
+kind  z    0  frame objects/signs[15]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 16
+kind  z 1280  frame objects/signs[12]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 17
+kind  z 1299  frame objects/signs[15]  duration  600  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 18
+kind  z  424  frame objects/signs[11]  duration  600  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 19
+kind  z  446  frame objects/signs[15]  duration  600  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 1A
+kind  z    0  frame objects/signs[11]  duration  600  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 1B
+kind  z    0  frame objects/signs[13]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 1C
+kind  z 1256  frame objects/signs[12]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 1D
+kind  z   73  frame objects/signs[10]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084C43 sign_show_unless_mode_32       # kind 1E
+kind  z 1152  frame objects/signs[5]   duration  300  palettes 0x08514D sign_palette_lists       handler 0x084C43 sign_show_unless_mode_32       # kind 1F
+kind  z    8  frame objects/signs[13]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 20
+kind  z  416  frame objects/signs[15]  duration  300  palettes 0x08515B sign_palette_lists+0xE   handler 0x084CC6 sign_show                      # kind 21
+
+======== distance_to_player_offsets (08E2E1, player_variable_offsets) ========
+# Per player, the offset from 208000 (R25) of a variable (the name symbols.txt gives it).
+player  variable 0x208022 distance_to_player_1  # player 00
+player  variable 0x208024 distance_to_player_2  # player 01
+player  variable 0x208026 distance_to_player_3  # player 02
+
+======== direction_to_player_offsets (08E2E7, player_variable_offsets) ========
+# Per player, the offset from 208000 (R25) of a variable (the name symbols.txt gives it).
+player  variable 0x20801C direction_to_player_1  # player 00
+player  variable 0x20801E direction_to_player_2  # player 01
+player  variable 0x208020 direction_to_player_3  # player 02
+
+======== explosion_frames (08E4D2, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: effects/explosion[13]
+01: effects/explosion[14]
+02: effects/explosion[15]
+03: effects/explosion[16]
+04: effects/explosion[17]
+05: effects/explosion[18]
+06: effects/explosion[19]
+07: effects/explosion[20]
+08: effects/explosion[21]
+09: effects/explosion[22]
+0A: effects/explosion[23]
+0B: effects/explosion[24]
+0C: effects/explosion[25]
+0D: effects/explosion[26]
+0E: effects/explosion[27]
+0F: effects/explosion[28]
+10: sonic/walking[0]
+11: sonic/walking[0]
+12: sonic/walking[0]
+13: sonic/walking[0]
+14: sonic/walking[0]
+15: sonic/walking[0]
+16: sonic/walking[0]
+17: sonic/walking[0]
+18: sonic/walking[0]
+19: sonic/walking[0]
+1A: sonic/walking[0]
+1B: sonic/walking[0]
+1C: sonic/walking[0]
+1D: sonic/walking[0]
+1E: sonic/walking[0]
+1F: sonic/walking[0]
+20: effects/explosion[0]
+21: effects/explosion[1]
+22: effects/explosion[2]
+23: effects/explosion[3]
+24: effects/explosion[4]
+25: effects/explosion[5]
+26: effects/explosion[6]
+27: effects/explosion[7]
+28: effects/explosion[8]
+29: effects/explosion[9]
+2A: effects/explosion[10]
+2B: effects/explosion[11]
+2C: effects/explosion[12]
+
+======== debris_frames (08E87E, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: effects/debris[32]
+01: effects/debris[33]
+02: effects/debris[34]
+03: effects/debris[35]
+04: effects/debris[36]
+05: effects/debris[37]
+06: effects/debris[38]
+07: effects/debris[39]
+08: effects/debris[40]
+09: effects/debris[41]
+0A: effects/debris[42]
+0B: effects/debris[43]
+0C: effects/debris[44]
+0D: effects/debris[45]
+0E: effects/debris[46]
+0F: effects/debris[47]
+10: effects/debris[48]
+11: effects/debris[49]
+12: effects/debris[50]
+13: effects/debris[51]
+
+======== object_group_spawns (0920F9, object_group_spawns) ========
+# object_group_spawns (spawn_object_groups): per stage the offset of its list, records sorted by 'at' (the
+# scroll position that starts them), by type:
+#   group, group_stepped (each member 8 nearer the viewer: field 96 - 8 x count), group_silent (the first
+#   member marked): 'count' objects from the stage_object_records record at offset 'record', the first at
+#   x, y, each next one step_x, step_y on, on floor block 'floor_block', with 'direction'; their parent is
+#   group_leaders[leader]; 'slot' set: they take a free group_slots slot
+#   leader, leader_8, sand_leader, waterfall: a group leader (spawn_group_leader, spawn_sand_block_leader,
+#   spawn_waterfall) in group_leaders[leader] at x, y, z moving in 'direction' along its path
+#   (group_leader_data)
+#   ice_leader: the stage 9 ice platform leader (spawn_ice_platform_leader): 'end' scroll position, its
+#   travel (x - reference_x), x, y, z
+#   slot_trigger (spawn_group_slot_trigger): clears group_slots and runs the triggers at 'triggers'
+#   (group_slot_triggers); its other fields are not read
+# 'end' (FFFF) closes a list.
+stage  list +0026  # stage 00
+stage  list +116E  # stage 01
+stage  list +116E  # stage 02
+stage  list +116E  # stage 03
+stage  list +0028  # stage 04
+stage  list +116E  # stage 05
+stage  list +116E  # stage 06
+stage  list +116E  # stage 07
+stage  list +06F0  # stage 08
+stage  list +093A  # stage 09
+stage  list +0A64  # stage 0A
+stage  list +0026  # stage 0B
+stage  list +0026  # stage 0C
+stage  list +0EF4  # stage 0D
+stage  list +0026  # stage 0E
+stage  list +0EF4  # stage 0F
+stage  list +10C0  # stage 10
+stage  list +0026  # stage 11
+stage  list +0026  # stage 12
+
+# +0026: stages 00, 0B, 0C, 0E, 11, 12
+end
+
+# +0028: stage 04
+leader  at 0x0000  leader 0  x -3887  y 4140  z 616  direction 0x0002  path 0x0935AB group_leader_data+0x2E
+group  at 0x0000  leader 0  slot 0  unused 0x00  floor_block 0x000001E4  count 16  step_x 45  step_y 0  direction 0x0002  x -3886  y 4050  record 0x0000
+group  at 0x0000  leader 0  slot 0  unused 0x00  floor_block 0x000001E4  count 17  step_x 45  step_y 0  direction 0x0002  x -3166  y 4050  record 0x0000
+group  at 0x0A00  leader 0  slot 0  unused 0x00  floor_block 0x000002AA  count  8  step_x 45  step_y 0  direction 0x0002  x -2398  y 4050  record 0x002C
+group  at 0x0F00  leader 0  slot 0  unused 0x00  floor_block 0x000001FA  count 11  step_x 45  step_y 0  direction 0x0002  x -2037  y 4050  record 0x0000
+group  at 0x1600  leader 0  slot 0  unused 0x00  floor_block 0x000001FA  count  9  step_x 45  step_y 0  direction 0x0002  x -1542  y 4050  record 0x0000
+group  at 0x1800  leader 0  slot 0  unused 0x00  floor_block 0x00000302  count  1  step_x 45  step_y 0  direction 0x0002  x -1137  y 4050  record 0x0000
+group  at 0x1F00  leader 0  slot 0  unused 0x00  floor_block 0x00000210  count 11  step_x 45  step_y 0  direction 0x0002  x  -951  y 4050  record 0x0000
+group  at 0x2400  leader 0  slot 0  unused 0x00  floor_block 0x00000226  count 10  step_x 45  step_y 0  direction 0x0002  x  -272  y 4050  record 0x0000
+group  at 0x2600  leader 0  slot 0  unused 0x00  floor_block 0x00000318  count  1  step_x 45  step_y 0  direction 0x0002  x   178  y 4050  record 0x0000
+leader  at 0x3700  leader 0  x 520  y 4548  z 560  direction 0x0003  path 0x0935E3 group_leader_data+0x66
+group  at 0x3700  leader 0  slot 0  unused 0x00  floor_block 0x0000023C  count 11  step_x 45  step_y 0  direction 0x0003  x -111  y 4457  record 0x00B0
+group  at 0x3B00  leader 0  slot 0  unused 0x00  floor_block 0x0000023C  count 12  step_x 45  step_y 0  direction 0x0003  x -654  y 4457  record 0x00B0
+leader  at 0x4200  leader 1  x -747  y 4456  z 560  direction 0x0000  path 0x0935FD group_leader_data+0x80
+group  at 0x4200  leader 1  slot 0  unused 0x00  floor_block 0x00000252  count 11  step_x 0  step_y -45  direction 0x0000  x -838  y 4914  record 0x0016
+group  at 0x4700  leader 1  slot 0  unused 0x00  floor_block 0x00000252  count 11  step_x 0  step_y -45  direction 0x0000  x -838  y 5409  record 0x0016
+leader  at 0x4E00  leader 0  x -1072  y 5717  z 560  direction 0x0002  path 0x093621 group_leader_data+0xA4
+group  at 0x4E00  leader 0  slot 0  unused 0x00  floor_block 0x00000268  count 11  step_x 45  step_y 0  direction 0x0002  x -1008  y 5764  record 0x0058
+group_silent  at 0x4E00  leader 0  slot 0  unused 0x00  floor_block 0x00000268  count 11  step_x 45  step_y 0  direction 0x0002  x -1008  y 5676  record 0x0058
+group_silent  at 0x4E00  leader 0  slot 0  unused 0x00  floor_block 0x00000268  count 11  step_x 45  step_y 0  direction 0x0002  x -1008  y 5588  record 0x0058
+leader  at 0x5200  leader 0  x -431  y 5717  z 560  direction 0x0002  path 0x09363B group_leader_data+0xBE
+leader  at 0x5200  leader 1  x -431  y 5717  z 560  direction 0x0002  path 0x093673 group_leader_data+0xF6
+group_silent  at 0x5200  leader 0  slot 0  unused 0x00  floor_block 0x0000035A  count 7  step_x 45  step_y 0  direction 0x0002  x -385  y 5764  record 0x0058
+group  at 0x5200  leader 0  slot 0  unused 0x00  floor_block 0x00000344  count 6  step_x 45  step_y 0  direction 0x0002  x -385  y 5676  record 0x0058
+group_silent  at 0x5200  leader 0  slot 0  unused 0x00  floor_block 0x0000032E  count 4  step_x 45  step_y 0  direction 0x0002  x -385  y 5588  record 0x0058
+group_silent  at 0x5600  leader 0  slot 0  unused 0x00  floor_block 0x000003B2  count 8  step_x 45  step_y 0  direction 0x0002  x  155  y 5764  record 0x0058
+group_silent  at 0x5600  leader 0  slot 0  unused 0x00  floor_block 0x000004BA  count 1  step_x 45  step_y 0  direction 0x0002  x  515  y 5764  record 0x0058
+group_silent  at 0x5600  leader 0  slot 0  unused 0x00  floor_block 0x00000386  count 8  step_x 45  step_y 0  direction 0x0002  x -115  y 5676  record 0x0058
+group_silent  at 0x5600  leader 0  slot 0  unused 0x00  floor_block 0x0000039C  count 4  step_x 45  step_y 0  direction 0x0002  x  335  y 5676  record 0x0058
+group  at 0x5600  leader 0  slot 0  unused 0x00  floor_block 0x00000370  count 15  step_x 45  step_y 0  direction 0x0002  x -115  y 5588  record 0x0058
+group  at 0x5F00  leader 0  slot 0  unused 0x00  floor_block 0x000003C8  count 17  step_x 45  step_y 0  direction 0x0002  x  560  y 5588  record 0x0058
+group_silent  at 0x5F00  leader 0  slot 0  unused 0x00  floor_block 0x000003DE  count 5  step_x 45  step_y 0  direction 0x0002  x  650  y 5764  record 0x0058
+group_silent  at 0x5F00  leader 0  slot 0  unused 0x00  floor_block 0x000004D0  count 1  step_x 45  step_y 0  direction 0x0002  x  875  y 5764  record 0x0058
+group_silent  at 0x6400  leader 0  slot 0  unused 0x00  floor_block 0x000003F4  count 5  step_x 45  step_y 0  direction 0x0002  x 1010  y 5764  record 0x0058
+group_silent  at 0x6400  leader 0  slot 0  unused 0x00  floor_block 0x000004E6  count 1  step_x 45  step_y 0  direction 0x0002  x 1235  y 5764  record 0x0058
+group  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x00000436  count 5  step_x 45  step_y 0  direction 0x0002  x 1325  y 5764  record 0x0058
+group_silent  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x00000420  count 4  step_x 45  step_y 0  direction 0x0002  x 1325  y 5676  record 0x0058
+group_silent  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x0000040A  count 4  step_x 45  step_y 0  direction 0x0002  x 1325  y 5588  record 0x0058
+group_silent  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x000004FC  count 1  step_x 45  step_y 0  direction 0x0002  x 1505  y 5588  record 0x0058
+group_silent  at 0x6B00  leader 0  slot 0  unused 0x00  floor_block 0x0000044C  count 5  step_x 45  step_y 0  direction 0x0002  x 1595  y 5588  record 0x0058
+group_silent  at 0x6B00  leader 0  slot 0  unused 0x00  floor_block 0x00000512  count 1  step_x 45  step_y 0  direction 0x0002  x 1820  y 5588  record 0x0058
+group  at 0x6B00  leader 0  slot 0  unused 0x00  floor_block 0x00000462  count 9  step_x 45  step_y 0  direction 0x0002  x 1550  y 5764  record 0x0058
+group  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x000004A4  count 4  step_x 45  step_y 0  direction 0x0002  x 1955  y 5764  record 0x0058
+group  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x00000554  count 1  step_x 45  step_y 0  direction 0x0002  x 2135  y 5764  record 0x0058
+group_silent  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x0000048E  count 4  step_x 45  step_y 0  direction 0x0002  x 1955  y 5676  record 0x0058
+group_silent  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x0000053E  count 1  step_x 45  step_y 0  direction 0x0002  x 2135  y 5676  record 0x0058
+group_silent  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x00000478  count 4  step_x 45  step_y 0  direction 0x0002  x 1955  y 5588  record 0x0058
+group_silent  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x00000528  count 1  step_x 45  step_y 0  direction 0x0002  x 2135  y 5588  record 0x0058
+group  at 0x7380  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 6  step_x 45  step_y 0  direction 0x0002  x 2225  y 5764  record 0x0058
+group_silent  at 0x7380  leader 1  slot 0  unused 0x00  floor_block 0x000002EC  count 6  step_x 45  step_y 0  direction 0x0002  x 2225  y 5676  record 0x0058
+group_silent  at 0x7380  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 6  step_x 45  step_y 0  direction 0x0002  x 2225  y 5588  record 0x0058
+group  at 0x7700  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 11  step_x 45  step_y 0  direction 0x0002  x 2495  y 5764  record 0x0058
+group_silent  at 0x7700  leader 1  slot 0  unused 0x00  floor_block 0x000002EC  count 11  step_x 45  step_y 0  direction 0x0002  x 2495  y 5676  record 0x0058
+group_silent  at 0x7700  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 11  step_x 45  step_y 0  direction 0x0002  x 2495  y 5588  record 0x0058
+group  at 0x7D00  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 11  step_x 45  step_y 0  direction 0x0002  x 2990  y 5764  record 0x0058
+group_silent  at 0x7D00  leader 1  slot 0  unused 0x00  floor_block 0x000002EC  count 11  step_x 45  step_y 0  direction 0x0002  x 2990  y 5676  record 0x0058
+group_silent  at 0x7D00  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 11  step_x 45  step_y 0  direction 0x0002  x 2990  y 5588  record 0x0058
+group  at 0x8300  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 14  step_x 45  step_y 0  direction 0x0002  x 3485  y 5764  record 0x0058
+group_silent  at 0x8300  leader 1  slot 0  unused 0x00  floor_block 0x000002EC  count 14  step_x 45  step_y 0  direction 0x0002  x 3485  y 5676  record 0x0058
+group_silent  at 0x8300  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 14  step_x 45  step_y 0  direction 0x0002  x 3485  y 5588  record 0x0058
+group  at 0x8700  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 1  step_x 45  step_y 0  direction 0x0002  x 4115  y 5764  record 0x00F2
+group_silent  at 0x8700  leader 1  slot 0  unused 0x00  floor_block 0x000002EC  count 1  step_x 45  step_y 0  direction 0x0002  x 4115  y 5676  record 0x00DC
+group_silent  at 0x8700  leader 0  slot 0  unused 0x00  floor_block 0x000002EC  count 1  step_x 45  step_y 0  direction 0x0002  x 4115  y 5588  record 0x0058
+leader  at 0x8C00  leader 0  x 4054  y 5764  z 560  direction 0x0000  path 0x0936AB group_leader_data+0x12E
+group  at 0x8C00  leader 0  slot 0  unused 0x00  floor_block 0x00000294  count 8  step_x 0  step_y -45  direction 0x0000  x 3968  y 6167  record 0x006E
+group_silent  at 0x8C00  leader 0  slot 0  unused 0x00  floor_block 0x00000294  count 8  step_x 0  step_y -45  direction 0x0000  x 4054  y 6167  record 0x006E
+leader  at 0x9000  leader 2  x 4043  y 6079  z 560  direction 0x0002  path 0x0936C5 group_leader_data+0x148
+group  at 0x9000  leader 2  slot 0  unused 0x00  floor_block 0x000002C0  count 8  step_x 45  step_y 0  direction 0x0002  x 4141  y 6122  record 0x0084
+group_silent  at 0x9000  leader 2  slot 0  unused 0x00  floor_block 0x000002C0  count 8  step_x 45  step_y 0  direction 0x0002  x 4141  y 6036  record 0x0084
+group_silent  at 0x9000  leader 2  slot 0  unused 0x00  floor_block 0x000002C0  count 8  step_x 45  step_y 0  direction 0x0002  x 4141  y 5950  record 0x0084
+leader  at 0x9600  leader 0  x 4631  y 6223  z 432  direction 0x0001  path 0x0936DF group_leader_data+0x162
+group  at 0x9600  leader 0  slot 0  unused 0x00  floor_block 0x000002D6  count 6  step_x 0  step_y -45  direction 0x0001  x 4502  y 6175  record 0x00C6
+group_silent  at 0x9600  leader 0  slot 0  unused 0x00  floor_block 0x000002D6  count 6  step_x 0  step_y -45  direction 0x0001  x 4588  y 6175  record 0x00C6
+group_silent  at 0x9600  leader 0  slot 0  unused 0x00  floor_block 0x000002D6  count 6  step_x 0  step_y -45  direction 0x0001  x 4674  y 6175  record 0x00C6
+group  at 0x9680  leader 0  slot 0  unused 0x00  floor_block 0x0000056A  count 11  step_x 0  step_y -22  direction 0x0001  x 4502  y 5924  record 0x0134
+group  at 0x9D00  leader 0  slot 0  unused 0x00  floor_block 0x0000056A  count  9  step_x 0  step_y -22  direction 0x0001  x 4502  y 5716  record 0x0134
+end
+
+# +06F0: stage 08
+leader  at 0x0000  leader 0  x 0  y 0  z 0  direction 0x0000  path 0x093713 group_leader_data+0x196
+slot_trigger  at 0x0000  leader 0  x 0  y 0  z 0  direction 0x0000  triggers 0x093539 group_slot_triggers
+group  at 0x0000  leader 0  slot 255  unused 0x00  floor_block 0x000002D6  count 5  step_x 0  step_y 45  direction 0x0000  x -238  y 350  record 0x011E
+leader  at 0x8800  leader 0  x 3127  y 3803  z 1328  direction 0x0000  path 0x093723 group_leader_data+0x1A6
+slot_trigger  at 0x8800  leader 0  x 0  y 0  z 0  direction 0x0000  triggers 0x093543 group_slot_triggers+0xA
+group  at 0x8800  leader 0  slot   0  unused 0x00  floor_block 0x000002EC  count 15  step_x 0  step_y -45  direction 0x0000  x 3110  y 4546  record 0x011E
+group  at 0x8C00  leader 0  slot 255  unused 0x00  floor_block 0x000003F4  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 4726  record 0x0108
+group  at 0x8C00  leader 0  slot 255  unused 0x00  floor_block 0x0000040A  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 4906  record 0x0108
+group  at 0x8C00  leader 0  slot 255  unused 0x00  floor_block 0x00000420  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 4906  record 0x0108
+group  at 0x8F00  leader 0  slot 255  unused 0x00  floor_block 0x00000436  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 5086  record 0x0108
+group  at 0x8F00  leader 0  slot 255  unused 0x00  floor_block 0x0000044C  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 5086  record 0x0108
+group  at 0x9200  leader 0  slot 255  unused 0x00  floor_block 0x00000462  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 5266  record 0x0108
+group  at 0x9200  leader 0  slot 255  unused 0x00  floor_block 0x00000478  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 5266  record 0x0108
+group  at 0x9500  leader 0  slot 255  unused 0x00  floor_block 0x0000048E  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 5446  record 0x0108
+group  at 0x9500  leader 0  slot 255  unused 0x00  floor_block 0x000004A4  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 5446  record 0x0108
+group  at 0x965F  leader 0  slot 255  unused 0x00  floor_block 0x00000302  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 5626  record 0x0108
+group  at 0x965F  leader 0  slot 255  unused 0x00  floor_block 0x00000318  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 5806  record 0x0108
+group  at 0x965F  leader 0  slot 255  unused 0x00  floor_block 0x0000032E  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 5806  record 0x0108
+group  at 0x99A7  leader 0  slot 255  unused 0x00  floor_block 0x00000344  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 5986  record 0x0108
+group  at 0x99A7  leader 0  slot 255  unused 0x00  floor_block 0x0000035A  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 5986  record 0x0108
+group  at 0x99A7  leader 0  slot 255  unused 0x00  floor_block 0x00000370  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 6166  record 0x0108
+group  at 0x99A7  leader 0  slot 255  unused 0x00  floor_block 0x00000386  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 6166  record 0x0108
+group  at 0x9E00  leader 0  slot 255  unused 0x00  floor_block 0x0000039C  count  4  step_x 0  step_y -45  direction 0x0000  x 3110  y 6346  record 0x0108
+group  at 0x9E00  leader 0  slot 255  unused 0x00  floor_block 0x000003B2  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 6346  record 0x0108
+group  at 0x9E00  leader 0  slot 255  unused 0x00  floor_block 0x000003C8  count  5  step_x 0  step_y -45  direction 0x0000  x 3110  y 6571  record 0x0108
+group  at 0x9E00  leader 0  slot 255  unused 0x00  floor_block 0x000003DE  count  4  step_x 0  step_y -45  direction 0x0000  x 3223  y 6526  record 0x0108
+end
+
+# +093A: stage 09
+leader  at 0x3400  leader 0  x -835  y 5170  z 120  direction 0x0002  path 0x093747 group_leader_data+0x1CA
+leader  at 0x3400  leader 1  x -835  y 5170  z 120  direction 0x0002  path 0x093747 group_leader_data+0x1CA
+group  at 0x3400  leader 0  slot 0  unused 0x00  floor_block 0x000003C8  count  5  step_x 45  step_y 0  direction 0x0002  x -691  y 5264  record 0x0160
+group  at 0x3400  leader 1  slot 0  unused 0x00  floor_block 0x000003C8  count  5  step_x 45  step_y 0  direction 0x0002  x -691  y 5154  record 0x0160
+group  at 0x3480  leader 0  slot 0  unused 0x00  floor_block 0x000003DE  count 10  step_x 45  step_y 0  direction 0x0002  x -466  y 5280  record 0x0160
+group  at 0x3480  leader 1  slot 0  unused 0x00  floor_block 0x000003DE  count 10  step_x 45  step_y 0  direction 0x0002  x -466  y 5170  record 0x0160
+group  at 0x3900  leader 0  slot 0  unused 0x00  floor_block 0x000003DE  count 16  step_x 45  step_y 0  direction 0x0002  x  -16  y 5280  record 0x0160
+group  at 0x3900  leader 1  slot 0  unused 0x00  floor_block 0x000003DE  count 16  step_x 45  step_y 0  direction 0x0002  x  -16  y 5170  record 0x0160
+group  at 0x4460  leader 0  slot 0  unused 0x00  floor_block 0x000003F4  count  5  step_x 45  step_y 0  direction 0x0002  x  893  y 5280  record 0x0160
+group  at 0x4460  leader 1  slot 0  unused 0x00  floor_block 0x000003F4  count  5  step_x 45  step_y 0  direction 0x0002  x  893  y 5170  record 0x0160
+ice_leader  at 0xC000  leader 0  end 0xCD00  reference_x 287  x 389  y 5849  z 640
+group  at 0xC000  leader 0  slot 0  unused 0x00  floor_block 0x00000420  count 4  step_x -45  step_y 0  direction 0x0003  x 287  y 5849  record 0x014A
+ice_leader  at 0xD200  leader 0  end 0xDF00  reference_x -1167  x -1104  y 5849  z 640
+group  at 0xD200  leader 0  slot 0  unused 0x00  floor_block 0x0000044C  count 4  step_x -45  step_y 0  direction 0x0003  x -1030  y 5849  record 0x014A
+end
+
+# +0A64: stage 0A
+sand_leader  at 0x4C00  leader 0  x -1131  y 6965  z 8  direction 0x0001  path 0x09376B group_leader_data+0x1EE
+group  at 0x4C00  leader 0  slot 0  unused 0x00  floor_block 0x00000478  count 1  step_x 0  step_y 0  direction 0x0001  x -1134  y 6851  record 0x0176
+group  at 0x4C00  leader 0  slot 0  unused 0x00  floor_block 0x0000048E  count 1  step_x 0  step_y 0  direction 0x0001  x -1224  y 6761  record 0x0176
+group  at 0x4F00  leader 0  slot 0  unused 0x00  floor_block 0x000004A4  count 1  step_x 0  step_y 0  direction 0x0001  x -1315  y 6670  record 0x0176
+group  at 0x4F00  leader 0  slot 0  unused 0x00  floor_block 0x000004BA  count 1  step_x 0  step_y 0  direction 0x0001  x -1405  y 6580  record 0x0176
+group  at 0x5200  leader 0  slot 0  unused 0x00  floor_block 0x000004D0  count 1  step_x 0  step_y 0  direction 0x0001  x -1496  y 6489  record 0x0176
+group  at 0x5400  leader 0  slot 0  unused 0x00  floor_block 0x000004E6  count 1  step_x 0  step_y 0  direction 0x0001  x -1586  y 6399  record 0x0176
+group  at 0x5600  leader 0  slot 0  unused 0x00  floor_block 0x000004FC  count 1  step_x 0  step_y 0  direction 0x0001  x -1677  y 6308  record 0x0176
+group  at 0x5800  leader 0  slot 0  unused 0x00  floor_block 0x00000512  count 1  step_x 0  step_y 0  direction 0x0001  x -1767  y 6218  record 0x0176
+group  at 0x5A00  leader 0  slot 0  unused 0x00  floor_block 0x00000528  count 1  step_x 0  step_y 0  direction 0x0001  x -1858  y 6127  record 0x0176
+group  at 0x5C00  leader 0  slot 0  unused 0x00  floor_block 0x0000053E  count 1  step_x 0  step_y 0  direction 0x0001  x -1948  y 6037  record 0x0176
+group  at 0x5E00  leader 0  slot 0  unused 0x00  floor_block 0x00000554  count 1  step_x 0  step_y 0  direction 0x0001  x -2039  y 5946  record 0x0176
+group  at 0x6000  leader 0  slot 0  unused 0x00  floor_block 0x0000056A  count 1  step_x 0  step_y 0  direction 0x0001  x -2129  y 5856  record 0x0176
+group  at 0x6200  leader 0  slot 0  unused 0x00  floor_block 0x00000580  count 1  step_x 0  step_y 0  direction 0x0001  x -2220  y 5765  record 0x0176
+group  at 0x6400  leader 0  slot 0  unused 0x00  floor_block 0x00000596  count 1  step_x 0  step_y 0  direction 0x0001  x -2310  y 5675  record 0x0176
+group  at 0x6600  leader 0  slot 0  unused 0x00  floor_block 0x000005AC  count 1  step_x 0  step_y 0  direction 0x0001  x -2401  y 5584  record 0x0176
+group  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x000005C2  count 1  step_x 0  step_y 0  direction 0x0001  x -2491  y 5494  record 0x0176
+group  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x000005D8  count 1  step_x 0  step_y 0  direction 0x0001  x -2401  y 5403  record 0x01A2
+group  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x000005EE  count 1  step_x 0  step_y 0  direction 0x0001  x -2310  y 5313  record 0x01A2
+group  at 0x6800  leader 0  slot 0  unused 0x00  floor_block 0x00000604  count 1  step_x 0  step_y 0  direction 0x0001  x -2220  y 5222  record 0x01A2
+group  at 0x6C00  leader 0  slot 0  unused 0x00  floor_block 0x0000061A  count 1  step_x 0  step_y 0  direction 0x0001  x -2129  y 5132  record 0x01A2
+group  at 0x6C00  leader 0  slot 0  unused 0x00  floor_block 0x00000630  count 1  step_x 0  step_y 0  direction 0x0001  x -2039  y 5041  record 0x01A2
+group  at 0x6C00  leader 0  slot 0  unused 0x00  floor_block 0x00000646  count 1  step_x 0  step_y 0  direction 0x0001  x -1948  y 4951  record 0x01A2
+group  at 0x6E00  leader 0  slot 0  unused 0x00  floor_block 0x0000065C  count 1  step_x 0  step_y 0  direction 0x0001  x -1858  y 4860  record 0x01A2
+group  at 0x7000  leader 0  slot 0  unused 0x00  floor_block 0x00000672  count 1  step_x 0  step_y 0  direction 0x0001  x -1767  y 4770  record 0x01A2
+group  at 0x7100  leader 0  slot 0  unused 0x00  floor_block 0x00000688  count 1  step_x 0  step_y 0  direction 0x0001  x -1677  y 4679  record 0x01A2
+group  at 0x7200  leader 0  slot 0  unused 0x00  floor_block 0x0000069E  count 1  step_x 0  step_y 0  direction 0x0001  x -1586  y 4589  record 0x01A2
+group  at 0x7300  leader 0  slot 0  unused 0x00  floor_block 0x000006B4  count 1  step_x 0  step_y 0  direction 0x0001  x -1496  y 4498  record 0x01A2
+group  at 0x7300  leader 0  slot 0  unused 0x00  floor_block 0x000006CA  count 1  step_x 0  step_y 0  direction 0x0001  x -1405  y 4408  record 0x01A2
+group  at 0x7400  leader 0  slot 0  unused 0x00  floor_block 0x000006E0  count 1  step_x 0  step_y 0  direction 0x0001  x -1315  y 4317  record 0x01A2
+group  at 0x7400  leader 0  slot 0  unused 0x00  floor_block 0x000006F6  count 1  step_x 0  step_y 0  direction 0x0001  x -1224  y 4227  record 0x01A2
+group  at 0x7500  leader 0  slot 0  unused 0x00  floor_block 0x0000070C  count 1  step_x 0  step_y 0  direction 0x0001  x -1134  y 4136  record 0x01A2
+group  at 0x7500  leader 0  slot 0  unused 0x00  floor_block 0x00000722  count 1  step_x 0  step_y 0  direction 0x0001  x -1043  y 4046  record 0x01A2
+group  at 0x7600  leader 0  slot 0  unused 0x00  floor_block 0x00000738  count 1  step_x 0  step_y 0  direction 0x0001  x  -953  y 3955  record 0x01A2
+group  at 0x7600  leader 0  slot 0  unused 0x00  floor_block 0x0000074E  count 1  step_x 0  step_y 0  direction 0x0001  x -1043  y 3865  record 0x0176
+group  at 0x7800  leader 0  slot 0  unused 0x00  floor_block 0x00000764  count 1  step_x 0  step_y 0  direction 0x0001  x -1134  y 3774  record 0x0176
+group  at 0x7A00  leader 0  slot 0  unused 0x00  floor_block 0x0000077A  count 1  step_x 0  step_y 0  direction 0x0001  x -1224  y 3684  record 0x0176
+group  at 0x7C00  leader 0  slot 0  unused 0x00  floor_block 0x00000790  count 1  step_x 0  step_y 0  direction 0x0001  x -1315  y 3593  record 0x0176
+group  at 0x7E00  leader 0  slot 0  unused 0x00  floor_block 0x000007A6  count 1  step_x 0  step_y 0  direction 0x0001  x -1405  y 3503  record 0x0176
+group  at 0x8000  leader 0  slot 0  unused 0x00  floor_block 0x000007BC  count 1  step_x 0  step_y 0  direction 0x0001  x -1496  y 3412  record 0x0176
+group  at 0x8200  leader 0  slot 0  unused 0x00  floor_block 0x000007D2  count 1  step_x 0  step_y 0  direction 0x0001  x -1586  y 3322  record 0x0176
+group  at 0x8400  leader 0  slot 0  unused 0x00  floor_block 0x000007E8  count 1  step_x 0  step_y 0  direction 0x0001  x -1677  y 3231  record 0x0176
+group  at 0x8600  leader 0  slot 0  unused 0x00  floor_block 0x000007FE  count 1  step_x 0  step_y 0  direction 0x0001  x -1767  y 3141  record 0x0176
+group  at 0x8800  leader 0  slot 0  unused 0x00  floor_block 0x00000814  count 1  step_x 0  step_y 0  direction 0x0001  x -1858  y 3050  record 0x0176
+group  at 0x8A00  leader 0  slot 0  unused 0x00  floor_block 0x0000082A  count 1  step_x 0  step_y 0  direction 0x0001  x -1948  y 2960  record 0x0176
+group  at 0x8C00  leader 0  slot 0  unused 0x00  floor_block 0x00000840  count 1  step_x 0  step_y 0  direction 0x0001  x -2039  y 2869  record 0x0176
+group  at 0x8E00  leader 0  slot 0  unused 0x00  floor_block 0x00000856  count 1  step_x 0  step_y 0  direction 0x0001  x -2129  y 2779  record 0x018C
+group  at 0x9000  leader 0  slot 0  unused 0x00  floor_block 0x0000086C  count 1  step_x 0  step_y 0  direction 0x0001  x -2220  y 2688  record 0x018C
+group  at 0x9200  leader 0  slot 0  unused 0x00  floor_block 0x00000882  count 1  step_x 0  step_y 0  direction 0x0001  x -2310  y 2594  record 0x018C
+end
+
+# +0EF4: stages 0D, 0F
+leader  at 0x0000  leader 0  x -272  y 218  z 0  direction 0x0000  path 0x09377B group_leader_data+0x1FE
+group  at 0x0000  leader 0  slot 0  unused 0x00  floor_block 0x0000002C  count 8  step_x 0  step_y 45  direction 0x0000  x -160  y  361  record 0x01B8
+group  at 0x0000  leader 0  slot 0  unused 0x00  floor_block 0x0000002C  count 8  step_x 0  step_y 45  direction 0x0000  x -273  y  361  record 0x01B8
+group  at 0x0000  leader 0  slot 0  unused 0x00  floor_block 0x00000042  count 8  step_x 0  step_y 45  direction 0x0000  x -160  y  723  record 0x01B8
+group  at 0x0000  leader 0  slot 0  unused 0x00  floor_block 0x00000042  count 8  step_x 0  step_y 45  direction 0x0000  x -273  y  723  record 0x01B8
+group  at 0x0480  leader 0  slot 0  unused 0x00  floor_block 0x00000058  count 8  step_x 0  step_y 45  direction 0x0000  x -160  y 1085  record 0x01B8
+group  at 0x0480  leader 0  slot 0  unused 0x00  floor_block 0x00000058  count 8  step_x 0  step_y 45  direction 0x0000  x -273  y 1085  record 0x01B8
+group  at 0x0900  leader 0  slot 0  unused 0x00  floor_block 0x0000006E  count 8  step_x 0  step_y 45  direction 0x0000  x -160  y 1447  record 0x01B8
+group  at 0x0900  leader 0  slot 0  unused 0x00  floor_block 0x0000006E  count 8  step_x 0  step_y 45  direction 0x0000  x -273  y 1447  record 0x01B8
+leader  at 0x0D00  leader 1  x -416  y 1810  z 0  direction 0x0002  path 0x09379F group_leader_data+0x222
+group  at 0x0D00  leader 1  slot 0  unused 0x00  floor_block 0x00000084  count 5  step_x 45  step_y 0  direction 0x0002  x -273  y 1793  record 0x01CE
+group  at 0x0D00  leader 1  slot 0  unused 0x00  floor_block 0x00000084  count 5  step_x 45  step_y 0  direction 0x0002  x -273  y 1906  record 0x01CE
+group  at 0x0D80  leader 1  slot 0  unused 0x00  floor_block 0x0000009A  count 8  step_x 45  step_y 0  direction 0x0002  x  -47  y 1793  record 0x01CE
+group  at 0x0D80  leader 1  slot 0  unused 0x00  floor_block 0x0000009A  count 8  step_x 45  step_y 0  direction 0x0002  x  -47  y 1906  record 0x01CE
+group  at 0x1300  leader 1  slot 0  unused 0x00  floor_block 0x000000B0  count 8  step_x 45  step_y 0  direction 0x0002  x  315  y 1793  record 0x01CE
+group  at 0x1300  leader 1  slot 0  unused 0x00  floor_block 0x000000B0  count 8  step_x 45  step_y 0  direction 0x0002  x  315  y 1906  record 0x01CE
+group  at 0x1700  leader 1  slot 0  unused 0x00  floor_block 0x000000C6  count 8  step_x 45  step_y 0  direction 0x0002  x  677  y 1793  record 0x01CE
+group  at 0x1700  leader 1  slot 0  unused 0x00  floor_block 0x000000C6  count 8  step_x 45  step_y 0  direction 0x0002  x  677  y 1906  record 0x01CE
+group  at 0x1C00  leader 1  slot 0  unused 0x00  floor_block 0x000000DC  count 8  step_x 45  step_y 0  direction 0x0002  x 1039  y 1793  record 0x01CE
+group  at 0x1C00  leader 1  slot 0  unused 0x00  floor_block 0x000000DC  count 8  step_x 45  step_y 0  direction 0x0002  x 1039  y 1906  record 0x01CE
+
+# +10C0: stage 10
+waterfall  at 0x6E00  leader 0  x 592  y 7127  z 464  direction 0x0001  path 0x0937D7 group_leader_data+0x25A
+group  at 0x6E00  leader 0  slot 0  unused 0x00  floor_block 0x00000478  count 8  step_x 0  step_y 90  direction 0x0001  x 769  y 6407  record 0x01E4
+group  at 0x7400  leader 0  slot 0  unused 0x00  floor_block 0x00000478  count 8  step_x 0  step_y 90  direction 0x0001  x 769  y 5687  record 0x01E4
+group  at 0x7C00  leader 0  slot 0  unused 0x00  floor_block 0x00000478  count 5  step_x 0  step_y 90  direction 0x0001  x 769  y 5237  record 0x01E4
+waterfall  at 0x8700  leader 0  x 886  y 5543  z 24  direction 0x0001  path 0x0937F1 group_leader_data+0x274
+group  at 0x8700  leader 0  slot 0  unused 0x00  floor_block 0x00000528  count 8  step_x 0  step_y 90  direction 0x0001  x 1063  y 4823  record 0x01E4
+group  at 0x8E00  leader 0  slot 0  unused 0x00  floor_block 0x00000528  count 8  step_x 0  step_y 90  direction 0x0001  x 1063  y 4103  record 0x01E4
+group  at 0x9700  leader 0  slot 0  unused 0x00  floor_block 0x00000528  count 5  step_x 0  step_y 90  direction 0x0001  x 1063  y 3653  record 0x01E4
+end
+
+# +116E: stages 01, 02, 03, 05, 06, 07
+end
+
+======== group_leader_data (09357D, group_leader_data) ========
+# group_leader_data: the paths of the group leaders (group_leader_move), the sand block leader
+# and the waterfall, reached by their records' 'path' offsets (the comments give each path's).
+#
+# A chase script (spiked_roller_chase, group_leader_move, sand_block_leader_move, waterfall_move): once
+# scroll_position reaches 'at' the entry sets the screen threshold, the catch-up factor, the base speed
+# (1/16 pixel a frame) and 'wait' (frames before the next entry is read); on screen past the threshold the
+# object moves at the base speed, behind it at max(camera speed x factor >> 8, speed). 'stop' (a negative
+# factor; its threshold word is not read) ends the script: from 'at' on the object stops (the roller goes
+# once it is off screen).
+# +0000
+chase  at 0x0100  threshold   0  factor 32  speed 32  wait 0
+chase  at 0x3000  threshold 128  factor 20  speed 64  wait 0
+chase  at 0x4C00  threshold  16  factor 32  speed 16  wait 0
+chase  at 0x5200  threshold -48  factor 32  speed  8  wait 0
+stop  at 0xFFFF  threshold 0xFFFF  factor -1
+
+# +002E
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait   0
+chase  at 0x0000  threshold -64  factor  0  speed  0  wait 540
+chase  at 0x0000  threshold -32  factor 32  speed 32  wait   0
+chase  at 0x1600  threshold 112  factor 18  speed 64  wait   0
+chase  at 0x2400  threshold -32  factor 32  speed  4  wait   0
+stop  at 0x3600  threshold 0xFFFF  factor -1
+
+# +0066
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait 0
+chase  at 0x3700  threshold 240  factor 18  speed 64  wait 0
+stop  at 0x4A00  threshold 0xFFFF  factor -1
+
+# +0080
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait 0
+chase  at 0x4500  threshold -32  factor 32  speed  8  wait 0
+chase  at 0x4800  threshold 128  factor 18  speed 64  wait 0
+stop  at 0x5500  threshold 0xFFFF  factor -1
+
+# +00A4
+chase  at 0x0000  threshold   0  factor  0  speed 0  wait 0
+chase  at 0x5200  threshold -48  factor 16  speed 4  wait 0
+stop  at 0x5A00  threshold 0xFFFF  factor -1
+
+# +00BE
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait 0
+chase  at 0x5780  threshold -48  factor 32  speed  4  wait 0
+chase  at 0x5B00  threshold -48  factor 32  speed 16  wait 0
+chase  at 0x7900  threshold 192  factor 20  speed 72  wait 0
+chase  at 0x8700  threshold -48  factor 32  speed  8  wait 0
+stop  at 0x9400  threshold 0xFFFF  factor -1
+
+# +00F6
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait 0
+chase  at 0x5780  threshold -48  factor 32  speed  4  wait 0
+chase  at 0x5B00  threshold -48  factor 32  speed 16  wait 0
+chase  at 0x7900  threshold 120  factor 17  speed 72  wait 0
+chase  at 0x8700  threshold -48  factor 32  speed  8  wait 0
+stop  at 0x9400  threshold 0xFFFF  factor -1
+
+# +012E
+chase  at 0x0000  threshold 0  factor  0  speed 0  wait 0
+chase  at 0x8E00  threshold 0  factor 32  speed 8  wait 0
+stop  at 0xA800  threshold 0xFFFF  factor -1
+
+# +0148
+chase  at 0x0000  threshold 0  factor  0  speed 0  wait 0
+chase  at 0x9000  threshold 0  factor 32  speed 8  wait 0
+stop  at 0xA800  threshold 0xFFFF  factor -1
+
+# +0162
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait 0
+chase  at 0x9600  threshold 480  factor 32  speed 16  wait 0
+stop  at 0xA800  threshold 0xFFFF  factor -1
+
+# +017C
+chase  at 0x0000  threshold   0  factor  0  speed  0  wait 0
+chase  at 0x9B80  threshold 480  factor 32  speed 16  wait 0
+stop  at 0xA800  threshold 0xFFFF  factor -1
+
+# +0196
+chase  at 0x0000  threshold -320  factor 0  speed 0  wait 0
+stop  at 0x2B00  threshold 0xFFFF  factor -1
+
+# +01A6
+chase  at 0x0000  threshold -320  factor  0  speed  0  wait 0
+chase  at 0x9000  threshold -240  factor 32  speed 32  wait 0
+chase  at 0x9700  threshold -240  factor 32  speed  8  wait 0
+stop  at 0xFFFF  threshold 0xFFFF  factor -1
+
+# +01CA
+chase  at 0x0000  threshold -160  factor 16  speed 16  wait 0
+chase  at 0x4500  threshold -160  factor 16  speed  8  wait 0
+chase  at 0x4C00  threshold  -80  factor 16  speed 16  wait 0
+stop  at 0x6000  threshold 0xFFFF  factor -1
+
+# +01EE
+chase  at 0x0000  threshold 344  factor 16  speed 8  wait 0
+stop  at 0x9C00  threshold 0xFFFF  factor -1
+
+# +01FE
+chase  at 0x0000  threshold -104  factor 32  speed 16  wait 0
+chase  at 0x0300  threshold    0  factor 32  speed 32  wait 0
+chase  at 0x0800  threshold    0  factor 32  speed 64  wait 0
+stop  at 0xFFFF  threshold 0xFFFF  factor -1
+
+# +0222
+chase  at 0x0000  threshold -104  factor 32  speed  8  wait 0
+chase  at 0x1100  threshold -104  factor 32  speed 32  wait 0
+chase  at 0x1200  threshold    0  factor 32  speed 48  wait 0
+chase  at 0x1300  threshold   64  factor 32  speed 64  wait 0
+chase  at 0x2000  threshold -104  factor 32  speed 16  wait 0
+stop  at 0xFFFF  threshold 0xFFFF  factor -1
+
+# +025A
+chase  at 0x0000  threshold 320  factor 32  speed 2  wait 0
+chase  at 0x7400  threshold 320  factor 32  speed 8  wait 0
+stop  at 0x8600  threshold 0xFFFF  factor -1
+
+# +0274
+chase  at 0x0000  threshold 320  factor 32  speed 0  wait 0
+chase  at 0x8A60  threshold 320  factor 32  speed 2  wait 0
+chase  at 0x9000  threshold 320  factor 32  speed 8  wait 0
+stop  at 0xFFFF  threshold 0xFFFF  factor -1
+
+# +0298
+chase  at 0x0000  threshold  -72  factor  0  speed  0  wait 180
+chase  at 0x0000  threshold   80  factor 32  speed 16  wait   0
+chase  at 0x0A00  threshold -160  factor 32  speed  8  wait   0
+stop  at 0xFFFF  threshold 0xFFFF  factor -1
+
+# +02BC
+# no reader of this piece reads these bytes: kept as they are
+bytes 00
+
+======== angle_octants (09A666, angle_octants) ========
+# angle_octants (099082): by octant the base angle (complemented: mirrored).
+octant  angle 0x0100  # octant 00
+octant  angle 0xFCFF  # octant 01
+octant  angle 0xFEFF  # octant 02
+octant  angle 0x0300  # octant 03
+octant  angle 0xFDFF  # octant 04
+octant  angle 0x0200  # octant 05
+octant  angle 0x0000  # octant 06
+octant  angle 0xFBFF  # octant 07
+
+======== sprite_control_init (09A6B2, sprite_control_init) ========
+# sprite_control_init (init_sprites): the values written (as halfwords) to the sprite control registers
+# 500006, 500008, 50000A, 50000C.
+register  value 0x00  # 0x500006
+register  value 0x01  # 0x500008
+register  value 0x02  # 0x50000A
+register  value 0x00  # 0x50000C
+
+======== sprite_list_header (09A6B6, sprite_list_header) ========
+# sprite_list_header (init_sprites copies 10 halfwords from here to sprite RAM 400000: the first two
+# 16-byte entries, so the copy runs on into sprite_buffer_swaps): entry 0 (7000: clip to 0-13F x 0-DF,
+# no exclusion) and the start of entry 1 (offset 70/A0).
+word  value 0x7000  # entry 0 word 0
+word  value 0x00DF  # entry 0 word 1
+word  value 0x0000  # entry 0 word 2
+word  value 0x013F  # entry 0 word 3
+word  value 0x0000  # entry 0 word 4
+word  value 0xFFFF  # entry 0 word 5
+word  value 0x0000  # entry 0 word 6
+word  value 0xFFFF  # entry 0 word 7
+word  value 0xFFFF  # entry 1 word 0
+word  value 0x0070  # entry 1 word 1
+word  value 0x00A0  # entry 1 word 2
+
+======== sprite_buffer_swaps (09A6CC, sprite_buffer_swaps) ========
+# sprite_buffer_swaps (swap_sprite_buffers): per buffer (+0, +8) the back buffer's low word and the jump
+# of entry 1; words 2-3 are not read (init_sprites' copy of sprite_list_header ends in the first 10
+# bytes).
+buffer  back_buffer 0x4000  jump 0xA002  word_2 0x4000  word_3 0xA201  # buffer 00
+buffer  back_buffer 0x0020  jump 0xA400  word_2 0x0020  word_3 0xA5FF  # buffer 01
+
+======== object_types (100000, object_types) ========
+# object_types (spawn_objects_by_type): [type] spawn_count (how many object blocks it takes, a word)
+# and the handler the objects start in (its address, and its name)
+type  0  count 8  handler 0x00F77D metal_wall_init
+type  1  count 2  handler 0x0138C6 fence_post_init
+type  2  count 1  handler 0x00EC9E vine_init
+type  3  count 1  handler 0x00EFCC vine_scroll_stop_init
+type  4  count 5  handler 0x012C80 object_type_4_idle
+type  5  count 1  handler 0x00F087 spike_panel_init
+type  6  count 4  handler 0x00F53A electric_pole_init
+type  7  count 5  handler 0x00FBE4 flame_machine_init
+type  8  count 1  handler 0x0107EB flame_machine_scroll_stop_wait
+type  9  count 4  handler 0x010814 object_type_9_idle
+type 10  count 1  handler 0x0108D4 treadmill_init
+type 11  count 2  handler 0x010DD3 flame_jet_init
+type 12  count 2  handler 0x0111AF push_crate_init
+type 13  count 1  handler 0x01140F sign_start_from_type
+type 14  count 1  handler 0x011437 handle_rod_init
+type 15  count 10  handler 0x0119A7 spear_trap_init_100
+type 16  count 1  handler 0x011CB5 ice_launcher_init
+type 17  count 5  handler 0x011F1F object_type_17_idle
+type 18  count 1  handler 0x011F20 padded_wall_init
+type 19  count 2  handler 0x012086 cactus_init
+type 20  count 2  handler 0x012309 centipede_init
+type 21  count 2  handler 0x01274C crawler_init
+type 22  count 1  handler 0x012C81 wall_piece_init
+type 23  count 1  handler 0x012D2C shaking_block_init
+type 24  count 2  handler 0x012E54 sand_rock_init
+type 25  count 4  handler 0x012FB9 snow_mound_init
+type 26  count 3  handler 0x013207 rock_wall_init
+type 27  count 2  handler 0x01343C eggman_teleport_init
+type 28  count 10  handler 0x0119B0 spear_trap_init_300
+type 29  count 1  handler 0x013ADD bubble_column_init
+type 30  count 5  handler 0x013B8F mine_init
+type 31  count 2  handler 0x014054 eggman_scene_init
+type 32  count 3  handler 0x0143CC sliding_door_init
+type 33  count 2  handler 0x01453E lid_trap_init
+type 34  count 3  handler 0x014651 turtle_init
+type 35  count 4  handler 0x014971 eel_init
+type 36  count 2  handler 0x01503C breakable_panel_init
+type 37  count 1  handler 0x0151DD white_puff_init
+type 38  count 1  handler 0x01524D checker_pad_init
+type 39  count 2  handler 0x0152AA static_triangle_init
+type 40  count 1  handler 0x015341 railing_init
+type 41  count 2  handler 0x013637 sand_arch_init
+type 42  count 1  handler 0x0153F2 spike_gate_init
+type 43  count 1  handler 0x015706 eel_den_init
+type 44  count 1  handler 0x01586E stepped_wall_init
+
+======== sine_table (101632, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+00:      0    101    201    302    402    503    603    703
+08:    804    904   1005   1105   1205   1306   1406   1506
+10:   1606   1706   1806   1906   2006   2105   2205   2305
+18:   2404   2503   2603   2702   2801   2900   2999   3098
+20:   3196   3295   3393   3492   3590   3688   3786   3883
+28:   3981   4078   4176   4273   4370   4467   4563   4660
+30:   4756   4852   4948   5044   5139   5235   5330   5425
+38:   5520   5614   5708   5803   5897   5990   6084   6177
+40:   6270   6363   6455   6547   6639   6731   6823   6914
+48:   7005   7096   7186   7276   7366   7456   7545   7635
+50:   7723   7812   7900   7988   8076   8163   8250   8337
+58:   8423   8509   8595   8680   8765   8850   8935   9019
+60:   9102   9186   9269   9352   9434   9516   9598   9679
+68:   9760   9840   9921  10001  10080  10159  10238  10316
+70:  10394  10471  10549  10625  10702  10777  10853  10928
+78:  11003  11077  11151  11224  11297  11370  11442  11514
+80:  11585  11656  11727  11797  11866  11935  12004  12072
+88:  12140  12207  12274  12340  12406  12472  12536  12601
+90:  12665  12729  12792  12854  12916  12978  13039  13100
+98:  13160  13219  13279  13337  13395  13453  13510  13567
+A0:  13623  13678  13733  13788  13842  13896  13949  14001
+A8:  14053  14104  14155  14206  14255  14305  14354  14402
+B0:  14449  14497  14543  14589  14635  14680  14724  14768
+B8:  14811  14854  14896  14937  14978  15019  15059  15098
+C0:  15137  15175  15213  15250  15286  15322  15357  15392
+C8:  15426  15460  15493  15525  15557  15588  15619  15649
+D0:  15679  15707  15736  15763  15791  15817  15843  15868
+D8:  15893  15917  15941  15964  15986  16008  16029  16049
+E0:  16069  16088  16107  16125  16143  16160  16176  16192
+E8:  16207  16221  16235  16248  16261  16273  16284  16295
+F0:  16305  16315  16324  16332  16340  16347  16353  16359
+F8:  16364  16369  16373  16376  16379  16381  16383  16384
+
+======== cosine_table (101832, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+000:  16384  16384  16383  16381  16379  16376  16373  16369
+008:  16364  16359  16353  16347  16340  16332  16324  16315
+010:  16305  16295  16284  16273  16261  16248  16235  16221
+018:  16207  16192  16176  16160  16143  16125  16107  16088
+020:  16069  16049  16029  16008  15986  15964  15941  15917
+028:  15893  15868  15843  15817  15791  15763  15736  15707
+030:  15679  15649  15619  15588  15557  15525  15493  15460
+038:  15426  15392  15357  15322  15286  15250  15213  15175
+040:  15137  15098  15059  15019  14978  14937  14896  14854
+048:  14811  14768  14724  14680  14635  14589  14543  14497
+050:  14449  14402  14354  14305  14256  14206  14155  14104
+058:  14053  14001  13949  13896  13842  13788  13733  13678
+060:  13623  13567  13510  13453  13395  13337  13279  13219
+068:  13160  13100  13039  12978  12916  12854  12792  12729
+070:  12665  12601  12537  12472  12406  12340  12274  12207
+078:  12140  12072  12004  11935  11866  11797  11727  11656
+080:  11585  11514  11442  11370  11297  11224  11151  11077
+088:  11003  10928  10853  10778  10702  10625  10549  10471
+090:  10394  10316  10238  10159  10080  10001   9921   9841
+098:   9760   9679   9598   9516   9434   9352   9269   9186
+0A0:   9102   9019   8935   8850   8765   8680   8595   8509
+0A8:   8423   8337   8250   8163   8076   7988   7900   7812
+0B0:   7723   7635   7545   7456   7366   7277   7186   7096
+0B8:   7005   6914   6823   6731   6640   6547   6455   6363
+0C0:   6270   6177   6084   5990   5897   5803   5709   5614
+0C8:   5520   5425   5330   5235   5139   5044   4948   4852
+0D0:   4756   4660   4563   4467   4370   4273   4176   4078
+0D8:   3981   3883   3786   3688   3590   3492   3393   3295
+0E0:   3196   3098   2999   2900   2801   2702   2603   2503
+0E8:   2404   2305   2205   2105   2006   1906   1806   1706
+0F0:   1606   1506   1406   1306   1205   1105   1005    904
+0F8:    804    704    603    503    402    302    201    101
+100:      0   -100   -201   -302   -402   -503   -603   -703
+108:   -804   -904  -1005  -1105  -1205  -1305  -1406  -1506
+110:  -1606  -1706  -1806  -1906  -2006  -2105  -2205  -2305
+118:  -2404  -2503  -2603  -2702  -2801  -2900  -2999  -3098
+120:  -3196  -3295  -3393  -3492  -3590  -3688  -3786  -3883
+128:  -3981  -4078  -4176  -4273  -4370  -4467  -4563  -4660
+130:  -4756  -4852  -4948  -5044  -5139  -5235  -5330  -5425
+138:  -5520  -5614  -5708  -5803  -5896  -5990  -6084  -6177
+140:  -6270  -6363  -6455  -6547  -6639  -6731  -6823  -6914
+148:  -7005  -7096  -7186  -7276  -7366  -7456  -7545  -7635
+150:  -7723  -7812  -7900  -7988  -8076  -8163  -8250  -8337
+158:  -8423  -8509  -8595  -8680  -8765  -8850  -8935  -9019
+160:  -9102  -9186  -9269  -9352  -9434  -9516  -9598  -9679
+168:  -9760  -9840  -9921 -10000 -10080 -10159 -10238 -10316
+170: -10394 -10471 -10548 -10625 -10702 -10777 -10853 -10928
+178: -11003 -11077 -11151 -11224 -11297 -11370 -11442 -11514
+180: -11585 -11656 -11726 -11796 -11866 -11935 -12004 -12072
+188: -12140 -12207 -12274 -12340 -12406 -12472 -12536 -12601
+190: -12665 -12729 -12792 -12854 -12916 -12978 -13039 -13100
+198: -13160 -13219 -13278 -13337 -13395 -13453 -13510 -13567
+1A0: -13623 -13678 -13733 -13788 -13842 -13896 -13949 -14001
+1A8: -14053 -14104 -14155 -14206 -14255 -14305 -14354 -14402
+1B0: -14449 -14496 -14543 -14589 -14635 -14679 -14724 -14768
+1B8: -14811 -14854 -14896 -14937 -14978 -15019 -15059 -15098
+1C0: -15137 -15175 -15213 -15250 -15286 -15322 -15357 -15392
+1C8: -15426 -15460 -15493 -15525 -15557 -15588 -15619 -15649
+1D0: -15678 -15707 -15736 -15763 -15790 -15817 -15843 -15868
+1D8: -15893 -15917 -15941 -15964 -15986 -16008 -16029 -16049
+1E0: -16069 -16088 -16107 -16125 -16143 -16160 -16176 -16192
+1E8: -16207 -16221 -16235 -16248 -16261 -16273 -16284 -16295
+1F0: -16305 -16315 -16324 -16332 -16340 -16347 -16353 -16359
+1F8: -16364 -16369 -16373 -16376 -16379 -16381 -16383 -16384
+
+======== angle_ratios (102034, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+000: 00 01 01 02 03 03 04 04 05 06 06 07 08 08 09 0A
+010: 0A 0B 0B 0C 0D 0D 0E 0F 0F 10 10 11 12 12 13 14
+020: 14 15 16 16 17 17 18 19 19 1A 1B 1B 1C 1C 1D 1E
+030: 1E 1F 1F 20 21 21 22 22 23 24 24 25 26 26 27 27
+040: 28 29 29 2A 2A 2B 2C 2C 2D 2D 2E 2E 2F 30 30 31
+050: 31 32 33 33 34 34 35 35 36 37 37 38 38 39 39 3A
+060: 3A 3B 3C 3C 3D 3D 3E 3E 3F 3F 40 41 41 42 42 43
+070: 43 44 44 45 45 46 46 47 47 48 48 49 4A 4A 4B 4B
+080: 4C 4C 4D 4D 4E 4E 4F 4F 50 50 51 51 52 52 53 53
+090: 54 54 54 55 55 56 56 57 57 58 58 59 59 5A 5A 5B
+0A0: 5B 5B 5C 5C 5D 5D 5E 5E 5F 5F 60 60 60 61 61 62
+0B0: 62 63 63 63 64 64 65 65 66 66 66 67 67 68 68 68
+0C0: 69 69 6A 6A 6A 6B 6B 6C 6C 6C 6D 6D 6E 6E 6E 6F
+0D0: 6F 70 70 70 71 71 71 72 72 73 73 73 74 74 74 75
+0E0: 75 76 76 76 77 77 77 78 78 78 79 79 79 7A 7A 7A
+0F0: 7B 7B 7B 7C 7C 7C 7D 7D 7D 7E 7E 7E 7F 7F 7F 80
+100: 80 80
+
+======== no_floor_block (10B70A, floor_block) ========
+# The floor block find_floor (and get_floor_z_at_point, find_floor_block_at_point) gives an
+# object when none of the stage's blocks holds it: no floor (height 2048).
+#
+# A block is a box of the map in ground coordinates: x_min..x_max, y_min..y_max (16.16, inclusive), its
+# floor at 'height' (z: larger is lower; 2048 = no floor, and find_floor does not keep 2047 or more as
+# the previous floor), 'type' an index into floor_types (the floor's behaviour and attribute), 'slope'
+# an index into floor_slopes (00 = flat), fall_priorities an index into fall_sprite_priorities (the
+# sprite priority by side while a player falls off it) and travel_direction the way the course runs over
+# the block (0/4 -y, 1 +x, 2 +y, 3 -x): embers and pacers move along it, the scroll drifts by it, and the
+# teetering and falling code takes its opposite as the side when the player is past none of the block's sides.
+block  x_min -5792.5  x_max 2896.25  y_min 0  y_max 8688.75  height 2048  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+
+======== floor_slopes (10DF44, floor_slopes) ========
+# floor_slopes: 8 bytes a slope type (a floor block's 'slope'; 00 = flat). flags bit 1: the floor rises
+# along x (else along y); factor: how much the floor's z changes per unit along that axis (find_floor:
+# (distance >> 12) x factor >> 4; the camera and compute_scroll_drift scale speeds by it); directions:
+# the slope's (speed factor, direction) pairs in slope_speed_direction_pairs, by direction >> 6
+# (player_steer, compute_ground_speed). The table is cut where the code reads its fields
+# (floor_slopes, floor_slope_factors = +2, floor_slope_direction_tables = +6): each piece holds the
+# fields from there on.
+slope 00  flags 0x0000

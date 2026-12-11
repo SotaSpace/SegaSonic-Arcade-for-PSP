@@ -1,0 +1,203 @@
+# scenes/ranking.txt: the ranking: the default table, the texts and letters, entering initials
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== ranking_initial_fields (08EF7F, ranking_initial_fields) ========
+# ranking_initial_fields (enter_ranking_initials): by letter index, the entry block field the chosen
+# letter goes into.
+letter  field 0x0038  # letter 00
+letter  field 0x0039  # letter 01
+letter  field 0x003A  # letter 02
+
+======== ranking_letter_sprites (08EF85, ranking_letter_sprites) ========
+# ranking_letter_sprites: the sprite frame of each ranking letter code (the index): the ranking rows, the
+# entry's letters, the character select countdown digits: a-z, 0-9 from 20, 2B the blank.
+00: ranking/letters[47]  # 'a'
+01: ranking/letters[48]  # 'b'
+02: ranking/letters[49]  # 'c'
+03: ranking/letters[50]  # 'd'
+04: ranking/letters[51]  # 'e'
+05: ranking/letters[52]  # 'f'
+06: ranking/letters[53]  # 'g'
+07: ranking/letters[54]  # 'h'
+08: ranking/letters[55]  # 'i'
+09: ranking/letters[56]  # 'j'
+0A: ranking/letters[57]  # 'k'
+0B: ranking/letters[58]  # 'l'
+0C: ranking/letters[59]  # 'm'
+0D: ranking/letters[60]  # 'n'
+0E: ranking/letters[61]  # 'o'
+0F: ranking/letters[62]  # 'p'
+10: ranking/letters[63]  # 'q'
+11: ranking/letters[64]  # 'r'
+12: ranking/letters[65]  # 's'
+13: ranking/letters[66]  # 't'
+14: ranking/letters[67]  # 'u'
+15: ranking/letters[68]  # 'v'
+16: ranking/letters[69]  # 'w'
+17: ranking/letters[70]  # 'x'
+18: ranking/letters[71]  # 'y'
+19: ranking/letters[72]  # 'z'
+1A: ranking/letters[73]
+1B: ranking/letters[74]
+1C: ranking/letters[75]
+1D: ranking/letters[76]
+1E: ranking/letters[77]
+1F: ranking/letters[78]
+20: ranking/letters[79]  # '0'
+21: ranking/letters[80]  # '1'
+22: ranking/letters[81]  # '2'
+23: ranking/letters[82]  # '3'
+24: ranking/letters[83]  # '4'
+25: ranking/letters[84]  # '5'
+26: ranking/letters[85]  # '6'
+27: ranking/letters[86]  # '7'
+28: ranking/letters[87]  # '8'
+29: ranking/letters[88]  # '9'
+2A: ranking/letters[89]
+2B: ranking/letters[90]  # ' '
+
+======== ranking_entry_x (08EFDD, screen_x_by_player) ========
+# Screen x by player: [player] for 3 players, then [player + 3] for 2-player cabinets.
+player  x  16  # 1 of 3
+player  x 120  # 2 of 3
+player  x 224  # 3 of 3
+player  x  16  # 1 of 2
+player  x 224  # 2 of 2
+player  x 224  # 3 of 2
+
+======== ranking_entry_trackballs (08EFE9, ram_addresses) ========
+# Work RAM addresses, one a line by player (the name symbols.txt gives each).
+player  address 0x20F062 trackball_1_x  # player 00
+player  address 0x20F066 trackball_2_x  # player 01
+player  address 0x20F06A trackball_3_x  # player 02
+
+======== ranking_entry_buttons (08EFF5, input_bits) ========
+# By player, the bit of the trackball button in the inputs (inputs_pressed).
+player  bit 0x10  # player 00
+player  bit 0x18  # player 01
+player  bit 0x12  # player 02
+
+======== ranking_rank_texts (08EFF8, c_string) ========
+# strings ended by a 0, one a line
+"Rank TOP!"
+"Rank  2nd"
+"Rank  3rd"
+"Rank  4th"
+"Rank  5th"
+"Rank  6th"
+"Rank  7th"
+"Rank  8th"
+"Rank  9th"
+"Rank 10th"
+"Rank 11th"
+"Rank 12th"
+"Rank 13th"
+"Rank 14th"
+"Rank 15th"
+
+======== ranking_entry_blocks (08F0CF, ram_addresses) ========
+# Work RAM addresses, one a line by player (the name symbols.txt gives each).
+player  address 0x20DB00  # player 00
+player  address 0x20DC60  # player 01
+player  address 0x20DDC0  # player 02
+
+======== out_of_rank_text (08F0DB, c_string) ========
+# strings ended by a 0, one a line
+"OUT OF RANK!"
+""
+""
+
+======== default_ranking (08F1B5, default_ranking) ========
+# default_ranking (reset_ranking): the 15 records the ranking starts with, the lowest first:
+# rings, character (0 Sonic, 1 Ray, 2 Mighty), stages reached, the three letters of the name
+# (ASCII: ascii_to_ranking_letter turns a-z, ' ' and '3' into letter codes; any other
+# character hangs it) and a last byte copied as is.
+entry  rings  300  character 2  stages 4  name "div"  last 0x00
+entry  rings  350  character 1  stages 4  name "a m"  last 0x00
+entry  rings  400  character 0  stages 4  name "3rd"  last 0x00
+entry  rings  450  character 2  stages 5  name "kus"  last 0x00
+entry  rings  500  character 1  stages 5  name "hnd"  last 0x00
+entry  rings  550  character 0  stages 5  name "yma"  last 0x00
+entry  rings  600  character 2  stages 6  name "hos"  last 0x00
+entry  rings  650  character 1  stages 6  name "anz"  last 0x00
+entry  rings  700  character 0  stages 6  name "tak"  last 0x00
+entry  rings  750  character 2  stages 7  name "mya"  last 0x00
+entry  rings  800  character 1  stages 7  name "kwa"  last 0x00
+entry  rings  850  character 0  stages 7  name "tda"  last 0x00
+entry  rings  900  character 2  stages 8  name "mty"  last 0x00
+entry  rings  950  character 1  stages 8  name "ray"  last 0x00
+entry  rings 1000  character 0  stages 8  name "son"  last 0x00
+
+======== ranking_row_numbers (08F858, ranking_row_numbers) ========
+# ranking_row_numbers (build_ranking_display): per row, from the lowest (15) to the top, the
+# two ranking letter codes of its number (ranking_letter_sprites: a-z, 0-9, ' ' the blank).
+number "15"
+number "14"
+number "13"
+number "12"
+number "11"
+number "10"
+number " 9"
+number " 8"
+number " 7"
+number " 6"
+number " 5"
+number " 4"
+number " 3"
+number " 2"
+number " 1"
+
+======== ranking_portrait_frames (08F876, ranking_portrait_frames) ========
+# ranking_portrait_frames (ranking_row_update): per character (0 Sonic, 1 Ray, 2 Mighty) the
+# address of its 28 (hex) portrait frames: 14 for the rows, 14 more for the top row; then the
+# lists.
+character  frames 0x08F882 ranking_portrait_frames+0xC   # Sonic
+character  frames 0x08F8D2 ranking_portrait_frames+0x5C  # Ray
+character  frames 0x08F922 ranking_portrait_frames+0xAC  # Mighty
+# +000C
+frames ranking/portraits[80] ranking/portraits[81] ranking/portraits[82] ranking/portraits[83] ranking/portraits[84] ranking/portraits[85] ranking/portraits[86] ranking/portraits[87] ranking/portraits[88] ranking/portraits[89]
+frames ranking/portraits[90] ranking/portraits[91] ranking/portraits[92] ranking/portraits[93] ranking/portraits[94] ranking/portraits[95] ranking/portraits[96] ranking/portraits[97] ranking/portraits[98] ranking/portraits[99]
+frames ranking/portraits[100] ranking/portraits[101] ranking/portraits[102] ranking/portraits[103] ranking/portraits[104] ranking/portraits[105] ranking/portraits[106] ranking/portraits[107] ranking/portraits[108] ranking/portraits[109]
+frames ranking/portraits[110] ranking/portraits[111] ranking/portraits[112] ranking/portraits[113] ranking/portraits[114] ranking/portraits[115] ranking/portraits[116] ranking/portraits[117] ranking/portraits[118] ranking/portraits[119]
+# +005C
+frames ranking/portraits[40] ranking/portraits[41] ranking/portraits[42] ranking/portraits[43] ranking/portraits[44] ranking/portraits[45] ranking/portraits[46] ranking/portraits[47] ranking/portraits[48] ranking/portraits[49]
+frames ranking/portraits[50] ranking/portraits[51] ranking/portraits[52] ranking/portraits[53] ranking/portraits[54] ranking/portraits[55] ranking/portraits[56] ranking/portraits[57] ranking/portraits[58] ranking/portraits[59]
+frames ranking/portraits[60] ranking/portraits[61] ranking/portraits[62] ranking/portraits[63] ranking/portraits[64] ranking/portraits[65] ranking/portraits[66] ranking/portraits[67] ranking/portraits[68] ranking/portraits[69]
+frames ranking/portraits[70] ranking/portraits[71] ranking/portraits[72] ranking/portraits[73] ranking/portraits[74] ranking/portraits[75] ranking/portraits[76] ranking/portraits[77] ranking/portraits[78] ranking/portraits[79]
+# +00AC
+frames ranking/portraits[0] ranking/portraits[1] ranking/portraits[2] ranking/portraits[3] ranking/portraits[4] ranking/portraits[5] ranking/portraits[6] ranking/portraits[7] ranking/portraits[8] ranking/portraits[9]
+frames ranking/portraits[10] ranking/portraits[11] ranking/portraits[12] ranking/portraits[13] ranking/portraits[14] ranking/portraits[15] ranking/portraits[16] ranking/portraits[17] ranking/portraits[18] ranking/portraits[19]
+frames ranking/portraits[20] ranking/portraits[21] ranking/portraits[22] ranking/portraits[23] ranking/portraits[24] ranking/portraits[25] ranking/portraits[26] ranking/portraits[27] ranking/portraits[28] ranking/portraits[29]
+frames ranking/portraits[30] ranking/portraits[31] ranking/portraits[32] ranking/portraits[33] ranking/portraits[34] ranking/portraits[35] ranking/portraits[36] ranking/portraits[37] ranking/portraits[38] ranking/portraits[39]
+
+======== ranking_portrait_palettes (08F972, palette_table) ========
+# Sprite palette words (sprite_palette: the palette, the mixer group above
+# it), one a line, by index.
+palette  word 0x8B00  # index 00
+palette  word 0x8AF0  # index 01
+palette  word 0x8AE0  # index 02
+
+======== ranking_name_sprites (08F978, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ranking/labels[0]
+01: ranking/labels[1]
+02: ranking/labels[2]
+03: ranking/labels[4]
+04: ranking/labels[5]
+05: ranking/labels[6]
+
+======== ranking_stage_sprites (08F984, ranking_stage_sprites) ========
+# ranking_stage_sprites (build_ranking_display): by stages_reached % 9 - 1, the sprite of the row's stage
+# label: STAGE 1 ... STAGE 7, then ALL CLEAR (index 7); 8 and 9 are not reached.
+00: ranking/labels[7]
+01: ranking/labels[8]
+02: ranking/labels[9]
+03: ranking/labels[10]
+04: ranking/labels[11]
+05: ranking/labels[12]
+06: ranking/labels[13]
+07: ranking/labels[16]
+08: ranking/labels[14]
+09: ranking/labels[15]

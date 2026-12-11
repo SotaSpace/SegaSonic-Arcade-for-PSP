@@ -1,0 +1,2551 @@
+# player/mighty.txt: Mighty's animations
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== mighty_standing_animations (10F90C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0042   # facing 1
+offset +0064   # facing 2
+offset +0086   # facing 3
+offset +00A8   # facing 4
+offset +00CA   # facing 5
+offset +00EC   # facing 6
+offset +010E   # facing 7
+offset +0130   # facing 8
+offset +0152   # facing 9
+offset +0174   # facing 10
+offset +0196   # facing 11
+offset +01B8   # facing 12
+offset +01DA   # facing 13
+offset +01FC   # facing 14
+offset +021E   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/standing[40]
+   1 mighty/standing[41]
+   2 mighty/standing[42]
+   3 mighty/standing[41]
+   4 mighty/standing[40]
+   5 mighty/standing[43]
+   6 mighty/standing[44]
+   7 mighty/standing[43]
+
+# +0042: facing 1
+animation flagged
+   0 mighty/standing[35] flip_x
+   1 mighty/standing[36] flip_x
+   2 mighty/standing[37] flip_x
+   3 mighty/standing[36] flip_x
+   4 mighty/standing[35] flip_x
+   5 mighty/standing[38] flip_x
+   6 mighty/standing[39] flip_x
+   7 mighty/standing[38] flip_x
+
+# +0064: facing 2
+animation flagged
+   0 mighty/standing[30] flip_x
+   1 mighty/standing[31] flip_x
+   2 mighty/standing[32] flip_x
+   3 mighty/standing[31] flip_x
+   4 mighty/standing[30] flip_x
+   5 mighty/standing[33] flip_x
+   6 mighty/standing[34] flip_x
+   7 mighty/standing[33] flip_x
+
+# +0086: facing 3
+animation flagged
+   0 mighty/standing[25] flip_x
+   1 mighty/standing[26] flip_x
+   2 mighty/standing[27] flip_x
+   3 mighty/standing[26] flip_x
+   4 mighty/standing[25] flip_x
+   5 mighty/standing[28] flip_x
+   6 mighty/standing[29] flip_x
+   7 mighty/standing[28] flip_x
+
+# +00A8: facing 4
+animation flagged
+   0 mighty/standing[20] flip_x
+   1 mighty/standing[21] flip_x
+   2 mighty/standing[22] flip_x
+   3 mighty/standing[21] flip_x
+   4 mighty/standing[20] flip_x
+   5 mighty/standing[23] flip_x
+   6 mighty/standing[24] flip_x
+   7 mighty/standing[23] flip_x
+
+# +00CA: facing 5
+animation flagged
+   0 mighty/standing[15] flip_x
+   1 mighty/standing[16] flip_x
+   2 mighty/standing[17] flip_x
+   3 mighty/standing[16] flip_x
+   4 mighty/standing[15] flip_x
+   5 mighty/standing[18] flip_x
+   6 mighty/standing[19] flip_x
+   7 mighty/standing[18] flip_x
+
+# +00EC: facing 6
+animation flagged
+   0 mighty/standing[10] flip_x
+   1 mighty/standing[11] flip_x
+   2 mighty/standing[12] flip_x
+   3 mighty/standing[11] flip_x
+   4 mighty/standing[10] flip_x
+   5 mighty/standing[13] flip_x
+   6 mighty/standing[14] flip_x
+   7 mighty/standing[13] flip_x
+
+# +010E: facing 7
+animation flagged
+   0 mighty/standing[5] flip_x
+   1 mighty/standing[6] flip_x
+   2 mighty/standing[7] flip_x
+   3 mighty/standing[6] flip_x
+   4 mighty/standing[5] flip_x
+   5 mighty/standing[8] flip_x
+   6 mighty/standing[9] flip_x
+   7 mighty/standing[8] flip_x
+
+# +0130: facing 8
+animation flagged
+   0 mighty/standing[0]
+   1 mighty/standing[1]
+   2 mighty/standing[2]
+   3 mighty/standing[1]
+   4 mighty/standing[0]
+   5 mighty/standing[3]
+   6 mighty/standing[4]
+   7 mighty/standing[3]
+
+# +0152: facing 9
+animation flagged
+   0 mighty/standing[5]
+   1 mighty/standing[6]
+   2 mighty/standing[7]
+   3 mighty/standing[6]
+   4 mighty/standing[5]
+   5 mighty/standing[8]
+   6 mighty/standing[9]
+   7 mighty/standing[8]
+
+# +0174: facing 10
+animation flagged
+   0 mighty/standing[10]
+   1 mighty/standing[11]
+   2 mighty/standing[12]
+   3 mighty/standing[11]
+   4 mighty/standing[10]
+   5 mighty/standing[13]
+   6 mighty/standing[14]
+   7 mighty/standing[13]
+
+# +0196: facing 11
+animation flagged
+   0 mighty/standing[15]
+   1 mighty/standing[16]
+   2 mighty/standing[17]
+   3 mighty/standing[16]
+   4 mighty/standing[15]
+   5 mighty/standing[18]
+   6 mighty/standing[19]
+   7 mighty/standing[18]
+
+# +01B8: facing 12
+animation flagged
+   0 mighty/standing[20]
+   1 mighty/standing[21]
+   2 mighty/standing[22]
+   3 mighty/standing[21]
+   4 mighty/standing[20]
+   5 mighty/standing[23]
+   6 mighty/standing[24]
+   7 mighty/standing[23]
+
+# +01DA: facing 13
+animation flagged
+   0 mighty/standing[25]
+   1 mighty/standing[26]
+   2 mighty/standing[27]
+   3 mighty/standing[26]
+   4 mighty/standing[25]
+   5 mighty/standing[28]
+   6 mighty/standing[29]
+   7 mighty/standing[28]
+
+# +01FC: facing 14
+animation flagged
+   0 mighty/standing[30]
+   1 mighty/standing[31]
+   2 mighty/standing[32]
+   3 mighty/standing[31]
+   4 mighty/standing[30]
+   5 mighty/standing[33]
+   6 mighty/standing[34]
+   7 mighty/standing[33]
+
+# +021E: facing 15
+animation flagged
+   0 mighty/standing[35]
+   1 mighty/standing[36]
+   2 mighty/standing[37]
+   3 mighty/standing[36]
+   4 mighty/standing[35]
+   5 mighty/standing[38]
+   6 mighty/standing[39]
+   7 mighty/standing[38]
+
+======== mighty_walking_animations (1101CC, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0062   # facing 1
+offset +00A4   # facing 2
+offset +00E6   # facing 3
+offset +0128   # facing 4
+offset +016A   # facing 5
+offset +01AC   # facing 6
+offset +01EE   # facing 7
+offset +0230   # facing 8
+offset +0272   # facing 9
+offset +02B4   # facing 10
+offset +02F6   # facing 11
+offset +0338   # facing 12
+offset +037A   # facing 13
+offset +03BC   # facing 14
+offset +03FE   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/walking[128]
+   1 mighty/walking[129]
+   2 mighty/walking[130]
+   3 mighty/walking[131]
+   4 mighty/walking[132]
+   5 mighty/walking[133]
+   6 mighty/walking[134]
+   7 mighty/walking[135]
+   8 mighty/walking[136]
+   9 mighty/walking[137]
+  10 mighty/walking[138]
+  11 mighty/walking[139]
+  12 mighty/walking[140]
+  13 mighty/walking[141]
+  14 mighty/walking[142]
+  15 mighty/walking[143]
+
+# +0062: facing 1
+animation flagged
+   0 mighty/walking[112] flip_x
+   1 mighty/walking[113] flip_x
+   2 mighty/walking[114] flip_x
+   3 mighty/walking[115] flip_x
+   4 mighty/walking[116] flip_x
+   5 mighty/walking[117] flip_x
+   6 mighty/walking[118] flip_x
+   7 mighty/walking[119] flip_x
+   8 mighty/walking[120] flip_x
+   9 mighty/walking[121] flip_x
+  10 mighty/walking[122] flip_x
+  11 mighty/walking[123] flip_x
+  12 mighty/walking[124] flip_x
+  13 mighty/walking[125] flip_x
+  14 mighty/walking[126] flip_x
+  15 mighty/walking[127] flip_x
+
+# +00A4: facing 2
+animation flagged
+   0 mighty/walking[96] flip_x
+   1 mighty/walking[97] flip_x
+   2 mighty/walking[98] flip_x
+   3 mighty/walking[99] flip_x
+   4 mighty/walking[100] flip_x
+   5 mighty/walking[101] flip_x
+   6 mighty/walking[102] flip_x
+   7 mighty/walking[103] flip_x
+   8 mighty/walking[104] flip_x
+   9 mighty/walking[105] flip_x
+  10 mighty/walking[106] flip_x
+  11 mighty/walking[107] flip_x
+  12 mighty/walking[108] flip_x
+  13 mighty/walking[109] flip_x
+  14 mighty/walking[110] flip_x
+  15 mighty/walking[111] flip_x
+
+# +00E6: facing 3
+animation flagged
+   0 mighty/walking[80] flip_x
+   1 mighty/walking[81] flip_x
+   2 mighty/walking[82] flip_x
+   3 mighty/walking[83] flip_x
+   4 mighty/walking[84] flip_x
+   5 mighty/walking[85] flip_x
+   6 mighty/walking[86] flip_x
+   7 mighty/walking[87] flip_x
+   8 mighty/walking[88] flip_x
+   9 mighty/walking[89] flip_x
+  10 mighty/walking[90] flip_x
+  11 mighty/walking[91] flip_x
+  12 mighty/walking[92] flip_x
+  13 mighty/walking[93] flip_x
+  14 mighty/walking[94] flip_x
+  15 mighty/walking[95] flip_x
+
+# +0128: facing 4
+animation flagged
+   0 mighty/walking[64] flip_x
+   1 mighty/walking[65] flip_x
+   2 mighty/walking[66] flip_x
+   3 mighty/walking[67] flip_x
+   4 mighty/walking[68] flip_x
+   5 mighty/walking[69] flip_x
+   6 mighty/walking[70] flip_x
+   7 mighty/walking[71] flip_x
+   8 mighty/walking[72] flip_x
+   9 mighty/walking[73] flip_x
+  10 mighty/walking[74] flip_x
+  11 mighty/walking[75] flip_x
+  12 mighty/walking[76] flip_x
+  13 mighty/walking[77] flip_x
+  14 mighty/walking[78] flip_x
+  15 mighty/walking[79] flip_x
+
+# +016A: facing 5
+animation flagged
+   0 mighty/walking[48] flip_x
+   1 mighty/walking[49] flip_x
+   2 mighty/walking[50] flip_x
+   3 mighty/walking[51] flip_x
+   4 mighty/walking[52] flip_x
+   5 mighty/walking[53] flip_x
+   6 mighty/walking[54] flip_x
+   7 mighty/walking[55] flip_x
+   8 mighty/walking[56] flip_x
+   9 mighty/walking[57] flip_x
+  10 mighty/walking[58] flip_x
+  11 mighty/walking[59] flip_x
+  12 mighty/walking[60] flip_x
+  13 mighty/walking[61] flip_x
+  14 mighty/walking[62] flip_x
+  15 mighty/walking[63] flip_x
+
+# +01AC: facing 6
+animation flagged
+   0 mighty/walking[32] flip_x
+   1 mighty/walking[33] flip_x
+   2 mighty/walking[34] flip_x
+   3 mighty/walking[35] flip_x
+   4 mighty/walking[36] flip_x
+   5 mighty/walking[37] flip_x
+   6 mighty/walking[38] flip_x
+   7 mighty/walking[39] flip_x
+   8 mighty/walking[40] flip_x
+   9 mighty/walking[41] flip_x
+  10 mighty/walking[42] flip_x
+  11 mighty/walking[43] flip_x
+  12 mighty/walking[44] flip_x
+  13 mighty/walking[45] flip_x
+  14 mighty/walking[46] flip_x
+  15 mighty/walking[47] flip_x
+
+# +01EE: facing 7
+animation flagged
+   0 mighty/walking[16] flip_x
+   1 mighty/walking[17] flip_x
+   2 mighty/walking[18] flip_x
+   3 mighty/walking[19] flip_x
+   4 mighty/walking[20] flip_x
+   5 mighty/walking[21] flip_x
+   6 mighty/walking[22] flip_x
+   7 mighty/walking[23] flip_x
+   8 mighty/walking[24] flip_x
+   9 mighty/walking[25] flip_x
+  10 mighty/walking[26] flip_x
+  11 mighty/walking[27] flip_x
+  12 mighty/walking[28] flip_x
+  13 mighty/walking[29] flip_x
+  14 mighty/walking[30] flip_x
+  15 mighty/walking[31] flip_x
+
+# +0230: facing 8
+animation flagged
+   0 mighty/walking[0]
+   1 mighty/walking[1]
+   2 mighty/walking[2]
+   3 mighty/walking[3]
+   4 mighty/walking[4]
+   5 mighty/walking[5]
+   6 mighty/walking[6]
+   7 mighty/walking[7]
+   8 mighty/walking[8]
+   9 mighty/walking[9]
+  10 mighty/walking[10]
+  11 mighty/walking[11]
+  12 mighty/walking[12]
+  13 mighty/walking[13]
+  14 mighty/walking[14]
+  15 mighty/walking[15]
+
+# +0272: facing 9
+animation flagged
+   0 mighty/walking[16]
+   1 mighty/walking[17]
+   2 mighty/walking[18]
+   3 mighty/walking[19]
+   4 mighty/walking[20]
+   5 mighty/walking[21]
+   6 mighty/walking[22]
+   7 mighty/walking[23]
+   8 mighty/walking[24]
+   9 mighty/walking[25]
+  10 mighty/walking[26]
+  11 mighty/walking[27]
+  12 mighty/walking[28]
+  13 mighty/walking[29]
+  14 mighty/walking[30]
+  15 mighty/walking[31]
+
+# +02B4: facing 10
+animation flagged
+   0 mighty/walking[32]
+   1 mighty/walking[33]
+   2 mighty/walking[34]
+   3 mighty/walking[35]
+   4 mighty/walking[36]
+   5 mighty/walking[37]
+   6 mighty/walking[38]
+   7 mighty/walking[39]
+   8 mighty/walking[40]
+   9 mighty/walking[41]
+  10 mighty/walking[42]
+  11 mighty/walking[43]
+  12 mighty/walking[44]
+  13 mighty/walking[45]
+  14 mighty/walking[46]
+  15 mighty/walking[47]
+
+# +02F6: facing 11
+animation flagged
+   0 mighty/walking[48]
+   1 mighty/walking[49]
+   2 mighty/walking[50]
+   3 mighty/walking[51]
+   4 mighty/walking[52]
+   5 mighty/walking[53]
+   6 mighty/walking[54]
+   7 mighty/walking[55]
+   8 mighty/walking[56]
+   9 mighty/walking[57]
+  10 mighty/walking[58]
+  11 mighty/walking[59]
+  12 mighty/walking[60]
+  13 mighty/walking[61]
+  14 mighty/walking[62]
+  15 mighty/walking[63]
+
+# +0338: facing 12
+animation flagged
+   0 mighty/walking[64]
+   1 mighty/walking[65]
+   2 mighty/walking[66]
+   3 mighty/walking[67]
+   4 mighty/walking[68]
+   5 mighty/walking[69]
+   6 mighty/walking[70]
+   7 mighty/walking[71]
+   8 mighty/walking[72]
+   9 mighty/walking[73]
+  10 mighty/walking[74]
+  11 mighty/walking[75]
+  12 mighty/walking[76]
+  13 mighty/walking[77]
+  14 mighty/walking[78]
+  15 mighty/walking[79]
+
+# +037A: facing 13
+animation flagged
+   0 mighty/walking[80]
+   1 mighty/walking[81]
+   2 mighty/walking[82]
+   3 mighty/walking[83]
+   4 mighty/walking[84]
+   5 mighty/walking[85]
+   6 mighty/walking[86]
+   7 mighty/walking[87]
+   8 mighty/walking[88]
+   9 mighty/walking[89]
+  10 mighty/walking[90]
+  11 mighty/walking[91]
+  12 mighty/walking[92]
+  13 mighty/walking[93]
+  14 mighty/walking[94]
+  15 mighty/walking[95]
+
+# +03BC: facing 14
+animation flagged
+   0 mighty/walking[96]
+   1 mighty/walking[97]
+   2 mighty/walking[98]
+   3 mighty/walking[99]
+   4 mighty/walking[100]
+   5 mighty/walking[101]
+   6 mighty/walking[102]
+   7 mighty/walking[103]
+   8 mighty/walking[104]
+   9 mighty/walking[105]
+  10 mighty/walking[106]
+  11 mighty/walking[107]
+  12 mighty/walking[108]
+  13 mighty/walking[109]
+  14 mighty/walking[110]
+  15 mighty/walking[111]
+
+# +03FE: facing 15
+animation flagged
+   0 mighty/walking[112]
+   1 mighty/walking[113]
+   2 mighty/walking[114]
+   3 mighty/walking[115]
+   4 mighty/walking[116]
+   5 mighty/walking[117]
+   6 mighty/walking[118]
+   7 mighty/walking[119]
+   8 mighty/walking[120]
+   9 mighty/walking[121]
+  10 mighty/walking[122]
+  11 mighty/walking[123]
+  12 mighty/walking[124]
+  13 mighty/walking[125]
+  14 mighty/walking[126]
+  15 mighty/walking[127]
+
+======== mighty_running_animations (110D0C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/running[80]
+   1 mighty/running[81]
+   2 mighty/running[82]
+   3 mighty/running[83]
+   4 mighty/running[84]
+   5 mighty/running[85]
+   6 mighty/running[86]
+   7 mighty/running[87]
+   8 mighty/running[88]
+   9 mighty/running[89]
+
+# +004A: facing 1
+animation flagged
+   0 mighty/running[70] flip_x
+   1 mighty/running[71] flip_x
+   2 mighty/running[72] flip_x
+   3 mighty/running[73] flip_x
+   4 mighty/running[74] flip_x
+   5 mighty/running[75] flip_x
+   6 mighty/running[76] flip_x
+   7 mighty/running[77] flip_x
+   8 mighty/running[78] flip_x
+   9 mighty/running[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 mighty/running[60] flip_x
+   1 mighty/running[61] flip_x
+   2 mighty/running[62] flip_x
+   3 mighty/running[63] flip_x
+   4 mighty/running[64] flip_x
+   5 mighty/running[65] flip_x
+   6 mighty/running[66] flip_x
+   7 mighty/running[67] flip_x
+   8 mighty/running[68] flip_x
+   9 mighty/running[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 mighty/running[50] flip_x
+   1 mighty/running[51] flip_x
+   2 mighty/running[52] flip_x
+   3 mighty/running[53] flip_x
+   4 mighty/running[54] flip_x
+   5 mighty/running[55] flip_x
+   6 mighty/running[56] flip_x
+   7 mighty/running[57] flip_x
+   8 mighty/running[58] flip_x
+   9 mighty/running[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 mighty/running[40] flip_x
+   1 mighty/running[41] flip_x
+   2 mighty/running[42] flip_x
+   3 mighty/running[43] flip_x
+   4 mighty/running[44] flip_x
+   5 mighty/running[45] flip_x
+   6 mighty/running[46] flip_x
+   7 mighty/running[47] flip_x
+   8 mighty/running[48] flip_x
+   9 mighty/running[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 mighty/running[30] flip_x
+   1 mighty/running[31] flip_x
+   2 mighty/running[32] flip_x
+   3 mighty/running[33] flip_x
+   4 mighty/running[34] flip_x
+   5 mighty/running[35] flip_x
+   6 mighty/running[36] flip_x
+   7 mighty/running[37] flip_x
+   8 mighty/running[38] flip_x
+   9 mighty/running[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 mighty/running[20] flip_x
+   1 mighty/running[21] flip_x
+   2 mighty/running[22] flip_x
+   3 mighty/running[23] flip_x
+   4 mighty/running[24] flip_x
+   5 mighty/running[25] flip_x
+   6 mighty/running[26] flip_x
+   7 mighty/running[27] flip_x
+   8 mighty/running[28] flip_x
+   9 mighty/running[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 mighty/running[10] flip_x
+   1 mighty/running[11] flip_x
+   2 mighty/running[12] flip_x
+   3 mighty/running[13] flip_x
+   4 mighty/running[14] flip_x
+   5 mighty/running[15] flip_x
+   6 mighty/running[16] flip_x
+   7 mighty/running[17] flip_x
+   8 mighty/running[18] flip_x
+   9 mighty/running[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 mighty/running[0]
+   1 mighty/running[1]
+   2 mighty/running[2]
+   3 mighty/running[3]
+   4 mighty/running[4]
+   5 mighty/running[5]
+   6 mighty/running[6]
+   7 mighty/running[7]
+   8 mighty/running[8]
+   9 mighty/running[9]
+
+# +019A: facing 9
+animation flagged
+   0 mighty/running[10]
+   1 mighty/running[11]
+   2 mighty/running[12]
+   3 mighty/running[13]
+   4 mighty/running[14]
+   5 mighty/running[15]
+   6 mighty/running[16]
+   7 mighty/running[17]
+   8 mighty/running[18]
+   9 mighty/running[19]
+
+# +01C4: facing 10
+animation flagged
+   0 mighty/running[20]
+   1 mighty/running[21]
+   2 mighty/running[22]
+   3 mighty/running[23]
+   4 mighty/running[24]
+   5 mighty/running[25]
+   6 mighty/running[26]
+   7 mighty/running[27]
+   8 mighty/running[28]
+   9 mighty/running[29]
+
+# +01EE: facing 11
+animation flagged
+   0 mighty/running[30]
+   1 mighty/running[31]
+   2 mighty/running[32]
+   3 mighty/running[33]
+   4 mighty/running[34]
+   5 mighty/running[35]
+   6 mighty/running[36]
+   7 mighty/running[37]
+   8 mighty/running[38]
+   9 mighty/running[39]
+
+# +0218: facing 12
+animation flagged
+   0 mighty/running[40]
+   1 mighty/running[41]
+   2 mighty/running[42]
+   3 mighty/running[43]
+   4 mighty/running[44]
+   5 mighty/running[45]
+   6 mighty/running[46]
+   7 mighty/running[47]
+   8 mighty/running[48]
+   9 mighty/running[49]
+
+# +0242: facing 13
+animation flagged
+   0 mighty/running[50]
+   1 mighty/running[51]
+   2 mighty/running[52]
+   3 mighty/running[53]
+   4 mighty/running[54]
+   5 mighty/running[55]
+   6 mighty/running[56]
+   7 mighty/running[57]
+   8 mighty/running[58]
+   9 mighty/running[59]
+
+# +026C: facing 14
+animation flagged
+   0 mighty/running[60]
+   1 mighty/running[61]
+   2 mighty/running[62]
+   3 mighty/running[63]
+   4 mighty/running[64]
+   5 mighty/running[65]
+   6 mighty/running[66]
+   7 mighty/running[67]
+   8 mighty/running[68]
+   9 mighty/running[69]
+
+# +0296: facing 15
+animation flagged
+   0 mighty/running[70]
+   1 mighty/running[71]
+   2 mighty/running[72]
+   3 mighty/running[73]
+   4 mighty/running[74]
+   5 mighty/running[75]
+   6 mighty/running[76]
+   7 mighty/running[77]
+   8 mighty/running[78]
+   9 mighty/running[79]
+
+======== mighty_running_fast_animations (11154C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/running_fast[80]
+   1 mighty/running_fast[81]
+   2 mighty/running_fast[82]
+   3 mighty/running_fast[83]
+   4 mighty/running_fast[84]
+   5 mighty/running_fast[85]
+   6 mighty/running_fast[86]
+   7 mighty/running_fast[87]
+   8 mighty/running_fast[88]
+   9 mighty/running_fast[89]
+
+# +004A: facing 1
+animation flagged
+   0 mighty/running_fast[70] flip_x
+   1 mighty/running_fast[71] flip_x
+   2 mighty/running_fast[72] flip_x
+   3 mighty/running_fast[73] flip_x
+   4 mighty/running_fast[74] flip_x
+   5 mighty/running_fast[75] flip_x
+   6 mighty/running_fast[76] flip_x
+   7 mighty/running_fast[77] flip_x
+   8 mighty/running_fast[78] flip_x
+   9 mighty/running_fast[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 mighty/running_fast[60] flip_x
+   1 mighty/running_fast[61] flip_x
+   2 mighty/running_fast[62] flip_x
+   3 mighty/running_fast[63] flip_x
+   4 mighty/running_fast[64] flip_x
+   5 mighty/running_fast[65] flip_x
+   6 mighty/running_fast[66] flip_x
+   7 mighty/running_fast[67] flip_x
+   8 mighty/running_fast[68] flip_x
+   9 mighty/running_fast[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 mighty/running_fast[50] flip_x
+   1 mighty/running_fast[51] flip_x
+   2 mighty/running_fast[52] flip_x
+   3 mighty/running_fast[53] flip_x
+   4 mighty/running_fast[54] flip_x
+   5 mighty/running_fast[55] flip_x
+   6 mighty/running_fast[56] flip_x
+   7 mighty/running_fast[57] flip_x
+   8 mighty/running_fast[58] flip_x
+   9 mighty/running_fast[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 mighty/running_fast[40] flip_x
+   1 mighty/running_fast[41] flip_x
+   2 mighty/running_fast[42] flip_x
+   3 mighty/running_fast[43] flip_x
+   4 mighty/running_fast[44] flip_x
+   5 mighty/running_fast[45] flip_x
+   6 mighty/running_fast[46] flip_x
+   7 mighty/running_fast[47] flip_x
+   8 mighty/running_fast[48] flip_x
+   9 mighty/running_fast[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 mighty/running_fast[30] flip_x
+   1 mighty/running_fast[31] flip_x
+   2 mighty/running_fast[32] flip_x
+   3 mighty/running_fast[33] flip_x
+   4 mighty/running_fast[34] flip_x
+   5 mighty/running_fast[35] flip_x
+   6 mighty/running_fast[36] flip_x
+   7 mighty/running_fast[37] flip_x
+   8 mighty/running_fast[38] flip_x
+   9 mighty/running_fast[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 mighty/running_fast[20] flip_x
+   1 mighty/running_fast[21] flip_x
+   2 mighty/running_fast[22] flip_x
+   3 mighty/running_fast[23] flip_x
+   4 mighty/running_fast[24] flip_x
+   5 mighty/running_fast[25] flip_x
+   6 mighty/running_fast[26] flip_x
+   7 mighty/running_fast[27] flip_x
+   8 mighty/running_fast[28] flip_x
+   9 mighty/running_fast[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 mighty/running_fast[10] flip_x
+   1 mighty/running_fast[11] flip_x
+   2 mighty/running_fast[12] flip_x
+   3 mighty/running_fast[13] flip_x
+   4 mighty/running_fast[14] flip_x
+   5 mighty/running_fast[15] flip_x
+   6 mighty/running_fast[16] flip_x
+   7 mighty/running_fast[17] flip_x
+   8 mighty/running_fast[18] flip_x
+   9 mighty/running_fast[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 mighty/running_fast[0]
+   1 mighty/running_fast[1]
+   2 mighty/running_fast[2]
+   3 mighty/running_fast[3]
+   4 mighty/running_fast[4]
+   5 mighty/running_fast[5]
+   6 mighty/running_fast[6]
+   7 mighty/running_fast[7]
+   8 mighty/running_fast[8]
+   9 mighty/running_fast[9]
+
+# +019A: facing 9
+animation flagged
+   0 mighty/running_fast[10]
+   1 mighty/running_fast[11]
+   2 mighty/running_fast[12]
+   3 mighty/running_fast[13]
+   4 mighty/running_fast[14]
+   5 mighty/running_fast[15]
+   6 mighty/running_fast[16]
+   7 mighty/running_fast[17]
+   8 mighty/running_fast[18]
+   9 mighty/running_fast[19]
+
+# +01C4: facing 10
+animation flagged
+   0 mighty/running_fast[20]
+   1 mighty/running_fast[21]
+   2 mighty/running_fast[22]
+   3 mighty/running_fast[23]
+   4 mighty/running_fast[24]
+   5 mighty/running_fast[25]
+   6 mighty/running_fast[26]
+   7 mighty/running_fast[27]
+   8 mighty/running_fast[28]
+   9 mighty/running_fast[29]
+
+# +01EE: facing 11
+animation flagged
+   0 mighty/running_fast[30]
+   1 mighty/running_fast[31]
+   2 mighty/running_fast[32]
+   3 mighty/running_fast[33]
+   4 mighty/running_fast[34]
+   5 mighty/running_fast[35]
+   6 mighty/running_fast[36]
+   7 mighty/running_fast[37]
+   8 mighty/running_fast[38]
+   9 mighty/running_fast[39]
+
+# +0218: facing 12
+animation flagged
+   0 mighty/running_fast[40]
+   1 mighty/running_fast[41]
+   2 mighty/running_fast[42]
+   3 mighty/running_fast[43]
+   4 mighty/running_fast[44]
+   5 mighty/running_fast[45]
+   6 mighty/running_fast[46]
+   7 mighty/running_fast[47]
+   8 mighty/running_fast[48]
+   9 mighty/running_fast[49]
+
+# +0242: facing 13
+animation flagged
+   0 mighty/running_fast[50]
+   1 mighty/running_fast[51]
+   2 mighty/running_fast[52]
+   3 mighty/running_fast[53]
+   4 mighty/running_fast[54]
+   5 mighty/running_fast[55]
+   6 mighty/running_fast[56]
+   7 mighty/running_fast[57]
+   8 mighty/running_fast[58]
+   9 mighty/running_fast[59]
+
+# +026C: facing 14
+animation flagged
+   0 mighty/running_fast[60]
+   1 mighty/running_fast[61]
+   2 mighty/running_fast[62]
+   3 mighty/running_fast[63]
+   4 mighty/running_fast[64]
+   5 mighty/running_fast[65]
+   6 mighty/running_fast[66]
+   7 mighty/running_fast[67]
+   8 mighty/running_fast[68]
+   9 mighty/running_fast[69]
+
+# +0296: facing 15
+animation flagged
+   0 mighty/running_fast[70]
+   1 mighty/running_fast[71]
+   2 mighty/running_fast[72]
+   3 mighty/running_fast[73]
+   4 mighty/running_fast[74]
+   5 mighty/running_fast[75]
+   6 mighty/running_fast[76]
+   7 mighty/running_fast[77]
+   8 mighty/running_fast[78]
+   9 mighty/running_fast[79]
+
+======== mighty_alternate_run_animations (111D8C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/alternate_run[80]
+   1 mighty/alternate_run[81]
+   2 mighty/alternate_run[82]
+   3 mighty/alternate_run[83]
+   4 mighty/alternate_run[84]
+   5 mighty/alternate_run[85]
+   6 mighty/alternate_run[86]
+   7 mighty/alternate_run[87]
+   8 mighty/alternate_run[88]
+   9 mighty/alternate_run[89]
+
+# +004A: facing 1
+animation flagged
+   0 mighty/alternate_run[70] flip_x
+   1 mighty/alternate_run[71] flip_x
+   2 mighty/alternate_run[72] flip_x
+   3 mighty/alternate_run[73] flip_x
+   4 mighty/alternate_run[74] flip_x
+   5 mighty/alternate_run[75] flip_x
+   6 mighty/alternate_run[76] flip_x
+   7 mighty/alternate_run[77] flip_x
+   8 mighty/alternate_run[78] flip_x
+   9 mighty/alternate_run[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 mighty/alternate_run[60] flip_x
+   1 mighty/alternate_run[61] flip_x
+   2 mighty/alternate_run[62] flip_x
+   3 mighty/alternate_run[63] flip_x
+   4 mighty/alternate_run[64] flip_x
+   5 mighty/alternate_run[65] flip_x
+   6 mighty/alternate_run[66] flip_x
+   7 mighty/alternate_run[67] flip_x
+   8 mighty/alternate_run[68] flip_x
+   9 mighty/alternate_run[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 mighty/alternate_run[50] flip_x
+   1 mighty/alternate_run[51] flip_x
+   2 mighty/alternate_run[52] flip_x
+   3 mighty/alternate_run[53] flip_x
+   4 mighty/alternate_run[54] flip_x
+   5 mighty/alternate_run[55] flip_x
+   6 mighty/alternate_run[56] flip_x
+   7 mighty/alternate_run[57] flip_x
+   8 mighty/alternate_run[58] flip_x
+   9 mighty/alternate_run[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 mighty/alternate_run[40] flip_x
+   1 mighty/alternate_run[41] flip_x
+   2 mighty/alternate_run[42] flip_x
+   3 mighty/alternate_run[43] flip_x
+   4 mighty/alternate_run[44] flip_x
+   5 mighty/alternate_run[45] flip_x
+   6 mighty/alternate_run[46] flip_x
+   7 mighty/alternate_run[47] flip_x
+   8 mighty/alternate_run[48] flip_x
+   9 mighty/alternate_run[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 mighty/alternate_run[30] flip_x
+   1 mighty/alternate_run[31] flip_x
+   2 mighty/alternate_run[32] flip_x
+   3 mighty/alternate_run[33] flip_x
+   4 mighty/alternate_run[34] flip_x
+   5 mighty/alternate_run[35] flip_x
+   6 mighty/alternate_run[36] flip_x
+   7 mighty/alternate_run[37] flip_x
+   8 mighty/alternate_run[38] flip_x
+   9 mighty/alternate_run[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 mighty/alternate_run[20] flip_x
+   1 mighty/alternate_run[21] flip_x
+   2 mighty/alternate_run[22] flip_x
+   3 mighty/alternate_run[23] flip_x
+   4 mighty/alternate_run[24] flip_x
+   5 mighty/alternate_run[25] flip_x
+   6 mighty/alternate_run[26] flip_x
+   7 mighty/alternate_run[27] flip_x
+   8 mighty/alternate_run[28] flip_x
+   9 mighty/alternate_run[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 mighty/alternate_run[10] flip_x
+   1 mighty/alternate_run[11] flip_x
+   2 mighty/alternate_run[12] flip_x
+   3 mighty/alternate_run[13] flip_x
+   4 mighty/alternate_run[14] flip_x
+   5 mighty/alternate_run[15] flip_x
+   6 mighty/alternate_run[16] flip_x
+   7 mighty/alternate_run[17] flip_x
+   8 mighty/alternate_run[18] flip_x
+   9 mighty/alternate_run[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 mighty/alternate_run[0]
+   1 mighty/alternate_run[1]
+   2 mighty/alternate_run[2]
+   3 mighty/alternate_run[3]
+   4 mighty/alternate_run[4]
+   5 mighty/alternate_run[5]
+   6 mighty/alternate_run[6]
+   7 mighty/alternate_run[7]
+   8 mighty/alternate_run[8]
+   9 mighty/alternate_run[9]
+
+# +019A: facing 9
+animation flagged
+   0 mighty/alternate_run[10]
+   1 mighty/alternate_run[11]
+   2 mighty/alternate_run[12]
+   3 mighty/alternate_run[13]
+   4 mighty/alternate_run[14]
+   5 mighty/alternate_run[15]
+   6 mighty/alternate_run[16]
+   7 mighty/alternate_run[17]
+   8 mighty/alternate_run[18]
+   9 mighty/alternate_run[19]
+
+# +01C4: facing 10
+animation flagged
+   0 mighty/alternate_run[20]
+   1 mighty/alternate_run[21]
+   2 mighty/alternate_run[22]
+   3 mighty/alternate_run[23]
+   4 mighty/alternate_run[24]
+   5 mighty/alternate_run[25]
+   6 mighty/alternate_run[26]
+   7 mighty/alternate_run[27]
+   8 mighty/alternate_run[28]
+   9 mighty/alternate_run[29]
+
+# +01EE: facing 11
+animation flagged
+   0 mighty/alternate_run[30]
+   1 mighty/alternate_run[31]
+   2 mighty/alternate_run[32]
+   3 mighty/alternate_run[33]
+   4 mighty/alternate_run[34]
+   5 mighty/alternate_run[35]
+   6 mighty/alternate_run[36]
+   7 mighty/alternate_run[37]
+   8 mighty/alternate_run[38]
+   9 mighty/alternate_run[39]
+
+# +0218: facing 12
+animation flagged
+   0 mighty/alternate_run[40]
+   1 mighty/alternate_run[41]
+   2 mighty/alternate_run[42]
+   3 mighty/alternate_run[43]
+   4 mighty/alternate_run[44]
+   5 mighty/alternate_run[45]
+   6 mighty/alternate_run[46]
+   7 mighty/alternate_run[47]
+   8 mighty/alternate_run[48]
+   9 mighty/alternate_run[49]
+
+# +0242: facing 13
+animation flagged
+   0 mighty/alternate_run[50]
+   1 mighty/alternate_run[51]
+   2 mighty/alternate_run[52]
+   3 mighty/alternate_run[53]
+   4 mighty/alternate_run[54]
+   5 mighty/alternate_run[55]
+   6 mighty/alternate_run[56]
+   7 mighty/alternate_run[57]
+   8 mighty/alternate_run[58]
+   9 mighty/alternate_run[59]
+
+# +026C: facing 14
+animation flagged
+   0 mighty/alternate_run[60]
+   1 mighty/alternate_run[61]
+   2 mighty/alternate_run[62]
+   3 mighty/alternate_run[63]
+   4 mighty/alternate_run[64]
+   5 mighty/alternate_run[65]
+   6 mighty/alternate_run[66]
+   7 mighty/alternate_run[67]
+   8 mighty/alternate_run[68]
+   9 mighty/alternate_run[69]
+
+# +0296: facing 15
+animation flagged
+   0 mighty/alternate_run[70]
+   1 mighty/alternate_run[71]
+   2 mighty/alternate_run[72]
+   3 mighty/alternate_run[73]
+   4 mighty/alternate_run[74]
+   5 mighty/alternate_run[75]
+   6 mighty/alternate_run[76]
+   7 mighty/alternate_run[77]
+   8 mighty/alternate_run[78]
+   9 mighty/alternate_run[79]
+
+======== mighty_attack_jump_animations (1124EE, anim_facing_jumps) ========
+# The jump, per facing (0-15): the take-off step (sprite flags and frame, set at once),
+# then the animation of (sprite flags, frame) steps (player_animate_jumping,
+# player_launch: animation = record + 4; animation_speed 1 at attack power 4, else 2,
+# 3 when launched).
+
+# +0000: per facing 0-15, where its take-off step starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +003A   # facing 2
+offset +003A   # facing 3
+offset +0054   # facing 4
+offset +0054   # facing 5
+offset +006E   # facing 6
+offset +006E   # facing 7
+offset +0088   # facing 8
+offset +0088   # facing 9
+offset +00A2   # facing 10
+offset +00A2   # facing 11
+offset +00BC   # facing 12
+offset +00BC   # facing 13
+offset +00D6   # facing 14
+offset +00D6   # facing 15
+
+# +0020: facings 0, 1
+step mighty/attack_jump[21]
+animation flagged
+   0 mighty/attack_jump[22]
+   1 mighty/attack_jump[23]
+   2 mighty/attack_jump[24]
+   3 mighty/attack_jump[25]
+   4 sonic/attack_jump[5]
+
+# +003A: facings 2, 3
+step mighty/attack_jump[16] flip_x
+animation flagged
+   0 mighty/attack_jump[17] flip_x
+   1 mighty/attack_jump[18] flip_x
+   2 mighty/attack_jump[19] flip_x
+   3 mighty/attack_jump[20] flip_x
+   4 sonic/attack_jump[5] flip_x
+
+# +0054: facings 4, 5
+step mighty/attack_jump[11] flip_x
+animation flagged
+   0 mighty/attack_jump[12] flip_x
+   1 mighty/attack_jump[13] flip_x
+   2 mighty/attack_jump[14] flip_x
+   3 mighty/attack_jump[15] flip_x
+   4 sonic/attack_jump[5] flip_x
+
+# +006E: facings 6, 7
+step mighty/attack_jump[6] flip_x
+animation flagged
+   0 mighty/attack_jump[7] flip_x
+   1 mighty/attack_jump[8] flip_x
+   2 mighty/attack_jump[9] flip_x
+   3 mighty/attack_jump[10] flip_x
+   4 sonic/attack_jump[5] flip_x
+
+# +0088: facings 8, 9
+step mighty/attack_jump[0]
+animation flagged
+   0 mighty/attack_jump[1]
+   1 mighty/attack_jump[2]
+   2 mighty/attack_jump[3]
+   3 mighty/attack_jump[4]
+   4 sonic/attack_jump[5]
+
+# +00A2: facings 10, 11
+step mighty/attack_jump[6]
+animation flagged
+   0 mighty/attack_jump[7]
+   1 mighty/attack_jump[8]
+   2 mighty/attack_jump[9]
+   3 mighty/attack_jump[10]
+   4 sonic/attack_jump[5]
+
+# +00BC: facings 12, 13
+step mighty/attack_jump[11]
+animation flagged
+   0 mighty/attack_jump[12]
+   1 mighty/attack_jump[13]
+   2 mighty/attack_jump[14]
+   3 mighty/attack_jump[15]
+   4 sonic/attack_jump[5]
+
+# +00D6: facings 14, 15
+step mighty/attack_jump[16]
+animation flagged
+   0 mighty/attack_jump[17]
+   1 mighty/attack_jump[18]
+   2 mighty/attack_jump[19]
+   3 mighty/attack_jump[20]
+   4 sonic/attack_jump[5]
+
+======== mighty_plain_jump_animations (1125DE, anim_facing_jumps) ========
+# The jump, per facing (0-15): the take-off step (sprite flags and frame, set at once),
+# then the animation of (sprite flags, frame) steps (player_animate_jumping,
+# player_launch: animation = record + 4; animation_speed 1 at attack power 4, else 2,
+# 3 when launched).
+
+# +0000: per facing 0-15, where its take-off step starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +003A   # facing 2
+offset +003A   # facing 3
+offset +0054   # facing 4
+offset +0054   # facing 5
+offset +006E   # facing 6
+offset +006E   # facing 7
+offset +0088   # facing 8
+offset +0088   # facing 9
+offset +00A2   # facing 10
+offset +00A2   # facing 11
+offset +00BC   # facing 12
+offset +00BC   # facing 13
+offset +00D6   # facing 14
+offset +00D6   # facing 15
+
+# +0020: facings 0, 1
+step mighty/plain_jump[24]
+animation flagged
+   0 mighty/plain_jump[25]
+   1 mighty/plain_jump[26]
+   2 mighty/plain_jump[27]
+   3 mighty/plain_jump[28]
+   4 mighty/plain_jump[29]
+
+# +003A: facings 2, 3
+step mighty/plain_jump[18] flip_x
+animation flagged
+   0 mighty/plain_jump[19] flip_x
+   1 mighty/plain_jump[20] flip_x
+   2 mighty/plain_jump[21] flip_x
+   3 mighty/plain_jump[22] flip_x
+   4 mighty/plain_jump[23] flip_x
+
+# +0054: facings 4, 5
+step mighty/plain_jump[12] flip_x
+animation flagged
+   0 mighty/plain_jump[13] flip_x
+   1 mighty/plain_jump[14] flip_x
+   2 mighty/plain_jump[15] flip_x
+   3 mighty/plain_jump[16] flip_x
+   4 mighty/plain_jump[17] flip_x
+
+# +006E: facings 6, 7
+step mighty/plain_jump[6] flip_x
+animation flagged
+   0 mighty/plain_jump[7] flip_x
+   1 mighty/plain_jump[8] flip_x
+   2 mighty/plain_jump[9] flip_x
+   3 mighty/plain_jump[10] flip_x
+   4 mighty/plain_jump[11] flip_x
+
+# +0088: facings 8, 9
+step mighty/plain_jump[0]
+animation flagged
+   0 mighty/plain_jump[1]
+   1 mighty/plain_jump[2]
+   2 mighty/plain_jump[3]
+   3 mighty/plain_jump[4]
+   4 mighty/plain_jump[5]
+
+# +00A2: facings 10, 11
+step mighty/plain_jump[6]
+animation flagged
+   0 mighty/plain_jump[7]
+   1 mighty/plain_jump[8]
+   2 mighty/plain_jump[9]
+   3 mighty/plain_jump[10]
+   4 mighty/plain_jump[11]
+
+# +00BC: facings 12, 13
+step mighty/plain_jump[12]
+animation flagged
+   0 mighty/plain_jump[13]
+   1 mighty/plain_jump[14]
+   2 mighty/plain_jump[15]
+   3 mighty/plain_jump[16]
+   4 mighty/plain_jump[17]
+
+# +00D6: facings 14, 15
+step mighty/plain_jump[18]
+animation flagged
+   0 mighty/plain_jump[19]
+   1 mighty/plain_jump[20]
+   2 mighty/plain_jump[21]
+   3 mighty/plain_jump[22]
+   4 mighty/plain_jump[23]
+
+======== mighty_near_edge_teeter_animation (11291E, anim_teeter) ========
+# A teeter record (player state 5): the frame shown at once, then the animation of
+# frames (animation = record + 2). Falling off (state 6) plays the moving animation
+# at animation + 0x1C, the one right after this record.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+frame mighty/teeter[0]
+animation frames
+   0 mighty/teeter[1]
+   1 mighty/teeter[2]
+   2 mighty/teeter[3]
+   3 mighty/teeter[4]
+   4 mighty/teeter[5]
+   5 mighty/teeter[6]
+   6 mighty/teeter[7]
+   7 mighty/teeter[8]
+   8 mighty/teeter[9]
+   9 mighty/teeter[10]
+  10 mighty/teeter[11]
+  11 mighty/teeter[12]
+  12 mighty/teeter[13]
+
+======== mighty_near_edge_fall_animation (11293C, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 mighty/edge_fall[0] dx=-8   dy=16
+   1 mighty/edge_fall[1] dx=0    dy=0
+   2 mighty/edge_fall[2] dx=-8   dy=8
+   3 mighty/edge_fall[3] dx=4    dy=14
+   4 mighty/edge_fall[4] dx=2    dy=10
+
+======== mighty_far_edge_teeter_animation (112952, anim_teeter) ========
+# A teeter record (player state 5): the frame shown at once, then the animation of
+# frames (animation = record + 2). Falling off (state 6) plays the moving animation
+# at animation + 0x1C, the one right after this record.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+frame mighty/teeter[14]
+animation frames
+   0 mighty/teeter[15]
+   1 mighty/teeter[16]
+   2 mighty/teeter[17]
+   3 mighty/teeter[18]
+   4 mighty/teeter[19]
+   5 mighty/teeter[20]
+   6 mighty/teeter[21]
+   7 mighty/teeter[22]
+   8 mighty/teeter[23]
+   9 mighty/teeter[24]
+  10 mighty/teeter[25]
+  11 mighty/teeter[26]
+  12 mighty/teeter[27]
+
+======== mighty_far_edge_fall_animation (112970, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 mighty/edge_fall[5] dx=-16  dy=8
+   1 mighty/edge_fall[6] dx=0    dy=0
+   2 mighty/edge_fall[7] dx=0    dy=3
+   3 mighty/edge_fall[8] dx=-8   dy=13
+
+======== mighty_far_edge_hang_animations (112A5A, anim_edge_hang) ========
+# Hanging from an edge (player states 7 and 8): the code reaches each part at a fixed
+# offset from the start of the set (player_animate_falling and player_state_over_edge
+# pick the far or the near set by the ledge side).
+
+# +0000: hanging on (state 7, animation_speed 1)
+animation frames
+   0 mighty/edge_hang[15]
+   1 mighty/edge_hang[16]
+   2 mighty/edge_hang[17]
+   3 mighty/edge_hang[18]
+   4 mighty/edge_hang[19]
+   5 mighty/edge_hang[20]
+   6 mighty/edge_hang[21]
+   7 mighty/edge_hang[22]
+   8 mighty/edge_hang[23]
+   9 mighty/edge_hang[24]
+
+# +0016: climbing back (state 7: animation += 0x16, animation_speed 2)
+animation frames
+   0 mighty/edge_hang[25]
+   1 mighty/edge_hang[26]
+   2 mighty/edge_hang[27]
+   3 mighty/edge_hang[28]
+   4 mighty/edge_hang[29]
+
+# +0022: the slip effect, an object of its own (animation + 0x22, animation_speed 3)
+animation frames
+   0 effects/edge_slip_puff[0]
+   1 effects/edge_slip_puff[0]
+   2 effects/edge_slip_puff[1]
+   3 effects/edge_slip_puff[2]
+   4 effects/edge_slip_puff[3]
+   5 effects/edge_slip_puff[4]
+   6 effects/edge_slip_puff[5]
+   7 effects/edge_slip_puff[6]
+   8 effects/edge_slip_puff[6]
+
+# +0036: state 8 at its start (animation + 0x36)
+frame mighty/edge_drop[3]
+
+# +0038: state 8 when the slip effect appears (animation + 0x38)
+frame mighty/edge_drop[4]
+
+# +003A: Mighty: the slip piece's frame (spawn_slip_piece, animation + 0x3A)
+frame mighty/edge_drop[5]
+
+======== mighty_near_edge_hang_animations (112A96, anim_edge_hang) ========
+# Hanging from an edge (player states 7 and 8): the code reaches each part at a fixed
+# offset from the start of the set (player_animate_falling and player_state_over_edge
+# pick the far or the near set by the ledge side).
+
+# +0000: hanging on (state 7, animation_speed 1)
+animation frames
+   0 mighty/edge_hang[0]
+   1 mighty/edge_hang[1]
+   2 mighty/edge_hang[2]
+   3 mighty/edge_hang[3]
+   4 mighty/edge_hang[4]
+   5 mighty/edge_hang[5]
+   6 mighty/edge_hang[6]
+   7 mighty/edge_hang[7]
+   8 mighty/edge_hang[8]
+   9 mighty/edge_hang[9]
+
+# +0016: climbing back (state 7: animation += 0x16, animation_speed 2)
+animation frames
+   0 mighty/edge_hang[10]
+   1 mighty/edge_hang[11]
+   2 mighty/edge_hang[12]
+   3 mighty/edge_hang[13]
+   4 mighty/edge_hang[14]
+
+# +0022: the slip effect, an object of its own (animation + 0x22, animation_speed 3)
+animation frames
+   0 effects/edge_slip_puff[0]
+   1 effects/edge_slip_puff[0]
+   2 effects/edge_slip_puff[1]
+   3 effects/edge_slip_puff[2]
+   4 effects/edge_slip_puff[3]
+   5 effects/edge_slip_puff[4]
+   6 effects/edge_slip_puff[5]
+   7 effects/edge_slip_puff[6]
+   8 effects/edge_slip_puff[6]
+
+# +0036: state 8 at its start (animation + 0x36)
+frame mighty/edge_drop[0]
+
+# +0038: state 8 when the slip effect appears (animation + 0x38)
+frame mighty/edge_drop[1]
+
+# +003A: Mighty: the slip piece's frame (spawn_slip_piece, animation + 0x3A)
+frame mighty/edge_drop[2]
+
+======== mighty_climb_animation (112BBC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/climb[0]
+   1 mighty/climb[1]
+   2 mighty/climb[2]
+   3 mighty/climb[3]
+   4 mighty/climb[4]
+   5 mighty/climb[5]
+   6 mighty/climb[6]
+   7 mighty/climb[7]
+   8 mighty/climb[8]
+   9 mighty/climb[9]
+  10 mighty/climb[10]
+  11 mighty/climb[11]
+
+======== mighty_climb_over_animation (112BD6, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 mighty/climb[12] dx=0    dy=-6
+   1 mighty/climb[13] dx=-1   dy=-8
+   2 mighty/climb[14] dx=-2   dy=-10
+   3 mighty/climb[15] dx=-4   dy=-14
+   4 mighty/climb[16] dx=-6   dy=-20
+   5 mighty/climb[17] dx=-9   dy=-26
+   6 mighty/climb[18] dx=-11  dy=-26
+   7 mighty/climb[19] dx=-11  dy=-27
+   8 mighty/climb[20] dx=-13  dy=-30
+   9 mighty/climb[21] dx=-13  dy=-30
+
+======== mighty_climb_sideways_animation (112C00, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/climb[22]
+   1 mighty/climb[23]
+   2 mighty/climb[24]
+   3 mighty/climb[25]
+   4 mighty/climb[26]
+   5 mighty/climb[27]
+
+======== mighty_skid_animations (112E60, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +003E   # facing 1
+offset +005C   # facing 2
+offset +007A   # facing 3
+offset +0098   # facing 4
+offset +00B6   # facing 5
+offset +00D4   # facing 6
+offset +00F2   # facing 7
+offset +0110   # facing 8
+offset +012E   # facing 9
+offset +014C   # facing 10
+offset +016A   # facing 11
+offset +0188   # facing 12
+offset +01A6   # facing 13
+offset +01C4   # facing 14
+offset +01E2   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/skid[53]
+   1 mighty/skid[48]
+   2 mighty/skid[49]
+   3 mighty/skid[50]
+   4 mighty/skid[51]
+   5 mighty/skid[52]
+   6 mighty/skid[53]
+
+# +003E: facing 1
+animation flagged
+   0 mighty/skid[47] flip_x
+   1 mighty/skid[42] flip_x
+   2 mighty/skid[43] flip_x
+   3 mighty/skid[44] flip_x
+   4 mighty/skid[45] flip_x
+   5 mighty/skid[46] flip_x
+   6 mighty/skid[47] flip_x
+
+# +005C: facing 2
+animation flagged
+   0 mighty/skid[41] flip_x
+   1 mighty/skid[36] flip_x
+   2 mighty/skid[37] flip_x
+   3 mighty/skid[38] flip_x
+   4 mighty/skid[39] flip_x
+   5 mighty/skid[40] flip_x
+   6 mighty/skid[41] flip_x
+
+# +007A: facing 3
+animation flagged
+   0 mighty/skid[35] flip_x
+   1 mighty/skid[30] flip_x
+   2 mighty/skid[31] flip_x
+   3 mighty/skid[32] flip_x
+   4 mighty/skid[33] flip_x
+   5 mighty/skid[34] flip_x
+   6 mighty/skid[35] flip_x
+
+# +0098: facing 4
+animation flagged
+   0 mighty/skid[29] flip_x
+   1 mighty/skid[24] flip_x
+   2 mighty/skid[25] flip_x
+   3 mighty/skid[26] flip_x
+   4 mighty/skid[27] flip_x
+   5 mighty/skid[28] flip_x
+   6 mighty/skid[29] flip_x
+
+# +00B6: facing 5
+animation flagged
+   0 mighty/skid[23] flip_x
+   1 mighty/skid[18] flip_x
+   2 mighty/skid[19] flip_x
+   3 mighty/skid[20] flip_x
+   4 mighty/skid[21] flip_x
+   5 mighty/skid[22] flip_x
+   6 mighty/skid[23] flip_x
+
+# +00D4: facing 6
+animation flagged
+   0 mighty/skid[17] flip_x
+   1 mighty/skid[12] flip_x
+   2 mighty/skid[13] flip_x
+   3 mighty/skid[14] flip_x
+   4 mighty/skid[15] flip_x
+   5 mighty/skid[16] flip_x
+   6 mighty/skid[17] flip_x
+
+# +00F2: facing 7
+animation flagged
+   0 mighty/skid[11] flip_x
+   1 mighty/skid[6] flip_x
+   2 mighty/skid[7] flip_x
+   3 mighty/skid[8] flip_x
+   4 mighty/skid[9] flip_x
+   5 mighty/skid[10] flip_x
+   6 mighty/skid[11] flip_x
+
+# +0110: facing 8
+animation flagged
+   0 mighty/skid[5]
+   1 mighty/skid[0]
+   2 mighty/skid[1]
+   3 mighty/skid[2]
+   4 mighty/skid[3]
+   5 mighty/skid[4]
+   6 mighty/skid[5]
+
+# +012E: facing 9
+animation flagged
+   0 mighty/skid[11]
+   1 mighty/skid[6]
+   2 mighty/skid[7]
+   3 mighty/skid[8]
+   4 mighty/skid[9]
+   5 mighty/skid[10]
+   6 mighty/skid[11]
+
+# +014C: facing 10
+animation flagged
+   0 mighty/skid[17]
+   1 mighty/skid[12]
+   2 mighty/skid[13]
+   3 mighty/skid[14]
+   4 mighty/skid[15]
+   5 mighty/skid[16]
+   6 mighty/skid[17]
+
+# +016A: facing 11
+animation flagged
+   0 mighty/skid[23]
+   1 mighty/skid[18]
+   2 mighty/skid[19]
+   3 mighty/skid[20]
+   4 mighty/skid[21]
+   5 mighty/skid[22]
+   6 mighty/skid[23]
+
+# +0188: facing 12
+animation flagged
+   0 mighty/skid[29]
+   1 mighty/skid[24]
+   2 mighty/skid[25]
+   3 mighty/skid[26]
+   4 mighty/skid[27]
+   5 mighty/skid[28]
+   6 mighty/skid[29]
+
+# +01A6: facing 13
+animation flagged
+   0 mighty/skid[35]
+   1 mighty/skid[30]
+   2 mighty/skid[31]
+   3 mighty/skid[32]
+   4 mighty/skid[33]
+   5 mighty/skid[34]
+   6 mighty/skid[35]
+
+# +01C4: facing 14
+animation flagged
+   0 mighty/skid[41]
+   1 mighty/skid[36]
+   2 mighty/skid[37]
+   3 mighty/skid[38]
+   4 mighty/skid[39]
+   5 mighty/skid[40]
+   6 mighty/skid[41]
+
+# +01E2: facing 15
+animation flagged
+   0 mighty/skid[47]
+   1 mighty/skid[42]
+   2 mighty/skid[43]
+   3 mighty/skid[44]
+   4 mighty/skid[45]
+   5 mighty/skid[46]
+   6 mighty/skid[47]
+
+======== mighty_hurt_animations (1133B0, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0046   # facing 1
+offset +0046   # facing 2
+offset +0046   # facing 3
+offset +006C   # facing 4
+offset +0092   # facing 5
+offset +0092   # facing 6
+offset +0092   # facing 7
+offset +00B8   # facing 8
+offset +00DE   # facing 9
+offset +00DE   # facing 10
+offset +00DE   # facing 11
+offset +0104   # facing 12
+offset +012A   # facing 13
+offset +012A   # facing 14
+offset +012A   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/hurt[36]
+   1 mighty/hurt[37]
+   2 mighty/hurt[38]
+   3 mighty/hurt[39]
+   4 mighty/hurt[40]
+   5 mighty/hurt[41]
+   6 mighty/hurt[42]
+   7 mighty/hurt[43]
+   8 mighty/hurt[44]
+
+# +0046: facings 1, 2, 3
+animation flagged
+   0 mighty/hurt[27] flip_x
+   1 mighty/hurt[28] flip_x
+   2 mighty/hurt[29] flip_x
+   3 mighty/hurt[30] flip_x
+   4 mighty/hurt[31] flip_x
+   5 mighty/hurt[32] flip_x
+   6 mighty/hurt[33] flip_x
+   7 mighty/hurt[34] flip_x
+   8 mighty/hurt[35] flip_x
+
+# +006C: facing 4
+animation flagged
+   0 mighty/hurt[18] flip_x
+   1 mighty/hurt[19] flip_x
+   2 mighty/hurt[20] flip_x
+   3 mighty/hurt[21] flip_x
+   4 mighty/hurt[22] flip_x
+   5 mighty/hurt[23] flip_x
+   6 mighty/hurt[24] flip_x
+   7 mighty/hurt[25] flip_x
+   8 mighty/hurt[26] flip_x
+
+# +0092: facings 5, 6, 7
+animation flagged
+   0 mighty/hurt[9] flip_x
+   1 mighty/hurt[10] flip_x
+   2 mighty/hurt[11] flip_x
+   3 mighty/hurt[12] flip_x
+   4 mighty/hurt[13] flip_x
+   5 mighty/hurt[14] flip_x
+   6 mighty/hurt[15] flip_x
+   7 mighty/hurt[16] flip_x
+   8 mighty/hurt[17] flip_x
+
+# +00B8: facing 8
+animation flagged
+   0 mighty/hurt[0]
+   1 mighty/hurt[1]
+   2 mighty/hurt[2]
+   3 mighty/hurt[3]
+   4 mighty/hurt[4]
+   5 mighty/hurt[5]
+   6 mighty/hurt[6]
+   7 mighty/hurt[7]
+   8 mighty/hurt[8]
+
+# +00DE: facings 9, 10, 11
+animation flagged
+   0 mighty/hurt[9]
+   1 mighty/hurt[10]
+   2 mighty/hurt[11]
+   3 mighty/hurt[12]
+   4 mighty/hurt[13]
+   5 mighty/hurt[14]
+   6 mighty/hurt[15]
+   7 mighty/hurt[16]
+   8 mighty/hurt[17]
+
+# +0104: facing 12
+animation flagged
+   0 mighty/hurt[18]
+   1 mighty/hurt[19]
+   2 mighty/hurt[20]
+   3 mighty/hurt[21]
+   4 mighty/hurt[22]
+   5 mighty/hurt[23]
+   6 mighty/hurt[24]
+   7 mighty/hurt[25]
+   8 mighty/hurt[26]
+
+# +012A: facings 13, 14, 15
+animation flagged
+   0 mighty/hurt[27]
+   1 mighty/hurt[28]
+   2 mighty/hurt[29]
+   3 mighty/hurt[30]
+   4 mighty/hurt[31]
+   5 mighty/hurt[32]
+   6 mighty/hurt[33]
+   7 mighty/hurt[34]
+   8 mighty/hurt[35]
+
+======== mighty_shocked_animations (1136F8, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +0020   # facing 2
+offset +0020   # facing 3
+offset +0042   # facing 4
+offset +0042   # facing 5
+offset +0042   # facing 6
+offset +0042   # facing 7
+offset +0064   # facing 8
+offset +0064   # facing 9
+offset +0064   # facing 10
+offset +0064   # facing 11
+offset +0086   # facing 12
+offset +0086   # facing 13
+offset +0086   # facing 14
+offset +0086   # facing 15
+
+# +0020: facings 0, 1, 2, 3
+animation flagged
+   0 mighty/shocked[6]
+   1 mighty/shocked[7]
+   2 mighty/shocked[8]
+   3 mighty/shocked[9]
+   4 mighty/shocked[10]
+   5 mighty/shocked[11]
+   6 mighty/shocked[8]
+   7 mighty/shocked[9]
+
+# +0042: facings 4, 5, 6, 7
+animation flagged
+   0 mighty/shocked[0] flip_x
+   1 mighty/shocked[1] flip_x
+   2 mighty/shocked[2] flip_x
+   3 mighty/shocked[3] flip_x
+   4 mighty/shocked[4] flip_x
+   5 mighty/shocked[5] flip_x
+   6 mighty/shocked[2] flip_x
+   7 mighty/shocked[3] flip_x
+
+# +0064: facings 8, 9, 10, 11
+animation flagged
+   0 mighty/shocked[0]
+   1 mighty/shocked[1]
+   2 mighty/shocked[2]
+   3 mighty/shocked[3]
+   4 mighty/shocked[4]
+   5 mighty/shocked[5]
+   6 mighty/shocked[2]
+   7 mighty/shocked[3]
+
+# +0086: facings 12, 13, 14, 15
+animation flagged
+   0 mighty/shocked[6] flip_x
+   1 mighty/shocked[7] flip_x
+   2 mighty/shocked[8] flip_x
+   3 mighty/shocked[9] flip_x
+   4 mighty/shocked[10] flip_x
+   5 mighty/shocked[11] flip_x
+   6 mighty/shocked[8] flip_x
+   7 mighty/shocked[9] flip_x
+
+======== mighty_bounce_records (113A68, bounce_records) ========
+# [bounce_direction] records: the direction, sprite_flags (40 = x flip) and the animation's offset
+# from the table's start
+0: direction 0x0200  sprite_flags 0x00  animation +0x18
+1: direction 0x0300  sprite_flags 0x40  animation +0x18
+2: direction 0x0000  sprite_flags 0x40  animation +0x2C
+3: direction 0x0100  sprite_flags 0x00  animation +0x2C
+
+======== mighty_bounce_200_animation (113A80, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/bounce[9]
+   1 mighty/bounce[10]
+   2 mighty/bounce[11]
+   3 mighty/bounce[12]
+   4 mighty/bounce[13]
+   5 mighty/bounce[14]
+   6 mighty/bounce[15]
+   7 mighty/bounce[16]
+   8 mighty/bounce[17]
+
+======== mighty_bounce_000_animation (113A94, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/bounce[0]
+   1 mighty/bounce[1]
+   2 mighty/bounce[2]
+   3 mighty/bounce[3]
+   4 mighty/bounce[4]
+   5 mighty/bounce[5]
+   6 mighty/bounce[6]
+   7 mighty/bounce[7]
+   8 mighty/bounce[8]
+
+======== mighty_drift_animation (113ADE, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 mighty/drift[0]
+   1 mighty/drift[1]
+   2 mighty/drift[2]
+
+# +0008: no reader of this piece reads these bytes as part of it: kept as they are
+words 0003 0000 0000 0000 0000
+
+======== mighty_geyser_hop_animation (113B08, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/geyser_hop[0]
+   1 mighty/geyser_hop[1]
+   2 mighty/geyser_hop[2]
+   3 mighty/geyser_hop[3]
+   4 mighty/geyser_hop[4]
+
+======== mighty_shrink_away_animation (113B30, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/shrink_away[0]
+   1 mighty/shrink_away[1]
+   2 mighty/shrink_away[2]
+   3 mighty/shrink_away[3]
+   4 mighty/shrink_away[4]
+   5 mighty/shrink_away[5]
+
+======== mighty_state_1b_animation (113B62, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/flex[0]
+   1 mighty/flex[0]
+   2 mighty/flex[1]
+   3 mighty/flex[2]
+   4 mighty/flex[3]
+   5 mighty/flex[4]
+   6 mighty/flex[5]
+   7 mighty/flex[6]
+
+======== mighty_opening_run_animation (113BDC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/opening_scene[13]
+   1 mighty/opening_scene[14]
+   2 mighty/opening_scene[15]
+   3 mighty/opening_scene[16]
+   4 mighty/opening_scene[17]
+   5 mighty/opening_scene[18]
+   6 mighty/opening_scene[19]
+   7 mighty/opening_scene[20]
+   8 mighty/opening_scene[21]
+   9 mighty/opening_scene[22]
+  10 mighty/opening_scene[23]
+  11 mighty/opening_scene[24]
+
+======== mighty_opening_voice_animation (113BF6, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/opening_scene[1]
+   1 mighty/opening_scene[2]
+   2 mighty/opening_scene[3]
+   3 mighty/opening_scene[4]
+   4 mighty/opening_scene[5]
+   5 mighty/opening_scene[6]
+   6 mighty/opening_scene[7]
+   7 mighty/opening_scene[8]
+   8 mighty/opening_scene[9]
+   9 mighty/opening_scene[10]
+  10 mighty/opening_scene[11]
+  11 mighty/opening_scene[12]
+
+======== mighty_stuck_animation (113C2C, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/stuck[1]
+   1 mighty/stuck[2]
+   2 mighty/stuck[3]
+   3 mighty/stuck[4]
+   4 mighty/stuck[3]
+   5 mighty/stuck[2]
+
+======== mighty_stuck_struggle_animations (113C82, anim_pointers) ========
+# Pointers to animations of frames, chosen by how far the player got in escaping
+# (stuck: escape_progress / 0x5555; trapped: escape_progress >> 16).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+pointer 0x113C8E   # mighty_stuck_struggle_level_animations
+pointer 0x113C94   # mighty_stuck_struggle_level_animations + 0x6
+pointer 0x113C9A   # mighty_stuck_struggle_level_animations + 0xC
+
+======== mighty_stuck_struggle_level_animations (113C8E, anim_frames_list) ========
+# Animations of frames, one after the other (each one reached by its own pointer).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 mighty/stuck[5]
+   1 mighty/stuck[6]
+
+# +0006
+animation frames
+   0 mighty/stuck[6]
+   1 mighty/stuck[7]
+
+# +000C
+animation frames
+   0 mighty/stuck[7]
+   1 mighty/stuck[8]
+
+======== mighty_stuck_escape_animation (113CA0, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/stuck[9]
+   1 mighty/stuck[10]
+
+======== mighty_palette_list (113E4D, sprite_palette_lists) ========
+# sprite palette lists: the last index (animate_sign wraps after it), then the sprite palette words
+# (sprite_palette: the palette, the bits above it the mixer's priority group); the first one, at
+# +2, is what player_reset and the flashes put back as the player's palette
+last 1: 8150 8730 8150
+
+======== mighty_stage_08_palette_list (113E65, sprite_palette_lists) ========
+# sprite palette lists: the last index (animate_sign wraps after it), then the sprite palette words
+# (sprite_palette: the palette, the bits above it the mixer's priority group); the first one, at
+# +2, is what player_reset and the flashes put back as the player's palette
+last 1: C150 C730 C150
+last 1: A130 A340 A130
+last 1: A140 A720 A140
+last 1: A150 A730 A150
+bytes 00 00 00 01 00 02 00 00 00 00 00 00 00 02 00 02
+
+======== mighty_floor_8_ride_animation (1140E4, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/floor_8_sequence[0]
+   1 mighty/floor_8_sequence[1]
+   2 mighty/floor_8_sequence[2]
+
+======== mighty_floor_8_landing_animation (114110, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/floor_8_sequence[13]
+   1 mighty/floor_8_sequence[14]
+   2 mighty/floor_8_sequence[15]
+   3 mighty/floor_8_sequence[14]
+   4 mighty/floor_8_sequence[13]
+   5 mighty/floor_8_sequence[16]
+   6 mighty/floor_8_sequence[17]
+   7 mighty/floor_8_sequence[16]
+
+======== mighty_stun_recover_animation (114280, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/stunned[1]
+   1 mighty/stunned[2]
+   2 mighty/stunned[1]
+   3 mighty/stunned[2]
+   4 mighty/stunned[1]
+   5 mighty/stunned[2]
+   6 mighty/stunned[1]
+   7 mighty/stunned[2]
+   8 mighty/stunned[3]
+   9 mighty/stunned[4]
+  10 mighty/stunned[5]
+  11 mighty/stunned[6]
+  12 mighty/stunned[7]
+  13 mighty/stunned[7]
+
+======== mighty_tumble_animations (1146AE, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0056   # facing 1
+offset +0056   # facing 2
+offset +0056   # facing 3
+offset +008C   # facing 4
+offset +00C2   # facing 5
+offset +00C2   # facing 6
+offset +00C2   # facing 7
+offset +00F8   # facing 8
+offset +012E   # facing 9
+offset +012E   # facing 10
+offset +012E   # facing 11
+offset +0164   # facing 12
+offset +019A   # facing 13
+offset +019A   # facing 14
+offset +019A   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 mighty/tumble[48]
+   1 mighty/tumble[49]
+   2 mighty/tumble[50]
+   3 mighty/tumble[51]
+   4 mighty/tumble[52]
+   5 mighty/tumble[53]
+   6 mighty/tumble[54]
+   7 mighty/tumble[55]
+   8 mighty/tumble[56]
+   9 mighty/tumble[57]
+  10 mighty/tumble[58]
+  11 mighty/tumble[59]
+  12 mighty/hurt[44]
+
+# +0056: facings 1, 2, 3
+animation flagged
+   0 mighty/tumble[36] flip_x
+   1 mighty/tumble[37] flip_x
+   2 mighty/tumble[38] flip_x
+   3 mighty/tumble[39] flip_x
+   4 mighty/tumble[40] flip_x
+   5 mighty/tumble[41] flip_x
+   6 mighty/tumble[42] flip_x
+   7 mighty/tumble[43] flip_x
+   8 mighty/tumble[44] flip_x
+   9 mighty/tumble[45] flip_x
+  10 mighty/tumble[46] flip_x
+  11 mighty/tumble[47] flip_x
+  12 mighty/hurt[35] flip_x
+
+# +008C: facing 4
+animation flagged
+   0 mighty/tumble[24] flip_x
+   1 mighty/tumble[25] flip_x
+   2 mighty/tumble[26] flip_x
+   3 mighty/tumble[27] flip_x
+   4 mighty/tumble[28] flip_x
+   5 mighty/tumble[29] flip_x
+   6 mighty/tumble[30] flip_x
+   7 mighty/tumble[31] flip_x
+   8 mighty/tumble[32] flip_x
+   9 mighty/tumble[33] flip_x
+  10 mighty/tumble[34] flip_x
+  11 mighty/tumble[35] flip_x
+  12 mighty/hurt[26] flip_x
+
+# +00C2: facings 5, 6, 7
+animation flagged
+   0 mighty/tumble[12] flip_x
+   1 mighty/tumble[13] flip_x
+   2 mighty/tumble[14] flip_x
+   3 mighty/tumble[15] flip_x
+   4 mighty/tumble[16] flip_x
+   5 mighty/tumble[17] flip_x
+   6 mighty/tumble[18] flip_x
+   7 mighty/tumble[19] flip_x
+   8 mighty/tumble[20] flip_x
+   9 mighty/tumble[21] flip_x
+  10 mighty/tumble[22] flip_x
+  11 mighty/tumble[23] flip_x
+  12 mighty/hurt[17] flip_x
+
+# +00F8: facing 8
+animation flagged
+   0 mighty/tumble[0]
+   1 mighty/tumble[1]
+   2 mighty/tumble[2]
+   3 mighty/tumble[3]
+   4 mighty/tumble[4]
+   5 mighty/tumble[5]
+   6 mighty/tumble[6]
+   7 mighty/tumble[7]
+   8 mighty/tumble[8]
+   9 mighty/tumble[9]
+  10 mighty/tumble[10]
+  11 mighty/tumble[11]
+  12 mighty/hurt[8]
+
+# +012E: facings 9, 10, 11
+animation flagged
+   0 mighty/tumble[12]
+   1 mighty/tumble[13]
+   2 mighty/tumble[14]
+   3 mighty/tumble[15]
+   4 mighty/tumble[16]
+   5 mighty/tumble[17]
+   6 mighty/tumble[18]
+   7 mighty/tumble[19]
+   8 mighty/tumble[20]
+   9 mighty/tumble[21]
+  10 mighty/tumble[22]
+  11 mighty/tumble[23]
+  12 mighty/hurt[17]
+
+# +0164: facing 12
+animation flagged
+   0 mighty/tumble[24]
+   1 mighty/tumble[25]
+   2 mighty/tumble[26]
+   3 mighty/tumble[27]
+   4 mighty/tumble[28]
+   5 mighty/tumble[29]
+   6 mighty/tumble[30]
+   7 mighty/tumble[31]
+   8 mighty/tumble[32]
+   9 mighty/tumble[33]
+  10 mighty/tumble[34]
+  11 mighty/tumble[35]
+  12 mighty/hurt[26]
+
+# +019A: facings 13, 14, 15
+animation flagged
+   0 mighty/tumble[36]
+   1 mighty/tumble[37]
+   2 mighty/tumble[38]
+   3 mighty/tumble[39]
+   4 mighty/tumble[40]
+   5 mighty/tumble[41]
+   6 mighty/tumble[42]
+   7 mighty/tumble[43]
+   8 mighty/tumble[44]
+   9 mighty/tumble[45]
+  10 mighty/tumble[46]
+  11 mighty/tumble[47]
+  12 mighty/hurt[35]
+
+======== mighty_knocked_out_animations (11496E, anim_knocked_out) ========
+# Knocked out (player_state_tumbling with no health left): [facing >> 2] the sprite flags
+# and the offset from this table to the animation of frames (animation_speed 3: a step
+# lasts 3 frames).
+
+# +0000
+entry +003C flip_x   # facings 0-3
+entry +0010 flip_x   # facings 4-7
+entry +0010   # facings 8-11
+entry +003C   # facings 12-15
+
+# +0010
+animation frames
+   0 mighty/knocked_out[0]
+   1 mighty/knocked_out[1]
+   2 mighty/knocked_out[2]
+   3 mighty/knocked_out[3]
+   4 mighty/knocked_out[4]
+   5 mighty/knocked_out[5]
+   6 mighty/knocked_out[6]
+   7 mighty/knocked_out[7]
+   8 mighty/knocked_out[8]
+   9 mighty/knocked_out[8]
+  10 mighty/knocked_out[8]
+  11 mighty/knocked_out[8]
+  12 mighty/knocked_out[9]
+  13 mighty/knocked_out[10]
+  14 mighty/knocked_out[11]
+  15 mighty/knocked_out[12]
+  16 mighty/knocked_out[13]
+  17 mighty/knocked_out[14]
+  18 mighty/knocked_out[15]
+  19 mighty/knocked_out[16]
+  20 mighty/knocked_out[17]
+
+# +003C
+animation frames
+   0 mighty/knocked_out[18]
+   1 mighty/knocked_out[19]
+   2 mighty/knocked_out[20]
+   3 mighty/knocked_out[21]
+   4 mighty/knocked_out[22]
+   5 mighty/knocked_out[23]
+   6 mighty/knocked_out[24]
+   7 mighty/knocked_out[25]
+   8 mighty/knocked_out[26]
+   9 mighty/knocked_out[26]
+  10 mighty/knocked_out[26]
+  11 mighty/knocked_out[26]
+  12 mighty/knocked_out[27]
+  13 mighty/knocked_out[28]
+  14 mighty/knocked_out[29]
+  15 mighty/knocked_out[30]
+  16 mighty/knocked_out[31]
+  17 mighty/knocked_out[32]
+  18 mighty/knocked_out[33]
+  19 mighty/knocked_out[34]
+  20 mighty/knocked_out[35]
+
+======== mighty_seesaw_launch_animation (1149EE, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/seesaw_launch[0]
+   1 mighty/seesaw_launch[1]
+   2 mighty/seesaw_launch[2]
+   3 mighty/seesaw_launch[3]
+   4 mighty/seesaw_launch[4]
+
+======== mighty_trapped_animation (114A66, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/trapped[0]
+   1 mighty/trapped[1]
+   2 mighty/trapped[2]
+   3 mighty/trapped[3]
+   4 mighty/trapped[1]
+   5 mighty/trapped[4]
+   6 mighty/trapped[1]
+   7 mighty/trapped[2]
+   8 mighty/trapped[5]
+   9 mighty/trapped[5]
+  10 mighty/trapped[5]
+  11 mighty/trapped[6]
+  12 mighty/trapped[7]
+  13 mighty/trapped[6]
+  14 mighty/trapped[5]
+  15 mighty/trapped[8]
+  16 mighty/trapped[9]
+  17 mighty/trapped[8]
+  18 mighty/trapped[6]
+  19 mighty/trapped[7]
+  20 mighty/trapped[6]
+  21 mighty/trapped[5]
+  22 mighty/trapped[8]
+  23 mighty/trapped[9]
+  24 mighty/trapped[8]
+  25 mighty/trapped[10]
+  26 mighty/trapped[10]
+  27 mighty/trapped[10]
+
+======== mighty_trap_struggle_animations (114AC0, anim_pointers) ========
+# Pointers to animations of frames, chosen by how far the player got in escaping
+# (stuck: escape_progress / 0x5555; trapped: escape_progress >> 16).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+pointer 0x114B00   # mighty_trap_struggle_level_animations
+pointer 0x114B06   # mighty_trap_struggle_level_animations + 0x6
+pointer 0x114B0C   # mighty_trap_struggle_level_animations + 0xC
+pointer 0x114B12   # mighty_trap_struggle_level_animations + 0x12
+
+======== mighty_trap_struggle_level_animations (114B00, anim_frames_list) ========
+# Animations of frames, one after the other (each one reached by its own pointer).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 mighty/trapped[10]
+   1 mighty/trapped[11]
+
+# +0006
+animation frames
+   0 mighty/trapped[11]
+   1 mighty/trapped[12]
+
+# +000C
+animation frames
+   0 mighty/trapped[12]
+   1 mighty/trapped[13]
+
+# +0012
+animation frames
+   0 mighty/trapped[13]
+   1 mighty/trapped[14]
+
+======== mighty_pit_sinking_animation (114B28, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/pit_sinking[0]
+   1 mighty/pit_sinking[1]
+   2 mighty/pit_sinking[2]

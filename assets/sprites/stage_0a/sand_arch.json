@@ -1,0 +1,295 @@
+{
+ "sheet": "stage_0a/sand_arch",
+ "description": "the balls that leap out of the sand in an arch (sand_arch_*, stage_0a.c); the spray is BBE8-BC00 (sand_arch_spray_frames)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x002524",
+  "0x10A10C"
+ ],
+ "rows": [
+  {
+   "row": "ball",
+   "first": 0,
+   "frames": 1
+  },
+  {
+   "row": "unused_spiked_pipe",
+   "first": 1,
+   "frames": 4
+  },
+  {
+   "row": "unused_spray",
+   "first": 5,
+   "frames": 8
+  },
+  {
+   "row": "spray",
+   "first": 13,
+   "frames": 4
+  },
+  {
+   "row": "unused_splat",
+   "first": 17,
+   "frames": 4
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "A1C0",
+   "x": 0,
+   "y": 0,
+   "width": 32,
+   "height": 26,
+   "word": "25DA09",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "A1C8",
+   "x": 0,
+   "y": 28,
+   "width": 56,
+   "height": 45,
+   "word": "25DA71",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "A1D0",
+   "x": 58,
+   "y": 28,
+   "width": 72,
+   "height": 42,
+   "word": "25DBAC",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "A1D8",
+   "x": 132,
+   "y": 28,
+   "width": 56,
+   "height": 45,
+   "word": "25DD26",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "A1E0",
+   "x": 190,
+   "y": 28,
+   "width": 80,
+   "height": 64,
+   "word": "25DE61",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "BBA8",
+   "x": 0,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B66D7",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "BBB0",
+   "x": 50,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B67F7",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "BBB8",
+   "x": 100,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B6917",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "BBC0",
+   "x": 150,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B6A37",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "BBC8",
+   "x": 200,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B6B57",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "BBD0",
+   "x": 250,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B6C77",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "BBD8",
+   "x": 300,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B6D97",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 12,
+   "frame": "BBE0",
+   "x": 350,
+   "y": 94,
+   "width": 48,
+   "height": 48,
+   "word": "2B6EB7",
+   "slot": 1,
+   "palette_from": "chosen",
+   "opaque": false
+  },
+  {
+   "index": 13,
+   "frame": "BBE8",
+   "x": 0,
+   "y": 144,
+   "width": 48,
+   "height": 48,
+   "word": "2B6FD7",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 14,
+   "frame": "BBF0",
+   "x": 50,
+   "y": 144,
+   "width": 48,
+   "height": 48,
+   "word": "2B70F7",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 15,
+   "frame": "BBF8",
+   "x": 100,
+   "y": 144,
+   "width": 48,
+   "height": 48,
+   "word": "2B7217",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 16,
+   "frame": "BC00",
+   "x": 150,
+   "y": 144,
+   "width": 48,
+   "height": 48,
+   "word": "2B7337",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 17,
+   "frame": "BC08",
+   "x": 0,
+   "y": 194,
+   "width": 32,
+   "height": 36,
+   "word": "2B7457",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 18,
+   "frame": "BC10",
+   "x": 34,
+   "y": 194,
+   "width": 32,
+   "height": 36,
+   "word": "2B74E7",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 19,
+   "frame": "BC18",
+   "x": 68,
+   "y": 194,
+   "width": 32,
+   "height": 36,
+   "word": "2B7577",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 20,
+   "frame": "BC20",
+   "x": 102,
+   "y": 194,
+   "width": 32,
+   "height": 36,
+   "word": "2B7607",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  }
+ ]
+}

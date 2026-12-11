@@ -1,0 +1,466 @@
+# stages/intro.txt: the scenes that start a game: stage 6's opening and stage 7's how to play, their objects
+# and backgrounds
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== stage_06_events (0024D6, stage_events) ========
+# A stage's events (run_stage_events): once scroll_position reaches 'at', game_mode becomes 'game_mode'
+# (when the scroll is less than 0x100 past it, or on stage 0x11); 'unused' is not read. 'end' (FFFF).
+event  at 0x0000  game_mode 0x10  unused 0x00
+end
+
+======== metal_wall_part_tables (00FB08, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x00FB90 metal_wall_crack_sprites
+0x00FB60 metal_wall_shadow_sprites
+0x00FB30 metal_wall_half_sprites
+0x00FBA0 metal_wall_crack_offsets
+0x00FB70 metal_wall_shadow_offsets
+0x00FB40 metal_wall_half_offsets
+
+======== metal_wall_sprites (00FB20, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: intro/metal_wall[8]
+01: intro/metal_wall[6]
+02: intro/metal_wall[4]
+03: intro/metal_wall[2]
+04: intro/metal_wall[0]
+05: intro/metal_wall[12]
+06: intro/metal_wall[14]
+07: intro/metal_wall[10]
+
+======== metal_wall_half_sprites (00FB30, words) ========
+5840 5830 5820 5810 5800 5860 5870 5850
+
+======== metal_wall_half_offsets (00FB40, words) ========
+0028 0028 0028 0028 0028 0028 0028 0028
+00D9 00D9 00D9 00D9 00D9 00D9 00D9 00D9
+
+======== metal_wall_shadow_sprites (00FB60, words) ========
+67D0 67C8 67C0 67B8 67B0 67B0 67B0 67D0
+
+======== metal_wall_shadow_offsets (00FB70, words) ========
+001D 0024 0024 0024 0024 0024 0024 001B
+00E4 00DE 00DE FFE1 00DC 00D6 00D6 01E8
+
+======== metal_wall_crack_sprites (00FB90, words) ========
+6E40 6E48 6E50 6E58 6E60 6E60 6E60 6E60
+
+======== metal_wall_crack_offsets (00FBA0, words) ========
+1014 1014 1014 1014 1014 1014 1014 1014
+10EE 10EE 10EE 10EE 10EE 10EE 10EE 10EE
+
+======== metal_wall_dust_sprites (00FBC0, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: intro/metal_wall[16]
+01: intro/metal_wall[18]
+02: intro/metal_wall[20]
+03: intro/metal_wall[22]
+04: intro/metal_wall[24]
+05: intro/metal_wall[26]
+06: intro/metal_wall[28]
+07: intro/metal_wall[30]
+08: intro/metal_wall[17]
+09: intro/metal_wall[19]
+0A: intro/metal_wall[21]
+0B: intro/metal_wall[23]
+0C: intro/metal_wall[25]
+0D: intro/metal_wall[27]
+0E: intro/metal_wall[29]
+0F: intro/metal_wall[31]
+
+======== metal_wall_damage_frames (00FBE0, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 07 06 06 05
+
+======== opening_ground_animation (0851A3, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 intro/opening_ground[0]
+   1 intro/opening_ground[1]
+   2 intro/opening_ground[2]
+   3 intro/opening_ground[3]
+   4 intro/opening_ground[4]
+
+======== opening_machine_landed_animation (0851AF, part_list_animation) ========
+# A part-list animation (animate_part_list_step): the last step, then per step the offset
+# from the start of the animation to the part list shown (the object's 04-07 point there).
+#
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+animation  last 1
+step  list +0006  # step 0
+step  list +0028  # step 1
+
+# +0006
+list  parts 4
+part  frame intro/opening_machine[0]  flags 0x0100  dx  0  dy   0  palette 0x8510
+part  frame intro/opening_machine[6]  flags 0x1000  dx -4  dy -98  palette 0x81F0
+part  frame intro/opening_machine[4]  flags 0x0006  dx  8  dy  91  palette 0x8520
+part  frame intro/opening_machine[4]  flags 0x0045  dx -8  dy  91  palette 0x8520
+
+# +0028
+list  parts 4
+part  frame intro/opening_machine[1]  flags 0x0100  dx  0  dy   0  palette 0x8510
+part  frame intro/opening_machine[6]  flags 0x1000  dx -4  dy -98  palette 0x81F0
+part  frame intro/opening_machine[5]  flags 0x0006  dx  8  dy  91  palette 0x8520
+part  frame intro/opening_machine[5]  flags 0x0045  dx -8  dy  91  palette 0x8520
+
+======== opening_machine_fly_away_animation (0851F9, part_list_animation) ========
+# A part-list animation (animate_part_list_step): the last step, then per step the offset
+# from the start of the animation to the part list shown (the object's 04-07 point there).
+#
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+animation  last 1
+step  list +0006  # step 0
+step  list +0028  # step 1
+
+# +0006
+list  parts 4
+part  frame intro/opening_machine[2]  flags 0x0100  dx  0  dy   0  palette 0x8510
+part  frame intro/opening_machine[7]  flags 0x1000  dx  0  dy -95  palette 0x81F0
+part  frame intro/opening_machine[4]  flags 0x0006  dx  8  dy  91  palette 0x8520
+part  frame intro/opening_machine[4]  flags 0x0045  dx -8  dy  91  palette 0x8520
+
+# +0028
+list  parts 4
+part  frame intro/opening_machine[3]  flags 0x0100  dx  0  dy   0  palette 0x8510
+part  frame intro/opening_machine[7]  flags 0x1000  dx  0  dy -95  palette 0x81F0
+part  frame intro/opening_machine[5]  flags 0x0006  dx  8  dy  91  palette 0x8520
+part  frame intro/opening_machine[5]  flags 0x0045  dx -8  dy  91  palette 0x8520
+
+======== opening_machine_leap_animation (085243, part_list_animation) ========
+# A part-list animation (animate_part_list_step): the last step, then per step the offset
+# from the start of the animation to the part list shown (the object's 04-07 point there).
+#
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+animation  last 1
+step  list +0006  # step 0
+step  list +0018  # step 1
+
+# +0006
+list  parts 2
+part  frame intro/opening_machine[0]  flags 0x0100  dx  0  dy   0  palette 0x8510
+part  frame intro/opening_machine[6]  flags 0x1000  dx -4  dy -98  palette 0x81F0
+
+# +0018
+list  parts 2
+part  frame intro/opening_machine[1]  flags 0x0100  dx  0  dy   0  palette 0x8510
+part  frame intro/opening_machine[6]  flags 0x1000  dx -4  dy -98  palette 0x81F0
+
+======== how_to_play_button_hand_animation (08526D, part_list_animation) ========
+# A part-list animation (animate_part_list_step): the last step, then per step the offset
+# from the start of the animation to the part list shown (the object's 04-07 point there).
+#
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+animation  last 3
+step  list +000A  # step 0
+step  list +001C  # step 1
+step  list +002E  # step 2
+step  list +001C  # step 3
+
+======== how_to_play_button_hand_parts (085277, part_lists) ========
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+list  parts 2
+part  frame intro/how_to_play[7]  flags 0x1008  dx 56  dy 0  palette 0x8540
+part  frame intro/how_to_play[5]  flags 0x1000  dx  0  dy 0  palette 0x8530
+
+# +0012
+list  parts 2
+part  frame intro/how_to_play[7]  flags 0x1008  dx 56  dy 0  palette 0x8770
+part  frame intro/how_to_play[5]  flags 0x1000  dx  0  dy 0  palette 0x8760
+
+# +0024
+list  parts 2
+part  frame intro/how_to_play[8]  flags 0x1008  dx 56  dy 0  palette 0x8770
+part  frame intro/how_to_play[6]  flags 0x1000  dx  0  dy 0  palette 0x8760
+
+======== how_to_play_trackball_animation (0852AD, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 intro/how_to_play[1]
+   1 intro/how_to_play[0]
+   2 intro/how_to_play[2]
+   3 intro/how_to_play[3]
+
+======== how_to_play_button_presses (0852B7, how_to_play_button_presses) ========
+# how_to_play_button_presses (how_to_play_button_hand_update): when game_mode_timer equals 'at' (frames)
+# the hand's animation goes to 'step' (FF: none); the last word (7FFF) is a time that never comes.
+press  at 200  step 0x0000  # press 00
+press  at 230  step 0x0001  # press 01
+press  at 320  step 0x0002  # press 02
+press  at 384  step 0x0001  # press 03
+press  at 440  step 0x0002  # press 04
+press  at 500  step 0xFFFF  # press 05
+# no reader of this piece reads these bytes: kept as they are
+words 7FFF
+
+======== stage_06_lightning_strikes (09582E, stage_06_lightning_strikes) ========
+# stage_06_lightning_strikes (spawn_stage_06_lightning): once scene_timer reaches 'time' a
+# bolt shows at screen x, y playing 'animation'; 'end' (7FFF) is a time that never comes; then
+# the bolts' animations (last step, frames).
+strike  time   8  x 0x00A0  y 0x0050  animation 0x0958F8 stage_06_lightning_strikes+0xCA
+strike  time  16  x 0x0050  y 0x0000  animation 0x095906 stage_06_lightning_strikes+0xD8
+strike  time  40  x 0x00F0  y 0x0070  animation 0x095914 stage_06_lightning_strikes+0xE6
+strike  time  56  x 0x00C8  y 0x0040  animation 0x095922 stage_06_lightning_strikes+0xF4
+strike  time  80  x 0x0118  y 0x0038  animation 0x095930 stage_06_lightning_strikes+0x102
+strike  time 100  x 0x0078  y 0x0018  animation 0x095906 stage_06_lightning_strikes+0xD8
+strike  time 150  x 0x0080  y 0x0008  animation 0x0958F8 stage_06_lightning_strikes+0xCA
+strike  time 160  x 0x00C8  y 0x0050  animation 0x095930 stage_06_lightning_strikes+0x102
+strike  time 240  x 0x0028  y 0x0060  animation 0x095914 stage_06_lightning_strikes+0xE6
+strike  time 250  x 0x00A0  y 0x0030  animation 0x095922 stage_06_lightning_strikes+0xF4
+strike  time 260  x 0x00B0  y 0x0048  animation 0x0958F8 stage_06_lightning_strikes+0xCA
+strike  time 300  x 0x0050  y 0x0008  animation 0x095906 stage_06_lightning_strikes+0xD8
+strike  time 350  x 0x00F0  y 0x0060  animation 0x095914 stage_06_lightning_strikes+0xE6
+strike  time 355  x 0x00C8  y 0x0010  animation 0x095922 stage_06_lightning_strikes+0xF4
+strike  time 360  x 0x0118  y 0x0038  animation 0x095930 stage_06_lightning_strikes+0x102
+strike  time 400  x 0x0078  y 0x0018  animation 0x095906 stage_06_lightning_strikes+0xD8
+strike  time 450  x 0x0080  y 0x0058  animation 0x0958F8 stage_06_lightning_strikes+0xCA
+strike  time 460  x 0x00C8  y 0x0070  animation 0x095930 stage_06_lightning_strikes+0x102
+strike  time 476  x 0x0028  y 0x0018  animation 0x095914 stage_06_lightning_strikes+0xE6
+strike  time 500  x 0x00A0  y 0x0030  animation 0x095922 stage_06_lightning_strikes+0xF4
+end
+# +00CA
+frames last 5: stage_06/lightning[0] stage_06/lightning[1] stage_06/lightning[2] stage_06/lightning[3] stage_06/lightning[4] stage_06/lightning[5]
+# +00D8
+frames last 5: stage_06/lightning[6] stage_06/lightning[7] stage_06/lightning[8] stage_06/lightning[9] stage_06/lightning[10] stage_06/lightning[11]
+# +00E6
+frames last 5: stage_06/lightning[12] stage_06/lightning[13] stage_06/lightning[14] stage_06/lightning[15] stage_06/lightning[16] stage_06/lightning[17]
+# +00F4
+frames last 5: stage_06/lightning[18] stage_06/lightning[19] stage_06/lightning[20] stage_06/lightning[21] stage_06/lightning[22] stage_06/lightning[23]
+# +0102
+frames last 5: stage_06/lightning[24] stage_06/lightning[25] stage_06/lightning[26] stage_06/lightning[27] stage_06/lightning[28] stage_06/lightning[29]
+
+======== stage_06_type_spawns (1004C4, stage_type_spawns) ========
+# Objects spawn_objects_by_type starts in this stage, sorted by scroll position: each record waits until
+# scroll_position passes 'at', then starts one object of 'type' (an index into object_types: its handler
+# and how many sprite pieces it takes) at projected (map screen) position x, y and height z; arg_1 and
+# arg_2 go to the object's spawn_arg_1 / spawn_arg_2 (fields 92, 94). 'end' (FFFF) closes the list.
+end
+bytes FF FF
+
+======== stage_07_type_spawns (1004C8, stage_type_spawns) ========
+# Objects spawn_objects_by_type starts in this stage, sorted by scroll position: each record waits until
+# scroll_position passes 'at', then starts one object of 'type' (an index into object_types: its handler
+# and how many sprite pieces it takes) at projected (map screen) position x, y and height z; arg_1 and
+# arg_2 go to the object's spawn_arg_1 / spawn_arg_2 (fields 92, 94). 'end' (FFFF) closes the list.
+spawn  at 0x3300  x 4984  y  732  z 1136  type 0x0C  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x3C00  x 4442  y 1024  z 1136  type 0x00  arg_1 0x0000  arg_2 0x0301
+end
+bytes FF FF
+
+======== stage_06_cycle_palettes_0 (108290, palette_frames) ========
+# cycle_palette's frames: one 16-colour palette a line, in the order the cycle shows them (a frame
+# goes to every row the caller names); #RRGGBB, '+' where bit 15 is set
+frame 00: #FFFFFF+ #944A94  #8B4A8B  #834183  #7B397B  #733173  #6A296A  #622062  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #945294  #FFFFFF+ #FFFFA4
+frame 01: #FFFFFF+ #944A94  #8B4A8B  #834183  #7B397B  #733173  #6A296A  #622062  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #945294  #FFFFFF+ #C5A441
+frame 02: #FFFFFF+ #944A94  #8B4A8B  #834183  #7B397B  #733173  #6A296A  #622062  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #945294  #FFFFFF+ #B48B52
+frame 03: #FFFFFF+ #944A94  #8B4A8B  #834183  #7B397B  #733173  #6A296A  #622062  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #945294  #FFFFFF+ #A4736A
+frame 04: #FFFFFF+ #944A94  #8B4A8B  #834183  #7B397B  #733173  #6A296A  #622062  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #945294  #FFFFFF+ #8B4A8B
+frame 05: #FFFFFF+ #944A94  #8B4A8B  #834183  #7B397B  #733173  #6A296A  #622062  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #945294  #FFFFFF+ #622062
+
+======== stage_06_cycle_palettes_1 (108350, palette_frames) ========
+# cycle_palette's frames: one 16-colour palette a line, in the order the cycle shows them (a frame
+# goes to every row the caller names); #RRGGBB, '+' where bit 15 is set
+frame 00: #FFFFFF+ #000000  #000000  #000000  #000000  #202000  #001000  #000000  #000000  #000000  #CDCD4A  #FF9C41  #CDAC8B  #000031  #000000  #000000
+frame 01: #FFFFFF+ #290000  #100000  #000000  #000000  #4A4A00  #003918  #002910  #002008  #000800  #B4B431  #FF8300  #B49473  #20005A  #080018  #000000
+frame 02: #FFFFFF+ #4A0010  #310010  #200008  #180008  #6A6A10  #105A39  #104A31  #104129  #102920  #839C39  #CD5A08  #AC8394  #41087B  #290039  #180018
+frame 03: #FFFFFF+ #6A0020  #520020  #410018  #390010  #8B8B20  #297B5A  #296A52  #29624A  #204A41  #527B41  #943110  #A473BD  #62109C  #4A085A  #390039
+frame 04: #FFFFFF+ #940031  #7B0031  #6A0029  #5A0020  #B4B431  #41A483  #41947B  #418B73  #317362  #205A4A  #5A0020  #9462E6  #8B20C5  #731083  #5A005A
+frame 05: #FFFFFF+ #940031  #7B0031  #6A0029  #5A0020  #B4B431  #41A483  #41947B  #418B73  #317362  #205A4A  #5A0020  #9462E6  #8B20C5  #731083  #5A005A
+
+======== stage_06_island_tower_script (171663, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 05 count 1
+address page 05 row 3 col 8
+count_up 3 0800
+address page 05 row 4 col 8
+count_up 3 0803
+address page 05 row 5 col 8
+count_up 3 0806
+address page 05 row 6 col 8
+count_up 3 0809
+address page 05 row 7 col 8
+count_up 3 080C
+address page 05 row 8 col 8
+count_up 3 080F
+address page 05 row 9 col 8
+count_up 5 0812
+address page 05 row 10 col 3
+count_up 13 0817
+address page 05 row 11 col 0
+count_up 16 0824
+count_up 4 0854
+address page 05 row 12 col 0
+count_up 16 0834
+count_up 4 0858
+address page 05 row 13 col 0
+count_up 16 0844
+count_up 4 085C
+end
+
+======== stage_06_upper_jaw_script (1716C1, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 0 col 0
+count_up 20 1E00
+address page 01 row 1 col 0
+count_up 20 1E14
+address page 01 row 2 col 0
+count_up 9 1E28
+fill 3 1E30
+count_up 8 1E31
+address page 01 row 3 col 0
+count_up 10 1E39
+fill 1 1E42x
+count_up 9 1E43
+address page 01 row 4 col 0
+count_up 20 1E4C
+address page 01 row 5 col 0
+count_up 20 1E60
+address page 01 row 6 col 1
+count_up 10 1E74
+fill 2 1E7B
+count_up 3 1E7E
+fill 2 1E7B
+fill 1 1E81
+address page 01 row 7 col 1
+count_up 4 1E82
+skip 1
+count_up 8 1E86
+skip 1
+count_up 2 1E8E
+bytes 1E: 7B 90
+address page 01 row 8 col 2
+count_up 2 1E91
+skip 2
+count_up 3 1E93
+skip 2
+count_up 3 1E96
+skip 2
+count_up 2 1E99
+address page 01 row 9 col 2
+count_up 2 1E9B
+skip 3
+count_up 2 1E9D
+skip 2
+count_up 2 1E9F
+skip 3
+count_up 2 1EA1
+address page 01 row 10 col 7
+fill 1 1EA3
+skip 4
+fill 1 1EA3x
+end
+
+======== stage_06_lower_jaw_script (17176E, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 06 count 1
+address page 06 row 5 col 0
+fill 1 1EA4
+skip 3
+count_up 2 1EA5
+skip 3
+count_up 2 1EA7
+skip 3
+count_up 2 1EA9
+skip 3
+fill 1 1EAB
+address page 06 row 6 col 0
+fill 1 1EAC
+fill 1 1EA7x
+skip 2
+count_up 2 1EAD
+skip 3
+count_up 2 1EAF
+skip 3
+count_up 2 1EB1
+skip 2
+count_up 2 1EB3
+address page 06 row 7 col 0
+bytes 1E: 7B B5
+skip 1
+fill 1 1EA5
+count_up 3 1EB6
+skip 1
+count_up 4 1EB9
+skip 1
+bytes 1E: BD 7B BE AA
+skip 1
+count_up 2 1EBF
+address page 06 row 8 col 0
+count_up 7 1EC1
+skip 1
+count_up 4 1EC8
+skip 1
+fill 1 1EB1
+count_up 6 1ECC
+address page 06 row 9 col 0
+fill 2 1ED2
+count_up 2 1ED3
+fill 2 1ED2
+fill 1 1E94xy
+count_up 2 1ED5
+fill 2 1ED2
+count_up 4 1ED7
+fill 1 1ED2
+count_up 2 1EDB
+fill 2 1ED2
+address page 06 row 10 col 0
+fill 2 1EDD
+count_down 2 1EDE
+count_up 4 1EDF
+fill 4 1EDD
+count_up 4 1EE3
+fill 4 1EDD
+address page 06 row 11 col 0
+count_up 3 1EE7
+fill 2 1EE7
+count_up 3 1EEA
+fill 4 1EE7
+bytes 1E: ED E7 EE
+fill 5 1EE7
+address page 06 row 12 col 0
+fill 1 1EE7
+count_up 2 1EEF
+bytes 1E: E7 F1 E7
+count_up 2 1EF2
+fill 4 1EE7
+fill 1 1EF4
+fill 7 1EE7
+address page 06 row 13 col 0
+count_up 2 1EF5
+fill 18 1EE7
+end
+
+======== stage_06_forest_script (171882, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 05 count 1
+address page 05 row 0 col 0
+count_up 10 0880
+skip 1
+count_up 5 088A
+count_up 10 0880
+skip 1
+count_up 21 088A
+count_up 32 088F
+count_up 32 089F
+count_up 32 08AF
+count_up 17 08BF
+fill 31 08CF
+fill 32 08D0
+end

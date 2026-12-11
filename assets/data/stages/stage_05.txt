@@ -1,0 +1,512 @@
+# stages/stage_05.txt: stage 5: its spawn lists, palettes and tilemaps, and its objects' data
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== stage_05_events (0024D0, stage_events) ========
+# A stage's events (run_stage_events): once scroll_position reaches 'at', game_mode becomes 'game_mode'
+# (when the scroll is less than 0x100 past it, or on stage 0x11); 'unused' is not read. 'end' (FFFF).
+event  at 0x0100  game_mode 0x0A  unused 0x00
+end
+
+======== stage_05_layer_blending (0026BA, layer_blending) ========
+# apply_stage_layer_blending: a count (0: none), then per layer: the sprite blend mask written into
+# the low 6 bits of the layer's mixer shadow word ('shadow', a work RAM address), the bit set in
+# it (12: blend with the sprites), and the blend factor ORed into mixer_blend (61004E) with bit 11.
+count 2
+blend  mask 0x3E  bit 12  shadow 0x20F1C8  factor 0x0100  # mixer_nbg3_blend
+blend  mask 0x3E  bit 12  shadow 0x20F1C2  factor 0x0100  # mixer_nbg0_blend
+
+======== stage_05_06_block_map (018782, block_map_8) ========
+# one byte a block (hex), 8 blocks a row; the label is the row (decimal)
+row   0: 00 01 00 01 00 01 00 01
+row   1: 14 16 02 03 02 03 02 03
+row   2: 15 17 00 01 00 01 00 01
+row   3: 02 03 02 03 02 03 02 03
+row   4: 00 01 00 01 00 01 00 01
+row   5: 02 03 02 03 02 03 02 03
+row   6: 00 01 00 01 00 01 00 01
+row   7: 02 03 02 03 02 03 02 03
+
+======== stage_05_06_section_directions_x (018A38, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:  15806
+
+======== stage_05_06_section_directions_y (018CEA, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:   4310
+
+======== stage_05_06_section_limits_x (018FF8, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:      0    176
+
+======== stage_05_06_section_limits_y (0192C4, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:      0     48
+
+======== stage_05_06_section_ends (0195C4, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0000 02D9 FFFF
+
+======== stage_05_06_scroll_modes (019E58, scroll_modes) ========
+# A stage's scroll modes (init_stage_view's section setup, load_camera_start_section): per section the
+# scroll_mode and how many frames it lasts (scroll_mode_timer, scroll_mode_duration).
+section 00  mode 0x0007  duration 0
+section 01  mode 0x0007  duration 0
+section 02  mode 0x0007  duration 0
+section 03  mode 0x0007  duration 0
+section 04  mode 0x0007  duration 0
+section 05  mode 0x0007  duration 0
+section 06  mode 0x0007  duration 0
+section 07  mode 0x0000  duration 0
+section 08  mode 0x0000  duration 0
+section 09  mode 0x0000  duration 0
+
+======== stage_05_06_07_fast_scroll_ranges (01A15C, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: FFFF
+
+======== stage_05_06_section_speeds (01A3F4, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 05 05 05 05 05 05 05 05 05 05 05 05 19 19 05 05
+10: 05 05 05
+
+======== stage_05_06_07_ring_rows (01F46E, ring_rows) ========
+# A stage's ring rows (spawn_ring_rows): once scroll_position reaches 'at', 'count' objects of the
+# stage_object_templates record 'template' (stored as its byte offset, 26 a record) from x, y in steps of
+# dx, dy (each with a shadow); the row waits while fewer free objects than 'count' are left. 'end' (FFFF).
+end
+
+======== cage_bar_animation (085171, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_05/cage[0]
+   1 stage_05/cage[1]
+   2 stage_05/cage[2]
+
+======== bubble_animation (085179, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_05/bubble[0]
+   1 stage_05/bubble[1]
+   2 stage_05/bubble[2]
+   3 stage_05/bubble[3]
+   4 stage_05/bubble[4]
+   5 stage_05/bubble[5]
+   6 stage_05/bubble[6]
+   7 stage_05/bubble[7]
+   8 stage_05/bubble[8]
+
+======== bubble_heights (08518D, bubble_heights) ========
+# bubble_heights (bubble_start): by kind (field 04), the bubble's z.
+kind  z   32  # kind 00
+kind  z  512  # kind 01
+kind  z 1248  # kind 02
+kind  z   32  # kind 03
+kind  z 2528  # kind 04
+kind  z 1360  # kind 05
+kind  z 1360  # kind 06
+
+======== stage_05_type_spawns (1004C0, stage_type_spawns) ========
+# Objects spawn_objects_by_type starts in this stage, sorted by scroll position: each record waits until
+# scroll_position passes 'at', then starts one object of 'type' (an index into object_types: its handler
+# and how many sprite pieces it takes) at projected (map screen) position x, y and height z; arg_1 and
+# arg_2 go to the object's spawn_arg_1 / spawn_arg_2 (fields 92, 94). 'end' (FFFF) closes the list.
+end
+bytes FF FF
+
+======== stage_05_06_floor_blocks (10C18A, floor_block_list) ========
+# The floor blocks of a stage (floor_blocks): find_floor looks for the one under an object among
+# those find_nearby_floor_blocks found near the view. Each block's label is its offset (what an
+# object's floor_block holds). 'count' is how many blocks the stage has outlines for; the game
+# takes that count from floor_block_bounds and never reads this one.
+#
+# A block is a box of the map in ground coordinates: x_min..x_max, y_min..y_max (16.16, inclusive), its
+# floor at 'height' (z: larger is lower; 2048 = no floor, and find_floor does not keep 2047 or more as
+# the previous floor), 'type' an index into floor_types (the floor's behaviour and attribute), 'slope'
+# an index into floor_slopes (00 = flat), fall_priorities an index into fall_sprite_priorities (the
+# sprite priority by side while a player falls off it) and travel_direction the way the course runs over
+# the block (0/4 -y, 1 +x, 2 +y, 3 -x): embers and pacers move along it, the scroll drifts by it, and the
+# teetering and falling code takes its opposite as the side when the player is past none of the block's sides.
+count 4
+block 0x0000  x_min -610.92773  x_max -384.65822  y_min  610.92773  y_max  791.94334  height 0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x0016  x_min -610.92773  x_max -384.65822  y_min  791.94336  y_max 1063.46678  height 0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x002C  x_min -610.92773  x_max -384.65822  y_min 1063.4668   y_max 1289.73631  height 0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x0042  x_min -384.65822  x_max -272.00002  y_min  791.94336  y_max 1289.73631  height 0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+
+======== stage_05_06_floor_block_bounds (10E7C8, floor_block_bounds) ========
+# The outlines of the stage's floor blocks on the map screen (projected coordinates):
+# find_nearby_floor_blocks tests 'count' of them every frame and lists the blocks whose outline
+# reaches view_x - 0x80 .. + 0x1C0, view_y - 0x80 .. + 0x160 (left/right x and top/bottom y bound
+# the box; then any corner within 0x240 x 0x1E0 of the view's corner counts). Record n belongs to
+# the floor block at offset n x 22, its label.
+count 4
+bounds 0x0000  left_x   0  left_y 432  right_x 288  right_y 416  top_x 160  top_y 352  bottom_x 128  bottom_y 496
+bounds 0x0016  left_x 128  left_y 496  right_x 480  right_y 512  top_x 288  top_y 416  bottom_x 320  bottom_y 592
+bounds 0x002C  left_x 320  left_y 592  right_x 640  right_y 592  top_x 480  top_y 512  bottom_x 480  bottom_y 672
+bounds 0x0042  left_x 320  left_y 592  right_x 640  right_y 592  top_x 480  top_y 512  bottom_x 480  bottom_y 672
+
+======== stage_05_06_restart_points (114FD0, restart_points) ========
+# A stage's restart points. 'start' is where the players enter the stage (place_player_at_restart_point
+# at a stage start): x, y; player n at x + (n << spacing_shift). Then the points, sorted by scroll position:
+# update_restart_point keeps the first one whose 'until' the scroll position has not reached (FFFF: to the
+# end). kind 0 or 2: ground x, y (player n at x + 2n, player 2 at x - 2); kind 1: a point on the screen
+# (screen_x, screen_y) at height z, turned into ground coordinates through the view (player n 2 apart).
+# The stage's pointer (stage_restart_points) reaches the first point, 6 bytes in.
+start  spacing_shift 5  x -536  y 866
+point  until 0x0010  kind 1  screen_y 144  screen_x 206  z 0
+point  until 0xFFFF  kind 1  screen_y 162  screen_x 201  z 0
+
+======== stage_05_tile_sets (140194, tile_set_lists) ========
+# tile set lists (load_tile_set): pointers (u32) as stored, without the +100000 the game adds
+# (get_tile_set_list_bank, get_tile_set_script_bank); the comment names the place with it; 'end' is
+# FFFFFFFF, the end of a list
+0x040910  # tile_set_script_lists
+0x040918  # tile_set_script_lists+0x8
+0x040920  # tile_set_script_lists+0x10
+0x040928  # tile_set_script_lists+0x18
+0x040930  # tile_set_script_lists+0x20
+0x040934  # tile_set_script_lists+0x24
+0x04093C  # tile_set_script_lists+0x2C
+0x040944  # tile_set_script_lists+0x34
+0x04094C  # tile_set_script_lists+0x3C
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040B14  # tile_set_script_lists+0x204
+0x040B1C  # tile_set_script_lists+0x20C
+0x040B24  # tile_set_script_lists+0x214
+0x040B2C  # tile_set_script_lists+0x21C
+
+======== stage_05_tile_set_14_script (147041, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 02 count 1
+address page 02 row 0 col 0
+count_up 9 0900
+count_up 2 0908
+fill 3 0908
+count_up 2 090A
+fill 2 0908
+count_down 2 0909
+fill 2 0908
+count_up 2 090A
+fill 2 0908
+count_down 2 0909
+fill 2 0908
+count_up 4 090A
+fill 3 0908
+count_up 6 090E
+fill 3 0908
+count_up 2 090A
+fill 2 0908
+fill 1 0913
+fill 3 0908
+count_up 2 090A
+fill 2 0908
+fill 1 0913
+fill 3 0908
+count_up 2 090A
+count_up 4 0914
+fill 1 0908
+count_up 8 0918
+fill 1 0908
+count_up 2 090A
+fill 2 0908
+count_down 2 0909
+fill 2 0908
+count_up 2 090A
+fill 2 0908
+count_down 2 0909
+fill 2 0908
+count_up 2 090A
+count_up 7 0920
+fill 1 0908
+count_up 5 0927
+fill 1 0908
+count_up 2 090A
+fill 2 0908
+fill 1 0913
+fill 3 0908
+count_up 2 090A
+fill 2 0908
+fill 1 0913
+fill 3 0908
+count_up 2 090A
+count_up 8 092C
+count_up 9 0900
+count_up 2 0908
+fill 3 0908
+count_up 2 090A
+fill 2 0908
+count_down 2 0909
+fill 2 0908
+count_up 2 090A
+count_up 8 0934
+count_up 2 090C
+fill 3 0908
+count_up 6 090E
+fill 3 0908
+count_up 2 090A
+fill 2 0908
+fill 1 0913
+fill 3 0908
+count_up 2 090A
+count_up 2 0914
+count_up 6 093C
+count_up 4 0914
+fill 1 0908
+count_up 8 0918
+fill 1 0908
+count_up 2 090A
+fill 2 0908
+count_down 2 0909
+fill 2 0908
+count_up 2 090A
+count_up 4 0920
+count_up 4 0942
+count_up 7 0920
+fill 1 0908
+count_up 5 0927
+fill 1 0908
+count_up 2 090A
+fill 2 0908
+fill 1 0913
+fill 3 0908
+count_up 2 090A
+count_up 6 092C
+count_up 2 0946
+count_up 8 092C
+count_up 9 0900
+count_up 2 0908
+fill 3 0908
+count_up 2 090A
+count_up 8 0934
+count_up 8 0934
+count_up 2 090C
+fill 3 0908
+count_up 6 090E
+fill 3 0908
+count_up 2 090A
+count_up 2 0914
+count_up 6 093C
+count_up 2 0914
+count_up 6 093C
+count_up 4 0914
+fill 1 0908
+count_up 8 0918
+bytes 09: 08 0A 5A
+count_up 2 0948
+count_up 2 0922
+count_up 4 0942
+count_up 4 0920
+count_up 4 0942
+count_up 7 0920
+fill 1 0908
+count_up 5 0927
+bytes 09: 08 0A 5B
+count_up 4 094A
+count_up 2 0930
+count_up 2 0946
+count_up 6 092C
+count_up 2 0946
+count_up 8 092C
+count_up 7 0900
+fill 1 095C
+count_up 6 094E
+count_up 2 093A
+count_up 8 0934
+count_up 8 0934
+count_up 2 090C
+fill 3 0908
+fill 1 090E
+count_up 2 095D
+fill 3 094E
+fill 1 094F
+count_up 4 0954
+count_up 2 0914
+count_up 6 093C
+count_up 2 0914
+count_up 6 093C
+count_up 4 0914
+fill 1 0908
+count_up 2 0918
+fill 1 095F
+fill 5 094E
+fill 1 094F
+count_up 2 0958
+count_up 2 0948
+count_up 2 0922
+count_up 4 0942
+count_up 4 0920
+count_up 4 0942
+count_up 7 0920
+fill 1 095F
+end
+
+======== stage_05_tile_set_15_script (1472C9, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 00 count 1
+address page 00 row 0 col 0
+fill 8 094E
+count_up 4 094A
+count_up 2 0930
+count_up 2 0946
+count_up 6 092C
+count_up 2 0946
+count_up 8 092C
+fill 9 094E
+count_up 5 094F
+count_up 2 093A
+count_up 8 0934
+count_up 8 0934
+fill 11 094E
+fill 1 094F
+count_up 4 0954
+count_up 2 0914
+fill 1 0960
+count_up 5 093D
+count_up 2 0914
+fill 1 0960
+count_up 5 093D
+fill 13 094E
+fill 1 094F
+count_up 2 0958
+count_up 2 0948
+count_up 2 0922
+count_up 4 0942
+count_up 4 0920
+count_up 4 0942
+fill 16 094E
+count_up 4 094A
+count_up 2 0930
+count_up 2 0946
+count_up 6 092C
+count_up 2 0946
+fill 17 094E
+count_up 5 094F
+count_up 2 093A
+count_up 8 0934
+fill 19 094E
+fill 1 094F
+count_up 4 0954
+count_up 2 0914
+fill 1 0960
+count_up 5 093D
+fill 21 094E
+fill 1 094F
+count_up 2 0958
+count_up 2 0948
+count_up 2 0922
+count_up 4 0942
+end
+
+======== stage_05_tile_set_16_script (14739D, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 03 count 1
+address page 03 row 8 col 0
+fill 6 0908
+count_up 2 090A
+fill 8 0908
+address page 03 row 9 col 0
+fill 6 0908
+count_up 2 090A
+fill 8 0908
+address page 03 row 10 col 0
+fill 1 0961
+fill 5 0908
+count_up 2 090A
+fill 8 0908
+address page 03 row 11 col 0
+count_up 4 0962
+fill 2 0908
+count_up 2 090A
+fill 8 0908
+address page 03 row 12 col 0
+count_up 5 0966
+fill 1 0908
+count_up 2 090A
+fill 8 0908
+address page 03 row 13 col 0
+count_up 6 096B
+count_up 2 090A
+fill 7 0908
+fill 1 0911
+address page 03 row 14 col 0
+fill 1 0971
+skip 1
+count_up 4 0972
+count_up 2 090A
+fill 7 0908
+fill 1 091B
+address page 03 row 15 col 0
+fill 1 0971
+skip 1
+fill 1 0972
+count_up 3 0976
+count_up 2 090A
+fill 7 0908
+fill 1 0927
+end
+
+======== stage_05_tile_set_17_script (147442, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 0 col 0
+fill 1 0979
+skip 1
+count_up 4 097A
+count_up 3 0906
+fill 6 0908
+fill 1 0900
+address page 01 row 1 col 0
+count_up 2 097E
+fill 1 0972
+count_up 2 0980
+count_up 3 090E
+fill 7 0908
+fill 1 090C
+address page 01 row 2 col 0
+count_up 2 0914
+count_up 3 0982
+count_up 3 0918
+fill 7 0908
+fill 1 0914
+address page 01 row 3 col 0
+count_up 3 0920
+count_up 2 0985
+count_up 2 0925
+fill 8 0908
+fill 1 0920
+address page 01 row 4 col 0
+count_up 3 092C
+fill 1 0987
+count_up 4 0930
+fill 7 0908
+fill 1 092C
+address page 01 row 5 col 0
+count_up 6 0934
+count_up 2 0988
+fill 8 0908
+address page 01 row 6 col 0
+count_up 2 0914
+bytes 09: 60 3D
+count_up 4 098A
+fill 8 0908
+address page 01 row 7 col 0
+count_up 2 0920
+count_up 4 098E
+fill 2 094E
+fill 8 0992
+end

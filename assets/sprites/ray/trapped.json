@@ -1,0 +1,224 @@
+{
+ "sheet": "ray/trapped",
+ "description": "Ray stuck in the floor of the stage 8 metal platform (state 0x32, player_state_trapped)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10580E"
+ ],
+ "rows": [
+  {
+   "row": "trapped",
+   "first": 0,
+   "frames": 10
+  },
+  {
+   "row": "struggle",
+   "first": 10,
+   "frames": 5
+  },
+  {
+   "row": "escape",
+   "first": 15,
+   "frames": 1
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "B508",
+   "x": 0,
+   "y": 0,
+   "width": 16,
+   "height": 28,
+   "word": "2A4BAA",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 1,
+   "frame": "B510",
+   "x": 18,
+   "y": 0,
+   "width": 40,
+   "height": 36,
+   "word": "2A4BE2",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 2,
+   "frame": "B518",
+   "x": 60,
+   "y": 0,
+   "width": 24,
+   "height": 52,
+   "word": "2A4C96",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 3,
+   "frame": "B520",
+   "x": 86,
+   "y": 0,
+   "width": 24,
+   "height": 68,
+   "word": "2A4D32",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 4,
+   "frame": "B528",
+   "x": 112,
+   "y": 0,
+   "width": 48,
+   "height": 32,
+   "word": "2A4DFE",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 5,
+   "frame": "B530",
+   "x": 162,
+   "y": 0,
+   "width": 32,
+   "height": 36,
+   "word": "2A4EBE",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 6,
+   "frame": "B538",
+   "x": 196,
+   "y": 0,
+   "width": 32,
+   "height": 36,
+   "word": "2A4F4E",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 7,
+   "frame": "B540",
+   "x": 230,
+   "y": 0,
+   "width": 32,
+   "height": 32,
+   "word": "2A4FDE",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 8,
+   "frame": "B548",
+   "x": 264,
+   "y": 0,
+   "width": 32,
+   "height": 32,
+   "word": "2A505E",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 9,
+   "frame": "B550",
+   "x": 298,
+   "y": 0,
+   "width": 32,
+   "height": 36,
+   "word": "2A50DE",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 10,
+   "frame": "B558",
+   "x": 0,
+   "y": 70,
+   "width": 32,
+   "height": 36,
+   "word": "2A516E",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 11,
+   "frame": "B560",
+   "x": 34,
+   "y": 70,
+   "width": 40,
+   "height": 36,
+   "word": "2A51FE",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 12,
+   "frame": "B568",
+   "x": 76,
+   "y": 70,
+   "width": 48,
+   "height": 44,
+   "word": "2A52B2",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 13,
+   "frame": "B570",
+   "x": 126,
+   "y": 70,
+   "width": 48,
+   "height": 44,
+   "word": "2A53BA",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 14,
+   "frame": "B578",
+   "x": 176,
+   "y": 70,
+   "width": 48,
+   "height": 48,
+   "word": "2A54C2",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 15,
+   "frame": "B580",
+   "x": 0,
+   "y": 120,
+   "width": 56,
+   "height": 64,
+   "word": "2A55E2",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  }
+ ]
+}

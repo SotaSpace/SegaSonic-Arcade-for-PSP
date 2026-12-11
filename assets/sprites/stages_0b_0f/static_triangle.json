@@ -1,0 +1,76 @@
+{
+ "sheet": "stages_0b_0f/static_triangle",
+ "description": "static_triangle_init/animate",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10AD8C",
+  "0x10ADAC"
+ ],
+ "rows": [
+  {
+   "row": "static",
+   "first": 0,
+   "frames": 3
+  },
+  {
+   "row": "red_triangle",
+   "first": 3,
+   "frames": 1
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "7810",
+   "x": 0,
+   "y": 0,
+   "width": 88,
+   "height": 48,
+   "word": "159EF0",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "7818",
+   "x": 90,
+   "y": 0,
+   "width": 88,
+   "height": 48,
+   "word": "15A100",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "7820",
+   "x": 180,
+   "y": 0,
+   "width": 88,
+   "height": 48,
+   "word": "15A310",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "7828",
+   "x": 0,
+   "y": 50,
+   "width": 88,
+   "height": 48,
+   "word": "15A520",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

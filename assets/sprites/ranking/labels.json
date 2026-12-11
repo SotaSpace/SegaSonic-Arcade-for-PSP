@@ -1,0 +1,242 @@
+{
+ "sheet": "ranking/labels",
+ "description": "the ranking's text pictures (ranking_name_sprites, build_ranking_display); the stage labels are A840-A888 (ranking_stage_sprites)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x106BAE",
+  "0x106B2E"
+ ],
+ "rows": [
+  {
+   "row": "character_names",
+   "first": 0,
+   "frames": 3
+  },
+  {
+   "row": "unused_top_20_title",
+   "first": 3,
+   "frames": 1
+  },
+  {
+   "row": "unused_rule",
+   "first": 4,
+   "frames": 3
+  },
+  {
+   "row": "stage_labels",
+   "first": 7,
+   "frames": 10
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "A750",
+   "x": 0,
+   "y": 0,
+   "width": 56,
+   "height": 12,
+   "word": "260C39",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "A758",
+   "x": 58,
+   "y": 0,
+   "width": 56,
+   "height": 12,
+   "word": "260C8D",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "A760",
+   "x": 116,
+   "y": 0,
+   "width": 56,
+   "height": 12,
+   "word": "260CE1",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "A768",
+   "x": 0,
+   "y": 14,
+   "width": 120,
+   "height": 29,
+   "word": "260D35",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "A770",
+   "x": 0,
+   "y": 45,
+   "width": 88,
+   "height": 8,
+   "word": "260EE8",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "A778",
+   "x": 90,
+   "y": 45,
+   "width": 88,
+   "height": 8,
+   "word": "260F40",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "A780",
+   "x": 180,
+   "y": 45,
+   "width": 88,
+   "height": 8,
+   "word": "260F98",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "A840",
+   "x": 0,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "2644B8",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "A848",
+   "x": 66,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "264538",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "A850",
+   "x": 132,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "2645B8",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "A858",
+   "x": 198,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "264638",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "A860",
+   "x": 264,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "2646B8",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 12,
+   "frame": "A868",
+   "x": 330,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "264738",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 13,
+   "frame": "A870",
+   "x": 396,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "2647B8",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 14,
+   "frame": "A878",
+   "x": 462,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "264838",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 15,
+   "frame": "A880",
+   "x": 528,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "2648B8",
+   "slot": 1,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 16,
+   "frame": "A888",
+   "x": 594,
+   "y": 55,
+   "width": 64,
+   "height": 16,
+   "word": "264938",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

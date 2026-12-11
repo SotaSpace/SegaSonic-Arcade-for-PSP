@@ -1,0 +1,186 @@
+{
+ "sheet": "objects/crawler",
+ "description": "the crawler (objects/shared.c, nothing spawns it): purple box segments on claws, a pincer head and a hooked tail, two facings (field 92)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10AE2C",
+  "0x10A20C",
+  "0x10982C",
+  "0x10A22C",
+  "0x108D8C",
+  "0x10A24C"
+ ],
+ "rows": [
+  {
+   "row": "segments_facing_left",
+   "first": 0,
+   "frames": 4
+  },
+  {
+   "row": "segments_facing_right",
+   "first": 4,
+   "frames": 4
+  },
+  {
+   "row": "head",
+   "first": 8,
+   "frames": 2
+  },
+  {
+   "row": "tail",
+   "first": 10,
+   "frames": 2
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "78E0",
+   "x": 0,
+   "y": 0,
+   "width": 48,
+   "height": 50,
+   "word": "15F880",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "78E8",
+   "x": 50,
+   "y": 0,
+   "width": 48,
+   "height": 50,
+   "word": "15F9AC",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "78F0",
+   "x": 100,
+   "y": 0,
+   "width": 48,
+   "height": 50,
+   "word": "15FAD8",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "78F8",
+   "x": 150,
+   "y": 0,
+   "width": 48,
+   "height": 50,
+   "word": "15FC04",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "7900",
+   "x": 0,
+   "y": 52,
+   "width": 48,
+   "height": 50,
+   "word": "15FD30",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "7908",
+   "x": 50,
+   "y": 52,
+   "width": 48,
+   "height": 50,
+   "word": "15FE5C",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "7910",
+   "x": 100,
+   "y": 52,
+   "width": 48,
+   "height": 50,
+   "word": "15FF88",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "7918",
+   "x": 150,
+   "y": 52,
+   "width": 48,
+   "height": 50,
+   "word": "1600B4",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "7920",
+   "x": 0,
+   "y": 104,
+   "width": 64,
+   "height": 50,
+   "word": "1601E0",
+   "slot": 2,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "7928",
+   "x": 66,
+   "y": 104,
+   "width": 64,
+   "height": 50,
+   "word": "160370",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "7930",
+   "x": 0,
+   "y": 156,
+   "width": 56,
+   "height": 53,
+   "word": "160500",
+   "slot": 4,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "7938",
+   "x": 58,
+   "y": 156,
+   "width": 56,
+   "height": 50,
+   "word": "160673",
+   "slot": 5,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

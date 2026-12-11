@@ -1,0 +1,297 @@
+# tuning.txt: pitch and level: the note codes, the YM3438 F-numbers and the RF5C68 steps by semitone, the
+# pitch bend steps, the velocity curves
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== unused_fm_fnum_tables_below (001364, z80_pitch_table_pointers) ========
+# 12 pointers by semitone of the octave below, in the shape of fm_fnum_tables' and pcm_pitch_tables'
+# pointers (which follow them): where a semitone's run starts. Nothing reads them.
+C/-1   0x1394  fm_fnum_tables+0x18
+C#/-1  0x1394  fm_fnum_tables+0x18
+D/-1   0x1394  fm_fnum_tables+0x18
+D#/-1  0x1394  fm_fnum_tables+0x18
+E/-1   0x1394  fm_fnum_tables+0x18
+F/-1   0x1394  fm_fnum_tables+0x18
+F#/-1  0x1394  fm_fnum_tables+0x18
+G/-1   0x1394  fm_fnum_tables+0x18
+G#/-1  0x1394  fm_fnum_tables+0x18
+A/-1   0x1394  fm_fnum_tables+0x18
+A#/-1  0x1394  fm_fnum_tables+0x18
+B/-1   0x13B4  fm_fnum_tables+0x38
+
+======== fm_fnum_tables (00137C, z80_fm_fnum_tables) ========
+# fm_fnum_tables: by semitone (the note code's low nibble), where its run of YM3438 F-numbers starts;
+# then the runs, each 16 steps of 1/16 semitone (6.25 cents) up from its semitone. The note on reads
+# the run of its semitone at the pitch bend (+-31 steps) plus the part's fm_detune (steps), so it
+# reaches into the runs before and after (labelled SEMITONE/OCTAVE from the C run). A value is the
+# F-number (11 bits, hex) and, in bits 11-15, a block offset (signed) added to the note's block:
+# 'block -1' runs are a block below the note's. A value with another offset is written whole (0xNNNN).
+run A#/-1 block -1: 44C 450 454 458 45C 460 464 468 46D 471 475 479 47D 481 485 489
+run B/-1  block -1: 48D 491 496 49A 49E 4A3 4A7 4AB 4B0 4B4 4B8 4BC 4C1 4C5 4C9 4CE
+
+semitone C   0x13D4
+run C/+0  block  0: 269 26B 26E 270 272 275 277 279 27C 27E 280 282 285 287 289 28C
+
+semitone C#  0x13F4
+run C#/+0 block  0: 28E 290 293 295 298 29A 29D 29F 2A2 2A4 2A6 2A9 2AB 2AE 2B0 2B3
+
+semitone D   0x1414
+run D/+0  block  0: 2B5 2B8 2BA 2BD 2BF 2C2 2C4 2C7 2CA 2CC 2CF 2D1 2D4 2D6 2D9 2DB
+
+semitone D#  0x1434
+run D#/+0 block  0: 2DE 2E1 2E4 2E6 2E9 2EC 2EF 2F1 2F4 2F7 2FA 2FC 2FF 302 305 307
+
+semitone E   0x1454
+run E/+0  block  0: 30A 30D 310 313 316 318 31B 31E 321 324 327 32A 32D 32F 332 335
+
+semitone F   0x1474
+run F/+0  block  0: 338 33B 33E 341 344 347 34A 34D 351 354 357 35A 35D 360 363 366
+
+semitone F#  0x1494
+run F#/+0 block  0: 369 36C 370 373 376 379 37D 380 383 386 38A 38D 390 393 397 39A
+
+semitone G   0x14B4
+run G/+0  block  0: 39D 3A0 3A4 3A7 3AB 3AE 3B2 3B5 3B9 3BC 3BF 3C3 3C6 3CA 3CD 3D1
+
+semitone G#  0x14D4
+run G#/+0 block  0: 3D4 3D8 3DB 3DF 3E3 3E6 3EA 3ED 3F1 3F5 3F8 3FC 400 403 407 40A
+
+semitone A   0x14F4
+run A/+0  block  0: 40E 412 416 41A 41E 421 425 429 42D 431 435 439 43D 440 444 448
+
+semitone A#  0x1514
+run A#/+0 block  0: 44C 450 454 458 45C 460 464 468 46D 471 475 479 47D 481 485 489
+
+semitone B   0x1534
+run B/+0  block  0: 48D 491 496 49A 49E 4A3 4A7 4AB 4B0 4B4 4B8 4BC 4C1 4C5 4C9 4CE
+run C/+1  block +1: 269 26B 26E 270 272 275 277 279 27C 27E 280 282 285 287 289 28C
+run C#/+1 block +1: 28E 290 293 295 298 29A 29D 29F 2A2 2A4 2A6 2A9 2AB 2AE 2B0 2B3
+
+======== note_codes (001A3E, z80_note_codes) ========
+# note_codes: by MIDI note number + the part's transpose (one byte: it wraps), the note code the
+# driver plays, SEMITONE/OCTAVE: the semitone (low nibble) and the octave (high nibble, -8..+7).
+# RF5C68 notes: the semitone's FD from pcm_pitch_tables, shifted up by the octave (down when it is
+# negative: /+0 is the table's rate, /+1 an octave up). YM3438 notes: the semitone's F-number from
+# fm_fnum_tables, the octave's low 3 bits the block (/-8 block 0 ... /-1 block 7, /+0 block 0 again).
+# A line: the first index (and its MIDI note, C4 = 60), then 12 codes (the label is not read back).
+# An index past the codes reads the bytes that follow them.
+  0  C-1:   C/-8  C#/-8   D/-8  D#/-8   E/-8   F/-8  F#/-8   G/-8  G#/-8   A/-8  A#/-8   B/-8
+ 12   C0:   C/-7  C#/-7   D/-7  D#/-7   E/-7   F/-7  F#/-7   G/-7  G#/-7   A/-7  A#/-7   B/-7
+ 24   C1:   C/-6  C#/-6   D/-6  D#/-6   E/-6   F/-6  F#/-6   G/-6  G#/-6   A/-6  A#/-6   B/-6
+ 36   C2:   C/-5  C#/-5   D/-5  D#/-5   E/-5   F/-5  F#/-5   G/-5  G#/-5   A/-5  A#/-5   B/-5
+ 48   C3:   C/-4  C#/-4   D/-4  D#/-4   E/-4   F/-4  F#/-4   G/-4  G#/-4   A/-4  A#/-4   B/-4
+ 60   C4:   C/-3  C#/-3   D/-3  D#/-3   E/-3   F/-3  F#/-3   G/-3  G#/-3   A/-3  A#/-3   B/-3
+ 72   C5:   C/-2  C#/-2   D/-2  D#/-2   E/-2   F/-2  F#/-2   G/-2  G#/-2   A/-2  A#/-2   B/-2
+ 84   C6:   C/-1  C#/-1   D/-1  D#/-1   E/-1   F/-1  F#/-1   G/-1  G#/-1   A/-1  A#/-1   B/-1
+ 96   C7:   C/+0  C#/+0   D/+0  D#/+0   E/+0   F/+0  F#/+0   G/+0  G#/+0   A/+0  A#/+0   B/+0
+108   C8:   C/+1  C#/+1   D/+1  D#/+1   E/+1   F/+1  F#/+1   G/+1  G#/+1   A/+1  A#/+1   B/+1
+120   C9:   C/+2  C#/+2   D/+2  D#/+2   E/+2   F/+2  F#/+2   G/+2  G#/+2   A/+2  A#/+2   B/+2
+132     :   C/+3  C#/+3   D/+3  D#/+3   E/+3   F/+3  F#/+3   G/+3  G#/+3   A/+3  A#/+3   B/+3
+144     :   C/+4  C#/+4   D/+4  D#/+4   E/+4   F/+4  F#/+4   G/+4  G#/+4   A/+4  A#/+4   B/+4
+156     :   C/+5  C#/+5   D/+5  D#/+5   E/+5   F/+5  F#/+5   G/+5  G#/+5   A/+5  A#/+5   B/+5
+168     :   C/+6  C#/+6   D/+6  D#/+6   E/+6   F/+6  F#/+6   G/+6  G#/+6   A/+6  A#/+6   B/+6
+180     :   C/+7  C#/+7   D/+7  D#/+7   E/+7   F/+7  F#/+7   G/+7  G#/+7   A/+7  A#/+7   B/+7
+
+======== unused_velocity_curve_0 (001AFE, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   2   4   6   8  10  12  14  16  18  20  22  24  26  28  30
+velocity  16:  32  34  36  38  40  42  44  46  48  50  52  54  56  58  60  62
+velocity  32:  64  66  68  70  72  74  76  78  80  82  84  86  88  90  92  94
+velocity  48:  96  98 100 102 104 106 108 110 112 114 116 118 120 122 124 126
+velocity  64: 128 130 132 134 136 138 140 142 144 146 148 150 152 154 156 158
+velocity  80: 160 162 164 166 168 170 172 174 176 178 180 182 184 186 188 190
+velocity  96: 192 194 196 198 200 202 204 206 208 210 212 214 216 218 220 222
+velocity 112: 224 226 228 230 232 234 236 238 240 242 244 246 248 250 252 255
+
+======== unused_velocity_curve_1 (001B7E, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   1   1   2   3   4   6   7   8   9  11  12  13  15  16  18
+velocity  16:  19  21  22  24  25  27  28  30  32  33  35  37  39  40  42  44
+velocity  32:  46  47  49  51  53  55  56  58  60  62  64  66  68  70  72  74
+velocity  48:  76  78  80  82  84  86  88  90  92  94  96  98 100 102 104 106
+velocity  64: 108 110 113 115 117 119 121 123 125 128 130 132 134 136 139 141
+velocity  80: 143 145 148 150 152 154 157 159 161 164 166 168 170 173 175 177
+velocity  96: 180 182 184 187 189 192 194 196 199 201 203 206 208 211 213 215
+velocity 112: 218 220 223 225 228 230 233 235 238 240 243 245 247 250 252 255
+
+======== velocity_levels (001BFE, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   0   0   1   1   1   2   2   3   4   4   5   6   7   7   8
+velocity  16:   9  10  11  12  13  14  15  17  18  19  20  21  23  24  25  27
+velocity  32:  28  30  31  32  34  35  37  39  40  42  43  45  47  48  50  52
+velocity  48:  54  56  57  59  61  63  65  67  69  71  73  75  77  79  81  83
+velocity  64:  85  87  89  92  94  96  98 101 103 105 107 110 112 115 117 119
+velocity  80: 122 124 127 129 132 134 137 139 142 144 147 150 152 155 158 160
+velocity  96: 163 166 168 171 174 177 180 182 185 188 191 194 197 200 203 206
+velocity 112: 209 212 215 218 221 224 227 230 233 236 239 242 245 249 252 255
+
+======== unused_velocity_curve_3 (001C7E, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   0   0   0   0   0   1   1   1   1   2   2   2   3   3   4
+velocity  16:   4   5   5   6   6   7   8   8   9  10  11  12  12  13  14  15
+velocity  32:  16  17  18  19  20  22  23  24  25  27  28  29  31  32  33  35
+velocity  48:  36  38  40  41  43  44  46  48  50  51  53  55  57  59  61  63
+velocity  64:  65  67  69  71  73  75  77  80  82  84  87  89  91  94  96  99
+velocity  80: 101 104 106 109 112 114 117 120 122 125 128 131 134 137 140 143
+velocity  96: 146 149 152 155 158 161 164 168 171 174 178 181 184 188 191 195
+velocity 112: 198 202 205 209 213 216 220 224 228 231 235 239 243 247 251 255
+
+======== unused_velocity_curve_4 (001CFE, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+velocity  16:   0   0   0   0   1   1   1   1   1   1   1   2   2   2   2   2
+velocity  32:   3   3   3   4   4   4   5   5   6   6   7   7   8   8   9  10
+velocity  48:  10  11  12  13  13  14  15  16  17  18  19  20  21  23  24  25
+velocity  64:  27  28  29  31  32  34  36  37  39  41  43  45  47  49  51  53
+velocity  80:  55  58  60  63  65  68  70  73  76  79  82  85  88  91  94  98
+velocity  96: 101 105 108 112 116 120 124 128 132 136 140 145 149 154 159 164
+velocity 112: 168 173 179 184 189 195 200 206 211 217 223 229 236 242 248 255
+
+======== unused_velocity_curve_5 (001D7E, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+velocity  16:   0   0   0   0   1   1   1   1   1   1   1   2   2   2   2   2
+velocity  32:   3   3   3   4   4   4   5   5   6   6   7   7   8   8   9  10
+velocity  48:  10  11  12  13  13  14  15  16  17  18  19  20  21  23  24  25
+velocity  64:  27  28  29  31  32  34  36  37  39  41  43  45  47  49  51  53
+velocity  80:  55  58  60  63  65  68  70  73  76  79  82  85  88  91  94  98
+velocity  96: 101 105 108 112 116 120 124 128 132 136 140 145 149 154 159 164
+velocity 112: 168 173 179 184 189 195 200 206 211 217 223 229 236 242 248 255
+
+======== unused_velocity_curve_6 (001DFE, z80_velocity_levels) ========
+# Levels by note on velocity (0-127), 0-255, 16 a line (the velocity before the colon is not read
+# back). velocity_levels is the curve the driver reads (play_midi_message, 04B4): a sample note's
+# RF5C68 envelope (times the part's effective volume); an FM note's carrier attenuation takes its
+# top 5 bits. The unused curves next to it have its shape.
+velocity   0:   0   2  12  20  31  39  47  55  63  69  77  83  91  97 103 109
+velocity  16: 113 119 125 129 133 139 143 147 151 155 159 163 167 169 173 177
+velocity  32: 179 183 185 187 191 193 195 197 199 201 203 205 207 209 211 213
+velocity  48: 215 217 217 219 221 223 223 225 225 227 229 229 231 231 233 233
+velocity  64: 235 235 235 237 237 239 239 239 241 241 241 241 243 243 243 245
+velocity  80: 245 245 245 245 247 247 247 247 247 249 249 249 249 249 249 249
+velocity  96: 251 251 251 251 251 251 251 251 253 253 253 253 253 253 253 253
+velocity 112: 253 253 253 253 253 253 255 255 255 255 255 255 255 255 255 255
+
+======== unused_pcm_pitch_tables_below (001E7E, z80_pitch_table_pointers) ========
+# 12 pointers by semitone of the octave below, in the shape of fm_fnum_tables' and pcm_pitch_tables'
+# pointers (which follow them): where a semitone's run starts. Nothing reads them.
+C/-1   0x1EAE  pcm_pitch_tables+0x18
+C#/-1  0x1ECE  pcm_pitch_tables+0x38
+D/-1   0x1EEE  pcm_pitch_tables+0x58
+D#/-1  0x1F0E  pcm_pitch_tables+0x78
+E/-1   0x1F2E  pcm_pitch_tables+0x98
+F/-1   0x1F4E  pcm_pitch_tables+0xB8
+F#/-1  0x1F6E  pcm_pitch_tables+0xD8
+G/-1   0x1F8E  pcm_pitch_tables+0xF8
+G#/-1  0x1FAE  pcm_pitch_tables+0x118
+A/-1   0x1FCE  pcm_pitch_tables+0x138
+A#/-1  0x1FEE  pcm_pitch_tables+0x158
+B/-1   0x200E  pcm_pitch_tables+0x178
+
+======== pcm_pitch_tables (001E96, z80_pcm_pitch_tables) ========
+# pcm_pitch_tables: by semitone (the note code's low nibble), where its run of RF5C68 FD values
+# starts; then the runs, each 16 steps of 1/16 semitone (6.25 cents) up from its semitone. The FD is
+# how far a sample moves per output sample, in 1/2048ths (0800: its own rate). The note on reads the
+# run of its semitone at the pitch bend (+-31 steps) plus the instrument's detune (steps), so it
+# reaches into the runs of the octaves before and after (labelled SEMITONE/OCTAVE from the C run),
+# then shifts the value by the note code's octave.
+run C/-1 : 03AE 03B2 03B5 03B9 03BC 03C0 03C3 03C7 03CA 03CE 03D1 03D5 03D8 03DC 03DF 03E3
+run C#/-1: 03E6 03EA 03EE 03F1 03F5 03F9 03FC 0400 0404 0407 040B 040F 0413 0416 041A 041E
+run D/-1 : 0421 0425 0429 042D 0431 0435 0439 043D 0441 0445 0449 044D 0451 0454 0458 045C
+run D#/-1: 0460 0464 0469 046D 0471 0475 0479 047D 0482 0486 048A 048E 0492 0496 049A 049F
+run E/-1 : 04A3 04A7 04AC 04B0 04B5 04B9 04BD 04C2 04C6 04CB 04CF 04D4 04D8 04DC 04E1 04E5
+run F/-1 : 04EA 04EE 04F3 04F8 04FC 0501 0506 050A 050F 0514 0518 051D 0522 0526 052B 0530
+run F#/-1: 0534 0539 053E 0543 0548 054D 0552 0557 055C 0561 0566 056B 0570 0575 057A 057F
+run G/-1 : 0584 0589 058E 0594 0599 059E 05A3 05A9 05AE 05B3 05B8 05BE 05C3 05C8 05CD 05D3
+run G#/-1: 05D8 05DD 05E3 05E8 05EE 05F4 05F9 05FF 0604 060A 060F 0615 061B 0620 0626 062B
+run A/-1 : 0631 0637 063D 0642 0648 064E 0654 065A 0660 0666 066C 0671 0677 067D 0683 0689
+run A#/-1: 068F 0695 069B 06A2 06A8 06AE 06B4 06BB 06C1 06C7 06CD 06D4 06DA 06E0 06E6 06ED
+run B/-1 : 06F3 06F9 0700 0707 070D 0714 071B 0721 0728 072E 0735 073C 0742 0749 0750 0756
+
+semitone C   0x202E
+run C/+0 : 075D 0764 076B 0772 0779 0780 0787 078E 0795 079C 07A3 07AA 07B1 07B8 07BF 07C6
+
+semitone C#  0x204E
+run C#/+0: 07CD 07D4 07DC 07E3 07EB 07F2 07F9 0801 0808 080F 0817 081E 0826 082D 0834 083C
+
+semitone D   0x206E
+run D/+0 : 0843 084B 0853 085B 0863 086A 0872 087A 0882 088A 0892 089A 08A2 08A9 08B1 08B9
+
+semitone D#  0x208E
+run D#/+0: 08C1 08C9 08D2 08DA 08E2 08EB 08F3 08FB 0904 090C 0914 091C 0925 092D 0935 093E
+
+semitone E   0x20AE
+run E/+0 : 0946 094F 0958 0961 096A 0972 097B 0984 098D 0996 099F 09A8 09B1 09B9 09C2 09CB
+
+semitone F   0x20CE
+run F/+0 : 09D4 09DD 09E7 09F0 09F9 0A03 0A0C 0A14 0A1F 0A28 0A31 0A3A 0A44 0A4D 0A56 0A61
+
+semitone F#  0x20EE
+run F#/+0: 0A69 0A73 0A7D 0A87 0A91 0A9B 0AA5 0AAF 0AB9 0AC2 0ACC 0AD6 0AE0 0AEA 0AF4 0AFE
+
+semitone G   0x210E
+run G/+0 : 0B08 0B13 0B1D 0B28 0B32 0B3D 0B47 0B52 0B5C 0B67 0B71 0B7C 0B86 0B91 0B9B 0BA6
+
+semitone G#  0x212E
+run G#/+0: 0BB0 0BBB 0BC6 0BD1 0BDD 0BE8 0BF3 0BFE 0C09 0C14 0C1F 0C2A 0C36 0C41 0C4C 0C57
+
+semitone A   0x214E
+run A/+0 : 0C62 0C6E 0C7A 0C85 0C91 0C9D 0CA9 0CB4 0CC0 0CCC 0CD8 0CE3 0CEF 0CFB 0D07 0D12
+
+semitone A#  0x216E
+run A#/+0: 0D1E 0D2B 0D37 0D44 0D50 0D5D 0D69 0D76 0D82 0D8F 0D9B 0DA8 0DB4 0DC1 0DCD 0DDA
+
+semitone B   0x218E
+run B/+0 : 0DE6 0DF3 0E01 0E0E 0E1B 0E28 0E36 0E43 0E50 0E5D 0E6B 0E78 0E85 0E92 0EA0 0EAD
+run C/+1 : 0EBA 0EC8 0ED6 0EE4 0EF2 0F00 0F0E 0F1C 0F2A 0F38 0F46 0F54 0F62 0F70 0F7E 0F8C
+run C#/+1: 0F9A 0FA8 0FB8 0FC6 0FD6 0FE4 0FF2 1002 1010 101E 102E 103C 104C 105A 1068 1078
+run D/+1 : 1086 1096 10A6 10B6 10C6 10D4 10E4 10F4 1104 1114 1124 1134 1144 1152 1162 1172
+run D#/+1: 1182 1192 11A4 11B4 11C4 11D6 11E6 11F6 1208 1218 1228 1238 124A 125A 126A 127C
+run E/+1 : 128C 129E 12B0 12C2 12D4 12E4 12F6 1308 131A 132C 133E 1350 1362 1372 1384 1396
+run F/+1 : 13A8 13BA 13CE 13E0 13F2 1406 1418 1428 143E 1450 1462 1474 1488 149A 14AC 14C2
+run F#/+1: 14D2 14E6 14FA 150E 1522 1536 154A 155E 1572 1584 1598 15AC 15C0 15D4 15E8 15FC
+run G/+1 : 1610 1626 163A 1650 1664 167A 168E 16A4 16B8 16CE 16E2 16F8 170C 1722 1736 174C
+run G#/+1: 1760 1776 178C 17A2 17BA 17D0 17E6 17FC 1812 1828 183E 1854 186C 1882 1898 18AE
+run A/+1 : 18C4 18DC 18F4 190A 1922 193A 1952 1968 1980 1998 19B0 19C6 19DE 19F6 1A0E 1A24
+run A#/+1: 1A3C 1A56 1A6E 1A88 1AA0 1ABA 1AD2 1AEC 1B04 1B1E 1B36 1B50 1B68 1B82 1B9A 1BB4
+run B/+1 : 1BCC 1BE6 1C02 1C1C 1C36 1C50 1C6C 1C86 1CA0 1CBA 1CD6 1CF0 1D0A 1D24 1D40 1D5A
+
+======== pitch_bend_steps (00232E, z80_pitch_bend_steps) ========
+# pitch_bend_steps: by the pitch bend's distance from the centre (the 14-bit value >> 5, 0-255; below
+# the centre the distance is negated), how many steps of the pitch tables (1/16 semitone) the note
+# moves, up or down with the bend. 16 a line, the first distance before the colon (not read back).
+0x00:   0   0   0   0   0   0   0   0   1   1   1   1   1   1   1   1
+0x10:   2   2   2   2   2   2   2   2   3   3   3   3   3   3   3   3
+0x20:   4   4   4   4   4   4   4   4   5   5   5   5   5   5   5   5
+0x30:   6   6   6   6   6   6   6   6   7   7   7   7   7   7   7   7
+0x40:   8   8   8   8   8   8   8   8   9   9   9   9   9   9   9   9
+0x50:  10  10  10  10  10  10  10  10  11  11  11  11  11  11  11  11
+0x60:  12  12  12  12  12  12  12  12  13  13  13  13  13  13  13  13
+0x70:  14  14  14  14  14  14  14  14  15  15  15  15  15  15  15  15
+0x80:  16  16  16  16  16  16  16  16  17  17  17  17  17  17  17  17
+0x90:  18  18  18  18  18  18  18  18  19  19  19  19  19  19  19  19
+0xA0:  20  20  20  20  20  20  20  20  21  21  21  21  21  21  21  21
+0xB0:  22  22  22  22  22  22  22  22  23  23  23  23  23  23  23  23
+0xC0:  24  24  24  24  24  24  24  24  25  25  25  25  25  25  25  25
+0xD0:  26  26  26  26  26  26  26  26  27  27  27  27  27  27  27  27
+0xE0:  28  28  28  28  28  28  28  28  29  29  29  29  29  29  29  29
+0xF0:  30  30  30  30  30  30  30  30  31  31  31  31  31  31  31  31

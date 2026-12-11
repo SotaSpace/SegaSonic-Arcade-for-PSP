@@ -1,0 +1,1299 @@
+# scenes/ending.txt: the ending (stage 0x11): the scenes, the flights and paths, the credits
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== stage_11_events (002518, stage_events) ========
+# A stage's events (run_stage_events): once scroll_position reaches 'at', game_mode becomes 'game_mode'
+# (when the scroll is less than 0x100 past it, or on stage 0x11); 'unused' is not read. 'end' (FFFF).
+event  at 0x0000  game_mode 0x18  unused 0x00
+end
+
+======== timed_spawns_2 (01C49C, timed_spawns_ending_tower) ========
+# Timed spawns (run_timed_spawns_2: the ending's tower): each record starts an object in
+# 'handler' once the spawner's frame count reaches 'at' (frames); the handler is stored as a
+# u16 offset from 0x01BFC4. 'end' (FFFF FFFF) ends the list.
+spawn  at 60  handler 0x01BFC4  # ending_debris_1_fly
+spawn  at 150  handler 0x01BFF2  # ending_debris_2_fly
+spawn  at 175  handler 0x01C072  # ending_tower_blast_2
+spawn  at 180  handler 0x01C192  # ending_horizon_blast_7
+spawn  at 240  handler 0x01C020  # ending_debris_3_fly
+spawn  at 248  handler 0x01C096  # ending_tower_blast_3
+spawn  at 280  handler 0x01C0DE  # ending_horizon_blast_2
+spawn  at 300  handler 0x01C1B6  # ending_horizon_blast_8
+spawn  at 360  handler 0x01C04E  # ending_tower_blast_1
+spawn  at 361  handler 0x01C072  # ending_tower_blast_2
+spawn  at 362  handler 0x01C096  # ending_tower_blast_3
+spawn  at 450  handler 0x01C0BA  # ending_horizon_blast_1
+spawn  at 455  handler 0x01C126  # ending_horizon_blast_4
+spawn  at 460  handler 0x01C192  # ending_horizon_blast_7
+spawn  at 465  handler 0x01C1B6  # ending_horizon_blast_8
+spawn  at 470  handler 0x01C0DE  # ending_horizon_blast_2
+spawn  at 475  handler 0x01C102  # ending_horizon_blast_3
+spawn  at 480  handler 0x01C14A  # ending_horizon_blast_5
+spawn  at 485  handler 0x01C16E  # ending_horizon_blast_6
+spawn  at 490  handler 0x01C1DA  # ending_horizon_blast_9
+spawn  at 600  handler 0x01C20E  # ending_big_explosion
+spawn  at 620  handler 0x01C2F3  # ending_flash_to_white
+end
+
+======== ending_tower_frames (01C4F8, ending_tower_frames) ========
+# ending_tower_animate: each record holds while the timer is below 'until': the sprite and its palette;
+# 'end' (FFFF FFFF FFFF) removes the object.
+show  until 0x0258  sprite ending/tower[0]  palette 0x10F0
+show  until 0x025D  sprite ending/tower[1]  palette 0x1260
+show  until 0x0262  sprite ending/tower[2]  palette 0x1260
+show  until 0x0267  sprite ending/tower[3]  palette 0x1260
+show  until 0x026C  sprite ending/tower[4]  palette 0x1260
+show  until 0x0271  sprite ending/tower[5]  palette 0x1260
+show  until 0x0276  sprite ending/tower[6]  palette 0x1260
+show  until 0x027B  sprite ending/tower[7]  palette 0x1260
+show  until 0x0280  sprite ending/tower[8]  palette 0x1260
+show  until 0x0285  sprite ending/tower[9]  palette 0x1260
+end
+
+======== ending_dust_cloud_frames (01C636, ending_y_sprite) ========
+# ending_dust_cloud_rise: one step a frame: the screen y and the sprite; 'end' (FFFF FFFF).
+step  screen_y 168  sprite ending/dust_cloud[0]
+step  screen_y 168  sprite ending/dust_cloud[1]
+step  screen_y 168  sprite ending/dust_cloud[2]
+step  screen_y 168  sprite ending/dust_cloud[3]
+step  screen_y 168  sprite ending/dust_cloud[4]
+step  screen_y 168  sprite ending/dust_cloud[5]
+step  screen_y 168  sprite ending/dust_cloud[6]
+step  screen_y 168  sprite ending/dust_cloud[7]
+step  screen_y 168  sprite ending/dust_cloud[8]
+step  screen_y 168  sprite ending/dust_cloud[9]
+step  screen_y 168  sprite ending/dust_cloud[10]
+step  screen_y 168  sprite ending/dust_cloud[11]
+step  screen_y 168  sprite ending/dust_cloud[12]
+step  screen_y 160  sprite ending/dust_cloud[13]
+step  screen_y 160  sprite ending/dust_cloud[14]
+step  screen_y 160  sprite ending/dust_cloud[15]
+step  screen_y 160  sprite ending/dust_cloud[16]
+step  screen_y 160  sprite ending/dust_cloud[17]
+step  screen_y 160  sprite ending/dust_cloud[18]
+step  screen_y 160  sprite ending/dust_cloud[19]
+end
+
+======== ending_road_frames (01C825, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: intro/opening_ground[0]
+01: intro/opening_ground[1]
+02: intro/opening_ground[2]
+03: intro/opening_ground[3]
+04: intro/opening_ground[4]
+
+======== ending_music_cues (01C9CA, ending_music_cues) ========
+# ending_music_play: once the timer reaches 'at', queue_sound of 'sound' (sound_commands id);
+# 'end' (FFFF FFFF) removes the object.
+cue  at 0x0E9C  sound 0x0096
+end
+
+======== credits_team_logo_parts (01CC3D, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[33]  screen_y 468  palette 0x1010  link_field 0x0038
+end
+
+======== credits_director_parts (01CD01, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[38]  screen_y 272  palette 0x10A0  link_field 0x0038
+part  sprite ending/credits[5]  screen_y 300  palette 0x1010  link_field 0x0040
+end
+
+======== credits_program_parts (01CDEF, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[39]  screen_y 272  palette 0x10A0  link_field 0x0038
+part  sprite ending/credits[9]  screen_y 300  palette 0x1010  link_field 0x0040
+part  sprite ending/credits[7]  screen_y 328  palette 0x1010  link_field 0x0044
+part  sprite ending/credits[8]  screen_y 356  palette 0x1010  link_field 0x0048
+end
+
+======== credits_design_parts (01CEFE, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[37]  screen_y 272  palette 0x10A0  link_field 0x0038
+part  sprite ending/credits[15]  screen_y 300  palette 0x1010  link_field 0x0040
+part  sprite ending/credits[12]  screen_y 328  palette 0x1010  link_field 0x0044
+part  sprite ending/credits[14]  screen_y 356  palette 0x1010  link_field 0x0048
+part  sprite ending/credits[3]  screen_y 384  palette 0x1010  link_field 0x004C
+end
+
+======== credits_sound_parts (01D004, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[40]  screen_y 272  palette 0x10A0  link_field 0x0038
+part  sprite ending/credits[10]  screen_y 300  palette 0x1010  link_field 0x0040
+part  sprite ending/credits[11]  screen_y 328  palette 0x1010  link_field 0x0044
+part  sprite ending/credits[16]  screen_y 356  palette 0x1010  link_field 0x0048
+end
+
+======== credits_voice_actor_parts (01D113, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[42]  screen_y 300  palette 0x10A0  link_field 0x0038
+part  sprite ending/credits[6]  screen_y 349  palette 0x1010  link_field 0x0040
+part  sprite ending/credits[19]  screen_y 398  palette 0x1010  link_field 0x0044
+part  sprite ending/credits[20]  screen_y 447  palette 0x1010  link_field 0x0048
+part  sprite ending/credits[4]  screen_y 496  palette 0x1010  link_field 0x004C
+end
+
+======== credits_special_thanks_parts (01D25D, credits_parts) ========
+# The parts of a credits page (ending_credits_*_scroll): a pool 2 object each, with this sprite, screen
+# y and palette; 'link_field' is the offset of the field of the page's object that keeps the part.
+# 'end' (FFFF, then the rest of a record) ends the list.
+part  sprite ending/credits[41]  screen_y 300  palette 0x10A0  link_field 0x0038
+part  sprite ending/credits[17]  screen_y 328  palette 0x1010  link_field 0x0040
+part  sprite ending/credits[29]  screen_y 356  palette 0x1010  link_field 0x0044
+part  sprite ending/credits[30]  screen_y 384  palette 0x1010  link_field 0x0048
+part  sprite ending/credits[13]  screen_y 412  palette 0x1010  link_field 0x004C
+part  sprite ending/credits[18]  screen_y 440  palette 0x1010  link_field 0x0050
+part  sprite ending/credits[31]  screen_y 468  palette 0x1010  link_field 0x0054
+part  sprite ending/credits[32]  screen_y 506  palette 0x1010  link_field 0x0058
+end
+
+======== ending_portrait_frames (01D2E4, ending_until_sprite) ========
+# A timed list of the ending: each record holds while the object's timer is below 'until' (then the
+# next one); 'end' (FFFF FFFF) removes the object.
+show  until 0x0398  sprite ending/portraits[0]
+show  until 0x0730  sprite ending/portraits[1]
+show  until 0x0AC8  sprite ending/portraits[2]
+end
+
+======== ending_name_plate_frames (01D2F4, ending_until_sprite) ========
+# A timed list of the ending: each record holds while the object's timer is below 'until' (then the
+# next one); 'end' (FFFF FFFF) removes the object.
+show  until 0x0398  sprite ending/name_plates[2]
+show  until 0x0730  sprite ending/name_plates[1]
+show  until 0x0AC8  sprite ending/name_plates[4]
+show  until 0x0E60  sprite ending/name_plates[3]
+end
+
+======== ending_portrait_palettes (01D308, ending_until_palette) ========
+# A timed list of the ending: each record holds while the object's timer is below 'until' (then the
+# next one); 'end' (FFFF FFFF) removes the object.
+show  until 0x0398  palette 0x1040
+show  until 0x0730  palette 0x1050
+show  until 0x0AC8  palette 0x1060
+end
+
+======== ending_portrait_backdrop_palettes (01D318, ending_until_palette) ========
+# A timed list of the ending: each record holds while the object's timer is below 'until' (then the
+# next one); 'end' (FFFF FFFF) removes the object.
+show  until 0x0398  palette 0x1080
+show  until 0x0730  palette 0x1070
+show  until 0x0AC8  palette 0x1090
+end
+
+======== timed_spawns_3 (01D372, timed_spawns_ending_credits) ========
+# Timed spawns (run_timed_spawns_3: the credits): each record starts an object in
+# 'handler' once the spawner's frame count reaches 'at' (frames); the handler is stored as a
+# u16 offset from 0x01C82F. 'end' (FFFF FFFF) ends the list.
+spawn  at 0  handler 0x01C9D2  # ending_portrait_show
+spawn  at 1  handler 0x01CAAC  # ending_name_plate_show
+spawn  at 30  handler 0x01CB98  # ending_credits_team_logo_scroll
+spawn  at 590  handler 0x01CC4B  # ending_credits_director_scroll
+spawn  at 814  handler 0x01CD17  # ending_credits_program_scroll
+spawn  at 1150  handler 0x01CE15  # ending_credits_design_scroll
+spawn  at 1542  handler 0x01CF2C  # ending_credits_sound_scroll
+spawn  at 1878  handler 0x01D02A  # ending_credits_voice_actor_scroll
+spawn  at 2550  handler 0x01D141  # ending_credits_special_thanks_scroll
+end
+
+======== ending_eggman_turn_frames (01D957, ending_until_sprite) ========
+# A timed list of the ending: each record holds while the object's timer is below 'until' (then the
+# next one); 'end' (FFFF FFFF) removes the object.
+show  until 0x0002  sprite ending/eggman[4]
+show  until 0x0004  sprite ending/eggman[5]
+show  until 0x0006  sprite ending/eggman[6]
+show  until 0x0008  sprite ending/eggman[7]
+show  until 0x0044  sprite ending/eggman[7]
+end
+
+======== ending_sonic_run_frames (01E006, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/sonic_run[0]
+01: ending/sonic_run[1]
+02: ending/sonic_run[2]
+03: ending/sonic_run[3]
+04: ending/sonic_run[4]
+05: ending/sonic_run[5]
+06: ending/sonic_run[6]
+07: ending/sonic_run[7]
+08: ending/sonic_run[8]
+09: ending/sonic_run[9]
+0A: ending/sonic_run[10]
+0B: ending/sonic_run[11]
+0C: end
+
+======== ending_ray_run_frames (01E020, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/ray_run[0]
+01: ending/ray_run[1]
+02: ending/ray_run[2]
+03: ending/ray_run[3]
+04: ending/ray_run[4]
+05: ending/ray_run[5]
+06: ending/ray_run[6]
+07: ending/ray_run[7]
+08: ending/ray_run[8]
+09: ending/ray_run[9]
+0A: ending/ray_run[10]
+0B: ending/ray_run[11]
+0C: end
+
+======== ending_mighty_run_frames (01E03A, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/mighty_run[0]
+01: ending/mighty_run[1]
+02: ending/mighty_run[2]
+03: ending/mighty_run[3]
+04: ending/mighty_run[4]
+05: ending/mighty_run[5]
+06: ending/mighty_run[6]
+07: ending/mighty_run[7]
+08: ending/mighty_run[8]
+09: ending/mighty_run[9]
+0A: ending/mighty_run[10]
+0B: ending/mighty_run[11]
+0C: end
+
+======== ending_sonic_body_frames (01E054, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/sonic_run_across[0]
+01: ending/sonic_run_across[1]
+
+======== ending_sonic_leg_frames (01E058, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/sonic_run_across[2]
+01: ending/sonic_run_across[3]
+02: ending/sonic_run_across[4]
+03: ending/sonic_run_across[5]
+
+======== ending_ray_body_frames (01E060, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/ray_run_across[0]
+01: ending/ray_run_across[1]
+
+======== ending_ray_leg_frames (01E064, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/ray_run_across[2]
+01: ending/ray_run_across[3]
+02: ending/ray_run_across[4]
+03: ending/ray_run_across[5]
+
+======== ending_mighty_body_frames (01E06C, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/mighty_run_across[0]
+01: ending/mighty_run_across[1]
+
+======== ending_mighty_leg_frames (01E070, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/mighty_run_across[2]
+01: ending/mighty_run_across[3]
+02: ending/mighty_run_across[4]
+03: ending/mighty_run_across[5]
+
+======== ending_debris_1_path (01E078, ending_debris_path) ========
+# animate_ending_debris: each record holds while the timer is below 'until': screen x, y and sprite;
+# 'end' (FFFF, then the rest of the record) removes the object.
+step  until 0x0003  x 232  y 80  sprite ending/debris[0]
+step  until 0x0006  x 232  y 80  sprite ending/debris[1]
+step  until 0x000D  x 228  y 82  sprite ending/debris[2]
+step  until 0x0014  x 228  y 83  sprite ending/debris[3]
+step  until 0x001B  x 228  y 83  sprite ending/debris[4]
+step  until 0x0022  x 230  y 82  sprite ending/debris[5]
+step  until 0x0029  x 230  y 82  sprite ending/debris[6]
+step  until 0x0030  x 230  y 82  sprite ending/debris[7]
+step  until 0x0037  x 230  y 83  sprite ending/debris[8]
+step  until 0x003E  x 232  y 86  sprite ending/debris[9]
+step  until 0x0045  x 232  y 87  sprite ending/debris[10]
+step  until 0x004C  x 232  y 90  sprite ending/debris[11]
+step  until 0x0053  x 232  y 91  sprite ending/debris[12]
+step  until 0x005A  x 232  y 93  sprite ending/debris[13]
+step  until 0x0061  x 232  y 95  sprite ending/debris[14]
+step  until 0x0068  x 232  y 95  sprite ending/debris[15]
+step  until 0x006F  x 232  y 95  sprite ending/debris[16]
+step  until 0x0076  x 232  y 95  sprite ending/debris[17]
+end
+
+======== ending_debris_2_path (01E10E, ending_debris_path) ========
+# animate_ending_debris: each record holds while the timer is below 'until': screen x, y and sprite;
+# 'end' (FFFF, then the rest of the record) removes the object.
+step  until 0x0003  x 97  y 64  sprite ending/debris[18]
+step  until 0x0006  x 97  y 64  sprite ending/debris[19]
+step  until 0x000D  x 97  y 64  sprite ending/debris[20]
+step  until 0x0014  x 97  y 64  sprite ending/debris[21]
+step  until 0x001B  x 97  y 64  sprite ending/debris[22]
+step  until 0x0022  x 97  y 64  sprite ending/debris[23]
+step  until 0x0029  x 97  y 64  sprite ending/debris[24]
+step  until 0x0030  x 97  y 64  sprite ending/debris[25]
+step  until 0x0037  x 97  y 64  sprite ending/debris[26]
+step  until 0x003E  x 97  y 64  sprite ending/debris[27]
+step  until 0x0045  x 97  y 64  sprite ending/debris[28]
+step  until 0x004C  x 97  y 67  sprite ending/debris[29]
+step  until 0x0053  x 97  y 67  sprite ending/debris[30]
+step  until 0x005A  x 97  y 68  sprite ending/debris[31]
+step  until 0x0061  x 97  y 70  sprite ending/debris[32]
+step  until 0x0068  x 98  y 67  sprite ending/debris[33]
+end
+
+======== ending_debris_3_path (01E194, ending_debris_path) ========
+# animate_ending_debris: each record holds while the timer is below 'until': screen x, y and sprite;
+# 'end' (FFFF, then the rest of the record) removes the object.
+step  until 0x0003  x 236  y 104  sprite ending/debris[0]
+step  until 0x0006  x 236  y 104  sprite ending/debris[1]
+step  until 0x000D  x 232  y 106  sprite ending/debris[2]
+step  until 0x0014  x 232  y 107  sprite ending/debris[3]
+step  until 0x001B  x 232  y 107  sprite ending/debris[4]
+step  until 0x0022  x 234  y 106  sprite ending/debris[5]
+step  until 0x0029  x 234  y 106  sprite ending/debris[6]
+step  until 0x0030  x 234  y 106  sprite ending/debris[7]
+step  until 0x0037  x 234  y 107  sprite ending/debris[8]
+step  until 0x003E  x 236  y 110  sprite ending/debris[9]
+step  until 0x0045  x 236  y 111  sprite ending/debris[10]
+step  until 0x004C  x 236  y 114  sprite ending/debris[11]
+step  until 0x0053  x 236  y 115  sprite ending/debris[12]
+step  until 0x005A  x 236  y 117  sprite ending/debris[13]
+step  until 0x0061  x 236  y 119  sprite ending/debris[14]
+step  until 0x0068  x 236  y 119  sprite ending/debris[15]
+step  until 0x006F  x 236  y 119  sprite ending/debris[16]
+step  until 0x0076  x 236  y 119  sprite ending/debris[17]
+end
+
+======== ending_tower_blast_frames (01E22A, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/blasts[0]
+01: ending/blasts[1]
+02: ending/blasts[2]
+03: ending/blasts[3]
+04: ending/blasts[4]
+05: ending/blasts[5]
+06: ending/blasts[6]
+07: ending/blasts[7]
+08: ending/blasts[8]
+09: ending/blasts[9]
+0A: ending/blasts[10]
+0B: ending/blasts[11]
+0C: ending/blasts[12]
+0D: ending/blasts[13]
+0E: ending/blasts[14]
+0F: ending/blasts[15]
+10: ending/blasts[16]
+11: ending/blasts[17]
+12: ending/blasts[18]
+13: ending/blasts[19]
+14: end
+
+======== ending_horizon_blast_frames (01E254, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ending/blasts[20]
+01: ending/blasts[21]
+02: ending/blasts[22]
+03: ending/blasts[23]
+04: ending/blasts[24]
+05: ending/blasts[25]
+06: ending/blasts[26]
+07: ending/blasts[27]
+08: ending/blasts[28]
+09: ending/blasts[29]
+0A: ending/blasts[30]
+0B: ending/blasts[31]
+0C: ending/blasts[32]
+0D: ending/blasts[33]
+0E: ending/blasts[34]
+0F: ending/blasts[35]
+10: ending/blasts[36]
+11: ending/blasts[37]
+12: ending/blasts[38]
+13: ending/blasts[39]
+14: ending/blasts[40]
+15: ending/blasts[41]
+16: end
+
+======== ending_big_explosion_frames (01E282, ending_sprite_flags) ========
+# One step a frame: the sprite and its sprite_flags; 'end' (FFFF) stops the list.
+step  sprite ending/big_explosion[0]  flags 0x0200
+step  sprite ending/big_explosion[1]  flags 0x0200
+step  sprite ending/big_explosion[2]  flags 0x0200
+step  sprite ending/big_explosion[3]  flags 0x0200
+step  sprite ending/big_explosion[4]  flags 0x0200
+step  sprite ending/big_explosion[5]  flags 0x0200
+step  sprite ending/big_explosion[6]  flags 0x0200
+step  sprite ending/big_explosion[7]  flags 0x0200
+step  sprite ending/big_explosion[8]  flags 0x0200
+step  sprite ending/big_explosion[9]  flags 0x0200
+step  sprite ending/big_explosion[10]  flags 0x0200
+step  sprite ending/big_explosion[11]  flags 0x0201
+step  sprite ending/big_explosion[13]  flags 0x0201
+step  sprite ending/big_explosion[15]  flags 0x0201
+step  sprite ending/big_explosion[17]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+step  sprite ending/big_explosion[19]  flags 0x0201
+end
+
+======== ending_big_explosion_frames_2 (01E300, ending_sprite_flags) ========
+# One step a frame: the sprite and its sprite_flags; 'end' (FFFF) stops the list.
+step  sprite ending/big_explosion[0]  flags 0x0200
+step  sprite ending/big_explosion[1]  flags 0x0200
+step  sprite ending/big_explosion[2]  flags 0x0200
+step  sprite ending/big_explosion[3]  flags 0x0200
+step  sprite ending/big_explosion[4]  flags 0x0200
+step  sprite ending/big_explosion[5]  flags 0x0200
+step  sprite ending/big_explosion[6]  flags 0x0200
+step  sprite ending/big_explosion[7]  flags 0x0200
+step  sprite ending/big_explosion[8]  flags 0x0200
+step  sprite ending/big_explosion[9]  flags 0x0200
+step  sprite ending/big_explosion[10]  flags 0x0200
+step  sprite ending/big_explosion[12]  flags 0x0202
+step  sprite ending/big_explosion[14]  flags 0x0202
+step  sprite ending/big_explosion[16]  flags 0x0202
+step  sprite ending/big_explosion[18]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+step  sprite ending/big_explosion[20]  flags 0x0202
+end
+
+======== credits_label_text (09FFAE, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "credit  "
+attr 0x00 "    "
+attr 0x00 ""
+
+======== stage_11_type_spawns (10162A, stage_type_spawns) ========
+# Objects spawn_objects_by_type starts in this stage, sorted by scroll position: each record waits until
+# scroll_position passes 'at', then starts one object of 'type' (an index into object_types: its handler
+# and how many sprite pieces it takes) at projected (map screen) position x, y and height z; arg_1 and
+# arg_2 go to the object's spawn_arg_1 / spawn_arg_2 (fields 92, 94). 'end' (FFFF) closes the list.
+end
+bytes FF FF
+
+======== ending_eggman_flight_path (103B76, ending_flight_path) ========
+# Eggman's flight in the ending (ending_eggman_fly_in): his screen position (x, y) frame by frame,
+# from off the left edge to where he stops; 'repeat n' holds a point n frames. Once x reaches 166 the
+# handler skips one more point a frame (it only skips equal points); the flight lasts 480 frames, so
+# the zero points at the end are probably never reached.
+point  x -32  y 112  repeat  11  # frames 0-10
+point  x -32  y 111  # frame 11
+point  x -31  y 111  # frame 12
+point  x -28  y 110  # frame 13
+point  x -25  y 109  # frame 14
+point  x -23  y 109  # frame 15
+point  x -20  y 109  # frame 16
+point  x -19  y 110  # frame 17
+point  x -19  y 111  # frame 18
+point  x -19  y 112  # frame 19
+point  x -18  y 113  # frame 20
+point  x -18  y 114  # frame 21
+point  x -17  y 114  # frame 22
+point  x -16  y 114  repeat   6  # frames 23-28
+point  x -15  y 114  repeat   3  # frames 29-31
+point  x -15  y 113  # frame 32
+point  x -14  y 112  repeat   2  # frames 33-34
+point  x -13  y 112  repeat   5  # frames 35-39
+point  x -12  y 112  # frame 40
+point  x -11  y 113  repeat   2  # frames 41-42
+point  x -11  y 114  # frame 43
+point  x -10  y 114  # frame 44
+point  x  -9  y 114  repeat   2  # frames 45-46
+point  x  -8  y 114  # frame 47
+point  x  -7  y 114  # frame 48
+point  x  -6  y 114  # frame 49
+point  x  -5  y 113  # frame 50
+point  x  -4  y 113  # frame 51
+point  x  -3  y 113  repeat   3  # frames 52-54
+point  x  -2  y 114  repeat   2  # frames 55-56
+point  x  -1  y 115  repeat   2  # frames 57-58
+point  x  -1  y 116  # frame 59
+point  x   0  y 116  # frame 60
+point  x   1  y 116  # frame 61
+point  x   2  y 116  # frame 62
+point  x   3  y 115  # frame 63
+point  x   4  y 115  # frame 64
+point  x   5  y 114  # frame 65
+point  x   6  y 114  # frame 66
+point  x   7  y 114  # frame 67
+point  x   9  y 114  repeat   2  # frames 68-69
+point  x  11  y 114  repeat   2  # frames 70-71
+point  x  12  y 114  # frame 72
+point  x  13  y 114  repeat   2  # frames 73-74
+point  x  14  y 115  repeat   2  # frames 75-76
+point  x  15  y 115  # frame 77
+point  x  16  y 116  # frame 78
+point  x  17  y 116  repeat   2  # frames 79-80
+point  x  18  y 115  # frame 81
+point  x  19  y 115  # frame 82
+point  x  20  y 114  # frame 83
+point  x  21  y 114  # frame 84
+point  x  22  y 114  # frame 85
+point  x  23  y 113  repeat   2  # frames 86-87
+point  x  24  y 113  # frame 88
+point  x  25  y 112  repeat   2  # frames 89-90
+point  x  26  y 112  # frame 91
+point  x  26  y 111  # frame 92
+point  x  27  y 111  repeat   2  # frames 93-94
+point  x  28  y 110  repeat   2  # frames 95-96
+point  x  29  y 109  repeat   2  # frames 97-98
+point  x  29  y 108  # frame 99
+point  x  30  y 107  # frame 100
+point  x  31  y 107  # frame 101
+point  x  31  y 106  # frame 102
+point  x  32  y 106  # frame 103
+point  x  33  y 106  repeat   2  # frames 104-105
+point  x  34  y 106  # frame 106
+point  x  35  y 106  # frame 107
+point  x  36  y 106  # frame 108
+point  x  37  y 106  # frame 109
+point  x  38  y 105  # frame 110
+point  x  39  y 105  # frame 111
+point  x  40  y 105  # frame 112
+point  x  41  y 105  repeat   2  # frames 113-114
+point  x  43  y 104  repeat   2  # frames 115-116
+point  x  44  y 104  # frame 117
+point  x  45  y 103  repeat   3  # frames 118-120
+point  x  45  y 102  repeat   2  # frames 121-122
+point  x  46  y 102  repeat   2  # frames 123-124
+point  x  47  y 102  # frame 125
+point  x  47  y 101  # frame 126
+point  x  48  y 101  # frame 127
+point  x  49  y 100  repeat   3  # frames 128-130
+point  x  50  y 100  # frame 131
+point  x  51  y 100  # frame 132
+point  x  52  y 100  # frame 133
+point  x  53  y 101  repeat   2  # frames 134-135
+point  x  55  y 101  # frame 136
+point  x  55  y 102  # frame 137
+point  x  57  y 102  repeat   3  # frames 138-140
+point  x  58  y 102  # frame 141
+point  x  59  y 102  repeat   2  # frames 142-143
+point  x  60  y 102  repeat   2  # frames 144-145
+point  x  60  y 101  # frame 146
+point  x  61  y 101  repeat   3  # frames 147-149
+point  x  61  y 102  repeat   2  # frames 150-151
+point  x  61  y 103  # frame 152
+point  x  61  y 102  repeat   3  # frames 153-155
+point  x  62  y 102  repeat   2  # frames 156-157
+point  x  63  y 102  # frame 158
+point  x  63  y 101  repeat   5  # frames 159-163
+point  x  64  y 101  repeat   2  # frames 164-165
+point  x  64  y 100  # frame 166
+point  x  65  y 100  repeat   3  # frames 167-169
+point  x  65  y 101  # frame 170
+point  x  66  y 101  repeat   3  # frames 171-173
+point  x  67  y 101  # frame 174
+point  x  67  y 100  # frame 175
+point  x  68  y 100  # frame 176
+point  x  69  y 100  repeat   3  # frames 177-179
+point  x  70  y 100  repeat   2  # frames 180-181
+point  x  71  y 100  # frame 182
+point  x  72  y 100  # frame 183
+point  x  73  y 100  repeat   2  # frames 184-185
+point  x  74  y  99  # frame 186
+point  x  74  y 100  # frame 187
+point  x  75  y 100  repeat   2  # frames 188-189
+point  x  76  y 100  repeat   2  # frames 190-191
+point  x  77  y 101  repeat   2  # frames 192-193
+point  x  78  y 100  # frame 194
+point  x  79  y 100  repeat   2  # frames 195-196
+point  x  80  y  99  # frame 197
+point  x  81  y  99  # frame 198
+point  x  82  y  99  # frame 199
+point  x  83  y  98  repeat   2  # frames 200-201
+point  x  84  y  98  # frame 202
+point  x  85  y  98  # frame 203
+point  x  86  y  98  repeat   2  # frames 204-205
+point  x  87  y  98  repeat   2  # frames 206-207
+point  x  88  y  98  # frame 208
+point  x  89  y  98  repeat   2  # frames 209-210
+point  x  90  y  98  # frame 211
+point  x  91  y  98  # frame 212
+point  x  92  y  97  # frame 213
+point  x  93  y  97  repeat   3  # frames 214-216
+point  x  94  y  98  # frame 217
+point  x  95  y  98  repeat   2  # frames 218-219
+point  x  95  y  99  # frame 220
+point  x  96  y 100  # frame 221
+point  x  97  y 100  repeat   2  # frames 222-223
+point  x  98  y 101  # frame 224
+point  x  99  y 102  repeat   2  # frames 225-226
+point  x 101  y 103  repeat   2  # frames 227-228
+point  x 103  y 104  repeat   2  # frames 229-230
+point  x 104  y 105  repeat   2  # frames 231-232
+point  x 104  y 106  # frame 233
+point  x 105  y 107  # frame 234
+point  x 106  y 108  # frame 235
+point  x 106  y 109  # frame 236
+point  x 106  y 110  # frame 237
+point  x 107  y 111  # frame 238
+point  x 107  y 112  # frame 239
+point  x 108  y 112  # frame 240
+point  x 108  y 113  # frame 241
+point  x 108  y 114  repeat   2  # frames 242-243
+point  x 108  y 115  # frame 244
+point  x 109  y 116  # frame 245
+point  x 110  y 116  repeat   2  # frames 246-247
+point  x 111  y 116  # frame 248
+point  x 112  y 116  # frame 249
+point  x 113  y 116  # frame 250
+point  x 114  y 116  # frame 251
+point  x 115  y 116  # frame 252
+point  x 116  y 116  repeat   2  # frames 253-254
+point  x 117  y 116  # frame 255
+point  x 117  y 117  # frame 256
+point  x 118  y 117  # frame 257
+point  x 119  y 117  # frame 258
+point  x 119  y 118  # frame 259
+point  x 120  y 118  repeat   3  # frames 260-262
+point  x 121  y 117  # frame 263
+point  x 122  y 117  repeat   2  # frames 264-265
+point  x 123  y 116  repeat   2  # frames 266-267
+point  x 124  y 116  repeat   2  # frames 268-269
+point  x 125  y 116  repeat   2  # frames 270-271
+point  x 126  y 117  repeat   2  # frames 272-273
+point  x 127  y 118  repeat   3  # frames 274-276
+point  x 128  y 119  repeat   3  # frames 277-279
+point  x 129  y 119  # frame 280
+point  x 130  y 119  repeat   2  # frames 281-282
+point  x 131  y 118  # frame 283
+point  x 132  y 118  repeat   2  # frames 284-285
+point  x 133  y 117  # frame 286
+point  x 134  y 117  # frame 287
+point  x 135  y 117  # frame 288
+point  x 136  y 118  repeat   2  # frames 289-290
+point  x 137  y 118  # frame 291
+point  x 138  y 118  # frame 292
+point  x 139  y 118  # frame 293
+point  x 140  y 118  repeat   2  # frames 294-295
+point  x 141  y 118  # frame 296
+point  x 142  y 118  repeat   2  # frames 297-298
+point  x 143  y 118  repeat   2  # frames 299-300
+point  x 144  y 118  repeat   2  # frames 301-302
+point  x 144  y 117  # frame 303
+point  x 145  y 116  # frame 304
+point  x 146  y 116  # frame 305
+point  x 146  y 115  repeat   2  # frames 306-307
+point  x 147  y 114  # frame 308
+point  x 148  y 114  # frame 309
+point  x 148  y 113  # frame 310
+point  x 149  y 113  # frame 311
+point  x 149  y 112  # frame 312
+point  x 150  y 112  repeat   2  # frames 313-314
+point  x 151  y 112  repeat   3  # frames 315-317
+point  x 151  y 111  repeat   2  # frames 318-319
+point  x 152  y 111  # frame 320
+point  x 152  y 110  repeat   3  # frames 321-323
+point  x 152  y 109  # frame 324
+point  x 153  y 109  repeat   2  # frames 325-326
+point  x 154  y 109  repeat   3  # frames 327-329
+point  x 155  y 108  repeat   2  # frames 330-331
+point  x 156  y 108  repeat   3  # frames 332-334
+point  x 157  y 108  # frame 335
+point  x 158  y 108  repeat   2  # frames 336-337
+point  x 159  y 108  # frame 338
+point  x 160  y 108  repeat   2  # frames 339-340
+point  x 161  y 107  # frame 341
+point  x 162  y 107  repeat   5  # frames 342-346
+point  x 162  y 106  repeat   2  # frames 347-348
+point  x 162  y 105  repeat   2  # frames 349-350
+point  x 163  y 105  # frame 351
+point  x 163  y 104  repeat   3  # frames 352-354
+point  x 164  y 104  repeat   4  # frames 355-358
+point  x 164  y 103  repeat   4  # frames 359-362
+point  x 165  y 103  # frame 363
+point  x 165  y 102  repeat   3  # frames 364-366
+point  x 166  y 102  repeat 232  # frames 367-598
+point  x   0  y   0  repeat 425  # frames 599-1023
+
+======== ending_eggman_cycle_palettes (108B90, palette_frames) ========
+# cycle_palette's frames: one 16-colour palette a line, in the order the cycle shows them (a frame
+# goes to every row the caller names); #RRGGBB, '+' where bit 15 is set
+frame 00: #FFFFFF+ #FFFFFF+ #FFFFFF+ #1041FF  #6A8BFF  #4A73FF  #396AFF  #295AFF  #1041FF  #0000DE  #0000DE  #0000DE  #0000DE  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 01: #FFFFFF+ #FFFFFF+ #FFFFFF+ #6A8BFF  #4A73FF  #396AFF  #295AFF  #1041FF  #0000DE  #0000DE  #0000DE  #0000DE  #1041FF  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 02: #FFFFFF+ #FFFFFF+ #FFFFFF+ #4A73FF  #396AFF  #295AFF  #1041FF  #0000DE  #0000DE  #0000DE  #0000DE  #1041FF  #6A8BFF  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 03: #FFFFFF+ #FFFFFF+ #FFFFFF+ #396AFF  #295AFF  #1041FF  #0000DE  #0000DE  #0000DE  #0000DE  #1041FF  #6A8BFF  #4A73FF  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 04: #FFFFFF+ #FFFFFF+ #FFFFFF+ #295AFF  #1041FF  #0000DE  #0000DE  #0000DE  #0000DE  #1041FF  #6A8BFF  #4A73FF  #396AFF  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 05: #FFFFFF+ #FFFFFF+ #FFFFFF+ #1041FF  #0000DE  #0000DE  #0000DE  #0000DE  #1041FF  #6A8BFF  #4A73FF  #396AFF  #295AFF  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 06: #FFFFFF+ #FFFFFF+ #FFFFFF+ #0000DE  #0000DE  #0000DE  #0000DE  #1041FF  #6A8BFF  #4A73FF  #396AFF  #295AFF  #1041FF  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 07: #FFFFFF+ #FFFFFF+ #FFFFFF+ #0000DE  #0000DE  #0000DE  #1041FF  #6A8BFF  #4A73FF  #396AFF  #295AFF  #1041FF  #0000DE  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 08: #FFFFFF+ #FFFFFF+ #FFFFFF+ #0000DE  #0000DE  #1041FF  #6A8BFF  #4A73FF  #396AFF  #295AFF  #1041FF  #0000DE  #0000DE  #FFFFFF+ #FFFFFF+ #FFFFFF+
+frame 09: #FFFFFF+ #FFFFFF+ #FFFFFF+ #0000DE  #1041FF  #6A8BFF  #4A73FF  #396AFF  #295AFF  #1041FF  #0000DE  #0000DE  #0000DE  #FFFFFF+ #FFFFFF+ #FFFFFF+
+
+======== stage_11_sprite_palettes (10B14C, palettes) ========
+# 16-colour palettes in the alternate format, one a line, pens 0-15: #RRGGBB (5 bits a component),
+# '+' where bit 15 is set; the number before ':' is the palette's place in this piece (a label)
+00: #FF94FF  #0000FF  #FFFFFF  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+01: #FFFFFF  #FFFFFF+ #ACACAC  #D5C5EE  #C5B4E6  #ACA4DE  #9C94D5  #8383CD  #00FFFF  #00D5FF  #00ACFF  #0083FF  #005AFF  #0031FF  #0000FF  #FFFFFF+
+02: #080094  #FFFFFF+ #FFFFFF+ #D5C5EE  #C5B4E6  #ACA4DE  #9C94D5  #8383CD  #FFFFFF+ #FFFFFF+ #FFFFFF  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+03: #FFFFFF  #FFFFFF+ #ACACAC  #FFFFFF+ #FFFFFF+ #FFFFFF+ #F639D5  #F652B4  #F67394  #F6946A  #F6B44A  #F6D529  #FFF600  #FFFFFF+ #FFFFFF+ #FFFFFF+
+04: #FF8B00  #00005A  #0000A4  #0000FF  #627BFF  #9CBDFF  #FFBD83  #CD9C6A  #AC7329  #5A2008  #FFFFFF  #945A41  #0000CD  #9CB4FF  #A46231  #FFFFFF+
+05: #9CD58B  #B46A00  #E69400  #FFBD29  #FFD56A  #FFEE94  #E6B483  #D59473  #5A2008  #FFFFFF  #A4D5E6  #396A52  #F6AC20  #8B5A39  #000831  #FFFFFF+
+06: #009CFF  #621000  #832000  #AC3100  #BD624A  #DE836A  #AC6241  #CD8B62  #EEAC73  #FFFFE6  #9CBDC5  #4A0000  #945A83  #FFFFFF+ #FFFFFF+ #FFFFFF+
+07: #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #18A494  #20AC9C  #31B4A4  #41BDAC  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+08: #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #F68B00  #F69C00  #F6AC00  #FFBD00  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+09: #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #D5B4FF  #D5B4FF  #D5BDFF  #DEC5FF  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+0A: #FF0000  #0000FF  #FFFFFF  #ACACAC  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+0B: #7352A4  #FFFFFF+ #832931  #942908  #A45210  #BD7B20  #CDA429  #E6CD39  #FFFF4A  #FFFFC5  #6A4A31  #735A41  #836A52  #8B7B62  #9C8B7B  #FFFFFF+
+0C: #7352A4  #FFFFFF+ #FFFFFF+ #942908  #A45210  #BD7B20  #CDA429  #E6CD39  #FFFFFF+ #FFFFC5  #6A4A31  #735A41  #836A52  #FFFFFF+ #FFFFFF+ #FFFFFF+
+0D: #7352A4  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #6A4A31  #735A41  #836A52  #FFFFFF+ #FFFFFF+ #FFFFFF+
+0E: #00E6FF  #FFFFFF+ #AC0000  #FF0000  #FFFF00  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+0F: #FF8B00  #940031  #7B0031  #6A0029  #5A0020  #B4B431  #41A483  #41947B  #418B73  #317362  #205A4A  #5A0020  #9462E6  #8B20C5  #731083  #5A005A
+10: #4A3120  #FFFFFF+ #FFEEA4  #C56231  #CD7329  #D57B29  #D58329  #E6A420  #BD5231  #CD6A31  #BD5A31  #DE9420  #C56A31  #DE8B29  #CD7B29  #EEB418
+11: #EEAC18  #B44A31  #C55A31  #FFEE9C  #AC4A29  #B45231  #DE8B20  #F6BD18  #E6AC18  #FFEE8B  #EEB420  #A44129  #FFFFE6  #FFEE94  #AC4131  #E6A429
+12: #FFE673  #D58B29  #F6C510  #AC5229  #FFCD10  #DE9429  #FFDE7B  #9C4139  #FFE66A  #F6C529  #8B4A6A  #C56229  #FFE683  #EEBD29  #AC4129  #F6CD41
+13: #8B4A62  #9C4131  #EEB431  #BD5229  #A44131  #FFDE62  #DE9C20  #F6BD10  #94414A  #944A52  #FFDE6A  #F6C531  #FFD510  #FFD541  #FFDE4A  #E6AC29
+14: #F6C518  #F6BD20  #FFDE52  #FFDE5A  #FFEE83  #FFE65A  #F6C539  #FFD54A  #CD6A29  #944141  #F6CD4A  #8B4A5A  #FFE662  #834A73  #E6AC31  #8B4A73
+15: #FFDE41  #944A5A  #9C4141  #FFD531  #FFFFD5  #F6C520  #9C4129  #FFDE73  #FFFFDE  #FFD529  #EEBD20  #F6CD39  #FFCD39  #FFD552  #FFD520  #BD6229
+16: #EEBD18  #EEBD31  #F6CD31  #FFF6B4  #9C4A4A  #944152  #F6BD29  #FFCD18  #DE9C31  #FFD518  #DE8B31  #EEBD39  #FFE652  #FFF6BD  #FFEE7B  #FFCD29
+17: #A44A39  #BD6231  #F6BD31  #FFFFCD  #E6AC20  #F6CD52  #FFF6AC  #FFDE31  #E6A439  #FFDE39  #A44139  #FFF6C5  #F6C54A  #FFD55A  #EEB439  #DE9C29
+18: #EEAC41  #F6C552  #F6D552  #F6D55A  #FFE694  #D58320  #F6BD39  #F6D562  #A44A31  #D58331  #EEBD41  #F6CD5A  #FFDE20  #9C4A41  #E6AC39  #EEBD4A
+19: #F6CD20  #AC5239  #EEBD52  #A45241  #F6CD10  #F6CD62  #F6CD6A  #F6D573  #F6DE8B  #AC5231  #D58B31  #F6D54A  #944A62  #FFD562  #C57329  #D57B31
+1A: #AC4A39  #A44A41  #D58B39  #944A4A  #FFD56A  #F6CD73  #FFEEAC  #A4524A  #9C4A52  #EEC552  #F6D56A  #DE9C39  #E69C39  #E6AC41  #9C414A  #E6A44A
+1B: #EEB44A  #FFF6A4  #FFDE18  #DE9439  #E6AC52  #F6C55A  #9C3929  #9C4A39  #B46239  #D58339  #DE9C41  #E6A441  #9C5252  #EEC55A  #FFE69C  #FFF6CD
+1C: #B46231  #CD7B31  #944139  #B45239  #AC5A39  #EEAC39  #EEB45A  #EEBD5A  #EEBD62  #EEC56A  #FFEE73  #F6D57B  #F6DE7B  #F6DE83  #9C3920  #AC5A31
+1D: #B45A39  #DE8B41  #FFCD41  #FFE641  #E6AC4A  #F6C56A  #8B5273  #FFEEB4  #DE9C18  #CD7B20  #CD8320  #A44A29  #C57B29  #BD6A31  #CD7339  #D57B39
+1E: #DE8B39  #A44141  #EEC541  #F6D541  #EEC54A  #A45252  #E6A452  #E6B452  #9C4A5A  #94525A  #E6AC5A  #8B526A  #F6DE73  #8B4A7B  #F6D583  #FFEEBD
+1F: #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #000000  #FFFFFF+
+20: #008341  #B4B4B4  #D58383  #AC2018  #8B1010  #6A0000  #946231  #BD8B5A  #F6B483  #940000  #B40000  #F60000  #000000  #D5D5D5  #F6F6F6  #737373
+21: #008341  #B4B4B4  #FFD583  #F6B400  #D59400  #B47300  #942000  #C55229  #E67341  #940000  #B40000  #F60000  #000000  #D5D5D5  #F6F6F6  #737373
+22: #008341  #B4B4B4  #4183FF  #0000D5  #0000AC  #000083  #946231  #BD8B5A  #F6B483  #940000  #B40000  #F60000  #000000  #D5D5D5  #F6F6F6  #737373
+23: #0094FF  #830000  #FF0000  #FFFF00  #9C94A4  #FFB48B  #9C6A39  #F67B00  #732900  #A44A00  #FFFFFF  #000000  #00CDFF  #006AF6  #B4ACAC  #FFFFFF+
+24: #0094FF  #000000  #4A414A  #736273  #9C94A4  #A49CAC  #B4ACBD  #FFFFFF+ #FFFF00  #E6DE00  #C5B400  #AC8B00  #8B6200  #FFFFFF+ #FFF6FF  #FFFFFF+
+25: #00E6FF  #830000  #AC0000  #FF0000  #FFFF00  #FFB48B  #C58B5A  #838383  #00E6FF  #ACB4B4  #005AE6  #9C9C9C  #FFF6FF  #7B3100  #181018  #FFFFFF+
+26: #00B473  #000000  #FFFFFF+ #FFFFFF+ #FFFFFF+ #F6F631  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+27: #FF8B00  #BDCDFF  #A4BDFF  #8BA4FF  #6A8BFF  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+28: #00FFFF  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #CDC59C  #ACA483  #8B8362  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+29: #29D5FF  #7B0000  #AC0000  #FF0000  #FFFFFF+ #FFB48B  #DE9C6A  #BD7B4A  #FFFFFF+ #7B7B7B  #FFFFFF+ #A4A4A4  #FFF6FF  #945A00  #391800  #FF8B00
+2A: #00E6FF  #830000  #AC0000  #FF0000  #FFFF00  #FFB48B  #B48B52  #838383  #FFFFFF+ #ACB4B4  #945218  #9C9C9C  #FFF6FF  #FF9C00  #181018  #FFFFFF+
+2B: #00B473  #FFFFFF+ #FFFFFF+ #9C1000  #AC2000  #BD3900  #CD4A00  #DE6200  #EE7B00  #D5BD52  #D5BD6A  #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+ #FFFFFF+
+
+======== stage_11_12_floor_block_bounds (10F69A, floor_block_bounds) ========
+# The outlines of the stage's floor blocks on the map screen (projected coordinates):
+# find_nearby_floor_blocks tests 'count' of them every frame and lists the blocks whose outline
+# reaches view_x - 0x80 .. + 0x1C0, view_y - 0x80 .. + 0x160 (left/right x and top/bottom y bound
+# the box; then any corner within 0x240 x 0x1E0 of the view's corner counts). Record n belongs to
+# the floor block at offset n x 22, its label.
+count 1
+bounds 0x0000  left_x 2208  left_y 752  right_x 2704  right_y 800  top_x 2408  top_y 652  bottom_x 2504  bottom_y 900
+# past the count: not tested
+bounds 0x0016  left_x    0  left_y 256  right_x -256  right_y   0  top_x    1  top_y 257  bottom_x -255  bottom_y   0
+bounds 0x002C  left_x  255  left_y 511  right_x   -1  right_y   0  top_x    0  top_y   0  bottom_x    0  bottom_y   0
+
+======== stage_11_12_restart_points (11551A, restart_points) ========
+# A stage's restart points. 'start' is where the players enter the stage (place_player_at_restart_point
+# at a stage start): x, y; player n at x + (n << spacing_shift). Then the points, sorted by scroll position:
+# update_restart_point keeps the first one whose 'until' the scroll position has not reached (FFFF: to the
+# end). kind 0 or 2: ground x, y (player n at x + 2n, player 2 at x - 2); kind 1: a point on the screen
+# (screen_x, screen_y) at height z, turned into ground coordinates through the view (player n 2 apart).
+# The stage's pointer (stage_restart_points) reaches the first point, 6 bytes in.
+start  spacing_shift 0  x 1111  y 3868
+point  until 0xFFFF  kind 0  x 0  y 0
+
+======== blue_sky_script (171BEB, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 07 count 1
+address page 07 row 0 col 0
+fill 33 0840
+count_up 12 0843
+fill 19 0840
+count_up 5 084F
+fill 4 0853
+count_up 7 0854
+fill 19 0840
+count_up 12 085B
+fill 27 0840
+count_up 6 0867
+fill 82 0840
+count_up 7 086D
+fill 30 0840
+count_up 5 0868
+fill 10 0840
+count_up 7 086D
+fill 16 0840
+count_up 3 0874
+count_up 4 087A
+fill 25 0840
+count_up 3 0877
+count_up 4 087E
+fill 23 0840
+count_up 5 0868
+fill 65 0840
+count_up 12 0843
+fill 19 0840
+count_up 5 084F
+fill 4 0853
+count_up 7 0854
+fill 19 0840
+count_up 12 085B
+fill 1 0840
+end
+
+======== aerial_city_script (171C77, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 08 count 1
+address page 08 row 0 col 0
+bytes 07: A9 AE 69
+count_up 2 0760
+bytes 07: A3 A9 DA 69
+count_up 2 0760
+fill 1 07A3
+count_up 4 07DB
+fill 1 0769
+count_up 2 07DF
+fill 1 0769
+count_up 6 07E1
+fill 1 0769
+count_up 2 0760
+bytes 07: 71 69 A3 69 A3 A9 AE
+count_up 2 0769
+bytes 07: 71 A3 A9 AE
+count_up 2 0760
+bytes 07: 69 A3 A9 AE
+count_up 2 0760
+fill 1 0769
+count_up 2 076D
+fill 2 0769
+count_up 2 076D
+bytes 07: A3 A9 AE
+fill 2 0769
+count_up 2 076D
+count_up 2 0769
+bytes 07: 69 A3 A9 AE
+count_up 2 0769
+bytes 07: 69 A3 A9 AE
+count_up 2 0769
+bytes 07: 71 A3 A9 AE
+count_up 2 0760
+fill 2 0769
+count_up 2 076D
+fill 3 0769
+bytes 07: A3 A9 AE
+fill 3 0769
+count_up 2 0760
+bytes 07: 71 69 A3 A9 AE
+fill 3 0769
+bytes 07: A3 A9 AE
+count_down 2 076A
+bytes 07: 69 A3 A9 AE 69
+count_up 2 0760
+fill 1 0769
+count_up 2 076D
+count_up 2 0760
+bytes 07: 69 A3 A9 AE A9 AE
+count_up 2 0760
+fill 2 0769
+bytes 07: 6A A3 A9 AE
+count_up 2 0760
+bytes 07: 69 A3 A9 AE
+count_up 2 0769
+bytes 07: 71 A3 A9 AE
+fill 2 0769
+fill 1 0771
+fill 4 0769
+bytes 07: 71 69 A3 69 A3 A9 AE
+count_up 2 0769
+count_up 2 0769
+bytes 07: 6A A3 A9 AE 71
+fill 2 0769
+bytes 07: A3 A9 AE
+fill 3 0769
+bytes 07: A3 A9 AE
+fill 2 0769
+fill 1 0771
+count_up 2 076D
+fill 1 0769
+count_up 2 0760
+count_down 2 076A
+bytes 07: 69 A3 A9 AE 71
+fill 4 0769
+bytes 07: A3 A9 AE
+count_up 2 0760
+bytes 07: 69 A3 A9 AE
+count_up 2 076D
+bytes 07: 71 A3 A9 AE
+fill 3 0769
+count_up 2 0760
+fill 6 0769
+bytes 07: A3 A9 AE
+fill 2 0769
+count_down 2 076A
+bytes 07: 69 A3 A9 AE
+count_up 2 0760
+bytes 07: 71 A3 A9 AE 69
+count_up 2 076D
+bytes 07: A3 A9 AE
+fill 2 0769
+count_up 2 07E7
+count_up 2 0760
+fill 1 0769
+count_up 2 0760
+fill 2 0769
+bytes 07: A3 A9 AE 69 71 6A
+count_up 2 0760
+fill 1 07A3
+count_up 4 0805
+fill 1 0808
+bytes 07: A3 A9 AE 69 71 69 A3 A9 AE
+fill 1 07E8xy
+fill 1 0809
+fill 4 0769
+count_up 2 0760
+fill 1 0771
+fill 2 0769
+bytes 07: A3 A9 AE
+fill 2 0769
+count_up 2 07E9
+count_up 6 080A
+fill 1 07BB
+fill 1 0810
+bytes 07: A9 AE
+count_up 2 076D
+bytes 07: 69 A3 A9 AE A9 AE 69
+count_up 4 07EB
+fill 2 0769
+count_up 2 07EF
+fill 1 07A3
+count_up 3 07F1
+fill 2 0769
+bytes 07: A3 A9 BC AD
+count_up 2 0760
+fill 2 0769
+bytes 07: A3 A9 AE
+fill 3 0769
+bytes 07: A3 69 A3
+count_up 2 07F4
+count_up 5 078E
+fill 1 0771
+count_up 2 0760
+fill 2 0769
+count_down 2 076A
+count_up 2 0760
+bytes 07: 69 A3 BE AE
+count_down 2 076A
+count_up 2 076D
+fill 1 0771
+count_up 3 0811
+count_up 2 0760
+fill 2 0769
+count_up 2 07F6
+count_up 5 0795
+bytes 07: 91 60
+count_up 2 079A
+bytes 07: 61 69 71 69 71
+count_up 3 07C1
+bytes 07: A3 A9 AE 69 EB
+count_up 3 0814
+fill 4 0769
+fill 1 07F8
+count_up 2 079D
+fill 1 0799
+count_up 5 079F
+fill 1 0790
+count_up 6 07A4
+fill 1 07AE
+count_up 3 07C7
+count_up 2 076D
+bytes 07: A3 A9 BC AD 71 73
+fill 1 0817
+fill 3 0769
+count_up 3 07F9
+count_up 2 07A2
+count_up 3 07A9
+fill 1 0771
+count_up 6 07FC
+bytes 07: 61 A3 A9 AE 69
+count_up 2 0760
+count_up 8 0818
+fill 2 0769
+fill 2 076A
+bytes 07: A3 A9
+count_up 2 079F
+count_up 2 0802
+fill 1 0769
+fill 1 0804
+count_up 4 07B2
+fill 1 07B1
+count_up 2 0790
+fill 1 07D3
+count_up 2 0820
+fill 1 0769
+fill 1 0822
+fill 1 07D6
+count_up 6 0823
+fill 1 07A9
+fill 2 07AE
+end
+
+======== ending_eggman_machine_script (1725B2, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 05 count 1
+address page 05 row 2 col 12
+count_up 4 16C0
+address page 05 row 3 col 11
+count_up 6 16C4
+address page 05 row 4 col 10
+count_up 7 16CA
+address page 05 row 5 col 10
+count_up 8 16D1
+address page 05 row 6 col 10
+count_up 8 16D9
+address page 05 row 7 col 0
+fill 1 1700
+skip 2
+count_up 7 1701
+fill 9 1707
+fill 1 1708
+address page 05 row 8 col 0
+count_up 9 1709
+fill 7 1711
+count_up 4 1712
+address page 05 row 9 col 0
+count_up 8 1716
+fill 8 1711
+count_up 4 171E
+address page 05 row 10 col 0
+count_up 2 1722
+skip 1
+count_up 12 1724
+fill 2 1711
+count_up 3 1730
+address page 05 row 11 col 6
+fill 1 1733
+fill 7 1711
+fill 1 1734
+fill 5 1711
+address page 05 row 12 col 6
+count_up 6 1735
+count_up 8 173A
+address page 05 row 13 col 6
+count_up 5 1742
+fill 2 1746
+count_up 3 1747
+fill 4 1743
+end
+
+======== ending_stripes_script (172653, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 02 count 1
+address page 02 row 0 col 0
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 2 1780
+address page 02 row 1 col 0
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 2 1783
+address page 02 row 2 col 0
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 2 1786
+address page 02 row 3 col 0
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 2 1780
+address page 02 row 4 col 0
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 2 1783
+address page 02 row 5 col 0
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 2 1786
+address page 02 row 6 col 0
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 2 1780
+address page 02 row 7 col 0
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 2 1783
+address page 02 row 8 col 0
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 2 1786
+address page 02 row 9 col 0
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 2 1780
+address page 02 row 10 col 0
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 2 1783
+address page 02 row 11 col 0
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 3 1786
+count_up 2 1786
+address page 02 row 12 col 0
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 3 1780
+count_up 2 1780
+address page 02 row 13 col 0
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 3 1783
+count_up 2 1783
+end
+
+======== ending_logo_script (1729B2, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 03 count 1
+address page 03 row 0 col 0
+fill 20 1800
+address page 03 row 1 col 0
+fill 5 1800
+count_up 10 1840
+fill 5 1800
+address page 03 row 2 col 0
+fill 5 1800
+count_up 10 184A
+fill 5 1800
+address page 03 row 3 col 0
+fill 5 1800
+fill 1 1854
+fill 1 1843xy
+fill 1 1855
+count_up 3 1843y
+count_up 4 1856
+fill 5 1800
+address page 03 row 4 col 0
+fill 20 1800
+address page 03 row 5 col 0
+fill 2 1800
+count_up 16 1801
+fill 2 1800
+address page 03 row 6 col 0
+fill 2 1800
+count_up 10 1811
+fill 1 180B
+count_up 5 181B
+fill 2 1800
+address page 03 row 7 col 0
+fill 2 1800
+count_up 9 1820
+skip 1
+bytes 18: 0B 1B
+count_up 4 1829
+fill 2 1800
+address page 03 row 8 col 0
+fill 2 1800
+count_up 17 182D
+fill 1 1800
+address page 03 row 9 col 0
+fill 20 1800
+address page 03 row 10 col 0
+fill 2 1800
+count_up 16 185A
+fill 2 1800
+address page 03 row 11 col 0
+fill 2 1800
+count_up 16 186A
+fill 2 1800
+address page 03 row 12 col 0
+fill 20 1800
+address page 03 row 13 col 0
+fill 20 1800
+end
+
+======== ending_bars_script (172A84, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 5 col 0
+fill 20 1880
+address page 0F row 6 col 0
+fill 20 1881
+address page 0F row 7 col 0
+fill 20 18C0
+address page 0F row 8 col 0
+fill 20 18C1
+end

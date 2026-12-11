@@ -1,0 +1,277 @@
+# scenes/map.txt: the map screen between stages: the island, the trails, the markers
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== map_wipe_in_windows (096A4B, map_wipe_windows) ========
+# Map screen wipes (start_window_wipe): by stage the window's left x, top y (it is 100 wide and 80 high,
+# clipped to the screen) and how many frames the wipe takes.
+stage  left 32  top 56  frames 60  # stage 00
+stage  left 32  top 56  frames 60  # stage 01
+stage  left 32  top 56  frames 60  # stage 02
+stage  left 75  top  8  frames 60  # stage 03
+stage  left  1  top 34  frames 60  # stage 04
+stage  left 32  top 56  frames 60  # stage 05
+stage  left 32  top 56  frames 60  # stage 06
+stage  left 32  top 56  frames 60  # stage 07
+stage  left 50  top 39  frames 60  # stage 08
+stage  left 32  top 56  frames 60  # stage 09
+stage  left 32  top 56  frames 60  # stage 0A
+stage  left 32  top 56  frames 60  # stage 0B
+stage  left 32  top 56  frames 60  # stage 0C
+stage  left 32  top 56  frames 60  # stage 0D
+stage  left 32  top 56  frames 60  # stage 0E
+stage  left 32  top 56  frames 60  # stage 0F
+stage  left 32  top 56  frames 60  # stage 10
+stage  left 32  top 56  frames 60  # stage 11
+stage  left 32  top 56  frames 60  # stage 12
+
+======== map_wipe_out_windows (096ABD, map_wipe_windows) ========
+# Map screen wipes (start_window_wipe): by stage the window's left x, top y (it is 100 wide and 80 high,
+# clipped to the screen) and how many frames the wipe takes.
+stage  left 32  top 16  frames 60  # stage 00
+stage  left 32  top 16  frames 60  # stage 01
+stage  left 32  top 16  frames 60  # stage 02
+stage  left 32  top 16  frames 60  # stage 03
+stage  left 32  top 16  frames 60  # stage 04
+stage  left 32  top 16  frames 60  # stage 05
+stage  left 32  top 16  frames 60  # stage 06
+stage  left 32  top 16  frames 60  # stage 07
+stage  left 32  top 16  frames 60  # stage 08
+stage  left 32  top 16  frames 60  # stage 09
+stage  left 32  top 16  frames 60  # stage 0A
+stage  left 32  top 16  frames 60  # stage 0B
+stage  left 32  top 16  frames 60  # stage 0C
+stage  left 32  top 16  frames 60  # stage 0D
+stage  left 32  top 16  frames 60  # stage 0E
+stage  left 32  top 16  frames 60  # stage 0F
+stage  left 32  top 16  frames 60  # stage 10
+stage  left 32  top 16  frames 60  # stage 11
+stage  left 32  top 16  frames 60  # stage 12
+
+======== map_wipe_next_windows (096B2F, map_wipe_windows) ========
+# Map screen wipes (start_window_wipe): by stage the window's left x, top y (it is 100 wide and 80 high,
+# clipped to the screen) and how many frames the wipe takes.
+stage  left 48  top 16  frames 96  # stage 00
+stage  left 48  top 16  frames 96  # stage 01
+stage  left 48  top 16  frames 96  # stage 02
+stage  left 30  top 46  frames 96  # stage 03
+stage  left  5  top 57  frames 96  # stage 04
+stage  left 48  top 16  frames 96  # stage 05
+stage  left 48  top 16  frames 96  # stage 06
+stage  left 48  top 16  frames 96  # stage 07
+stage  left  4  top 36  frames 96  # stage 08
+stage  left 38  top 32  frames 96  # stage 09
+stage  left 48  top 32  frames 96  # stage 0A
+stage  left 48  top 16  frames 96  # stage 0B
+stage  left 48  top 16  frames 96  # stage 0C
+stage  left 48  top 16  frames 96  # stage 0D
+stage  left 48  top 16  frames 96  # stage 0E
+stage  left 48  top 16  frames 96  # stage 0F
+stage  left 91  top 39  frames 96  # stage 10
+stage  left 48  top 16  frames 96  # stage 11
+
+======== map_stage_positions (096B9B, map_stage_positions) ========
+# map_stage_positions (map_screen_update): by marker (stage_map_markers) where the stage's icon goes on
+# the map: x, y.
+marker  x 48  y 16  # marker 00
+marker  x 13  y 45  # marker 01
+marker  x 38  y 32  # marker 02
+marker  x 34  y 14  # marker 03
+marker  x 30  y 46  # marker 04
+marker  x  5  y 57  # marker 05
+marker  x 93  y 39  # marker 06
+marker  x 48  y 16  # marker 07
+marker  x 48  y 16  # marker 08
+marker  x 48  y 16  # marker 09
+marker  x 48  y 16  # marker 0A
+
+======== map_marker_layouts (096BC7, map_marker_layouts) ========
+# map_marker_layouts (draw_map_stage_markers): 12 bytes a marker part: its priority (sprite layer), screen
+# x, y, sprite, palette, and the palette once the stage is cleared. Records 7 on are the numbered badges
+# (map_number_badge_sprites = + 6 in record 7: blink_current_map_marker reads the current stage's at
+# + 12 x stage_map_markers[stage]); the table is cut there, each piece holding the fields from there on.
+marker  priority 2  x 192  y 16  sprite map/landmarks[0]  palette 0x0570  cleared_palette 0x05E0  # marker 00
+marker  priority 2  x 136  y 56  sprite map/landmarks[3]  palette 0x05A0  cleared_palette 0x0610  # marker 01
+marker  priority 2  x 136  y 88  sprite map/landmarks[4]  palette 0x05B0  cleared_palette 0x0620  # marker 02
+marker  priority 2  x 168  y 16  sprite map/landmarks[1]  palette 0x0580  cleared_palette 0x05F0  # marker 03
+marker  priority 2  x  88  y 24  sprite map/landmarks[2]  palette 0x0590  cleared_palette 0x0600  # marker 04
+marker  priority 2  x  72  y 72  sprite map/landmarks[5]  palette 0x05C0  cleared_palette 0x0630  # marker 05
+marker  priority 2  x  32  y 16  sprite map/landmarks[6]  palette 0x05D0  cleared_palette 0x0640  # marker 06
+marker  priority 1  x 256  y 32  # marker 07
+
+======== map_number_badge_sprites (096C21, map_marker_layouts_from_sprite) ========
+# map_marker_layouts (draw_map_stage_markers): 12 bytes a marker part: its priority (sprite layer), screen
+# x, y, sprite, palette, and the palette once the stage is cleared. Records 7 on are the numbered badges
+# (map_number_badge_sprites = + 6 in record 7: blink_current_map_marker reads the current stage's at
+# + 12 x stage_map_markers[stage]); the table is cut there, each piece holding the fields from there on.
+marker  sprite map/markers[0]  palette 0x0650  cleared_palette 0x02F0  # marker 00
+marker  priority 1  x 136  y  88  sprite map/markers[1]  palette 0x0650  cleared_palette 0x02F0  # marker 01
+marker  priority 1  x 184  y 120  sprite map/markers[2]  palette 0x0650  cleared_palette 0x02F0  # marker 02
+marker  priority 1  x 192  y  24  sprite map/markers[3]  palette 0x0650  cleared_palette 0x02F0  # marker 03
+marker  priority 1  x 120  y  16  sprite map/markers[4]  palette 0x0650  cleared_palette 0x02F0  # marker 04
+marker  priority 1  x  72  y 120  sprite map/markers[5]  palette 0x0650  cleared_palette 0x02F0  # marker 05
+marker  priority 1  x  40  y  32  sprite map/markers[6]  palette 0x0650  cleared_palette 0x02F0  # marker 06
+
+======== map_marker_blink_sprites (096C6F, map_marker_blink_sprites) ========
+# map_marker_blink_sprites (blink_current_map_marker): by marker (stage_map_markers[stage]) the sprite
+# that blinks over it: layer, screen x, y, sprite, palette.
+marker  layer 0  x 144  y 64  sprite map/marker_labels[0]  palette 0x0670  # marker 00
+marker  layer 0  x  88  y 64  sprite map/marker_labels[3]  palette 0x0670  # marker 01
+marker  layer 0  x 192  y 89  sprite map/marker_labels[4]  palette 0x0670  # marker 02
+marker  layer 0  x  96  y 48  sprite map/marker_labels[1]  palette 0x0670  # marker 03
+marker  layer 0  x 112  y 48  sprite map/marker_labels[2]  palette 0x0670  # marker 04
+marker  layer 0  x  32  y 80  sprite map/marker_labels[5]  palette 0x0670  # marker 05
+marker  layer 0  x  72  y 48  sprite map/marker_labels[6]  palette 0x0670  # marker 06
+
+======== map_eggman_gesture_frames (096D78, map_eggman_gesture_frames) ========
+# map_eggman_gesture_frames (map_eggman_update, step 2): one byte each 4 frames: the pose n (sprite 5760
+# + (n - 1) x 8; sound 21 on 7); -1 (FF) ends, the last pose stays.
+gesture  pose  1  # step 00
+gesture  pose  2  # step 01
+gesture  pose  3  # step 02
+gesture  pose  4  # step 03
+gesture  pose  5  # step 04
+gesture  pose  6  # step 05
+gesture  pose  7  # step 06
+gesture  pose  6  # step 07
+gesture  pose  3  # step 08
+gesture  pose  4  # step 09
+gesture  pose  5  # step 0A
+gesture  pose  6  # step 0B
+gesture  pose  7  # step 0C
+gesture  pose  6  # step 0D
+gesture  pose -1  # step 0E
+
+======== next_stage_map_icons (096DA9, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: intro/opening_machine[9]
+01: intro/opening_machine[9]
+02: intro/opening_machine[9]
+03: map/stage_pictures[1]
+04: map/stage_pictures[12]
+05: intro/opening_machine[9]
+06: intro/opening_machine[9]
+07: intro/opening_machine[9]
+08: map/stage_pictures[6]
+09: map/stage_pictures[9]
+0A: map/stage_pictures[4]
+0B: intro/opening_machine[9]
+0C: intro/opening_machine[9]
+0D: intro/opening_machine[9]
+0E: intro/opening_machine[9]
+0F: intro/opening_machine[9]
+10: map/stage_pictures[13]
+
+======== map_monitor_script (1721D1, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 0 col 0
+count_up 4 1F00
+fill 13 1F03
+fill 1 1F02x
+fill 1 1F04
+fill 1 1F00x
+address page 01 row 1 col 0
+count_up 2 1F05
+count_up 2 1F40
+count_up 10 1F41
+fill 2 1F41
+count_up 2 1F4B
+fill 1 1F07
+fill 1 1F05x
+address page 01 row 2 col 0
+bytes 1F: 05 08
+count_up 2 1F4D
+fill 1 1F41
+count_up 6 1F4F
+skip 1
+count_up 2 1F55
+fill 3 1F41
+bytes 1F: 57 09
+fill 1 1F05x
+address page 01 row 3 col 0
+bytes 1F: 05 08
+count_up 9 1F58
+skip 1
+count_up 3 1F61
+fill 1 1F41
+count_up 2 1F64
+fill 1 1F09
+fill 1 1F05x
+address page 01 row 4 col 0
+bytes 1F: 05 08
+count_up 2 1F66
+skip 1
+count_up 3 1F68
+skip 2
+count_up 3 1F6B
+skip 4
+bytes 1F: 6E 09
+fill 1 1F05x
+address page 01 row 5 col 0
+bytes 1F: 05 08
+count_up 7 1F6F
+skip 1
+count_up 8 1F76
+fill 1 1F09
+fill 1 1F05x
+address page 01 row 6 col 0
+bytes 1F: 05 08
+count_up 11 1F7E
+skip 1
+count_up 4 1F89
+fill 1 1F09
+fill 1 1F05x
+address page 01 row 7 col 0
+bytes 1F: 05 08
+count_up 8 1F8D
+skip 5
+count_up 3 1F95
+fill 1 1F09
+fill 1 1F05x
+address page 01 row 8 col 0
+bytes 1F: 05 0A
+count_up 16 1F98
+fill 1 1F0B
+fill 1 1F05x
+address page 01 row 9 col 0
+fill 1 1F05
+count_up 5 1F0C
+fill 3 1F10
+count_up 2 1F11
+fill 4 1F10
+count_up 4 1F13
+fill 1 1F05x
+address page 01 row 10 col 0
+count_up 20 1F17
+address page 01 row 11 col 0
+count_up 2 1F2B
+count_up 16 1FC0
+count_up 2 1F2D
+address page 01 row 12 col 0
+count_up 2 1F2F
+count_up 17 1FD0
+fill 1 1F31
+address page 01 row 13 col 0
+count_up 2 1F32
+fill 6 1F33
+count_down 2 1F34
+fill 2 1F33
+fill 1 1F35
+fill 7 1F33
+end
+
+======== map_eggman_head_script (172339, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 00 count 1
+address page 00 row 10 col 8
+count_up 7 06C0
+address page 00 row 11 col 7
+count_up 8 06C7
+address page 00 row 12 col 8
+count_up 4 06CF
+count_up 3 06D2
+address page 00 row 13 col 8
+count_up 8 06D5
+end

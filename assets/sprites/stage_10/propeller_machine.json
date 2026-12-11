@@ -1,0 +1,206 @@
+{
+ "sheet": "stage_10/propeller_machine",
+ "description": "stage 10's chaser, a tracked machine with spinning propellers (stage_10.c propeller_machine_init, propeller_machine_parts)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10AA6C",
+  "0x10AA8C",
+  "0x10AAAC",
+  "0x10AACC"
+ ],
+ "rows": [
+  {
+   "row": "body",
+   "first": 0,
+   "frames": 1
+  },
+  {
+   "row": "engine",
+   "first": 1,
+   "frames": 1
+  },
+  {
+   "row": "shaft",
+   "first": 2,
+   "frames": 2
+  },
+  {
+   "row": "hub",
+   "first": 4,
+   "frames": 1
+  },
+  {
+   "row": "big_propeller",
+   "first": 5,
+   "frames": 4
+  },
+  {
+   "row": "small_propeller",
+   "first": 9,
+   "frames": 4
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "AF28",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 197,
+   "word": "27D8A3",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "AF30",
+   "x": 0,
+   "y": 199,
+   "width": 224,
+   "height": 129,
+   "word": "27F392",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "AF38",
+   "x": 0,
+   "y": 330,
+   "width": 40,
+   "height": 27,
+   "word": "2801AE",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "AF40",
+   "x": 42,
+   "y": 330,
+   "width": 56,
+   "height": 35,
+   "word": "280235",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "AF48",
+   "x": 0,
+   "y": 367,
+   "width": 24,
+   "height": 26,
+   "word": "28032A",
+   "slot": 2,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "AF50",
+   "x": 0,
+   "y": 395,
+   "width": 80,
+   "height": 102,
+   "word": "280378",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "AF58",
+   "x": 82,
+   "y": 395,
+   "width": 80,
+   "height": 102,
+   "word": "280774",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "AF60",
+   "x": 164,
+   "y": 395,
+   "width": 80,
+   "height": 102,
+   "word": "280B70",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "AF68",
+   "x": 246,
+   "y": 395,
+   "width": 80,
+   "height": 102,
+   "word": "280F6C",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "AF70",
+   "x": 0,
+   "y": 499,
+   "width": 64,
+   "height": 81,
+   "word": "281368",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "AF78",
+   "x": 66,
+   "y": 499,
+   "width": 64,
+   "height": 81,
+   "word": "2815F0",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "AF80",
+   "x": 132,
+   "y": 499,
+   "width": 64,
+   "height": 81,
+   "word": "281878",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 12,
+   "frame": "AF88",
+   "x": 198,
+   "y": 499,
+   "width": 64,
+   "height": 81,
+   "word": "281B00",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

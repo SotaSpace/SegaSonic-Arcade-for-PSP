@@ -1,0 +1,6151 @@
+{
+ "notes": [
+  "Each tile's palette: where its colors are in the program ROM ('palette_from': 'drawn' in the scenarios, or 'nearby': a tile no scenario shows, given its neighbour's), and the slot of the sheet's 16 palettes it is drawn with (null: not among them, drawn with the first). Index & 15 of a pixel is the pen."
+ ],
+ "tiles": [
+  {
+   "tile": "3800",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3801",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3802",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3803",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3804",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3805",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3806",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3807",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3808",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3809",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "380A",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "380B",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "380C",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "380D",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "380E",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "380F",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3810",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3811",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3812",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3813",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3814",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3815",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3816",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3817",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3818",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3819",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "381A",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "381B",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "381C",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "381D",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "381E",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "381F",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3820",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3821",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3822",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3823",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3824",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3825",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3826",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3827",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3828",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3829",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "382A",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "382B",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "382C",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "382D",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "382E",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "382F",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3830",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3831",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3832",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3833",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3834",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3835",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3836",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3837",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3838",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "3839",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "383A",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "383B",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "383C",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "383D",
+   "palette": "0x107D90",
+   "palette_from": "drawn",
+   "slot": 3
+  },
+  {
+   "tile": "383E",
+   "palette": "0x107D90",
+   "palette_from": "nearby",
+   "slot": 3
+  },
+  {
+   "tile": "383F",
+   "palette": "0x107D90",
+   "palette_from": "nearby",
+   "slot": 3
+  },
+  {
+   "tile": "3840",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3841",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3842",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3843",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3844",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3845",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3846",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3847",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3848",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3849",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "384A",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "384B",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "384C",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "384D",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "384E",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "384F",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3850",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3851",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3852",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3853",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3854",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3855",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3856",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3857",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3858",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3859",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "385A",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "385B",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "385C",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "385D",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "385E",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "385F",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3860",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3861",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3862",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3863",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3864",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3865",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3866",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3867",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3868",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3869",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "386A",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "386B",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "386C",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "386D",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "386E",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "386F",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3870",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3871",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3872",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3873",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3874",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3875",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3876",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3877",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3878",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "3879",
+   "palette": "0x107DB0",
+   "palette_from": "drawn",
+   "slot": 4
+  },
+  {
+   "tile": "387A",
+   "palette": "0x107DB0",
+   "palette_from": "nearby",
+   "slot": 4
+  },
+  {
+   "tile": "387B",
+   "palette": "0x107DB0",
+   "palette_from": "nearby",
+   "slot": 4
+  },
+  {
+   "tile": "387C",
+   "palette": "0x107DB0",
+   "palette_from": "nearby",
+   "slot": 4
+  },
+  {
+   "tile": "387D",
+   "palette": "0x107DB0",
+   "palette_from": "nearby",
+   "slot": 4
+  },
+  {
+   "tile": "387E",
+   "palette": "0x107DB0",
+   "palette_from": "nearby",
+   "slot": 4
+  },
+  {
+   "tile": "387F",
+   "palette": "0x107DB0",
+   "palette_from": "nearby",
+   "slot": 4
+  },
+  {
+   "tile": "3880",
+   "palette": "0x107DD0",
+   "palette_from": "drawn",
+   "slot": 5
+  },
+  {
+   "tile": "3881",
+   "palette": "0x107DD0",
+   "palette_from": "drawn",
+   "slot": 5
+  },
+  {
+   "tile": "3882",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3883",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3884",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3885",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3886",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3887",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3888",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3889",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "388A",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "388B",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "388C",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "388D",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "388E",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "388F",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3890",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3891",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3892",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3893",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3894",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3895",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3896",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3897",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3898",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "3899",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "389A",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "389B",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "389C",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "389D",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "389E",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "389F",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A0",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A1",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A2",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A3",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A4",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A5",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A6",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A7",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A8",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38A9",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38AA",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38AB",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38AC",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38AD",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38AE",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38AF",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B0",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B1",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B2",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B3",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B4",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B5",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B6",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B7",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B8",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38B9",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38BA",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38BB",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38BC",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38BD",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38BE",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38BF",
+   "palette": "0x107DD0",
+   "palette_from": "nearby",
+   "slot": 5
+  },
+  {
+   "tile": "38C0",
+   "palette": "0x107DF0",
+   "palette_from": "drawn",
+   "slot": 0
+  },
+  {
+   "tile": "38C1",
+   "palette": "0x107DF0",
+   "palette_from": "drawn",
+   "slot": 0
+  },
+  {
+   "tile": "38C2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38C9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38CA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38CB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38CC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38CD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38CE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38CF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38D9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38DA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38DB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38DC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38DD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38DE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38DF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38E9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38EA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38EB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38EC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38ED",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38EE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38EF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38F9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38FA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38FB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38FC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38FD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38FE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "38FF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3900",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3901",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3902",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3903",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3904",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3905",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3906",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3907",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3908",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3909",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "390A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "390B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "390C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "390D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "390E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "390F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3910",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3911",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3912",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3913",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3914",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3915",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3916",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3917",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3918",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3919",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "391A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "391B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "391C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "391D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "391E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "391F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3920",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3921",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3922",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3923",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3924",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3925",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3926",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3927",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3928",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3929",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "392A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "392B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "392C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "392D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "392E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "392F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3930",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3931",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3932",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3933",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3934",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3935",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3936",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3937",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3938",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3939",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "393A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "393B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "393C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "393D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "393E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "393F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3940",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3941",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3942",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3943",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3944",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3945",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3946",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3947",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3948",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3949",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "394A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "394B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "394C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "394D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "394E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "394F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3950",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3951",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3952",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3953",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3954",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3955",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3956",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3957",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3958",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3959",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "395A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "395B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "395C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "395D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "395E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "395F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3960",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3961",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3962",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3963",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3964",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3965",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3966",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3967",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3968",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3969",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "396A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "396B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "396C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "396D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "396E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "396F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3970",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3971",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3972",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3973",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3974",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3975",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3976",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3977",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3978",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3979",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "397A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "397B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "397C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "397D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "397E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "397F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3980",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3981",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3982",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3983",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3984",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3985",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3986",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3987",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3988",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3989",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "398A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "398B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "398C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "398D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "398E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "398F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3990",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3991",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3992",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3993",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3994",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3995",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3996",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3997",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3998",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3999",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "399A",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "399B",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "399C",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "399D",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "399E",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "399F",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39A9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39AA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39AB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39AC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39AD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39AE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39AF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39B9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39BA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39BB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39BC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39BD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39BE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39BF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39C9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39CA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39CB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39CC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39CD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39CE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39CF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39D9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39DA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39DB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39DC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39DD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39DE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39DF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39E9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39EA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39EB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39EC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39ED",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39EE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39EF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F0",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F1",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F2",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F3",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F4",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F5",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F6",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F7",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F8",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39F9",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39FA",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39FB",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39FC",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39FD",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39FE",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "39FF",
+   "palette": "0x107DF0",
+   "palette_from": "nearby",
+   "slot": 0
+  },
+  {
+   "tile": "3A00",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A01",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A02",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A03",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A04",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A05",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A06",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A07",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A08",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A09",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A0A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A0B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A0C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A0D",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A0E",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A0F",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A10",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A11",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A12",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A13",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A14",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A15",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A16",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A17",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A18",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A19",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A1A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A1B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A1C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A1D",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A1E",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A1F",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A20",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A21",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A22",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A23",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A24",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A25",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A26",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A27",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A28",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A29",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A2A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A2B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A2C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A2D",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A2E",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A2F",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A30",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A31",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A32",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A33",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A34",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A35",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A36",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A37",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A38",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A39",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A3A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A3B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A3C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A3D",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A3E",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A3F",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A40",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A41",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A42",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A43",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A44",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A45",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A46",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A47",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A48",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A49",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A4A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A4B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A4C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A4D",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A4E",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A4F",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A50",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A51",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A52",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A53",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A54",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A55",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A56",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A57",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A58",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A59",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A5A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A5B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A5C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A5D",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A5E",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A5F",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A60",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A61",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A62",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A63",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A64",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A65",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A66",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A67",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A68",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A69",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A6A",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A6B",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A6C",
+   "palette": "0x107E50",
+   "palette_from": "drawn",
+   "slot": 2
+  },
+  {
+   "tile": "3A6D",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A6E",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A6F",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A70",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A71",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A72",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A73",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A74",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A75",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A76",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A77",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A78",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A79",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A7A",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A7B",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A7C",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A7D",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A7E",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A7F",
+   "palette": "0x107E50",
+   "palette_from": "nearby",
+   "slot": 2
+  },
+  {
+   "tile": "3A80",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A81",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A82",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A83",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A84",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A85",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A86",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A87",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A88",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A89",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A8A",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A8B",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A8C",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A8D",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A8E",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A8F",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A90",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A91",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A92",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A93",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A94",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A95",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A96",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A97",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A98",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A99",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A9A",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A9B",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A9C",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A9D",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A9E",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3A9F",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA0",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA1",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA2",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA3",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA4",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA5",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA6",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA7",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA8",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AA9",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AAA",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AAB",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AAC",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AAD",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AAE",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AAF",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB0",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB1",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB2",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB3",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB4",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB5",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB6",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB7",
+   "palette": "0x107E70",
+   "palette_from": "drawn",
+   "slot": 6
+  },
+  {
+   "tile": "3AB8",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3AB9",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3ABA",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3ABB",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3ABC",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3ABD",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3ABE",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3ABF",
+   "palette": "0x107E70",
+   "palette_from": "nearby",
+   "slot": 6
+  },
+  {
+   "tile": "3AC0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AC9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ACA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ACB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ACC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ACD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ACE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ACF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AD9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ADA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ADB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ADC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ADD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ADE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3ADF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AE9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AEA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AEB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AEC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AED",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AEE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AEF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AF9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AFA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AFB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AFC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AFD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AFE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3AFF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B00",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B01",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B02",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B03",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B04",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B05",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B06",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B07",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B08",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B09",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B0A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B0B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B0C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B0D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B0E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B0F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B10",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B11",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B12",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B13",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B14",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B15",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B16",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B17",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B18",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B19",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B1A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B1B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B1C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B1D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B1E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B1F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B20",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B21",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B22",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B23",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B24",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B25",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B26",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B27",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B28",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B29",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B2A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B2B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B2C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B2D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B2E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B2F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B30",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B31",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B32",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B33",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B34",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B35",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B36",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B37",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B38",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B39",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B3A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B3B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B3C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B3D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B3E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B3F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B40",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B41",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B42",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B43",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B44",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B45",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B46",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B47",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B48",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B49",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B4A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B4B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B4C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B4D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B4E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B4F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B50",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B51",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B52",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B53",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B54",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B55",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B56",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B57",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B58",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B59",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B5A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B5B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B5C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B5D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B5E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B5F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B60",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B61",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B62",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B63",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B64",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B65",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B66",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B67",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B68",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B69",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B6A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B6B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B6C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B6D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B6E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B6F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B70",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B71",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B72",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B73",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B74",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B75",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B76",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B77",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B78",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B79",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B7A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B7B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B7C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B7D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B7E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B7F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B80",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B81",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B82",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B83",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B84",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B85",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B86",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B87",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B88",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B89",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B8A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B8B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B8C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B8D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B8E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B8F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B90",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B91",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B92",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B93",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B94",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B95",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B96",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B97",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B98",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B99",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B9A",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B9B",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B9C",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B9D",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B9E",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3B9F",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BA9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BAA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BAB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BAC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BAD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BAE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BAF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BB9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BBA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BBB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BBC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BBD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BBE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BBF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BC9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BCA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BCB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BCC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BCD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BCE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BCF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BD9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BDA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BDB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BDC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BDD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BDE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BDF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BE9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BEA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BEB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BEC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BED",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BEE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BEF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF0",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF1",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF2",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF3",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF4",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF5",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF6",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF7",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF8",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BF9",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BFA",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BFB",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BFC",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BFD",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BFE",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  },
+  {
+   "tile": "3BFF",
+   "palette": "0x107E90",
+   "palette_from": "drawn",
+   "slot": 1
+  }
+ ]
+}

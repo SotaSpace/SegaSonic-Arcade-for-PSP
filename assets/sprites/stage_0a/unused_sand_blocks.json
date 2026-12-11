@@ -1,0 +1,314 @@
+{
+ "sheet": "stage_0a/unused_sand_blocks",
+ "description": "sand-coloured blocks and pieces, nothing uses them (in stage A's sand palette 0x10A10C, which they fit)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10A10C"
+ ],
+ "rows": [
+  {
+   "row": "cracked_layer",
+   "first": 0,
+   "frames": 1
+  },
+  {
+   "row": "cube",
+   "first": 1,
+   "frames": 2
+  },
+  {
+   "row": "small_piece_tumble",
+   "first": 3,
+   "frames": 6
+  },
+  {
+   "row": "piece_tumble",
+   "first": 9,
+   "frames": 4
+  },
+  {
+   "row": "rod_block",
+   "first": 13,
+   "frames": 4
+  },
+  {
+   "row": "wedge_block",
+   "first": 17,
+   "frames": 1
+  },
+  {
+   "row": "wedge_shadow",
+   "first": 18,
+   "frames": 1
+  },
+  {
+   "row": "sand_cube",
+   "first": 19,
+   "frames": 1
+  },
+  {
+   "row": "flat_shadow",
+   "first": 20,
+   "frames": 1
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "BC28",
+   "x": 0,
+   "y": 0,
+   "width": 64,
+   "height": 34,
+   "word": "2B7697",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "BC30",
+   "x": 0,
+   "y": 36,
+   "width": 64,
+   "height": 63,
+   "word": "2B77A7",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "BC38",
+   "x": 66,
+   "y": 36,
+   "width": 64,
+   "height": 63,
+   "word": "2B799F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "BC40",
+   "x": 0,
+   "y": 101,
+   "width": 16,
+   "height": 15,
+   "word": "2B7B97",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "BC48",
+   "x": 18,
+   "y": 101,
+   "width": 16,
+   "height": 15,
+   "word": "2B7BB5",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "BC50",
+   "x": 36,
+   "y": 101,
+   "width": 16,
+   "height": 15,
+   "word": "2B7BD3",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "BC58",
+   "x": 54,
+   "y": 101,
+   "width": 16,
+   "height": 15,
+   "word": "2B7BF1",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "BC60",
+   "x": 72,
+   "y": 101,
+   "width": 16,
+   "height": 15,
+   "word": "2B7C0F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "BC68",
+   "x": 90,
+   "y": 101,
+   "width": 16,
+   "height": 15,
+   "word": "2B7C2D",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "BC70",
+   "x": 0,
+   "y": 118,
+   "width": 24,
+   "height": 24,
+   "word": "2B7C4B",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "BC78",
+   "x": 26,
+   "y": 118,
+   "width": 24,
+   "height": 24,
+   "word": "2B7C93",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "BC80",
+   "x": 52,
+   "y": 118,
+   "width": 24,
+   "height": 24,
+   "word": "2B7CDB",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 12,
+   "frame": "BC88",
+   "x": 78,
+   "y": 118,
+   "width": 24,
+   "height": 24,
+   "word": "2B7D23",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 13,
+   "frame": "BC90",
+   "x": 0,
+   "y": 144,
+   "width": 48,
+   "height": 64,
+   "word": "2B7D6B",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 14,
+   "frame": "BC98",
+   "x": 50,
+   "y": 144,
+   "width": 56,
+   "height": 66,
+   "word": "2B7EEB",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 15,
+   "frame": "BCA0",
+   "x": 108,
+   "y": 144,
+   "width": 24,
+   "height": 47,
+   "word": "2B80B9",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 16,
+   "frame": "BCA8",
+   "x": 134,
+   "y": 144,
+   "width": 40,
+   "height": 55,
+   "word": "2B8146",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 17,
+   "frame": "BCB0",
+   "x": 0,
+   "y": 212,
+   "width": 48,
+   "height": 82,
+   "word": "2B8259",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 18,
+   "frame": "BCB8",
+   "x": 0,
+   "y": 296,
+   "width": 56,
+   "height": 29,
+   "word": "2B8445",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 19,
+   "frame": "BCC0",
+   "x": 0,
+   "y": 327,
+   "width": 64,
+   "height": 63,
+   "word": "2B8510",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 20,
+   "frame": "BCC8",
+   "x": 0,
+   "y": 392,
+   "width": 56,
+   "height": 29,
+   "word": "2B8708",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "sheet": "stage_10/unused_barrel",
+ "description": "nothing uses these frames: probably a wooden barrel, its palette a guess (the raft's)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10A9AC"
+ ],
+ "rows": [
+  {
+   "row": "top",
+   "first": 0,
+   "frames": 1
+  },
+  {
+   "row": "spin",
+   "first": 1,
+   "frames": 11
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "8E50",
+   "x": 0,
+   "y": 0,
+   "width": 88,
+   "height": 50,
+   "word": "1C301B",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "8E58",
+   "x": 0,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C3241",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "8E60",
+   "x": 82,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C34C1",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "8E68",
+   "x": 164,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C3741",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "8E70",
+   "x": 246,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C39C1",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "8E78",
+   "x": 328,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C3C41",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "8E80",
+   "x": 410,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C3EC1",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "8E88",
+   "x": 492,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C4141",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "8E90",
+   "x": 574,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C43C1",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "8E98",
+   "x": 656,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C4641",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "8EA0",
+   "x": 738,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C48C1",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "8EA8",
+   "x": 820,
+   "y": 52,
+   "width": 80,
+   "height": 64,
+   "word": "1C4B41",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": false
+  }
+ ]
+}

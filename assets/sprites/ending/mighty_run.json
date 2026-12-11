@@ -1,0 +1,315 @@
+{
+ "sheet": "ending/mighty_run",
+ "description": "Mighty running toward the viewer, the ending's right runner (ending_mighty_run_frames, ending_mighty_run_forward)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10582E"
+ ],
+ "rows": [
+  {
+   "row": "run",
+   "first": 0,
+   "frames": 12
+  },
+  {
+   "row": "unused_other_eyes",
+   "first": 12,
+   "frames": 12
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "36C8",
+   "x": 0,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "0559EF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 1,
+   "frame": "36D0",
+   "x": 82,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "055E9F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 2,
+   "frame": "36D8",
+   "x": 164,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "05634F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 3,
+   "frame": "36E0",
+   "x": 246,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "0567FF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 4,
+   "frame": "36E8",
+   "x": 328,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "056CAF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 5,
+   "frame": "36F0",
+   "x": 410,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "05715F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 6,
+   "frame": "36F8",
+   "x": 492,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "05760F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 7,
+   "frame": "3700",
+   "x": 574,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "057ABF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 8,
+   "frame": "3708",
+   "x": 656,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "057F6F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 9,
+   "frame": "3710",
+   "x": 738,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "05841F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 10,
+   "frame": "3718",
+   "x": 820,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "0588CF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 11,
+   "frame": "3720",
+   "x": 902,
+   "y": 0,
+   "width": 80,
+   "height": 120,
+   "word": "058D7F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 12,
+   "frame": "3728",
+   "x": 0,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05922F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 13,
+   "frame": "3730",
+   "x": 82,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "0596DF",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 14,
+   "frame": "3738",
+   "x": 164,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "059B8F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 15,
+   "frame": "3740",
+   "x": 246,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05A03F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 16,
+   "frame": "3748",
+   "x": 328,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05A4EF",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 17,
+   "frame": "3750",
+   "x": 410,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05A99F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 18,
+   "frame": "3758",
+   "x": 492,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05AE4F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 19,
+   "frame": "3760",
+   "x": 574,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05B2FF",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 20,
+   "frame": "3768",
+   "x": 656,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05B7AF",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 21,
+   "frame": "3770",
+   "x": 738,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05BC5F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 22,
+   "frame": "3778",
+   "x": 820,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05C10F",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 23,
+   "frame": "3780",
+   "x": 902,
+   "y": 122,
+   "width": 80,
+   "height": 120,
+   "word": "05C5BF",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  }
+ ]
+}

@@ -1,0 +1,1352 @@
+# system/test_mode.txt: the test mode's screens: the menus and their texts, the CRT test patterns, the coin
+# settings, the input, output, memory and sound tests, the backup clear
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== ram_test_patterns (09ED5C, ram_test_patterns) ========
+# ram_test_patterns (test_work_ram): the ROM data each pass copies over the work RAM (entry 0: none).
+pattern  data               0x000000  # pattern 00
+pattern  data 0x101632 sine_table     # pattern 01
+pattern  data 0x101832 cosine_table   # pattern 02
+pattern  data 0x101C32 sine_of_300    # pattern 03
+pattern  data 0x101E32 cosine_of_300  # pattern 04
+
+======== data_09EDC1 (09EDC1, bytes) ========
+00 CD 00 FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+
+======== test_menu_cursor_positions (115BA3, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 11 row 3
+col 9 row 5
+col 9 row 7
+col 9 row 9
+col 9 row 11
+col 9 row 13
+col 9 row 15
+col 9 row 17
+col 9 row 19
+col 9 row 21
+col 9 row 23
+end
+end
+
+======== game_assignments_cursor_positions (115BBB, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 7 row 5
+col 4 row 9
+col 9 row 13
+col 9 row 15
+col 9 row 17
+col 9 row 19
+col 9 row 21
+col 9 row 23
+end
+
+======== coin_assignments_cursor_positions (115BCC, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 5 row 3
+col 5 row 5
+col 5 row 9
+col 1 row 22
+col 1 row 24
+end
+
+======== coin_manual_cursor_positions (115BD7, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 8 row 5
+col 6 row 9
+col 1 row 12
+col 1 row 18
+col 6 row 23
+end
+
+======== bookkeeping_cursor_positions (115BE2, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+end
+
+======== backup_clear_cursor_positions (115BE3, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 12 row 10
+col 12 row 12
+end
+end
+
+======== test_menu_text (115BE9, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 15 attr 0x18 "TEST MODE"
+row 5 col 12 attr 0x12 "MEMORY TEST"
+row 7 col 12 attr 0x12 "INPUT  TEST"
+row 9 col 12 attr 0x12 "SOUND  TEST"
+row 11 col 12 attr 0x12 "C.R.T. TEST"
+row 13 col 12 attr 0x12 "GAME ASSIGNMENTS"
+row 15 col 12 attr 0x12 "COIN ASSIGNMENTS"
+row 17 col 12 attr 0x12 "BOOKKEEPING"
+row 19 col 12 attr 0x12 "BACKUP DATA CLEAR"
+row 23 col 12 attr 0x12 "EXIT"
+row 25 col 8 attr 0x12 "SELECT BY SERVICE BUTTON"
+row 26 col 10 attr 0x12 "AND PUSH TEST BUTTON"
+
+======== individual_mode_text (115CBA, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 3 col 15 attr 0x12 "INDIVIDUAL"
+end
+
+======== test_menu_output_test_text (115CCA, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 21 col 12 attr 0x12 "OUTPUT TEST"
+end
+
+======== continue_mode_text (115CDB, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 3 col 15 attr 0x12 "CONTINUE  "
+end
+
+======== test_cursor_arrow (115CEB, c_string) ========
+# strings ended by a 0, one a line
+">"
+
+======== test_cursor_space (115CED, c_string) ========
+# strings ended by a 0, one a line
+" "
+
+======== sound_test_text (115CEF, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 15 attr 0x18 "SOUND TEST"
+row 12 col 17 attr 0x12 "No. "
+row 24 col 8 attr 0x12 "SELECT BY SERVICE BUTTON"
+row 26 col 8 attr 0x12 "PUSH TEST BUTTON TO EXIT"
+end
+
+======== crt_test_color_bars (115D3F, crt_bars) ========
+# crt_test_color_bars: a row of 32 bars a line (test_crt): x, y of the first bar, its colour (+1 a bar)
+x 0x30  y 0x38  color 0x10
+x 0x30  y 0x58  color 0x30
+x 0x30  y 0x78  color 0x50
+x 0x30  y 0x98  color 0x70
+
+======== crt_test_border_lines (115D53, u16x4) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0000 0000 013F 0000
+4: 0000 00DF 013F 00DF
+8: 0000 0000 0000 00DF
+C: 013F 0000 013F 00DF
+
+======== crt_test_1_text (115D73, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 12 attr 0x18 "C.R.T. TEST 1/2"
+row 6 col 10 attr 0x12 "V"
+row 8 col 1 attr 0x12 "RED"
+row 12 col 1 attr 0x12 "GREEN"
+row 16 col 1 attr 0x12 "BLUE"
+row 20 col 1 attr 0x12 "WHITE"
+row 26 col 8 attr 0x12 "PUSH TEST BUTTON TO CONTINUE"
+end
+
+======== crt_test_2_text (115DCE, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 12 attr 0x18 "C.R.T. TEST 2/2"
+row 26 col 8 attr 0x12 "PUSH TEST BUTTON TO EXIT"
+end
+
+======== game_assignments_text (115DFF, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 12 attr 0x18 "GAME ASSIGNMENT"
+row 5 col 9 attr 0x12 "GAME DIFFICULTY     /4"
+row 7 col 10 attr 0x12 "EASY                  HARD"
+row 9 col 6 attr 0x12 "INITIAL VITALITY       /4"
+row 11 col 11 attr 0x12 "MIN                  MAX"
+row 13 col 11 attr 0x12 "ADVERTISE SOUND"
+row 15 col 11 attr 0x12 "MONITOR FLIP"
+row 17 col 11 attr 0x12 "CABINET TYPE"
+row 19 col 11 attr 0x12 "START BUTTON"
+row 21 col 11 attr 0x12 "MOVING SEAT"
+row 23 col 11 attr 0x12 "EXIT"
+row 25 col 8 attr 0x12 "SELECT BY SERVICE BUTTON"
+row 26 col 10 attr 0x12 "AND PUSH TEST BUTTON"
+end
+
+======== monitor_flip_normal_text (115F13, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 15 col 25 attr 0x12 "NORMAL  "
+end
+
+======== monitor_flip_reverse_text (115F21, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 15 col 25 attr 0x12 "REVERSE"
+end
+
+======== cabinet_type_texts (115F2E, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x115F36 cabinet_type_2p_text
+0x115F3E cabinet_type_3p_text
+
+======== cabinet_type_2p_text (115F36, words) ========
+F8B2 3212 0050 0000
+
+======== cabinet_type_3p_text (115F3E, words) ========
+F8B2 3312 0050 0000
+
+======== moving_seat_erase_text (115F46, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 21 col 11 attr 0x12 "           "
+row 21 col 25 attr 0x12 "        "
+end
+row 21 col 11 attr 0x12 "MOVING SEAT"
+end
+
+======== advertise_sound_off_text (115F74, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 13 col 28 attr 0x12 "OFF"
+end
+
+======== advertise_sound_on_text (115F7D, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 13 col 28 attr 0x12 "ON "
+end
+
+======== start_button_use_text (115F86, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 19 col 25 attr 0x12 "USE      "
+end
+
+======== start_button_no_use_text (115F95, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 19 col 25 attr 0x12 "NO USE  "
+end
+
+======== moving_seat_use_text (115FA3, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 21 col 25 attr 0x12 "USE      "
+end
+
+======== moving_seat_no_use_text (115FB2, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 21 col 25 attr 0x12 "NO USE  "
+end
+
+======== vitality_setting_numbers (115FC0, u16x4) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0001 0002 0003 0004
+
+======== output_test_seat_text (115FC8, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 6 col 24 attr 0x12 "USE"
+row 10 col 11 attr 0x12 "1P SEAT"
+row 12 col 11 attr 0x12 "2P SEAT"
+row 24 col 1 attr 0x12 "  PUSH 1P/2P ATTACK TO MOVE A SEAT"
+row 10 col 26 attr 0x12 "OFF"
+row 12 col 26 attr 0x12 "OFF"
+end
+
+======== output_test_no_use_text (11601B, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 6 col 24 attr 0x12 "NO USE  "
+end
+
+======== output_test_text (116029, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 14 attr 0x18 "OUTPUT TEST"
+row 6 col 12 attr 0x12 "MOVING SEAT"
+row 26 col 8 attr 0x12 "PUSH TEST BUTON TO EXIT"
+end
+
+======== output_test_1p_on_text (116064, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 10 col 26 attr 0x04 " ON"
+end
+
+======== output_test_1p_off_text (11606D, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 10 col 26 attr 0x12 "OFF"
+end
+
+======== output_test_2p_on_text (116076, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 12 col 26 attr 0x04 " ON"
+end
+
+======== output_test_2p_off_text (11607F, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 12 col 26 attr 0x12 "OFF"
+end
+
+======== coin_assignments_common_text (116088, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 5 attr 0x12 "COIN CHUTE #2"
+
+======== coin_assignments_text (116099, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 13 attr 0x18 "COIN ASSIGNMENTS"
+row 5 col 7 attr 0x12 "CREDIT TO START  1 CREDIT "
+row 9 col 7 attr 0x12 "COIN/CREDIT SETTING    #"
+row 11 col 5 attr 0x12 "COIN CHUTE #1"
+row 22 col 3 attr 0x12 "MANUAL SETTING"
+row 24 col 3 attr 0x12 "EXIT"
+row 25 col 8 attr 0x12 "SELECT BY SERVICE BUTTON"
+row 26 col 10 attr 0x12 "AND PUSH TEST BUTTON"
+end
+
+======== coin_chute_2_label_erase_text (116148, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 5 attr 0x12 "             "
+end
+
+======== coin_chute_labels_text (11615B, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 5 attr 0x12 "COIN CHUTE #2"
+row 11 col 5 attr 0x12 "COIN CHUTE #1"
+end
+
+======== coin_chute_type_individual_text (11617F, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 3 col 7 attr 0x12 "COIN CHUTE TYPE INDIVIDUAL"
+end
+
+======== coin_chute_type_common_text (11619F, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 3 col 7 attr 0x12 "COIN CHUTE TYPE     COMMON"
+end
+
+======== coin_setting_number_manual_text (1161E5, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 9 col 31 attr 0x12 "MANUAL"
+end
+
+======== coin_setting_number_erase_text (1161F1, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 9 col 31 attr 0x12 "       "
+end
+
+======== coin_manual_page_common_text (1161FE, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 14 attr 0x12 "COIN CHUTE #2 MULTIPLIER"
+row 18 col 3 attr 0x12 "COIN       1 COIN COUNTS AS   COIN"
+row 19 col 5 attr 0x12 "1    2    3    4    5    6    7    8    9"
+row 21 col 3 attr 0x12 "CREDIT"
+
+======== coin_manual_page_text (116277, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 19 attr 0x18 "COIN ASSIGNMENTS"
+row 3 col 19 attr 0x12 "MANUAL SETTING"
+row 5 col 10 attr 0x12 "COIN TO CREDIT   COIN  1 CREDIT"
+row 9 col 8 attr 0x12 "BONUS ADDER"
+row 11 col 14 attr 0x12 "COIN CHUTE #1 MULTIPLIER"
+row 12 col 3 attr 0x12 "COIN       1 COIN COUNTS AS   COIN"
+row 13 col 5 attr 0x12 "1    2    3    4    5    6    7    8    9"
+row 15 col 3 attr 0x12 "CREDIT"
+row 23 col 8 attr 0x12 "EXIT"
+row 25 col 14 attr 0x12 "SELECT BY SERVICE BUTTON"
+row 26 col 16 attr 0x12 "AND PUSH TEST BUTTON"
+end
+
+======== chute_1_coin_text (116386, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 12 col 33 attr 0x12 "COIN "
+end
+
+======== chute_1_coins_text (116391, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 12 col 33 attr 0x12 "COINS"
+end
+
+======== chute_2_coin_text (11639C, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 18 col 33 attr 0x12 "COIN "
+end
+
+======== chute_2_coins_text (1163A7, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 18 col 33 attr 0x12 "COINS"
+end
+
+======== coin_credit_rows_erase_text (1163B2, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 14 col 0 attr 0x12 "                                                   "
+row 20 col 0 attr 0x12 "                                                   "
+end
+
+======== coins_per_credit_texts (116422, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x11644A coins_per_credit_1_text
+0x11644A coins_per_credit_1_text
+0x116457 coins_per_credit_2_text
+0x116464 coins_per_credit_3_text
+0x116471 coins_per_credit_4_text
+0x11647E coins_per_credit_5_text
+0x11648B coins_per_credit_6_text
+0x116498 coins_per_credit_7_text
+0x1164A5 coins_per_credit_8_text
+0x1164B2 coins_per_credit_9_text
+
+======== coins_per_credit_1_text (11644A, bytes) ========
+B2 F2 12 31 20 43 4F 49 4E 20 00 00 00
+
+======== coins_per_credit_2_text (116457, bytes) ========
+B2 F2 12 32 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_3_text (116464, bytes) ========
+B2 F2 12 33 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_4_text (116471, bytes) ========
+B2 F2 12 34 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_5_text (11647E, bytes) ========
+B2 F2 12 35 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_6_text (11648B, bytes) ========
+B2 F2 12 36 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_7_text (116498, bytes) ========
+B2 F2 12 37 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_8_text (1164A5, bytes) ========
+B2 F2 12 38 20 43 4F 49 4E 53 00 00 00
+
+======== coins_per_credit_9_text (1164B2, bytes) ========
+B2 F2 12 39 20 43 4F 49 4E 53 00 00 00
+
+======== bonus_adder_texts (1164BF, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x1164E7 bonus_adder_none_text
+0x1164E7 bonus_adder_none_text
+0x116507 bonus_adder_2_text
+0x116527 bonus_adder_3_text
+0x116547 bonus_adder_4_text
+0x116567 bonus_adder_5_text
+0x116587 bonus_adder_6_text
+0x1165A7 bonus_adder_7_text
+0x1165C7 bonus_adder_8_text
+0x1165E7 bonus_adder_9_text
+
+======== bonus_adder_none_text (1164E7, words) ========
+F4B0 2012 2020 2020 2020 2020 2020 4E20
+204F 4F42 554E 2053 4441 4544 0052 0000
+
+======== bonus_adder_2_text (116507, words) ========
+F4B0 2012 2032 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_3_text (116527, words) ========
+F4B0 2012 2033 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_4_text (116547, words) ========
+F4B0 2012 2034 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_5_text (116567, words) ========
+F4B0 2012 2035 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_6_text (116587, words) ========
+F4B0 2012 2036 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_7_text (1165A7, words) ========
+F4B0 2012 2037 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_8_text (1165C7, words) ========
+F4B0 2012 2038 4F43 4E49 2053 4947 4556
+3120 4520 5458 4152 4320 494F 004E 0000
+
+======== bonus_adder_9_text (1165E7, bytes) ========
+B0 F4 12 20 39 20 43 4F 49 4E 53 20 47 49 56 45
+20 31 20 45 58 54 52 41 20 43 4F 49 4E 00 00 00
+53 00 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 00
+
+======== coin_setting_erase_text (116632, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 19 attr 0x12 "                 "
+row 18 col 19 attr 0x12 "                 "
+row 19 col 19 attr 0x12 "                 "
+row 20 col 19 attr 0x12 "                 "
+row 21 col 19 attr 0x12 "                 "
+row 9 col 31 attr 0x12 "  "
+row 11 col 19 attr 0x12 "                  "
+row 12 col 19 attr 0x12 "                  "
+row 13 col 19 attr 0x12 "                  "
+row 14 col 19 attr 0x12 "                  "
+row 15 col 19 attr 0x12 "                  "
+end
+
+======== coin_setting_texts (116711, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x1167C4 coin_setting_text_1
+0x1167EE coin_setting_text_2
+0x116819 coin_setting_text_3
+0x116844 coin_setting_text_4
+0x11686F coin_setting_text_5
+0x11689A coin_setting_text_6
+0x1168C6 coin_setting_text_7
+0x1168F2 coin_setting_text_8
+0x11691E coin_setting_text_9
+0x11694A coin_setting_text_10
+0x116976 coin_setting_text_11
+0x1169A2 coin_setting_text_12
+0x1169CC coin_setting_text_13
+0x1169F6 coin_setting_text_14
+0x116A21 coin_setting_text_15
+0x116A75 coin_setting_text_16
+0x116AB5 coin_setting_text_17
+0x116ADF coin_setting_text_18
+0x116B09 coin_setting_text_19
+0x116BB1 coin_setting_text_20
+0x116C1B coin_setting_text_21
+0x116C5A coin_setting_text_22
+0x116CD8 coin_setting_text_23
+0x116D2C coin_setting_text_24
+0x116DFE coin_setting_text_25
+0x116E7D coin_setting_text_26
+
+======== coin_setting_texts_individual (116779, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x1167D8 coin_setting_text_1_individual
+0x1168AF coin_setting_text_6_individual
+0x116907 coin_setting_text_8_individual
+0x116933 coin_setting_text_9_individual
+0x11695F coin_setting_text_10_individual
+0x11698B coin_setting_text_11_individual
+0x1169B6 coin_setting_text_12_individual
+0x116A4A coin_setting_text_15_individual
+0x116AC9 coin_setting_text_17_individual
+0x116AF3 coin_setting_text_18_individual
+0x116B5C coin_setting_text_19_individual
+0x116C2F coin_setting_text_21_individual
+0x116C98 coin_setting_text_22_individual
+0x116D94 coin_setting_text_24_individual
+0x116E8D coin_setting_text_26_individual
+
+======== individual_coin_setting_numbers (1167B5, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 01 06 08 09 0A 0B 0C 0F 11 12 13 15 16 18 1A
+
+======== coin_setting_text_1 (1167C4, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 19 attr 0x12 "1 COIN  1 CREDIT"
+
+======== coin_setting_text_1_individual (1167D8, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 11 col 19 attr 0x12 "1 COIN  1 CREDIT"
+end
+
+======== coin_setting_text_2 (1167EE, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 32 20 43 52 45
+44 49 54 53 00 A6 F5 12 31 20 43 4F 49 4E 20 20
+31 20 43 52 45 44 49 54 00 00 00
+
+======== coin_setting_text_3 (116819, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 33 20 43 52 45
+44 49 54 53 00 A6 F5 12 31 20 43 4F 49 4E 20 20
+31 20 43 52 45 44 49 54 00 00 00
+
+======== coin_setting_text_4 (116844, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 34 20 43 52 45
+44 49 54 53 00 A6 F5 12 31 20 43 4F 49 4E 20 20
+31 20 43 52 45 44 49 54 00 00 00
+
+======== coin_setting_text_5 (11686F, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 35 20 43 52 45
+44 49 54 53 00 A6 F5 12 31 20 43 4F 49 4E 20 20
+31 20 43 52 45 44 49 54 00 00 00
+
+======== coin_setting_text_6 (11689A, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 32 20 43 52 45
+44 49 54 53 00
+
+======== coin_setting_text_6_individual (1168AF, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 32 20 43 52 45
+44 49 54 53 00 00 00
+
+======== coin_setting_text_7 (1168C6, words) ========
+F8A6 3112 4320 494F 204E 3520 4320 4552
+4944 5354 A600 12F5 2031 4F43 4E49 2020
+2032 5243 4445 5449 0053 0000
+
+======== coin_setting_text_8 (1168F2, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 33 20 43 52 45
+44 49 54 53 00
+
+======== coin_setting_text_8_individual (116907, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 33 20 43 52 45
+44 49 54 53 00 00 00
+
+======== coin_setting_text_9 (11691E, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 34 20 43 52 45
+44 49 54 53 00
+
+======== coin_setting_text_9_individual (116933, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 34 20 43 52 45
+44 49 54 53 00 00 00
+
+======== coin_setting_text_10 (11694A, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 35 20 43 52 45
+44 49 54 53 00
+
+======== coin_setting_text_10_individual (11695F, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 35 20 43 52 45
+44 49 54 53 00 00 00
+
+======== coin_setting_text_11 (116976, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 36 20 43 52 45
+44 49 54 53 00
+
+======== coin_setting_text_11_individual (11698B, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 36 20 43 52 45
+44 49 54 53 00 00 00
+
+======== coin_setting_text_12 (1169A2, words) ========
+F8A6 3212 4320 494F 534E 3120 4320 4552
+4944 0054
+
+======== coin_setting_text_12_individual (1169B6, words) ========
+F5A6 3212 4320 494F 534E 3120 4320 4552
+4944 0054 0000
+
+======== coin_setting_text_13 (1169CC, words) ========
+F8A6 3112 4320 494F 204E 3120 4320 4552
+4944 0054 F5A6 3212 4320 494F 534E 3120
+4320 4552 4944 0054 0000
+
+======== coin_setting_text_14 (1169F6, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 32 20 43 52 45
+44 49 54 53 00 A6 F5 12 32 20 43 4F 49 4E 53 20
+31 20 43 52 45 44 49 54 00 00 00
+
+======== coin_setting_text_15 (116A21, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 31 20 43 52 45
+44 49 54 00 26 F9 12 32 20 43 4F 49 4E 53 20 33
+20 43 52 45 44 49 54 53 00
+
+======== coin_setting_text_15_individual (116A4A, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 31 20 43 52 45
+44 49 54 00 26 F6 12 32 20 43 4F 49 4E 53 20 33
+20 43 52 45 44 49 54 53 00 00 00
+
+======== coin_setting_text_16 (116A75, words) ========
+F8A6 3112 4320 494F 204E 3320 4320 4552
+4944 5354 A600 12F5 2031 4F43 4E49 2020
+2031 5243 4445 5449 2600 12F6 2032 4F43
+4E49 2053 2033 5243 4445 5449 0053 0000
+
+======== coin_setting_text_17 (116AB5, words) ========
+F8A6 3312 4320 494F 534E 3120 4320 4552
+4944 0054
+
+======== coin_setting_text_17_individual (116AC9, words) ========
+F5A6 3312 4320 494F 534E 3120 4320 4552
+4944 0054 0000
+
+======== coin_setting_text_18 (116ADF, words) ========
+F8A6 3412 4320 494F 534E 3120 4320 4552
+4944 0054
+
+======== coin_setting_text_18_individual (116AF3, words) ========
+F5A6 3412 4320 494F 534E 3120 4320 4552
+4944 0054 0000
+
+======== coin_setting_text_19 (116B09, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 31 20 43 52 45
+44 49 54 00 26 F9 12 32 20 43 4F 49 4E 53 20 32
+20 43 52 45 44 49 54 53 00 A6 F9 12 33 20 43 4F
+49 4E 53 20 33 20 43 52 45 44 49 54 53 00 26 FA
+12 34 20 43 4F 49 4E 53 20 35 20 43 52 45 44 49
+54 53 00
+
+======== coin_setting_text_19_individual (116B5C, bytes) ========
+A6 F5 12 31 20 43 4F 49 4E 20 20 31 20 43 52 45
+44 49 54 00 26 F6 12 32 20 43 4F 49 4E 53 20 32
+20 43 52 45 44 49 54 53 00 A6 F6 12 33 20 43 4F
+49 4E 53 20 33 20 43 52 45 44 49 54 53 00 26 F7
+12 34 20 43 4F 49 4E 53 20 35 20 43 52 45 44 49
+54 53 00 00 00
+
+======== coin_setting_text_20 (116BB1, words) ========
+F8A6 3112 4320 494F 204E 3520 4320 4552
+4944 5354 A600 12F5 2031 4F43 4E49 2020
+2031 5243 4445 5449 2600 12F6 2032 4F43
+4E49 2053 2032 5243 4445 5449 0053 F6A6
+3312 4320 494F 534E 3320 4320 4552 4944
+5354 2600 12F7 2034 4F43 4E49 2053 2035
+5243 4445 5449 0053 0000
+
+======== coin_setting_text_21 (116C1B, words) ========
+F8A6 3112 4320 494F 204E 2032 5243 4445
+5449 0053
+
+======== coin_setting_text_21_individual (116C2F, bytes) ========
+A6 F5 12 33 20 43 4F 49 4E 53 20 31 20 43 52 45
+44 49 54 00 26 F6 12 35 20 43 4F 49 4E 53 20 32
+20 43 52 45 44 49 54 53 00 00 00
+
+======== coin_setting_text_22 (116C5A, words) ========
+F8A6 3212 4320 494F 534E 3120 4320 4552
+4944 0054 F926 3412 4320 494F 534E 3220
+4320 4552 4944 5354 A600 12F9 2035 4F43
+4E49 2053 2033 5243 4445 5449 0053
+
+======== coin_setting_text_22_individual (116C98, words) ========
+F5A6 3212 4320 494F 534E 3120 4320 4552
+4944 0054 F626 3412 4320 494F 534E 3220
+4320 4552 4944 5354 A600 12F6 2035 4F43
+4E49 2053 2033 5243 4445 5449 0053 0000
+
+======== coin_setting_text_23 (116CD8, words) ========
+F8A6 3112 4320 494F 204E 3320 4320 4552
+4944 0054 F5A6 3212 4320 494F 534E 3120
+4320 4552 4944 0054 F626 3412 4320 494F
+534E 3220 4320 4552 4944 5354 A600 12F6
+2035 4F43 4E49 2053 2033 5243 4445 5449
+0053 0000
+
+======== coin_setting_text_24 (116D2C, words) ========
+F8A6 3112 4320 494F 204E 3120 4320 4552
+4944 0054 F926 3212 4320 494F 534E 3220
+4320 4552 4944 5354 A600 12F9 2033 4F43
+4E49 2053 2033 5243 4445 5449 0053 FA26
+3412 4320 494F 534E 3420 4320 4552 4944
+5354 A600 12FA 2035 4F43 4E49 2053 2036
+5243 4445 5449 0053
+
+======== coin_setting_text_24_individual (116D94, words) ========
+F5A6 3112 4320 494F 204E 3120 4320 4552
+4944 0054 F626 3212 4320 494F 534E 3220
+4320 4552 4944 5354 A600 12F6 2033 4F43
+4E49 2053 2033 5243 4445 5449 0053 F726
+3412 4320 494F 534E 3420 4320 4552 4944
+5354 A600 12F7 2035 4F43 4E49 2053 2036
+5243 4445 5449 0053 0000
+
+======== coin_setting_text_25 (116DFE, bytes) ========
+A6 F8 12 31 20 43 4F 49 4E 20 20 36 20 43 52 45
+44 49 54 53 00 A6 F5 12 31 20 43 4F 49 4E 20 20
+31 20 43 52 45 44 49 54 00 26 F6 12 32 20 43 4F
+49 4E 53 20 32 20 43 52 45 44 49 54 53 00 A6 F6
+12 33 20 43 4F 49 4E 53 20 33 20 43 52 45 44 49
+54 53 00 26 F7 12 34 20 43 4F 49 4E 53 20 34 20
+43 52 45 44 49 54 53 00 A6 F7 12 35 20 43 4F 49
+4E 53 20 36 20 43 52 45 44 49 54 53 00 00 00
+
+======== coin_setting_text_26 (116E7D, words) ========
+F8A6 2012 2020 5246 4545 5020 414C 0059
+
+======== coin_setting_text_26_individual (116E8D, words) ========
+F5A6 2012 2020 5246 4545 5020 414C 0059
+0000
+
+======== coin_setting_text_manual (116E9F, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 17 col 19 attr 0x12 "MANUAL SETTING"
+
+======== coin_setting_text_manual_individual (116EB1, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 11 col 19 attr 0x12 "MANUAL SETTING"
+end
+
+======== coin_setting_values (116EC5, coin_settings) ========
+# coin_setting_values: one COIN/CREDIT SETTING a line (apply_coin_setting): coins per credit, bonus
+# adder, chute 1 multiplier, chute 2 multiplier (setting_coins_per_credit, setting_bonus_adder ...)
+setting  1  coins 1  bonus 0  chute_1 1  chute_2 1
+setting  2  coins 1  bonus 0  chute_1 1  chute_2 2
+setting  3  coins 1  bonus 0  chute_1 1  chute_2 3
+setting  4  coins 1  bonus 0  chute_1 1  chute_2 4
+setting  5  coins 1  bonus 0  chute_1 1  chute_2 5
+setting  6  coins 1  bonus 0  chute_1 2  chute_2 2
+setting  7  coins 1  bonus 0  chute_1 2  chute_2 5
+setting  8  coins 1  bonus 0  chute_1 3  chute_2 3
+setting  9  coins 1  bonus 0  chute_1 4  chute_2 4
+setting 10  coins 1  bonus 0  chute_1 5  chute_2 5
+setting 11  coins 1  bonus 0  chute_1 6  chute_2 6
+setting 12  coins 2  bonus 0  chute_1 1  chute_2 1
+setting 13  coins 2  bonus 0  chute_1 1  chute_2 2
+setting 14  coins 2  bonus 0  chute_1 1  chute_2 4
+setting 15  coins 1  bonus 2  chute_1 1  chute_2 1
+setting 16  coins 1  bonus 2  chute_1 1  chute_2 2
+setting 17  coins 3  bonus 0  chute_1 1  chute_2 1
+setting 18  coins 4  bonus 0  chute_1 1  chute_2 1
+setting 19  coins 1  bonus 4  chute_1 1  chute_2 1
+setting 20  coins 1  bonus 4  chute_1 1  chute_2 4
+setting 21  coins 3  bonus 5  chute_1 1  chute_2 5
+setting 22  coins 2  bonus 5  chute_1 1  chute_2 1
+setting 23  coins 2  bonus 5  chute_1 1  chute_2 5
+setting 24  coins 1  bonus 5  chute_1 1  chute_2 1
+setting 25  coins 1  bonus 5  chute_1 1  chute_2 5
+setting 26  coins 1  bonus 1  chute_1 1  chute_2 1
+
+======== chute_1_credit_cell_positions (116F2D, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 45 row 14
+col 40 row 14
+col 35 row 14
+col 30 row 14
+col 25 row 14
+col 20 row 14
+col 15 row 14
+col 10 row 14
+col 5 row 14
+
+======== chute_2_credit_cell_positions (116F3F, cursor_positions) ========
+# (column, row) text cells, one place a line; 'end' is the FF that ends a list
+col 45 row 20
+col 40 row 20
+col 35 row 20
+col 30 row 20
+col 25 row 20
+col 20 row 20
+col 15 row 20
+col 10 row 20
+col 5 row 20
+
+======== input_test_start_erase_text (116F51, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 5 attr 0x12 "          "
+row 10 col 5 attr 0x12 "          "
+row 15 col 5 attr 0x12 "          "
+end
+
+======== input_test_text_3p (116F7D, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 13 col 1 attr 0x12 "PLAYER 3"
+row 15 col 5 attr 0x12 "START"
+row 16 col 5 attr 0x12 "ATTACK"
+row 19 col 20 attr 0x12 "3P ----"
+
+======== input_test_text (116FA7, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 15 attr 0x18 "INPUT TEST"
+row 3 col 21 attr 0x12 "      CONTROL BALL"
+row 5 col 20 attr 0x12 "1P ----"
+row 12 col 20 attr 0x12 "2P ----"
+row 3 col 1 attr 0x12 "PLAYER 1"
+row 5 col 5 attr 0x12 "START"
+row 6 col 5 attr 0x12 "ATTACK"
+row 8 col 1 attr 0x12 "PLAYER 2"
+row 10 col 5 attr 0x12 "START"
+row 11 col 5 attr 0x12 "ATTACK"
+row 18 col 1 attr 0x12 "COIN CHUTE #1"
+row 22 col 1 attr 0x12 "SERVICE BUTTON"
+row 24 col 1 attr 0x12 "TEST    BUTTON"
+row 26 col 9 attr 0x12 "PUSH TEST BUTTON TO EXIT"
+end
+
+======== input_test_chute_3_text (117072, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 20 col 12 attr 0x12 "#3"
+
+======== input_test_chute_2_text (117078, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 19 col 12 attr 0x12 "#2"
+end
+
+======== input_test_bits_3p (117080, u8x2) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 07 12
+
+======== input_test_bits_2p (117082, u8x2) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 04 10
+2: 05 18
+4: 00 0C
+6: 01 0D
+
+======== input_test_bits_no_start_3p (11708A, u8x2) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 12
+
+======== input_test_bits_no_start_2p (11708B, u8x2) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 10 18
+2: 00 0C
+4: 01 0D
+
+======== input_test_on_texts_3p (117091, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x117119 input_test_start_3_on_text
+0x117122 input_test_attack_3_on_text
+
+======== input_test_on_texts_2p (117099, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x11712B input_test_start_1_on_text
+0x117134 input_test_attack_1_on_text
+0x11713D input_test_start_2_on_text
+0x117146 input_test_attack_2_on_text
+0x11714F input_test_service_on_text
+0x11714F input_test_service_on_text
+0x117158 input_test_test_button_on_text
+0x117158 input_test_test_button_on_text
+
+======== input_test_on_texts_no_start_3p (1170B9, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x117122 input_test_attack_3_on_text
+
+======== input_test_on_texts_no_start_2p (1170BD, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x117134 input_test_attack_1_on_text
+0x117146 input_test_attack_2_on_text
+0x11714F input_test_service_on_text
+0x11714F input_test_service_on_text
+0x117158 input_test_test_button_on_text
+0x117158 input_test_test_button_on_text
+
+======== input_test_off_texts_3p (1170D5, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x117161 input_test_start_3_off_text
+0x11716A input_test_attack_3_off_text
+
+======== input_test_off_texts_2p (1170DD, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x117173 input_test_start_1_off_text
+0x11717C input_test_attack_1_off_text
+0x117185 input_test_start_2_off_text
+0x11718E input_test_attack_2_off_text
+0x117197 input_test_service_off_text
+0x117197 input_test_service_off_text
+0x1171A0 input_test_test_button_off_text
+0x1171A0 input_test_test_button_off_text
+
+======== input_test_off_texts_no_start_3p (1170FD, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x11716A input_test_attack_3_off_text
+
+======== input_test_off_texts_no_start_2p (117101, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x11717C input_test_attack_1_off_text
+0x11718E input_test_attack_2_off_text
+0x117197 input_test_service_off_text
+0x117197 input_test_service_off_text
+0x1171A0 input_test_test_button_off_text
+0x1171A0 input_test_test_button_off_text
+
+======== input_test_start_3_on_text (117119, bytes) ========
+98 F7 04 4F 4E 20 00 00 00
+
+======== input_test_attack_3_on_text (117122, bytes) ========
+18 F8 04 4F 4E 20 00 00 00
+
+======== input_test_start_1_on_text (11712B, bytes) ========
+98 F2 04 4F 4E 20 00 00 00
+
+======== input_test_attack_1_on_text (117134, bytes) ========
+18 F3 04 4F 4E 20 00 00 00
+
+======== input_test_start_2_on_text (11713D, bytes) ========
+18 F5 04 4F 4E 20 00 00 00
+
+======== input_test_attack_2_on_text (117146, bytes) ========
+98 F5 04 4F 4E 20 00 00 00
+
+======== input_test_service_on_text (11714F, bytes) ========
+20 FB 04 4F 4E 20 00 00 00
+
+======== input_test_test_button_on_text (117158, bytes) ========
+20 FC 04 4F 4E 20 00 00 00
+
+======== input_test_start_3_off_text (117161, bytes) ========
+98 F7 12 4F 46 46 00 00 00
+
+======== input_test_attack_3_off_text (11716A, bytes) ========
+18 F8 12 4F 46 46 00 00 00
+
+======== input_test_start_1_off_text (117173, bytes) ========
+98 F2 12 4F 46 46 00 00 00
+
+======== input_test_attack_1_off_text (11717C, bytes) ========
+18 F3 12 4F 46 46 00 00 00
+
+======== input_test_start_2_off_text (117185, bytes) ========
+18 F5 12 4F 46 46 00 00 00
+
+======== input_test_attack_2_off_text (11718E, bytes) ========
+98 F5 12 4F 46 46 00 00 00
+
+======== input_test_service_off_text (117197, bytes) ========
+20 FB 12 4F 46 46 00 00 00
+
+======== input_test_test_button_off_text (1171A0, bytes) ========
+20 FC 12 4F 46 46 00 00 00
+
+======== input_test_coin_1_on_text (1171A9, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 18 col 16 attr 0x04 "ON "
+end
+
+======== input_test_coin_1_off_text (1171B2, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 18 col 16 attr 0x12 "OFF"
+end
+
+======== input_test_coin_2_on_text (1171BB, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 19 col 16 attr 0x04 "ON "
+end
+
+======== input_test_coin_2_off_text (1171C4, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 19 col 16 attr 0x12 "OFF"
+end
+
+======== input_test_coin_3_on_text (1171CD, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 20 col 16 attr 0x04 "ON "
+end
+
+======== input_test_coin_3_off_text (1171D6, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 20 col 16 attr 0x12 "OFF"
+end
+
+======== input_test_trackball_1_good_text (1171DF, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 23 attr 0x12 "GOOD"
+end
+
+======== input_test_trackball_2_good_text (1171E9, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 12 col 23 attr 0x12 "GOOD"
+end
+
+======== input_test_trackball_3_good_text (1171F3, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 19 col 23 attr 0x12 "GOOD"
+end
+
+======== input_test_cursor_top_limits (1171FD, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:      0    168    112     56
+
+======== input_test_cursor_bottom_limits (117205, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:      0    205    149     93
+
+======== backup_clear_text (11720D, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 11 attr 0x18 "BACKUP DATA CLEAR"
+row 10 col 15 attr 0x12 "YES(CLEAR)"
+row 12 col 15 attr 0x12 "NO (CANCEL)"
+row 25 col 8 attr 0x12 "SELECT BY SERVICE BUTTON"
+row 26 col 10 attr 0x12 "AND PUSH TEST BUTTON"
+end
+
+======== backup_clear_done_text (117275, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 16 col 28 attr 0x12 "  "
+
+======== backup_clear_completed_text (11727B, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 16 col 11 attr 0x12 "    COMPLETED    "
+end
+
+======== bookkeeping_text (117292, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 14 attr 0x18 "BOOKKEEPING"
+row 3 col 12 attr 0x12 "COIN CHUTE #1"
+row 4 col 12 attr 0x12 "COIN CHUTE #2"
+row 5 col 12 attr 0x12 "COIN CHUTE #3"
+row 7 col 14 attr 0x12 "TOTAL COINS"
+row 9 col 13 attr 0x12 "COIN CREDITS"
+row 10 col 10 attr 0x12 "SERVICE CREDITS"
+row 11 col 12 attr 0x12 "TOTAL CREDITS"
+row 13 col 10 attr 0x12 "NUMBER OF GAMES"
+row 15 col 11 attr 0x12 "TOTAL TIME    D  H  M  S"
+row 16 col 7 attr 0x12 "GAME PLAY TIME    D  H  M  S"
+row 17 col 6 attr 0x12 "AVERAGE GAME TIME     H  M  S"
+row 18 col 6 attr 0x12 "LONGEST GAME TIME     H  M  S"
+row 19 col 5 attr 0x12 "SHORTEST GAME TIME     H  M  S"
+row 26 col 8 attr 0x12 "PUSH TEST BUTTON TO EXIT"
+end
+
+======== bookkeeping_chute_3_erase_text (1173E8, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 12 attr 0x12 "             "
+end
+
+======== memory_test_text (1173FB, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 1 col 14 attr 0x18 "MEMORY TEST"
+row 3 col 9 attr 0x1C "<ROM>"
+row 5 col 9 attr 0x1C "IC8"
+row 5 col 22 attr 0x1C "IC9"
+row 7 col 9 attr 0x1C "IC17"
+row 7 col 22 attr 0x1C "IC18"
+row 9 col 9 attr 0x12 "<RAM>"
+row 9 col 22 attr 0x12 "IC16"
+row 11 col 9 attr 0x12 "IC36"
+row 11 col 22 attr 0x12 "IC37"
+row 13 col 9 attr 0x12 "IC61"
+row 13 col 22 attr 0x12 "IC62"
+row 15 col 9 attr 0x12 "IC63"
+row 15 col 22 attr 0x12 "IC64"
+row 17 col 9 attr 0x12 "IC65"
+row 17 col 22 attr 0x12 "IC66"
+row 19 col 9 attr 0x12 "IC68"
+row 19 col 22 attr 0x12 "IC69"
+row 21 col 9 attr 0x12 "IC70"
+row 21 col 22 attr 0x12 "IC71"
+row 23 col 9 attr 0x12 "IC74"
+row 23 col 22 attr 0x12 "IC75"
+row 25 col 8 attr 0x12 "      NOW CHECKING      "
+end
+
+======== memory_test_done_text (1174D0, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 24 col 8 attr 0x12 "                        "
+row 25 col 8 attr 0x1C "                        "
+row 26 col 8 attr 0x12 "PUSH TEST BUTTON TO EXIT"
+end
+
+======== memory_test_error_text (117526, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 25 col 8 attr 0x1C "                        "
+end
+
+======== memory_test_dashes_text (117544, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 14 attr 0x1C "----"
+row 5 col 27 attr 0x1C "----"
+row 7 col 14 attr 0x1C "----"
+row 7 col 27 attr 0x1C "----"
+row 9 col 27 attr 0x12 "----"
+row 11 col 14 attr 0x12 "----"
+row 11 col 27 attr 0x12 "----"
+row 13 col 14 attr 0x12 "----"
+row 13 col 27 attr 0x12 "----"
+row 15 col 14 attr 0x12 "----"
+row 15 col 27 attr 0x12 "----"
+row 17 col 14 attr 0x12 "----"
+row 17 col 27 attr 0x12 "----"
+row 19 col 14 attr 0x12 "----"
+row 19 col 27 attr 0x12 "----"
+row 21 col 14 attr 0x12 "----"
+row 21 col 27 attr 0x12 "----"
+row 23 col 14 attr 0x12 "----"
+row 23 col 27 attr 0x12 "----"
+end
+
+======== memory_test_result_texts (1175DE, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 14 attr 0x1C "GOOD"
+end
+row 5 col 27 attr 0x1C "GOOD"
+end
+row 7 col 14 attr 0x1C "GOOD"
+end
+row 7 col 27 attr 0x1C "GOOD"
+end
+row 9 col 27 attr 0x12 "GOOD"
+end
+row 11 col 14 attr 0x12 "GOOD"
+end
+row 11 col 27 attr 0x12 "GOOD"
+end
+row 13 col 14 attr 0x12 "GOOD"
+end
+row 13 col 27 attr 0x12 "GOOD"
+end
+row 15 col 14 attr 0x12 "GOOD"
+end
+row 15 col 27 attr 0x12 "GOOD"
+end
+row 17 col 14 attr 0x12 "GOOD"
+end
+row 17 col 27 attr 0x12 "GOOD"
+end
+row 19 col 14 attr 0x12 "GOOD"
+end
+row 19 col 27 attr 0x12 "GOOD"
+end
+row 21 col 14 attr 0x12 "GOOD"
+end
+row 21 col 27 attr 0x12 "GOOD"
+end
+row 23 col 14 attr 0x12 "GOOD"
+end
+row 23 col 27 attr 0x12 "GOOD"
+end
+row 5 col 14 attr 0x04 " BAD"
+end
+row 5 col 27 attr 0x04 " BAD"
+end
+row 7 col 14 attr 0x04 " BAD"
+end
+row 7 col 27 attr 0x04 " BAD"
+end
+row 9 col 27 attr 0x04 " BAD"
+end
+row 11 col 14 attr 0x04 " BAD"
+end
+row 11 col 27 attr 0x04 " BAD"
+end
+row 13 col 14 attr 0x04 " BAD"
+end
+row 13 col 27 attr 0x04 " BAD"
+end
+row 15 col 14 attr 0x04 " BAD"
+end
+row 15 col 27 attr 0x04 " BAD"
+end
+row 17 col 14 attr 0x04 " BAD"
+end
+row 17 col 27 attr 0x04 " BAD"
+end
+row 19 col 14 attr 0x04 " BAD"
+end
+row 19 col 27 attr 0x04 " BAD"
+end
+row 21 col 14 attr 0x04 " BAD"
+end
+row 21 col 27 attr 0x04 " BAD"
+end
+row 23 col 14 attr 0x04 " BAD"
+end
+row 23 col 27 attr 0x04 " BAD"
+end
+
+======== memory_test_good_offsets (11775A, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 0000 000A 0014 001E 0028 0032 003C 0046
+08: 0050 005A 0064 006E 0078 0082 008C 0096
+10: 00A0 00AA 00B4
+
+======== memory_test_bad_offsets (117780, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 00BE 00C8 00D2 00DC 00E6 00F0 00FA 0104
+08: 010E 0118 0122 012C 0136 0140 014A 0154
+10: 015E 0168 0172
+
+======== eeprom_caution_text (1177A6, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 4 col 16 attr 0x1C "CAUTION"
+row 10 col 4 attr 0x1C "YOU HAVE EXCEEDED THE EEPROM'S"
+row 12 col 4 attr 0x1C "WRITING FREQUENCY LIMIT OF"
+row 14 col 4 attr 0x1C "10,000 TIMES"
+row 25 col 8 attr 0x12 "PUSH TEST BUTTON TO EXIT"
+# not text records (no reader known):
+bytes 00
+
+======== eeprom_write_count_text (11781E, bytes) ========
+00 02 F1 1C 41 20 57 52 49 54 54 45 4E 20 4E 55
+4D 42 45 52 20 4F 46 20 45 45 50 52 4F 4D 20 49
+53 20 00 00 00
+
+======== control_ball_text (117843, words) ========
+F192 2012 4320 4E4F 5254 4C4F 4220 4C41
+004C 0000
+
+======== control_ball_small_text (117857, bytes) ========
+B2 F1 12 53 4D 41 4C 4C 00 00 00
+
+======== control_ball_large_text (117862, bytes) ========
+B2 F1 12 4C 41 52 47 45 00 00 00
+
+======== small_large_texts (11786D, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x117857 control_ball_small_text
+0x117862 control_ball_large_text
+bytes 00

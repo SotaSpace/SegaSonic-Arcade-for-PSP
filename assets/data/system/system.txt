@@ -1,0 +1,899 @@
+# system/system.txt: the data of the main program: the attract mode, the controls, the interrupts, the coins
+# and credits, the EEPROM settings and the bookkeeping, the sound requests
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== boot_e00000_values (00007E, boot_e00000) ========
+# boot: the 16 bytes it copies to E00000-E0000F (nothing is mapped there on this board: MAME and
+# s32ref ignore them), then (boot_d00000) the 12 for the interrupt controller.
+reg 0xE00000  0x00
+reg 0xE00001  0x00
+reg 0xE00002  0x03
+reg 0xE00003  0x02
+reg 0xE00004  0x02
+reg 0xE00005  0x00
+reg 0xE00006  0x00
+reg 0xE00007  0x02
+reg 0xE00008  0x02
+reg 0xE00009  0x00
+reg 0xE0000A  0x00
+reg 0xE0000B  0x00
+reg 0xE0000C  0x00
+reg 0xE0000D  0x02
+reg 0xE0000E  0x00
+reg 0xE0000F  0x00
+
+======== boot_irq_controller_values (00008E, boot_d00000) ========
+# boot: the bytes it copies to the interrupt controller at D00000-D0000B: the five vector numbers,
+# D00005, the mask, the acknowledge register and the two timer reloads.
+reg 0xD00000  0x00  # irq_vectors (vector 0)
+reg 0xD00001  0x01  # irq_vectors (vector 1)
+reg 0xD00002  0x02  # irq_vectors (vector 2)
+reg 0xD00003  0x03  # irq_vectors (vector 3)
+reg 0xD00004  0x04  # irq_vectors (vector 4)
+reg 0xD00005  0x00  # irq_control_5
+reg 0xD00006  0x00  # irq_mask
+reg 0xD00007  0x00  # irq_acknowledge
+reg 0xD00008  0xFF  # timer_0_reload (low)
+reg 0xD00009  0xFF  # timer_0_reload (high)
+reg 0xD0000A  0xFF  # timer_1_reload (low)
+reg 0xD0000B  0xFF  # timer_1_reload (high)
+
+======== system_mode_handlers (000594, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x09C4E2 attract_warning
+0x09C551 system_mode_idle
+0x0002AC attract_ranking
+0x000215 attract_title
+0x000310 attract_demo_1
+0x000362 attract_demo_2
+0x000652 run_game_mode
+0x09C558 wait_attract_timer
+
+======== attract_sequence (0005B4, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 05 02 03 04 02 03 05 03
+
+======== attract_mode_names (00060C, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "Ranking Mode"
+attr 0x00 " Title Mode "
+attr 0x00 " Demo 1 Mode"
+attr 0x00 " Demo 2 Mode"
+
+======== attract_sound_mask (09A692, attract_sound_mask) ========
+# attract_sound_mask (play_sound in attract mode): bit (id & 1F) of word (id >> 5) set: sound id may play.
+ids  mask 0xFFFFFFE0  # ids 00-1F
+ids  mask 0xFFFFFFFF  # ids 20-3F
+ids  mask 0xFFFFFFFF  # ids 40-5F
+ids  mask 0x87FFFFFF  # ids 60-7F
+ids  mask 0xFFFF3FFF  # ids 80-9F
+ids  mask 0xFFFFFFFF  # ids A0-BF
+ids  mask 0xFFFFFFFF  # ids C0-DF
+ids  mask 0xFFFFFFFF  # ids E0-FF
+
+======== eeprom_defaults (09C580, eeprom_defaults) ========
+# eeprom_defaults (load_settings): the start of the EEPROM's 0x40 bytes as the defaults write
+# them (20F600 on): the magic (41 32 33 53, 'A23S' in memory order), the ROM stamp, a word, the
+# checksum and the write count; the settings follow (default_settings).
+eeprom  magic 0x53333241  rom_stamp 0x0000  word_06 0x0000  checksum 0x0000  write_count 0
+
+======== default_settings (09C58E, default_settings) ========
+# default_settings (load_settings): the settings bytes 20F60E-20F63F the defaults set, one a
+# line (the comment names the variable when symbols.txt has one).
+setting  value 0x00  # 20F60E setting_advertise_sound
+setting  value 0x01  # 20F60F setting_coins_per_credit
+setting  value 0x01  # 20F610 setting_chute_1_multiplier
+setting  value 0x01  # 20F611 setting_chute_2_multiplier
+setting  value 0x00  # 20F612 setting_bonus_adder
+setting  value 0x00  # 20F613 setting_cabinet_config
+setting  value 0x01  # 20F614 setting_credits_to_start
+setting  value 0x00  # 20F615
+setting  value 0x01  # 20F616
+setting  value 0x00  # 20F617
+setting  value 0x00  # 20F618 setting_monitor_flip
+setting  value 0x00  # 20F619
+setting  value 0x00  # 20F61A setting_coin_chute_type
+setting  value 0x00  # 20F61B setting_coin_number
+setting  value 0x00  # 20F61C
+setting  value 0x00  # 20F61D
+setting  value 0x00  # 20F61E
+setting  value 0x00  # 20F61F
+setting  value 0x01  # 20F620 setting_difficulty
+setting  value 0x75  # 20F621
+setting  value 0x01  # 20F622 setting_initial_vitality
+setting  value 0x00  # 20F623 setting_no_start_buttons
+setting  value 0x00  # 20F624 setting_moving_seat
+setting  value 0x00  # 20F625 setting_cabinet_type
+setting  value 0x00  # 20F626 setting_coin_number_individual
+setting  value 0x01  # 20F627 setting_small_large
+setting  value 0x00  # 20F628
+setting  value 0x00  # 20F629
+setting  value 0x00  # 20F62A
+setting  value 0x00  # 20F62B
+setting  value 0x00  # 20F62C
+setting  value 0x00  # 20F62D
+setting  value 0x00  # 20F62E
+setting  value 0x00  # 20F62F
+setting  value 0x00  # 20F630
+setting  value 0x00  # 20F631
+setting  value 0x00  # 20F632
+setting  value 0x00  # 20F633
+setting  value 0x00  # 20F634
+setting  value 0x00  # 20F635
+setting  value 0x00  # 20F636
+setting  value 0x00  # 20F637
+setting  value 0x00  # 20F638
+setting  value 0x00  # 20F639
+setting  value 0x00  # 20F63A
+setting  value 0x00  # 20F63B
+setting  value 0x00  # 20F63C
+setting  value 0x00  # 20F63D
+setting  value 0x00  # 20F63E
+setting  value 0x00  # 20F63F
+
+======== eeprom_deselect_padding (09C8DF, bytes) ========
+00
+
+======== vector_table (09F000, vector_table) ========
+# The vector table (SBR = 0FF000: the CPU takes vector n at 0FF000 + 4n; the copy at 09F000):
+# the handler of each vector. Entries 23-24 hold the ROM checksums (rom_checksums:
+# check_rom_checksums compares them with compute_crc16 of IC17 and IC8 and
+# compute_crc16_alternate_bytes of IC18 and IC9); entry 25 holds two words no code reads.
+# Vectors 100-13F lie past the 256 the CPU uses.
+vector  handler 0x0FF5B8 int_default    # vector 00
+vector  handler 0x0FF5B8 int_default    # vector 01
+vector  handler 0x0FF5BC int_vector_02  # vector 02
+vector  handler 0x0FF5B8 int_default    # vector 03
+vector  handler 0x0FF5B8 int_default    # vector 04
+vector  handler 0x0FF5B8 int_default    # vector 05
+vector  handler 0x0FF5B8 int_default    # vector 06
+vector  handler 0x0FF5B8 int_default    # vector 07
+vector  handler 0x0FF5B8 int_default    # vector 08
+vector  handler 0x0FF5B8 int_default    # vector 09
+vector  handler 0x0FF5B8 int_default    # vector 0A
+vector  handler 0x0FF5B8 int_default    # vector 0B
+vector  handler 0x0FF5B8 int_default    # vector 0C
+vector  handler 0x0FF5B8 int_default    # vector 0D
+vector  handler 0x0FF5B8 int_default    # vector 0E
+vector  handler 0x0FF5B8 int_default    # vector 0F
+vector  handler 0x0FF5B8 int_default    # vector 10
+vector  handler 0x0FF5B8 int_default    # vector 11
+vector  handler 0x0FF5B8 int_default    # vector 12
+vector  handler 0x0FF5B8 int_default    # vector 13
+vector  handler 0x0FF5B8 int_default    # vector 14
+vector  handler 0x0FF5B8 int_default    # vector 15
+vector  handler 0x0FF5B8 int_default    # vector 16
+vector  handler 0x0FF5B8 int_default    # vector 17
+vector  handler 0x0FF5B8 int_default    # vector 18
+vector  handler 0x0FF5B8 int_default    # vector 19
+vector  handler 0x0FF5B8 int_default    # vector 1A
+vector  handler 0x0FF5B8 int_default    # vector 1B
+vector  handler 0x0FF5B8 int_default    # vector 1C
+vector  handler 0x0FF5B8 int_default    # vector 1D
+vector  handler 0x0FF5B8 int_default    # vector 1E
+vector  handler 0x0FF5B8 int_default    # vector 1F
+vector  handler 0x0FF5B8 int_default    # vector 20
+vector  handler 0x0FF5B8 int_default    # vector 21
+vector  handler 0x0FF5B8 int_default    # vector 22
+
+======== rom_checksums (09F08C, rom_checksums) ========
+# The vector table (SBR = 0FF000: the CPU takes vector n at 0FF000 + 4n; the copy at 09F000):
+# the handler of each vector. Entries 23-24 hold the ROM checksums (rom_checksums:
+# check_rom_checksums compares them with compute_crc16 of IC17 and IC8 and
+# compute_crc16_alternate_bytes of IC18 and IC9); entry 25 holds two words no code reads.
+# Vectors 100-13F lie past the 256 the CPU uses.
+checksum  crc 0x3C5C  # IC17 (000000-01FFFF)
+
+======== rom_checksum_ic8 (09F08E, rom_checksum_ic8) ========
+# The vector table (SBR = 0FF000: the CPU takes vector n at 0FF000 + 4n; the copy at 09F000):
+# the handler of each vector. Entries 23-24 hold the ROM checksums (rom_checksums:
+# check_rom_checksums compares them with compute_crc16 of IC17 and IC8 and
+# compute_crc16_alternate_bytes of IC18 and IC9); entry 25 holds two words no code reads.
+# Vectors 100-13F lie past the 256 the CPU uses.
+checksum  crc 0x7124  # IC8 (080000-09EFFF)
+checksum  crc 0x89DC  # IC18
+checksum  crc 0xA0A1  # IC9
+# vector 25: no code reads these words
+words 0001 0001
+vector  handler 0x0FF5B8 int_default       # vector 26
+vector  handler 0x0FF5B8 int_default       # vector 27
+vector  handler 0x0FF5B8 int_default       # vector 28
+vector  handler 0x0FF5B8 int_default       # vector 29
+vector  handler 0x0FF5B8 int_default       # vector 2A
+vector  handler 0x0FF5B8 int_default       # vector 2B
+vector  handler 0x0FF5B8 int_default       # vector 2C
+vector  handler 0x0FF5B8 int_default       # vector 2D
+vector  handler 0x0FF5B8 int_default       # vector 2E
+vector  handler 0x0FF5B8 int_default       # vector 2F
+vector  handler 0x0FF5B8 int_default       # vector 30
+vector  handler 0x0FF5B8 int_default       # vector 31
+vector  handler 0x0FF5B8 int_default       # vector 32
+vector  handler 0x0FF5B8 int_default       # vector 33
+vector  handler 0x0FF5B8 int_default       # vector 34
+vector  handler 0x0FF5B8 int_default       # vector 35
+vector  handler 0x0FF5B8 int_default       # vector 36
+vector  handler 0x0FF5B8 int_default       # vector 37
+vector  handler 0x0FF5B8 int_default       # vector 38
+vector  handler 0x0FF5B8 int_default       # vector 39
+vector  handler 0x0FF5B8 int_default       # vector 3A
+vector  handler 0x0FF5B8 int_default       # vector 3B
+vector  handler 0x0FF5B8 int_default       # vector 3C
+vector  handler 0x0FF5B8 int_default       # vector 3D
+vector  handler 0x0FF5B8 int_default       # vector 3E
+vector  handler 0x0FF5B8 int_default       # vector 3F
+vector  handler 0x0FF500 irq_vblank_start  # vector 40
+vector  handler 0x0FF560 irq_vblank_end    # vector 41
+vector  handler 0x0FF578 irq_sound         # vector 42
+vector  handler 0x0FF584 irq_timer0        # vector 43
+vector  handler 0x0FF59C irq_timer1        # vector 44
+vector  handler 0x0FF5B8 int_default       # vector 45
+vector  handler 0x0FF5B8 int_default       # vector 46
+vector  handler 0x0FF5B8 int_default       # vector 47
+vector  handler 0x0FF5B8 int_default       # vector 48
+vector  handler 0x0FF5B8 int_default       # vector 49
+vector  handler 0x0FF5B8 int_default       # vector 4A
+vector  handler 0x0FF5B8 int_default       # vector 4B
+vector  handler 0x0FF5B8 int_default       # vector 4C
+vector  handler 0x0FF5B8 int_default       # vector 4D
+vector  handler 0x0FF5B8 int_default       # vector 4E
+vector  handler 0x0FF5B8 int_default       # vector 4F
+vector  handler 0x0FF5B8 int_default       # vector 50
+vector  handler 0x0FF5B8 int_default       # vector 51
+vector  handler 0x0FF5B8 int_default       # vector 52
+vector  handler 0x0FF5B8 int_default       # vector 53
+vector  handler 0x0FF5B8 int_default       # vector 54
+vector  handler 0x0FF5B8 int_default       # vector 55
+vector  handler 0x0FF5B8 int_default       # vector 56
+vector  handler 0x0FF5B8 int_default       # vector 57
+vector  handler 0x0FF5B8 int_default       # vector 58
+vector  handler 0x0FF5B8 int_default       # vector 59
+vector  handler 0x0FF5B8 int_default       # vector 5A
+vector  handler 0x0FF5B8 int_default       # vector 5B
+vector  handler 0x0FF5B8 int_default       # vector 5C
+vector  handler 0x0FF5B8 int_default       # vector 5D
+vector  handler 0x0FF5B8 int_default       # vector 5E
+vector  handler 0x0FF5B8 int_default       # vector 5F
+vector  handler 0x0FF5B8 int_default       # vector 60
+vector  handler 0x0FF5B8 int_default       # vector 61
+vector  handler 0x0FF5B8 int_default       # vector 62
+vector  handler 0x0FF5B8 int_default       # vector 63
+vector  handler 0x0FF5B8 int_default       # vector 64
+vector  handler 0x0FF5B8 int_default       # vector 65
+vector  handler 0x0FF5B8 int_default       # vector 66
+vector  handler 0x0FF5B8 int_default       # vector 67
+vector  handler 0x0FF5B8 int_default       # vector 68
+vector  handler 0x0FF5B8 int_default       # vector 69
+vector  handler 0x0FF5B8 int_default       # vector 6A
+vector  handler 0x0FF5B8 int_default       # vector 6B
+vector  handler 0x0FF5B8 int_default       # vector 6C
+vector  handler 0x0FF5B8 int_default       # vector 6D
+vector  handler 0x0FF5B8 int_default       # vector 6E
+vector  handler 0x0FF5B8 int_default       # vector 6F
+vector  handler 0x0FF5B8 int_default       # vector 70
+vector  handler 0x0FF5B8 int_default       # vector 71
+vector  handler 0x0FF5B8 int_default       # vector 72
+vector  handler 0x0FF5B8 int_default       # vector 73
+vector  handler 0x0FF5B8 int_default       # vector 74
+vector  handler 0x0FF5B8 int_default       # vector 75
+vector  handler 0x0FF5B8 int_default       # vector 76
+vector  handler 0x0FF5B8 int_default       # vector 77
+vector  handler 0x0FF5B8 int_default       # vector 78
+vector  handler 0x0FF5B8 int_default       # vector 79
+vector  handler 0x0FF5B8 int_default       # vector 7A
+vector  handler 0x0FF5B8 int_default       # vector 7B
+vector  handler 0x0FF5B8 int_default       # vector 7C
+vector  handler 0x0FF5B8 int_default       # vector 7D
+vector  handler 0x0FF5B8 int_default       # vector 7E
+vector  handler 0x0FF5B8 int_default       # vector 7F
+vector  handler 0x0FF5B8 int_default       # vector 80
+vector  handler 0x0FF5B8 int_default       # vector 81
+vector  handler 0x0FF5B8 int_default       # vector 82
+vector  handler 0x0FF5B8 int_default       # vector 83
+vector  handler 0x0FF5B8 int_default       # vector 84
+vector  handler 0x0FF5B8 int_default       # vector 85
+vector  handler 0x0FF5B8 int_default       # vector 86
+vector  handler 0x0FF5B8 int_default       # vector 87
+vector  handler 0x0FF5B8 int_default       # vector 88
+vector  handler 0x0FF5B8 int_default       # vector 89
+vector  handler 0x0FF5B8 int_default       # vector 8A
+vector  handler 0x0FF5B8 int_default       # vector 8B
+vector  handler 0x0FF5B8 int_default       # vector 8C
+vector  handler 0x0FF5B8 int_default       # vector 8D
+vector  handler 0x0FF5B8 int_default       # vector 8E
+vector  handler 0x0FF5B8 int_default       # vector 8F
+vector  handler 0x0FF5B8 int_default       # vector 90
+vector  handler 0x0FF5B8 int_default       # vector 91
+vector  handler 0x0FF5B8 int_default       # vector 92
+vector  handler 0x0FF5B8 int_default       # vector 93
+vector  handler 0x0FF5B8 int_default       # vector 94
+vector  handler 0x0FF5B8 int_default       # vector 95
+vector  handler 0x0FF5B8 int_default       # vector 96
+vector  handler 0x0FF5B8 int_default       # vector 97
+vector  handler 0x0FF5B8 int_default       # vector 98
+vector  handler 0x0FF5B8 int_default       # vector 99
+vector  handler 0x0FF5B8 int_default       # vector 9A
+vector  handler 0x0FF5B8 int_default       # vector 9B
+vector  handler 0x0FF5B8 int_default       # vector 9C
+vector  handler 0x0FF5B8 int_default       # vector 9D
+vector  handler 0x0FF5B8 int_default       # vector 9E
+vector  handler 0x0FF5B8 int_default       # vector 9F
+vector  handler 0x0FF5B8 int_default       # vector A0
+vector  handler 0x0FF5B8 int_default       # vector A1
+vector  handler 0x0FF5B8 int_default       # vector A2
+vector  handler 0x0FF5B8 int_default       # vector A3
+vector  handler 0x0FF5B8 int_default       # vector A4
+vector  handler 0x0FF5B8 int_default       # vector A5
+vector  handler 0x0FF5B8 int_default       # vector A6
+vector  handler 0x0FF5B8 int_default       # vector A7
+vector  handler 0x0FF5B8 int_default       # vector A8
+vector  handler 0x0FF5B8 int_default       # vector A9
+vector  handler 0x0FF5B8 int_default       # vector AA
+vector  handler 0x0FF5B8 int_default       # vector AB
+vector  handler 0x0FF5B8 int_default       # vector AC
+vector  handler 0x0FF5B8 int_default       # vector AD
+vector  handler 0x0FF5B8 int_default       # vector AE
+vector  handler 0x0FF5B8 int_default       # vector AF
+vector  handler 0x0FF5B8 int_default       # vector B0
+vector  handler 0x0FF5B8 int_default       # vector B1
+vector  handler 0x0FF5B8 int_default       # vector B2
+vector  handler 0x0FF5B8 int_default       # vector B3
+vector  handler 0x0FF5B8 int_default       # vector B4
+vector  handler 0x0FF5B8 int_default       # vector B5
+vector  handler 0x0FF5B8 int_default       # vector B6
+vector  handler 0x0FF5B8 int_default       # vector B7
+vector  handler 0x0FF5B8 int_default       # vector B8
+vector  handler 0x0FF5B8 int_default       # vector B9
+vector  handler 0x0FF5B8 int_default       # vector BA
+vector  handler 0x0FF5B8 int_default       # vector BB
+vector  handler 0x0FF5B8 int_default       # vector BC
+vector  handler 0x0FF5B8 int_default       # vector BD
+vector  handler 0x0FF5B8 int_default       # vector BE
+vector  handler 0x0FF5B8 int_default       # vector BF
+vector  handler 0x0FF5B8 int_default       # vector C0
+vector  handler 0x0FF5B8 int_default       # vector C1
+vector  handler 0x0FF5B8 int_default       # vector C2
+vector  handler 0x0FF5B8 int_default       # vector C3
+vector  handler 0x0FF5B8 int_default       # vector C4
+vector  handler 0x0FF5B8 int_default       # vector C5
+vector  handler 0x0FF5B8 int_default       # vector C6
+vector  handler 0x0FF5B8 int_default       # vector C7
+vector  handler 0x0FF5B8 int_default       # vector C8
+vector  handler 0x0FF5B8 int_default       # vector C9
+vector  handler 0x0FF5B8 int_default       # vector CA
+vector  handler 0x0FF5B8 int_default       # vector CB
+vector  handler 0x0FF5B8 int_default       # vector CC
+vector  handler 0x0FF5B8 int_default       # vector CD
+vector  handler 0x0FF5B8 int_default       # vector CE
+vector  handler 0x0FF5B8 int_default       # vector CF
+vector  handler 0x0FF5B8 int_default       # vector D0
+vector  handler 0x0FF5B8 int_default       # vector D1
+vector  handler 0x0FF5B8 int_default       # vector D2
+vector  handler 0x0FF5B8 int_default       # vector D3
+vector  handler 0x0FF5B8 int_default       # vector D4
+vector  handler 0x0FF5B8 int_default       # vector D5
+vector  handler 0x0FF5B8 int_default       # vector D6
+vector  handler 0x0FF5B8 int_default       # vector D7
+vector  handler 0x0FF5B8 int_default       # vector D8
+vector  handler 0x0FF5B8 int_default       # vector D9
+vector  handler 0x0FF5B8 int_default       # vector DA
+vector  handler 0x0FF5B8 int_default       # vector DB
+vector  handler 0x0FF5B8 int_default       # vector DC
+vector  handler 0x0FF5B8 int_default       # vector DD
+vector  handler 0x0FF5B8 int_default       # vector DE
+vector  handler 0x0FF5B8 int_default       # vector DF
+vector  handler 0x0FF5B8 int_default       # vector E0
+vector  handler 0x0FF5B8 int_default       # vector E1
+vector  handler 0x0FF5B8 int_default       # vector E2
+vector  handler 0x0FF5B8 int_default       # vector E3
+vector  handler 0x0FF5B8 int_default       # vector E4
+vector  handler 0x0FF5B8 int_default       # vector E5
+vector  handler 0x0FF5B8 int_default       # vector E6
+vector  handler 0x0FF5B8 int_default       # vector E7
+vector  handler 0x0FF5B8 int_default       # vector E8
+vector  handler 0x0FF5B8 int_default       # vector E9
+vector  handler 0x0FF5B8 int_default       # vector EA
+vector  handler 0x0FF5B8 int_default       # vector EB
+vector  handler 0x0FF5B8 int_default       # vector EC
+vector  handler 0x0FF5B8 int_default       # vector ED
+vector  handler 0x0FF5B8 int_default       # vector EE
+vector  handler 0x0FF5B8 int_default       # vector EF
+vector  handler 0x0FF5B8 int_default       # vector F0
+vector  handler 0x0FF5B8 int_default       # vector F1
+vector  handler 0x0FF5B8 int_default       # vector F2
+vector  handler 0x0FF5B8 int_default       # vector F3
+vector  handler 0x0FF5B8 int_default       # vector F4
+vector  handler 0x0FF5B8 int_default       # vector F5
+vector  handler 0x0FF5B8 int_default       # vector F6
+vector  handler 0x0FF5B8 int_default       # vector F7
+vector  handler 0x0FF5B8 int_default       # vector F8
+vector  handler 0x0FF5B8 int_default       # vector F9
+vector  handler 0x0FF5B8 int_default       # vector FA
+vector  handler 0x0FF5B8 int_default       # vector FB
+vector  handler 0x0FF5B8 int_default       # vector FC
+vector  handler 0x0FF5B8 int_default       # vector FD
+vector  handler 0x0FF5B8 int_default       # vector FE
+vector  handler 0x0FF5B8 int_default       # vector FF
+vector  handler 0x0FF5B8 int_default       # vector 100
+vector  handler 0x0FF5B8 int_default       # vector 101
+vector  handler 0x0FF5B8 int_default       # vector 102
+vector  handler 0x0FF5B8 int_default       # vector 103
+vector  handler 0x0FF5B8 int_default       # vector 104
+vector  handler 0x0FF5B8 int_default       # vector 105
+vector  handler 0x0FF5B8 int_default       # vector 106
+vector  handler 0x0FF5B8 int_default       # vector 107
+vector  handler 0x0FF5B8 int_default       # vector 108
+vector  handler 0x0FF5B8 int_default       # vector 109
+vector  handler 0x0FF5B8 int_default       # vector 10A
+vector  handler 0x0FF5B8 int_default       # vector 10B
+vector  handler 0x0FF5B8 int_default       # vector 10C
+vector  handler 0x0FF5B8 int_default       # vector 10D
+vector  handler 0x0FF5B8 int_default       # vector 10E
+vector  handler 0x0FF5B8 int_default       # vector 10F
+vector  handler 0x0FF5B8 int_default       # vector 110
+vector  handler 0x0FF5B8 int_default       # vector 111
+vector  handler 0x0FF5B8 int_default       # vector 112
+vector  handler 0x0FF5B8 int_default       # vector 113
+vector  handler 0x0FF5B8 int_default       # vector 114
+vector  handler 0x0FF5B8 int_default       # vector 115
+vector  handler 0x0FF5B8 int_default       # vector 116
+vector  handler 0x0FF5B8 int_default       # vector 117
+vector  handler 0x0FF5B8 int_default       # vector 118
+vector  handler 0x0FF5B8 int_default       # vector 119
+vector  handler 0x0FF5B8 int_default       # vector 11A
+vector  handler 0x0FF5B8 int_default       # vector 11B
+vector  handler 0x0FF5B8 int_default       # vector 11C
+vector  handler 0x0FF5B8 int_default       # vector 11D
+vector  handler 0x0FF5B8 int_default       # vector 11E
+vector  handler 0x0FF5B8 int_default       # vector 11F
+vector  handler 0x0FF5B8 int_default       # vector 120
+vector  handler 0x0FF5B8 int_default       # vector 121
+vector  handler 0x0FF5B8 int_default       # vector 122
+vector  handler 0x0FF5B8 int_default       # vector 123
+vector  handler 0x0FF5B8 int_default       # vector 124
+vector  handler 0x0FF5B8 int_default       # vector 125
+vector  handler 0x0FF5B8 int_default       # vector 126
+vector  handler 0x0FF5B8 int_default       # vector 127
+vector  handler 0x0FF5B8 int_default       # vector 128
+vector  handler 0x0FF5B8 int_default       # vector 129
+vector  handler 0x0FF5B8 int_default       # vector 12A
+vector  handler 0x0FF5B8 int_default       # vector 12B
+vector  handler 0x0FF5B8 int_default       # vector 12C
+vector  handler 0x0FF5B8 int_default       # vector 12D
+vector  handler 0x0FF5B8 int_default       # vector 12E
+vector  handler 0x0FF5B8 int_default       # vector 12F
+vector  handler 0x0FF5B8 int_default       # vector 130
+vector  handler 0x0FF5B8 int_default       # vector 131
+vector  handler 0x0FF5B8 int_default       # vector 132
+vector  handler 0x0FF5B8 int_default       # vector 133
+vector  handler 0x0FF5B8 int_default       # vector 134
+vector  handler 0x0FF5B8 int_default       # vector 135
+vector  handler 0x0FF5B8 int_default       # vector 136
+vector  handler 0x0FF5B8 int_default       # vector 137
+vector  handler 0x0FF5B8 int_default       # vector 138
+vector  handler 0x0FF5B8 int_default       # vector 139
+vector  handler 0x0FF5B8 int_default       # vector 13A
+vector  handler 0x0FF5B8 int_default       # vector 13B
+vector  handler 0x0FF5B8 int_default       # vector 13C
+vector  handler 0x0FF5B8 int_default       # vector 13D
+vector  handler 0x0FF5B8 int_default       # vector 13E
+vector  handler 0x0FF5B8 int_default       # vector 13F
+
+======== irq_vblank_end_padding (09F55F, bytes) ========
+00
+
+======== irq_timer0_padding (09F582, words) ========
+0000
+
+======== int_default_padding (09F5B5, bytes) ========
+00 00 00
+
+======== send_sound_command_padding (09F5F9, bytes) ========
+00
+
+======== data_09FEDD (09FEDD, bytes) ========
+00
+
+======== common_start_prompt_texts (09FEDE, common_start_prompt_texts) ========
+# common_start_prompt_texts (erase_attract_credits, common chutes): by prompt the offset of its one-line
+# text from this table (the texts are in start_prompt_texts).
+prompt  text 0x09FF15 start_prompt_texts+0x2F  # prompt 00
+prompt  text 0x09FF00 start_prompt_texts+0x1A  # prompt 01
+prompt  text 0x09FEEE start_prompt_texts+0x8   # prompt 02
+prompt  text 0x09FF00 start_prompt_texts+0x1A  # prompt 03
+
+======== start_prompt_texts (09FEE6, start_prompt_texts) ========
+# start_prompt_texts (blink_start_prompt, draw_player_start_prompt, draw_attract_credits): by
+# prompt the offset of its text from this table (0 'Push start button', 1 'Insert more coin', 2
+# 'Insert coin', 3 '2 credits start'); the texts are print_text_here records: the attribute,
+# then the lines (print_text_lines goes to the next row at each FF between them). The one-line
+# texts of common_start_prompt_texts come first.
+prompt  text 0x09FF2A start_prompt_texts+0x44  # prompt 0
+prompt  text 0x09FF43 start_prompt_texts+0x5D  # prompt 1
+prompt  text 0x09FF5B start_prompt_texts+0x75  # prompt 2
+prompt  text 0x09FF6F start_prompt_texts+0x89  # prompt 3
+# +0008
+attr 0x00 "   Insert coin\x11\x12"
+# +001A
+attr 0x00 " Insert more coin\x11\x12"
+# +002F
+attr 0x00 " Push start button "
+# +0044
+attr 0x00 " Push start "
+          "   button "
+# +005D
+attr 0x00 " Insert more"
+          "   coin\x11\x12"
+# +0075
+attr 0x00 " Insert "
+          "   coin\x11\x12"
+# +0089
+attr 0x00 " 2 credits"
+          "   start"
+
+======== two_credits_one_play_text (09FF84, texts) ========
+# texts: 'row R col C attr 0xAA "..."' a print_text record (the text map cell, the attribute, the
+# characters), 'attr 0xAA "..."' a print_text_here record (the attribute and the characters, at the
+# cell the code gives; a further quoted line of the same text follows an FF)
+row 15 col 12 attr 0x00 "2 credits 1 play"
+attr 0x00 "Push start to Replay"
+
+======== free_play_text (09FFC0, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "Free play"
+bytes 00
+
+======== common_start_prompt_position (09FFCC, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 13 col 10
+
+======== start_prompt_positions_3p (09FFCE, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 24 col 1
+
+======== start_prompt_position_p2 (09FFD0, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 24 col 14
+
+======== start_prompt_position_p3 (09FFD2, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 24 col 27
+
+======== common_credit_position (09FFD8, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 19 col 15
+
+======== credit_positions_3p (09FFDA, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 26 col 3
+
+======== credit_position_p2 (09FFDC, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 26 col 16
+
+======== credit_position_p3 (09FFDE, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 26 col 28
+
+======== fraction_digit_font (104B76, fraction_font) ========
+# fraction_digit_font (build_fraction_glyph): 1-bit rows (X set, . clear; the digits in the low
+# four pixels); the digits 0-9 of 8 rows, then 4 rows no one reads (the slash ORed over the
+# denominator follows: fraction_slash_top_rows and fraction_slash_bottom_rows)
+digit 0
+........
+........
+........
+.....XX.
+....X..X
+....X..X
+....X..X
+.....XX.
+digit 1
+........
+........
+........
+......X.
+.....XX.
+......X.
+......X.
+.....XXX
+digit 2
+........
+........
+........
+....XXX.
+.......X
+.....XX.
+....X...
+....XXXX
+digit 3
+........
+........
+........
+....XXX.
+.......X
+.....XX.
+.......X
+....XXX.
+digit 4
+........
+........
+........
+......X.
+.....XX.
+....X.X.
+....XXXX
+......X.
+digit 5
+........
+........
+........
+....XXXX
+....X...
+....XXX.
+.......X
+....XXX.
+digit 6
+........
+........
+........
+.....XX.
+....X...
+....XXX.
+....X..X
+.....XX.
+digit 7
+........
+........
+........
+....XXXX
+....X..X
+......XX
+......X.
+......X.
+digit 8
+........
+........
+........
+.....XX.
+....X..X
+.....XX.
+....X..X
+.....XX.
+digit 9
+........
+........
+........
+.....XX.
+....X..X
+.....XXX
+.......X
+.....XX.
+gap
+........
+........
+........
+........
+
+======== fraction_slash_top_rows (104BCA, bit_rows) ========
+rows
+........
+........
+...X....
+..X.....
+
+======== fraction_slash_bottom_rows (104BCE, bit_rows) ========
+rows
+.X......
+X.......
+........
+........
+
+======== warning_screen_text (104BD2, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 4 col 19 attr 0x00 "W A R N I N G"
+row 7 col 7 attr 0x00 "This game is to be used only in JAPAN."
+row 9 col 10 attr 0x00 "Export,sales,distribution and/or"
+row 11 col 10 attr 0x00 "operation outside this area may"
+row 13 col 6 attr 0x00 "constitute a violation of international"
+row 15 col 8 attr 0x00 "laws on copyrights and/or industrial"
+row 17 col 10 attr 0x00 "property rights and subject the"
+row 19 col 7 attr 0x00 "violating party to legal proceedings."
+row 23 col 14 attr 0x00 "SEGA ENTERPRISES,LTD."
+end
+
+======== unused_warning_border_script (104D0E, words) ========
+0080 86F8 1701 8600 1532 8600 1801 8300
+9E0C 161A 8600 1901 8600 1532 8600 1A01
+8000 F873 1A9E 0016 4180 86F8 1701 8600
+1530 8600 1801 8300 9E0E 1618 8600 1901
+8600 1530 8600 1A01 8000 F8B2 189E 0016
+00AA
+
+======== sound_commands (115A32, sound_commands) ========
+# sound_commands: by sound id, the command for the sound board: the group (the low byte, to 700701:
+# 80 control, 81 music, 82 effects, 83 a third set) and the number in the group (the high byte, to 700700)
+0x00  group 0x81  number 0x00
+0x01  group 0x81  number 0x01
+0x02  group 0x81  number 0x02
+0x03  group 0x81  number 0x03
+0x04  group 0x81  number 0x04
+0x05  group 0x82  number 0x26
+0x06  group 0x82  number 0x01
+0x07  group 0x82  number 0x02
+0x08  group 0x82  number 0x03
+0x09  group 0x82  number 0x04
+0x0A  group 0x82  number 0x05
+0x0B  group 0x82  number 0x06
+0x0C  group 0x82  number 0x07
+0x0D  group 0x82  number 0x09
+0x0E  group 0x82  number 0x0A
+0x0F  group 0x82  number 0x0B
+0x10  group 0x82  number 0x0C
+0x11  group 0x82  number 0x0D
+0x12  group 0x82  number 0x0E
+0x13  group 0x82  number 0x25
+0x14  group 0x82  number 0x0F
+0x15  group 0x82  number 0x10
+0x16  group 0x82  number 0x11
+0x17  group 0x82  number 0x12
+0x18  group 0x82  number 0x13
+0x19  group 0x82  number 0x08
+0x1A  group 0x82  number 0x14
+0x1B  group 0x82  number 0x15
+0x1C  group 0x82  number 0x16
+0x1D  group 0x82  number 0x17
+0x1E  group 0x82  number 0x18
+0x1F  group 0x82  number 0x19
+0x20  group 0x82  number 0x1A
+0x21  group 0x82  number 0x1B
+0x22  group 0x82  number 0x1C
+0x23  group 0x82  number 0x1D
+0x24  group 0x82  number 0x1E
+0x25  group 0x82  number 0x1F
+0x26  group 0x82  number 0x14
+0x27  group 0x82  number 0x21
+0x28  group 0x82  number 0x22
+0x29  group 0x82  number 0x23
+0x2A  group 0x82  number 0x24
+0x2B  group 0x82  number 0x20
+0x2C  group 0x82  number 0x26
+0x2D  group 0x82  number 0x06
+0x2E  group 0x82  number 0x00
+0x2F  group 0x83  number 0x00
+0x30  group 0x83  number 0x01
+0x31  group 0x83  number 0x02
+0x32  group 0x83  number 0x03
+0x33  group 0x83  number 0x04
+0x34  group 0x83  number 0x05
+0x35  group 0x83  number 0x06
+0x36  group 0x83  number 0x07
+0x37  group 0x83  number 0x08
+0x38  group 0x83  number 0x09
+0x39  group 0x83  number 0x0A
+0x3A  group 0x83  number 0x0B
+0x3B  group 0x83  number 0x0C
+0x3C  group 0x83  number 0x0D
+0x3D  group 0x83  number 0x0E
+0x3E  group 0x83  number 0x0F
+0x3F  group 0x83  number 0x10
+0x40  group 0x83  number 0x11
+0x41  group 0x83  number 0x12
+0x42  group 0x83  number 0x13
+0x43  group 0x83  number 0x14
+0x44  group 0x83  number 0x15
+0x45  group 0x83  number 0x16
+0x46  group 0x83  number 0x17
+0x47  group 0x83  number 0x18
+0x48  group 0x83  number 0x19
+0x49  group 0x83  number 0x1A
+0x4A  group 0x83  number 0x1B
+0x4B  group 0x83  number 0x1C
+0x4C  group 0x83  number 0x1D
+0x4D  group 0x83  number 0x1E
+0x4E  group 0x83  number 0x1F
+0x4F  group 0x83  number 0x20
+0x50  group 0x83  number 0x21
+0x51  group 0x83  number 0x22
+0x52  group 0x83  number 0x23
+0x53  group 0x83  number 0x24
+0x54  group 0x83  number 0x25
+0x55  group 0x83  number 0x26
+0x56  group 0x83  number 0x27
+0x57  group 0x83  number 0x28
+0x58  group 0x83  number 0x29
+0x59  group 0x83  number 0x2A
+0x5A  group 0x83  number 0x2B
+0x5B  group 0x83  number 0x2C
+0x5C  group 0x83  number 0x2D
+0x5D  group 0x83  number 0x2E
+0x5E  group 0x83  number 0x2F
+0x5F  group 0x83  number 0x30
+0x60  group 0x83  number 0x31
+0x61  group 0x83  number 0x32
+0x62  group 0x83  number 0x33
+0x63  group 0x83  number 0x34
+0x64  group 0x83  number 0x35
+0x65  group 0x83  number 0x36
+0x66  group 0x83  number 0x37
+0x67  group 0x83  number 0x38
+0x68  group 0x83  number 0x39
+0x69  group 0x83  number 0x3A
+0x6A  group 0x83  number 0x3B
+0x6B  group 0x83  number 0x3C
+0x6C  group 0x83  number 0x3D
+0x6D  group 0x83  number 0x3E
+0x6E  group 0x83  number 0x3F
+0x6F  group 0x83  number 0x40
+0x70  group 0x83  number 0x41
+0x71  group 0x83  number 0x42
+0x72  group 0x83  number 0x43
+0x73  group 0x83  number 0x44
+0x74  group 0x83  number 0x45
+0x75  group 0x83  number 0x46
+0x76  group 0x83  number 0x47
+0x77  group 0x83  number 0x48
+0x78  group 0x83  number 0x49
+0x79  group 0x83  number 0x4A
+0x7A  group 0x83  number 0x4B
+0x7B  group 0x81  number 0x06
+0x7C  group 0x81  number 0x05
+0x7D  group 0x81  number 0x07
+0x7E  group 0x81  number 0x06
+0x7F  group 0x82  number 0x27
+0x80  group 0x83  number 0x4A
+0x81  group 0x81  number 0x08
+0x82  group 0x81  number 0x09
+0x83  group 0x82  number 0x28
+0x84  group 0x82  number 0x29
+0x85  group 0x82  number 0x2A
+0x86  group 0x82  number 0x2B
+0x87  group 0x82  number 0x2C
+0x88  group 0x82  number 0x2D
+0x89  group 0x82  number 0x2E
+0x8A  group 0x83  number 0x25
+0x8B  group 0x82  number 0x30
+0x8C  group 0x82  number 0x31
+0x8D  group 0x81  number 0x09
+0x8E  group 0x81  number 0x09
+0x8F  group 0x81  number 0x09
+0x90  group 0x81  number 0x09
+0x91  group 0x81  number 0x09
+0x92  group 0x81  number 0x09
+0x93  group 0x81  number 0x09
+0x94  group 0x80  number 0x03
+0x95  group 0x80  number 0x00
+0x96  group 0x80  number 0x01
+
+======== bookkeeping_defaults (115B60, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 0000 0000 0000 0000 0000 0000 0000 0000
+08: 0000 0000 0000 0000 0000 0000 0000 0000
+10: 0000 FFFF FFFF 0000 0000 0000 0000 0000
+18: 0000
+
+======== starting_health_by_vitality (115B92, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 09 10 12 18 00 01 02 03 04 0F 05 06 0F 07 0F 08
+10: 09
+
+======== credits_to_start_1_text (1161BF, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 24 attr 0x12 "1 CREDIT "
+end
+
+======== credits_to_start_2_text (1161CE, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 5 col 24 attr 0x12 "2 CREDITS"
+end
+
+======== credits_to_start_texts (1161DD, text_pointers) ========
+# pointers (u32), one a line: the program address, and its name in symbols.txt where it has one
+0x1161BF credits_to_start_1_text
+0x1161CE credits_to_start_2_text

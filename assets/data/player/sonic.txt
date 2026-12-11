@@ -1,0 +1,2656 @@
+# player/sonic.txt: Sonic's animations
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== sonic_standing_animations (10F6CC, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0042   # facing 1
+offset +0064   # facing 2
+offset +0086   # facing 3
+offset +00A8   # facing 4
+offset +00CA   # facing 5
+offset +00EC   # facing 6
+offset +010E   # facing 7
+offset +0130   # facing 8
+offset +0152   # facing 9
+offset +0174   # facing 10
+offset +0196   # facing 11
+offset +01B8   # facing 12
+offset +01DA   # facing 13
+offset +01FC   # facing 14
+offset +021E   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/standing[40]
+   1 sonic/standing[41]
+   2 sonic/standing[42]
+   3 sonic/standing[41]
+   4 sonic/standing[40]
+   5 sonic/standing[43]
+   6 sonic/standing[44]
+   7 sonic/standing[43]
+
+# +0042: facing 1
+animation flagged
+   0 sonic/standing[35] flip_x
+   1 sonic/standing[36] flip_x
+   2 sonic/standing[37] flip_x
+   3 sonic/standing[36] flip_x
+   4 sonic/standing[35] flip_x
+   5 sonic/standing[38] flip_x
+   6 sonic/standing[39] flip_x
+   7 sonic/standing[38] flip_x
+
+# +0064: facing 2
+animation flagged
+   0 sonic/standing[30] flip_x
+   1 sonic/standing[31] flip_x
+   2 sonic/standing[32] flip_x
+   3 sonic/standing[31] flip_x
+   4 sonic/standing[30] flip_x
+   5 sonic/standing[33] flip_x
+   6 sonic/standing[34] flip_x
+   7 sonic/standing[33] flip_x
+
+# +0086: facing 3
+animation flagged
+   0 sonic/standing[25] flip_x
+   1 sonic/standing[26] flip_x
+   2 sonic/standing[27] flip_x
+   3 sonic/standing[26] flip_x
+   4 sonic/standing[25] flip_x
+   5 sonic/standing[28] flip_x
+   6 sonic/standing[29] flip_x
+   7 sonic/standing[28] flip_x
+
+# +00A8: facing 4
+animation flagged
+   0 sonic/standing[20] flip_x
+   1 sonic/standing[21] flip_x
+   2 sonic/standing[22] flip_x
+   3 sonic/standing[21] flip_x
+   4 sonic/standing[20] flip_x
+   5 sonic/standing[23] flip_x
+   6 sonic/standing[24] flip_x
+   7 sonic/standing[23] flip_x
+
+# +00CA: facing 5
+animation flagged
+   0 sonic/standing[15] flip_x
+   1 sonic/standing[16] flip_x
+   2 sonic/standing[17] flip_x
+   3 sonic/standing[16] flip_x
+   4 sonic/standing[15] flip_x
+   5 sonic/standing[18] flip_x
+   6 sonic/standing[19] flip_x
+   7 sonic/standing[18] flip_x
+
+# +00EC: facing 6
+animation flagged
+   0 sonic/standing[10] flip_x
+   1 sonic/standing[11] flip_x
+   2 sonic/standing[12] flip_x
+   3 sonic/standing[11] flip_x
+   4 sonic/standing[10] flip_x
+   5 sonic/standing[13] flip_x
+   6 sonic/standing[14] flip_x
+   7 sonic/standing[13] flip_x
+
+# +010E: facing 7
+animation flagged
+   0 sonic/standing[5] flip_x
+   1 sonic/standing[6] flip_x
+   2 sonic/standing[7] flip_x
+   3 sonic/standing[6] flip_x
+   4 sonic/standing[5] flip_x
+   5 sonic/standing[8] flip_x
+   6 sonic/standing[9] flip_x
+   7 sonic/standing[8] flip_x
+
+# +0130: facing 8
+animation flagged
+   0 sonic/standing[0]
+   1 sonic/standing[1]
+   2 sonic/standing[2]
+   3 sonic/standing[1]
+   4 sonic/standing[0]
+   5 sonic/standing[3]
+   6 sonic/standing[4]
+   7 sonic/standing[3]
+
+# +0152: facing 9
+animation flagged
+   0 sonic/standing[5]
+   1 sonic/standing[6]
+   2 sonic/standing[7]
+   3 sonic/standing[6]
+   4 sonic/standing[5]
+   5 sonic/standing[8]
+   6 sonic/standing[9]
+   7 sonic/standing[8]
+
+# +0174: facing 10
+animation flagged
+   0 sonic/standing[10]
+   1 sonic/standing[11]
+   2 sonic/standing[12]
+   3 sonic/standing[11]
+   4 sonic/standing[10]
+   5 sonic/standing[13]
+   6 sonic/standing[14]
+   7 sonic/standing[13]
+
+# +0196: facing 11
+animation flagged
+   0 sonic/standing[15]
+   1 sonic/standing[16]
+   2 sonic/standing[17]
+   3 sonic/standing[16]
+   4 sonic/standing[15]
+   5 sonic/standing[18]
+   6 sonic/standing[19]
+   7 sonic/standing[18]
+
+# +01B8: facing 12
+animation flagged
+   0 sonic/standing[20]
+   1 sonic/standing[21]
+   2 sonic/standing[22]
+   3 sonic/standing[21]
+   4 sonic/standing[20]
+   5 sonic/standing[23]
+   6 sonic/standing[24]
+   7 sonic/standing[23]
+
+# +01DA: facing 13
+animation flagged
+   0 sonic/standing[25]
+   1 sonic/standing[26]
+   2 sonic/standing[27]
+   3 sonic/standing[26]
+   4 sonic/standing[25]
+   5 sonic/standing[28]
+   6 sonic/standing[29]
+   7 sonic/standing[28]
+
+# +01FC: facing 14
+animation flagged
+   0 sonic/standing[30]
+   1 sonic/standing[31]
+   2 sonic/standing[32]
+   3 sonic/standing[31]
+   4 sonic/standing[30]
+   5 sonic/standing[33]
+   6 sonic/standing[34]
+   7 sonic/standing[33]
+
+# +021E: facing 15
+animation flagged
+   0 sonic/standing[35]
+   1 sonic/standing[36]
+   2 sonic/standing[37]
+   3 sonic/standing[36]
+   4 sonic/standing[35]
+   5 sonic/standing[38]
+   6 sonic/standing[39]
+   7 sonic/standing[38]
+
+======== sonic_walking_animations (10FD8C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0062   # facing 1
+offset +00A4   # facing 2
+offset +00E6   # facing 3
+offset +0128   # facing 4
+offset +016A   # facing 5
+offset +01AC   # facing 6
+offset +01EE   # facing 7
+offset +0230   # facing 8
+offset +0272   # facing 9
+offset +02B4   # facing 10
+offset +02F6   # facing 11
+offset +0338   # facing 12
+offset +037A   # facing 13
+offset +03BC   # facing 14
+offset +03FE   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/walking[128]
+   1 sonic/walking[129]
+   2 sonic/walking[130]
+   3 sonic/walking[131]
+   4 sonic/walking[132]
+   5 sonic/walking[133]
+   6 sonic/walking[134]
+   7 sonic/walking[135]
+   8 sonic/walking[136]
+   9 sonic/walking[137]
+  10 sonic/walking[138]
+  11 sonic/walking[139]
+  12 sonic/walking[140]
+  13 sonic/walking[141]
+  14 sonic/walking[142]
+  15 sonic/walking[143]
+
+# +0062: facing 1
+animation flagged
+   0 sonic/walking[112] flip_x
+   1 sonic/walking[113] flip_x
+   2 sonic/walking[114] flip_x
+   3 sonic/walking[115] flip_x
+   4 sonic/walking[116] flip_x
+   5 sonic/walking[117] flip_x
+   6 sonic/walking[118] flip_x
+   7 sonic/walking[119] flip_x
+   8 sonic/walking[120] flip_x
+   9 sonic/walking[121] flip_x
+  10 sonic/walking[122] flip_x
+  11 sonic/walking[123] flip_x
+  12 sonic/walking[124] flip_x
+  13 sonic/walking[125] flip_x
+  14 sonic/walking[126] flip_x
+  15 sonic/walking[127] flip_x
+
+# +00A4: facing 2
+animation flagged
+   0 sonic/walking[96] flip_x
+   1 sonic/walking[97] flip_x
+   2 sonic/walking[98] flip_x
+   3 sonic/walking[99] flip_x
+   4 sonic/walking[100] flip_x
+   5 sonic/walking[101] flip_x
+   6 sonic/walking[102] flip_x
+   7 sonic/walking[103] flip_x
+   8 sonic/walking[104] flip_x
+   9 sonic/walking[105] flip_x
+  10 sonic/walking[106] flip_x
+  11 sonic/walking[107] flip_x
+  12 sonic/walking[108] flip_x
+  13 sonic/walking[109] flip_x
+  14 sonic/walking[110] flip_x
+  15 sonic/walking[111] flip_x
+
+# +00E6: facing 3
+animation flagged
+   0 sonic/walking[80] flip_x
+   1 sonic/walking[81] flip_x
+   2 sonic/walking[82] flip_x
+   3 sonic/walking[83] flip_x
+   4 sonic/walking[84] flip_x
+   5 sonic/walking[85] flip_x
+   6 sonic/walking[86] flip_x
+   7 sonic/walking[87] flip_x
+   8 sonic/walking[88] flip_x
+   9 sonic/walking[89] flip_x
+  10 sonic/walking[90] flip_x
+  11 sonic/walking[91] flip_x
+  12 sonic/walking[92] flip_x
+  13 sonic/walking[93] flip_x
+  14 sonic/walking[94] flip_x
+  15 sonic/walking[95] flip_x
+
+# +0128: facing 4
+animation flagged
+   0 sonic/walking[64] flip_x
+   1 sonic/walking[65] flip_x
+   2 sonic/walking[66] flip_x
+   3 sonic/walking[67] flip_x
+   4 sonic/walking[68] flip_x
+   5 sonic/walking[69] flip_x
+   6 sonic/walking[70] flip_x
+   7 sonic/walking[71] flip_x
+   8 sonic/walking[72] flip_x
+   9 sonic/walking[73] flip_x
+  10 sonic/walking[74] flip_x
+  11 sonic/walking[75] flip_x
+  12 sonic/walking[76] flip_x
+  13 sonic/walking[77] flip_x
+  14 sonic/walking[78] flip_x
+  15 sonic/walking[79] flip_x
+
+# +016A: facing 5
+animation flagged
+   0 sonic/walking[48] flip_x
+   1 sonic/walking[49] flip_x
+   2 sonic/walking[50] flip_x
+   3 sonic/walking[51] flip_x
+   4 sonic/walking[52] flip_x
+   5 sonic/walking[53] flip_x
+   6 sonic/walking[54] flip_x
+   7 sonic/walking[55] flip_x
+   8 sonic/walking[56] flip_x
+   9 sonic/walking[57] flip_x
+  10 sonic/walking[58] flip_x
+  11 sonic/walking[59] flip_x
+  12 sonic/walking[60] flip_x
+  13 sonic/walking[61] flip_x
+  14 sonic/walking[62] flip_x
+  15 sonic/walking[63] flip_x
+
+# +01AC: facing 6
+animation flagged
+   0 sonic/walking[32] flip_x
+   1 sonic/walking[33] flip_x
+   2 sonic/walking[34] flip_x
+   3 sonic/walking[35] flip_x
+   4 sonic/walking[36] flip_x
+   5 sonic/walking[37] flip_x
+   6 sonic/walking[38] flip_x
+   7 sonic/walking[39] flip_x
+   8 sonic/walking[40] flip_x
+   9 sonic/walking[41] flip_x
+  10 sonic/walking[42] flip_x
+  11 sonic/walking[43] flip_x
+  12 sonic/walking[44] flip_x
+  13 sonic/walking[45] flip_x
+  14 sonic/walking[46] flip_x
+  15 sonic/walking[47] flip_x
+
+# +01EE: facing 7
+animation flagged
+   0 sonic/walking[16] flip_x
+   1 sonic/walking[17] flip_x
+   2 sonic/walking[18] flip_x
+   3 sonic/walking[19] flip_x
+   4 sonic/walking[20] flip_x
+   5 sonic/walking[21] flip_x
+   6 sonic/walking[22] flip_x
+   7 sonic/walking[23] flip_x
+   8 sonic/walking[24] flip_x
+   9 sonic/walking[25] flip_x
+  10 sonic/walking[26] flip_x
+  11 sonic/walking[27] flip_x
+  12 sonic/walking[28] flip_x
+  13 sonic/walking[29] flip_x
+  14 sonic/walking[30] flip_x
+  15 sonic/walking[31] flip_x
+
+# +0230: facing 8
+animation flagged
+   0 sonic/walking[0]
+   1 sonic/walking[1]
+   2 sonic/walking[2]
+   3 sonic/walking[3]
+   4 sonic/walking[4]
+   5 sonic/walking[5]
+   6 sonic/walking[6]
+   7 sonic/walking[7]
+   8 sonic/walking[8]
+   9 sonic/walking[9]
+  10 sonic/walking[10]
+  11 sonic/walking[11]
+  12 sonic/walking[12]
+  13 sonic/walking[13]
+  14 sonic/walking[14]
+  15 sonic/walking[15]
+
+# +0272: facing 9
+animation flagged
+   0 sonic/walking[16]
+   1 sonic/walking[17]
+   2 sonic/walking[18]
+   3 sonic/walking[19]
+   4 sonic/walking[20]
+   5 sonic/walking[21]
+   6 sonic/walking[22]
+   7 sonic/walking[23]
+   8 sonic/walking[24]
+   9 sonic/walking[25]
+  10 sonic/walking[26]
+  11 sonic/walking[27]
+  12 sonic/walking[28]
+  13 sonic/walking[29]
+  14 sonic/walking[30]
+  15 sonic/walking[31]
+
+# +02B4: facing 10
+animation flagged
+   0 sonic/walking[32]
+   1 sonic/walking[33]
+   2 sonic/walking[34]
+   3 sonic/walking[35]
+   4 sonic/walking[36]
+   5 sonic/walking[37]
+   6 sonic/walking[38]
+   7 sonic/walking[39]
+   8 sonic/walking[40]
+   9 sonic/walking[41]
+  10 sonic/walking[42]
+  11 sonic/walking[43]
+  12 sonic/walking[44]
+  13 sonic/walking[45]
+  14 sonic/walking[46]
+  15 sonic/walking[47]
+
+# +02F6: facing 11
+animation flagged
+   0 sonic/walking[48]
+   1 sonic/walking[49]
+   2 sonic/walking[50]
+   3 sonic/walking[51]
+   4 sonic/walking[52]
+   5 sonic/walking[53]
+   6 sonic/walking[54]
+   7 sonic/walking[55]
+   8 sonic/walking[56]
+   9 sonic/walking[57]
+  10 sonic/walking[58]
+  11 sonic/walking[59]
+  12 sonic/walking[60]
+  13 sonic/walking[61]
+  14 sonic/walking[62]
+  15 sonic/walking[63]
+
+# +0338: facing 12
+animation flagged
+   0 sonic/walking[64]
+   1 sonic/walking[65]
+   2 sonic/walking[66]
+   3 sonic/walking[67]
+   4 sonic/walking[68]
+   5 sonic/walking[69]
+   6 sonic/walking[70]
+   7 sonic/walking[71]
+   8 sonic/walking[72]
+   9 sonic/walking[73]
+  10 sonic/walking[74]
+  11 sonic/walking[75]
+  12 sonic/walking[76]
+  13 sonic/walking[77]
+  14 sonic/walking[78]
+  15 sonic/walking[79]
+
+# +037A: facing 13
+animation flagged
+   0 sonic/walking[80]
+   1 sonic/walking[81]
+   2 sonic/walking[82]
+   3 sonic/walking[83]
+   4 sonic/walking[84]
+   5 sonic/walking[85]
+   6 sonic/walking[86]
+   7 sonic/walking[87]
+   8 sonic/walking[88]
+   9 sonic/walking[89]
+  10 sonic/walking[90]
+  11 sonic/walking[91]
+  12 sonic/walking[92]
+  13 sonic/walking[93]
+  14 sonic/walking[94]
+  15 sonic/walking[95]
+
+# +03BC: facing 14
+animation flagged
+   0 sonic/walking[96]
+   1 sonic/walking[97]
+   2 sonic/walking[98]
+   3 sonic/walking[99]
+   4 sonic/walking[100]
+   5 sonic/walking[101]
+   6 sonic/walking[102]
+   7 sonic/walking[103]
+   8 sonic/walking[104]
+   9 sonic/walking[105]
+  10 sonic/walking[106]
+  11 sonic/walking[107]
+  12 sonic/walking[108]
+  13 sonic/walking[109]
+  14 sonic/walking[110]
+  15 sonic/walking[111]
+
+# +03FE: facing 15
+animation flagged
+   0 sonic/walking[112]
+   1 sonic/walking[113]
+   2 sonic/walking[114]
+   3 sonic/walking[115]
+   4 sonic/walking[116]
+   5 sonic/walking[117]
+   6 sonic/walking[118]
+   7 sonic/walking[119]
+   8 sonic/walking[120]
+   9 sonic/walking[121]
+  10 sonic/walking[122]
+  11 sonic/walking[123]
+  12 sonic/walking[124]
+  13 sonic/walking[125]
+  14 sonic/walking[126]
+  15 sonic/walking[127]
+
+======== sonic_running_animations (110A4C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/running[80]
+   1 sonic/running[81]
+   2 sonic/running[82]
+   3 sonic/running[83]
+   4 sonic/running[84]
+   5 sonic/running[85]
+   6 sonic/running[86]
+   7 sonic/running[87]
+   8 sonic/running[88]
+   9 sonic/running[89]
+
+# +004A: facing 1
+animation flagged
+   0 sonic/running[70] flip_x
+   1 sonic/running[71] flip_x
+   2 sonic/running[72] flip_x
+   3 sonic/running[73] flip_x
+   4 sonic/running[74] flip_x
+   5 sonic/running[75] flip_x
+   6 sonic/running[76] flip_x
+   7 sonic/running[77] flip_x
+   8 sonic/running[78] flip_x
+   9 sonic/running[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 sonic/running[60] flip_x
+   1 sonic/running[61] flip_x
+   2 sonic/running[62] flip_x
+   3 sonic/running[63] flip_x
+   4 sonic/running[64] flip_x
+   5 sonic/running[65] flip_x
+   6 sonic/running[66] flip_x
+   7 sonic/running[67] flip_x
+   8 sonic/running[68] flip_x
+   9 sonic/running[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 sonic/running[50] flip_x
+   1 sonic/running[51] flip_x
+   2 sonic/running[52] flip_x
+   3 sonic/running[53] flip_x
+   4 sonic/running[54] flip_x
+   5 sonic/running[55] flip_x
+   6 sonic/running[56] flip_x
+   7 sonic/running[57] flip_x
+   8 sonic/running[58] flip_x
+   9 sonic/running[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 sonic/running[40] flip_x
+   1 sonic/running[41] flip_x
+   2 sonic/running[42] flip_x
+   3 sonic/running[43] flip_x
+   4 sonic/running[44] flip_x
+   5 sonic/running[45] flip_x
+   6 sonic/running[46] flip_x
+   7 sonic/running[47] flip_x
+   8 sonic/running[48] flip_x
+   9 sonic/running[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 sonic/running[30] flip_x
+   1 sonic/running[31] flip_x
+   2 sonic/running[32] flip_x
+   3 sonic/running[33] flip_x
+   4 sonic/running[34] flip_x
+   5 sonic/running[35] flip_x
+   6 sonic/running[36] flip_x
+   7 sonic/running[37] flip_x
+   8 sonic/running[38] flip_x
+   9 sonic/running[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 sonic/running[20] flip_x
+   1 sonic/running[21] flip_x
+   2 sonic/running[22] flip_x
+   3 sonic/running[23] flip_x
+   4 sonic/running[24] flip_x
+   5 sonic/running[25] flip_x
+   6 sonic/running[26] flip_x
+   7 sonic/running[27] flip_x
+   8 sonic/running[28] flip_x
+   9 sonic/running[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 sonic/running[10] flip_x
+   1 sonic/running[11] flip_x
+   2 sonic/running[12] flip_x
+   3 sonic/running[13] flip_x
+   4 sonic/running[14] flip_x
+   5 sonic/running[15] flip_x
+   6 sonic/running[16] flip_x
+   7 sonic/running[17] flip_x
+   8 sonic/running[18] flip_x
+   9 sonic/running[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 sonic/running[0]
+   1 sonic/running[1]
+   2 sonic/running[2]
+   3 sonic/running[3]
+   4 sonic/running[4]
+   5 sonic/running[5]
+   6 sonic/running[6]
+   7 sonic/running[7]
+   8 sonic/running[8]
+   9 sonic/running[9]
+
+# +019A: facing 9
+animation flagged
+   0 sonic/running[10]
+   1 sonic/running[11]
+   2 sonic/running[12]
+   3 sonic/running[13]
+   4 sonic/running[14]
+   5 sonic/running[15]
+   6 sonic/running[16]
+   7 sonic/running[17]
+   8 sonic/running[18]
+   9 sonic/running[19]
+
+# +01C4: facing 10
+animation flagged
+   0 sonic/running[20]
+   1 sonic/running[21]
+   2 sonic/running[22]
+   3 sonic/running[23]
+   4 sonic/running[24]
+   5 sonic/running[25]
+   6 sonic/running[26]
+   7 sonic/running[27]
+   8 sonic/running[28]
+   9 sonic/running[29]
+
+# +01EE: facing 11
+animation flagged
+   0 sonic/running[30]
+   1 sonic/running[31]
+   2 sonic/running[32]
+   3 sonic/running[33]
+   4 sonic/running[34]
+   5 sonic/running[35]
+   6 sonic/running[36]
+   7 sonic/running[37]
+   8 sonic/running[38]
+   9 sonic/running[39]
+
+# +0218: facing 12
+animation flagged
+   0 sonic/running[40]
+   1 sonic/running[41]
+   2 sonic/running[42]
+   3 sonic/running[43]
+   4 sonic/running[44]
+   5 sonic/running[45]
+   6 sonic/running[46]
+   7 sonic/running[47]
+   8 sonic/running[48]
+   9 sonic/running[49]
+
+# +0242: facing 13
+animation flagged
+   0 sonic/running[50]
+   1 sonic/running[51]
+   2 sonic/running[52]
+   3 sonic/running[53]
+   4 sonic/running[54]
+   5 sonic/running[55]
+   6 sonic/running[56]
+   7 sonic/running[57]
+   8 sonic/running[58]
+   9 sonic/running[59]
+
+# +026C: facing 14
+animation flagged
+   0 sonic/running[60]
+   1 sonic/running[61]
+   2 sonic/running[62]
+   3 sonic/running[63]
+   4 sonic/running[64]
+   5 sonic/running[65]
+   6 sonic/running[66]
+   7 sonic/running[67]
+   8 sonic/running[68]
+   9 sonic/running[69]
+
+# +0296: facing 15
+animation flagged
+   0 sonic/running[70]
+   1 sonic/running[71]
+   2 sonic/running[72]
+   3 sonic/running[73]
+   4 sonic/running[74]
+   5 sonic/running[75]
+   6 sonic/running[76]
+   7 sonic/running[77]
+   8 sonic/running[78]
+   9 sonic/running[79]
+
+======== sonic_running_fast_animations (11128C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/running_fast[80]
+   1 sonic/running_fast[81]
+   2 sonic/running_fast[82]
+   3 sonic/running_fast[83]
+   4 sonic/running_fast[84]
+   5 sonic/running_fast[85]
+   6 sonic/running_fast[86]
+   7 sonic/running_fast[87]
+   8 sonic/running_fast[88]
+   9 sonic/running_fast[89]
+
+# +004A: facing 1
+animation flagged
+   0 sonic/running_fast[70] flip_x
+   1 sonic/running_fast[71] flip_x
+   2 sonic/running_fast[72] flip_x
+   3 sonic/running_fast[73] flip_x
+   4 sonic/running_fast[74] flip_x
+   5 sonic/running_fast[75] flip_x
+   6 sonic/running_fast[76] flip_x
+   7 sonic/running_fast[77] flip_x
+   8 sonic/running_fast[78] flip_x
+   9 sonic/running_fast[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 sonic/running_fast[60] flip_x
+   1 sonic/running_fast[61] flip_x
+   2 sonic/running_fast[62] flip_x
+   3 sonic/running_fast[63] flip_x
+   4 sonic/running_fast[64] flip_x
+   5 sonic/running_fast[65] flip_x
+   6 sonic/running_fast[66] flip_x
+   7 sonic/running_fast[67] flip_x
+   8 sonic/running_fast[68] flip_x
+   9 sonic/running_fast[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 sonic/running_fast[50] flip_x
+   1 sonic/running_fast[51] flip_x
+   2 sonic/running_fast[52] flip_x
+   3 sonic/running_fast[53] flip_x
+   4 sonic/running_fast[54] flip_x
+   5 sonic/running_fast[55] flip_x
+   6 sonic/running_fast[56] flip_x
+   7 sonic/running_fast[57] flip_x
+   8 sonic/running_fast[58] flip_x
+   9 sonic/running_fast[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 sonic/running_fast[40] flip_x
+   1 sonic/running_fast[41] flip_x
+   2 sonic/running_fast[42] flip_x
+   3 sonic/running_fast[43] flip_x
+   4 sonic/running_fast[44] flip_x
+   5 sonic/running_fast[45] flip_x
+   6 sonic/running_fast[46] flip_x
+   7 sonic/running_fast[47] flip_x
+   8 sonic/running_fast[48] flip_x
+   9 sonic/running_fast[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 sonic/running_fast[30] flip_x
+   1 sonic/running_fast[31] flip_x
+   2 sonic/running_fast[32] flip_x
+   3 sonic/running_fast[33] flip_x
+   4 sonic/running_fast[34] flip_x
+   5 sonic/running_fast[35] flip_x
+   6 sonic/running_fast[36] flip_x
+   7 sonic/running_fast[37] flip_x
+   8 sonic/running_fast[38] flip_x
+   9 sonic/running_fast[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 sonic/running_fast[20] flip_x
+   1 sonic/running_fast[21] flip_x
+   2 sonic/running_fast[22] flip_x
+   3 sonic/running_fast[23] flip_x
+   4 sonic/running_fast[24] flip_x
+   5 sonic/running_fast[25] flip_x
+   6 sonic/running_fast[26] flip_x
+   7 sonic/running_fast[27] flip_x
+   8 sonic/running_fast[28] flip_x
+   9 sonic/running_fast[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 sonic/running_fast[10] flip_x
+   1 sonic/running_fast[11] flip_x
+   2 sonic/running_fast[12] flip_x
+   3 sonic/running_fast[13] flip_x
+   4 sonic/running_fast[14] flip_x
+   5 sonic/running_fast[15] flip_x
+   6 sonic/running_fast[16] flip_x
+   7 sonic/running_fast[17] flip_x
+   8 sonic/running_fast[18] flip_x
+   9 sonic/running_fast[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 sonic/running_fast[0]
+   1 sonic/running_fast[1]
+   2 sonic/running_fast[2]
+   3 sonic/running_fast[3]
+   4 sonic/running_fast[4]
+   5 sonic/running_fast[5]
+   6 sonic/running_fast[6]
+   7 sonic/running_fast[7]
+   8 sonic/running_fast[8]
+   9 sonic/running_fast[9]
+
+# +019A: facing 9
+animation flagged
+   0 sonic/running_fast[10]
+   1 sonic/running_fast[11]
+   2 sonic/running_fast[12]
+   3 sonic/running_fast[13]
+   4 sonic/running_fast[14]
+   5 sonic/running_fast[15]
+   6 sonic/running_fast[16]
+   7 sonic/running_fast[17]
+   8 sonic/running_fast[18]
+   9 sonic/running_fast[19]
+
+# +01C4: facing 10
+animation flagged
+   0 sonic/running_fast[20]
+   1 sonic/running_fast[21]
+   2 sonic/running_fast[22]
+   3 sonic/running_fast[23]
+   4 sonic/running_fast[24]
+   5 sonic/running_fast[25]
+   6 sonic/running_fast[26]
+   7 sonic/running_fast[27]
+   8 sonic/running_fast[28]
+   9 sonic/running_fast[29]
+
+# +01EE: facing 11
+animation flagged
+   0 sonic/running_fast[30]
+   1 sonic/running_fast[31]
+   2 sonic/running_fast[32]
+   3 sonic/running_fast[33]
+   4 sonic/running_fast[34]
+   5 sonic/running_fast[35]
+   6 sonic/running_fast[36]
+   7 sonic/running_fast[37]
+   8 sonic/running_fast[38]
+   9 sonic/running_fast[39]
+
+# +0218: facing 12
+animation flagged
+   0 sonic/running_fast[40]
+   1 sonic/running_fast[41]
+   2 sonic/running_fast[42]
+   3 sonic/running_fast[43]
+   4 sonic/running_fast[44]
+   5 sonic/running_fast[45]
+   6 sonic/running_fast[46]
+   7 sonic/running_fast[47]
+   8 sonic/running_fast[48]
+   9 sonic/running_fast[49]
+
+# +0242: facing 13
+animation flagged
+   0 sonic/running_fast[50]
+   1 sonic/running_fast[51]
+   2 sonic/running_fast[52]
+   3 sonic/running_fast[53]
+   4 sonic/running_fast[54]
+   5 sonic/running_fast[55]
+   6 sonic/running_fast[56]
+   7 sonic/running_fast[57]
+   8 sonic/running_fast[58]
+   9 sonic/running_fast[59]
+
+# +026C: facing 14
+animation flagged
+   0 sonic/running_fast[60]
+   1 sonic/running_fast[61]
+   2 sonic/running_fast[62]
+   3 sonic/running_fast[63]
+   4 sonic/running_fast[64]
+   5 sonic/running_fast[65]
+   6 sonic/running_fast[66]
+   7 sonic/running_fast[67]
+   8 sonic/running_fast[68]
+   9 sonic/running_fast[69]
+
+# +0296: facing 15
+animation flagged
+   0 sonic/running_fast[70]
+   1 sonic/running_fast[71]
+   2 sonic/running_fast[72]
+   3 sonic/running_fast[73]
+   4 sonic/running_fast[74]
+   5 sonic/running_fast[75]
+   6 sonic/running_fast[76]
+   7 sonic/running_fast[77]
+   8 sonic/running_fast[78]
+   9 sonic/running_fast[79]
+
+======== sonic_alternate_run_animations (111ACC, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/alternate_run[80]
+   1 sonic/alternate_run[81]
+   2 sonic/alternate_run[82]
+   3 sonic/alternate_run[83]
+   4 sonic/alternate_run[84]
+   5 sonic/alternate_run[85]
+   6 sonic/alternate_run[86]
+   7 sonic/alternate_run[87]
+   8 sonic/alternate_run[88]
+   9 sonic/alternate_run[89]
+
+# +004A: facing 1
+animation flagged
+   0 sonic/alternate_run[70] flip_x
+   1 sonic/alternate_run[71] flip_x
+   2 sonic/alternate_run[72] flip_x
+   3 sonic/alternate_run[73] flip_x
+   4 sonic/alternate_run[74] flip_x
+   5 sonic/alternate_run[75] flip_x
+   6 sonic/alternate_run[76] flip_x
+   7 sonic/alternate_run[77] flip_x
+   8 sonic/alternate_run[78] flip_x
+   9 sonic/alternate_run[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 sonic/alternate_run[60] flip_x
+   1 sonic/alternate_run[61] flip_x
+   2 sonic/alternate_run[62] flip_x
+   3 sonic/alternate_run[63] flip_x
+   4 sonic/alternate_run[64] flip_x
+   5 sonic/alternate_run[65] flip_x
+   6 sonic/alternate_run[66] flip_x
+   7 sonic/alternate_run[67] flip_x
+   8 sonic/alternate_run[68] flip_x
+   9 sonic/alternate_run[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 sonic/alternate_run[50] flip_x
+   1 sonic/alternate_run[51] flip_x
+   2 sonic/alternate_run[52] flip_x
+   3 sonic/alternate_run[53] flip_x
+   4 sonic/alternate_run[54] flip_x
+   5 sonic/alternate_run[55] flip_x
+   6 sonic/alternate_run[56] flip_x
+   7 sonic/alternate_run[57] flip_x
+   8 sonic/alternate_run[58] flip_x
+   9 sonic/alternate_run[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 sonic/alternate_run[40] flip_x
+   1 sonic/alternate_run[41] flip_x
+   2 sonic/alternate_run[42] flip_x
+   3 sonic/alternate_run[43] flip_x
+   4 sonic/alternate_run[44] flip_x
+   5 sonic/alternate_run[45] flip_x
+   6 sonic/alternate_run[46] flip_x
+   7 sonic/alternate_run[47] flip_x
+   8 sonic/alternate_run[48] flip_x
+   9 sonic/alternate_run[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 sonic/alternate_run[30] flip_x
+   1 sonic/alternate_run[31] flip_x
+   2 sonic/alternate_run[32] flip_x
+   3 sonic/alternate_run[33] flip_x
+   4 sonic/alternate_run[34] flip_x
+   5 sonic/alternate_run[35] flip_x
+   6 sonic/alternate_run[36] flip_x
+   7 sonic/alternate_run[37] flip_x
+   8 sonic/alternate_run[38] flip_x
+   9 sonic/alternate_run[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 sonic/alternate_run[20] flip_x
+   1 sonic/alternate_run[21] flip_x
+   2 sonic/alternate_run[22] flip_x
+   3 sonic/alternate_run[23] flip_x
+   4 sonic/alternate_run[24] flip_x
+   5 sonic/alternate_run[25] flip_x
+   6 sonic/alternate_run[26] flip_x
+   7 sonic/alternate_run[27] flip_x
+   8 sonic/alternate_run[28] flip_x
+   9 sonic/alternate_run[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 sonic/alternate_run[10] flip_x
+   1 sonic/alternate_run[11] flip_x
+   2 sonic/alternate_run[12] flip_x
+   3 sonic/alternate_run[13] flip_x
+   4 sonic/alternate_run[14] flip_x
+   5 sonic/alternate_run[15] flip_x
+   6 sonic/alternate_run[16] flip_x
+   7 sonic/alternate_run[17] flip_x
+   8 sonic/alternate_run[18] flip_x
+   9 sonic/alternate_run[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 sonic/alternate_run[0]
+   1 sonic/alternate_run[1]
+   2 sonic/alternate_run[2]
+   3 sonic/alternate_run[3]
+   4 sonic/alternate_run[4]
+   5 sonic/alternate_run[5]
+   6 sonic/alternate_run[6]
+   7 sonic/alternate_run[7]
+   8 sonic/alternate_run[8]
+   9 sonic/alternate_run[9]
+
+# +019A: facing 9
+animation flagged
+   0 sonic/alternate_run[10]
+   1 sonic/alternate_run[11]
+   2 sonic/alternate_run[12]
+   3 sonic/alternate_run[13]
+   4 sonic/alternate_run[14]
+   5 sonic/alternate_run[15]
+   6 sonic/alternate_run[16]
+   7 sonic/alternate_run[17]
+   8 sonic/alternate_run[18]
+   9 sonic/alternate_run[19]
+
+# +01C4: facing 10
+animation flagged
+   0 sonic/alternate_run[20]
+   1 sonic/alternate_run[21]
+   2 sonic/alternate_run[22]
+   3 sonic/alternate_run[23]
+   4 sonic/alternate_run[24]
+   5 sonic/alternate_run[25]
+   6 sonic/alternate_run[26]
+   7 sonic/alternate_run[27]
+   8 sonic/alternate_run[28]
+   9 sonic/alternate_run[29]
+
+# +01EE: facing 11
+animation flagged
+   0 sonic/alternate_run[30]
+   1 sonic/alternate_run[31]
+   2 sonic/alternate_run[32]
+   3 sonic/alternate_run[33]
+   4 sonic/alternate_run[34]
+   5 sonic/alternate_run[35]
+   6 sonic/alternate_run[36]
+   7 sonic/alternate_run[37]
+   8 sonic/alternate_run[38]
+   9 sonic/alternate_run[39]
+
+# +0218: facing 12
+animation flagged
+   0 sonic/alternate_run[40]
+   1 sonic/alternate_run[41]
+   2 sonic/alternate_run[42]
+   3 sonic/alternate_run[43]
+   4 sonic/alternate_run[44]
+   5 sonic/alternate_run[45]
+   6 sonic/alternate_run[46]
+   7 sonic/alternate_run[47]
+   8 sonic/alternate_run[48]
+   9 sonic/alternate_run[49]
+
+# +0242: facing 13
+animation flagged
+   0 sonic/alternate_run[50]
+   1 sonic/alternate_run[51]
+   2 sonic/alternate_run[52]
+   3 sonic/alternate_run[53]
+   4 sonic/alternate_run[54]
+   5 sonic/alternate_run[55]
+   6 sonic/alternate_run[56]
+   7 sonic/alternate_run[57]
+   8 sonic/alternate_run[58]
+   9 sonic/alternate_run[59]
+
+# +026C: facing 14
+animation flagged
+   0 sonic/alternate_run[60]
+   1 sonic/alternate_run[61]
+   2 sonic/alternate_run[62]
+   3 sonic/alternate_run[63]
+   4 sonic/alternate_run[64]
+   5 sonic/alternate_run[65]
+   6 sonic/alternate_run[66]
+   7 sonic/alternate_run[67]
+   8 sonic/alternate_run[68]
+   9 sonic/alternate_run[69]
+
+# +0296: facing 15
+animation flagged
+   0 sonic/alternate_run[70]
+   1 sonic/alternate_run[71]
+   2 sonic/alternate_run[72]
+   3 sonic/alternate_run[73]
+   4 sonic/alternate_run[74]
+   5 sonic/alternate_run[75]
+   6 sonic/alternate_run[76]
+   7 sonic/alternate_run[77]
+   8 sonic/alternate_run[78]
+   9 sonic/alternate_run[79]
+
+======== sonic_attack_jump_animations (11230E, anim_facing_jumps) ========
+# The jump, per facing (0-15): the take-off step (sprite flags and frame, set at once),
+# then the animation of (sprite flags, frame) steps (player_animate_jumping,
+# player_launch: animation = record + 4; animation_speed 1 at attack power 4, else 2,
+# 3 when launched).
+
+# +0000: per facing 0-15, where its take-off step starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +003A   # facing 2
+offset +003A   # facing 3
+offset +0054   # facing 4
+offset +0054   # facing 5
+offset +006E   # facing 6
+offset +006E   # facing 7
+offset +0088   # facing 8
+offset +0088   # facing 9
+offset +00A2   # facing 10
+offset +00A2   # facing 11
+offset +00BC   # facing 12
+offset +00BC   # facing 13
+offset +00D6   # facing 14
+offset +00D6   # facing 15
+
+# +0020: facings 0, 1
+step sonic/attack_jump[21]
+animation flagged
+   0 sonic/attack_jump[22]
+   1 sonic/attack_jump[23]
+   2 sonic/attack_jump[24]
+   3 sonic/attack_jump[25]
+   4 sonic/attack_jump[5]
+
+# +003A: facings 2, 3
+step sonic/attack_jump[16] flip_x
+animation flagged
+   0 sonic/attack_jump[17] flip_x
+   1 sonic/attack_jump[18] flip_x
+   2 sonic/attack_jump[19] flip_x
+   3 sonic/attack_jump[20] flip_x
+   4 sonic/attack_jump[5] flip_x
+
+# +0054: facings 4, 5
+step sonic/attack_jump[11] flip_x
+animation flagged
+   0 sonic/attack_jump[12] flip_x
+   1 sonic/attack_jump[13] flip_x
+   2 sonic/attack_jump[14] flip_x
+   3 sonic/attack_jump[15] flip_x
+   4 sonic/attack_jump[5] flip_x
+
+# +006E: facings 6, 7
+step sonic/attack_jump[6] flip_x
+animation flagged
+   0 sonic/attack_jump[7] flip_x
+   1 sonic/attack_jump[8] flip_x
+   2 sonic/attack_jump[9] flip_x
+   3 sonic/attack_jump[10] flip_x
+   4 sonic/attack_jump[5] flip_x
+
+# +0088: facings 8, 9
+step sonic/attack_jump[0]
+animation flagged
+   0 sonic/attack_jump[1]
+   1 sonic/attack_jump[2]
+   2 sonic/attack_jump[3]
+   3 sonic/attack_jump[4]
+   4 sonic/attack_jump[5]
+
+# +00A2: facings 10, 11
+step sonic/attack_jump[6]
+animation flagged
+   0 sonic/attack_jump[7]
+   1 sonic/attack_jump[8]
+   2 sonic/attack_jump[9]
+   3 sonic/attack_jump[10]
+   4 sonic/attack_jump[5]
+
+# +00BC: facings 12, 13
+step sonic/attack_jump[11]
+animation flagged
+   0 sonic/attack_jump[12]
+   1 sonic/attack_jump[13]
+   2 sonic/attack_jump[14]
+   3 sonic/attack_jump[15]
+   4 sonic/attack_jump[5]
+
+# +00D6: facings 14, 15
+step sonic/attack_jump[16]
+animation flagged
+   0 sonic/attack_jump[17]
+   1 sonic/attack_jump[18]
+   2 sonic/attack_jump[19]
+   3 sonic/attack_jump[20]
+   4 sonic/attack_jump[5]
+
+======== sonic_plain_jump_animations (1123FE, anim_facing_jumps) ========
+# The jump, per facing (0-15): the take-off step (sprite flags and frame, set at once),
+# then the animation of (sprite flags, frame) steps (player_animate_jumping,
+# player_launch: animation = record + 4; animation_speed 1 at attack power 4, else 2,
+# 3 when launched).
+
+# +0000: per facing 0-15, where its take-off step starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +003A   # facing 2
+offset +003A   # facing 3
+offset +0054   # facing 4
+offset +0054   # facing 5
+offset +006E   # facing 6
+offset +006E   # facing 7
+offset +0088   # facing 8
+offset +0088   # facing 9
+offset +00A2   # facing 10
+offset +00A2   # facing 11
+offset +00BC   # facing 12
+offset +00BC   # facing 13
+offset +00D6   # facing 14
+offset +00D6   # facing 15
+
+# +0020: facings 0, 1
+step sonic/plain_jump[24]
+animation flagged
+   0 sonic/plain_jump[25]
+   1 sonic/plain_jump[26]
+   2 sonic/plain_jump[27]
+   3 sonic/plain_jump[28]
+   4 sonic/plain_jump[29]
+
+# +003A: facings 2, 3
+step sonic/plain_jump[18] flip_x
+animation flagged
+   0 sonic/plain_jump[19] flip_x
+   1 sonic/plain_jump[20] flip_x
+   2 sonic/plain_jump[21] flip_x
+   3 sonic/plain_jump[22] flip_x
+   4 sonic/plain_jump[23] flip_x
+
+# +0054: facings 4, 5
+step sonic/plain_jump[12] flip_x
+animation flagged
+   0 sonic/plain_jump[13] flip_x
+   1 sonic/plain_jump[14] flip_x
+   2 sonic/plain_jump[15] flip_x
+   3 sonic/plain_jump[16] flip_x
+   4 sonic/plain_jump[17] flip_x
+
+# +006E: facings 6, 7
+step sonic/plain_jump[6] flip_x
+animation flagged
+   0 sonic/plain_jump[7] flip_x
+   1 sonic/plain_jump[8] flip_x
+   2 sonic/plain_jump[9] flip_x
+   3 sonic/plain_jump[10] flip_x
+   4 sonic/plain_jump[11] flip_x
+
+# +0088: facings 8, 9
+step sonic/plain_jump[0]
+animation flagged
+   0 sonic/plain_jump[1]
+   1 sonic/plain_jump[2]
+   2 sonic/plain_jump[3]
+   3 sonic/plain_jump[4]
+   4 sonic/plain_jump[5]
+
+# +00A2: facings 10, 11
+step sonic/plain_jump[6]
+animation flagged
+   0 sonic/plain_jump[7]
+   1 sonic/plain_jump[8]
+   2 sonic/plain_jump[9]
+   3 sonic/plain_jump[10]
+   4 sonic/plain_jump[11]
+
+# +00BC: facings 12, 13
+step sonic/plain_jump[12]
+animation flagged
+   0 sonic/plain_jump[13]
+   1 sonic/plain_jump[14]
+   2 sonic/plain_jump[15]
+   3 sonic/plain_jump[16]
+   4 sonic/plain_jump[17]
+
+# +00D6: facings 14, 15
+step sonic/plain_jump[18]
+animation flagged
+   0 sonic/plain_jump[19]
+   1 sonic/plain_jump[20]
+   2 sonic/plain_jump[21]
+   3 sonic/plain_jump[22]
+   4 sonic/plain_jump[23]
+
+======== sonic_near_edge_teeter_animation (1128BA, anim_teeter) ========
+# A teeter record (player state 5): the frame shown at once, then the animation of
+# frames (animation = record + 2). Falling off (state 6) plays the moving animation
+# at animation + 0x1C, the one right after this record.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+frame sonic/teeter[0]
+animation frames
+   0 sonic/teeter[1]
+   1 sonic/teeter[2]
+   2 sonic/teeter[3]
+   3 sonic/teeter[4]
+   4 sonic/teeter[5]
+   5 sonic/teeter[6]
+   6 sonic/teeter[7]
+   7 sonic/teeter[8]
+   8 sonic/teeter[9]
+   9 sonic/teeter[10]
+  10 sonic/teeter[11]
+  11 sonic/teeter[12]
+  12 sonic/teeter[13]
+
+======== sonic_near_edge_fall_animation (1128D8, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 sonic/edge_fall[0] dx=-8   dy=16
+   1 sonic/edge_fall[1] dx=0    dy=0
+   2 sonic/edge_fall[2] dx=-8   dy=8
+   3 sonic/edge_fall[3] dx=4    dy=14
+   4 sonic/edge_fall[4] dx=2    dy=10
+
+======== sonic_far_edge_teeter_animation (1128EE, anim_teeter) ========
+# A teeter record (player state 5): the frame shown at once, then the animation of
+# frames (animation = record + 2). Falling off (state 6) plays the moving animation
+# at animation + 0x1C, the one right after this record.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+frame sonic/teeter[14]
+animation frames
+   0 sonic/teeter[15]
+   1 sonic/teeter[16]
+   2 sonic/teeter[17]
+   3 sonic/teeter[18]
+   4 sonic/teeter[19]
+   5 sonic/teeter[20]
+   6 sonic/teeter[21]
+   7 sonic/teeter[22]
+   8 sonic/teeter[23]
+   9 sonic/teeter[24]
+  10 sonic/teeter[25]
+  11 sonic/teeter[26]
+  12 sonic/teeter[27]
+
+======== sonic_far_edge_fall_animation (11290C, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 sonic/edge_fall[5] dx=-16  dy=8
+   1 sonic/edge_fall[6] dx=0    dy=0
+   2 sonic/edge_fall[7] dx=0    dy=3
+   3 sonic/edge_fall[8] dx=-8   dy=13
+
+======== sonic_far_edge_hang_animations (1129E6, anim_edge_hang) ========
+# Hanging from an edge (player states 7 and 8): the code reaches each part at a fixed
+# offset from the start of the set (player_animate_falling and player_state_over_edge
+# pick the far or the near set by the ledge side).
+
+# +0000: hanging on (state 7, animation_speed 1)
+animation frames
+   0 sonic/edge_hang[15]
+   1 sonic/edge_hang[16]
+   2 sonic/edge_hang[17]
+   3 sonic/edge_hang[18]
+   4 sonic/edge_hang[19]
+   5 sonic/edge_hang[20]
+   6 sonic/edge_hang[21]
+   7 sonic/edge_hang[22]
+   8 sonic/edge_hang[23]
+   9 sonic/edge_hang[24]
+
+# +0016: climbing back (state 7: animation += 0x16, animation_speed 2)
+animation frames
+   0 sonic/edge_hang[25]
+   1 sonic/edge_hang[26]
+   2 sonic/edge_hang[27]
+   3 sonic/edge_hang[28]
+   4 sonic/edge_hang[29]
+
+# +0022: the slip effect, an object of its own (animation + 0x22, animation_speed 3)
+animation frames
+   0 sonic/edge_drop[12]
+   1 sonic/edge_drop[12]
+   2 sonic/edge_drop[13]
+   3 sonic/edge_drop[14]
+   4 sonic/edge_drop[15]
+   5 sonic/edge_drop[16]
+   6 sonic/edge_drop[17]
+   7 sonic/edge_drop[18]
+   8 sonic/edge_drop[19]
+
+# +0036: state 8 at its start (animation + 0x36)
+frame sonic/edge_drop[10]
+
+# +0038: state 8 when the slip effect appears (animation + 0x38)
+frame sonic/edge_drop[11]
+
+======== sonic_near_edge_hang_animations (112A20, anim_edge_hang) ========
+# Hanging from an edge (player states 7 and 8): the code reaches each part at a fixed
+# offset from the start of the set (player_animate_falling and player_state_over_edge
+# pick the far or the near set by the ledge side).
+
+# +0000: hanging on (state 7, animation_speed 1)
+animation frames
+   0 sonic/edge_hang[0]
+   1 sonic/edge_hang[1]
+   2 sonic/edge_hang[2]
+   3 sonic/edge_hang[3]
+   4 sonic/edge_hang[4]
+   5 sonic/edge_hang[5]
+   6 sonic/edge_hang[6]
+   7 sonic/edge_hang[7]
+   8 sonic/edge_hang[8]
+   9 sonic/edge_hang[9]
+
+# +0016: climbing back (state 7: animation += 0x16, animation_speed 2)
+animation frames
+   0 sonic/edge_hang[10]
+   1 sonic/edge_hang[11]
+   2 sonic/edge_hang[12]
+   3 sonic/edge_hang[13]
+   4 sonic/edge_hang[14]
+
+# +0022: the slip effect, an object of its own (animation + 0x22, animation_speed 3)
+animation frames
+   0 sonic/edge_drop[2]
+   1 sonic/edge_drop[2]
+   2 sonic/edge_drop[3]
+   3 sonic/edge_drop[4]
+   4 sonic/edge_drop[5]
+   5 sonic/edge_drop[6]
+   6 sonic/edge_drop[7]
+   7 sonic/edge_drop[8]
+   8 sonic/edge_drop[9]
+
+# +0036: state 8 at its start (animation + 0x36)
+frame sonic/edge_drop[0]
+
+# +0038: state 8 when the slip effect appears (animation + 0x38)
+frame sonic/edge_drop[1]
+
+======== sonic_climb_animation (112B6A, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/climb[0]
+   1 sonic/climb[1]
+   2 sonic/climb[2]
+   3 sonic/climb[3]
+   4 sonic/climb[4]
+   5 sonic/climb[5]
+   6 sonic/climb[6]
+   7 sonic/climb[7]
+   8 sonic/climb[8]
+   9 sonic/climb[9]
+  10 sonic/climb[10]
+  11 sonic/climb[11]
+
+======== sonic_climb_over_animation (112B84, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 sonic/climb[12] dx=0    dy=-6
+   1 sonic/climb[13] dx=-1   dy=-8
+   2 sonic/climb[14] dx=-2   dy=-10
+   3 sonic/climb[15] dx=-4   dy=-14
+   4 sonic/climb[16] dx=-6   dy=-20
+   5 sonic/climb[17] dx=-9   dy=-26
+   6 sonic/climb[18] dx=-11  dy=-26
+   7 sonic/climb[19] dx=-11  dy=-27
+   8 sonic/climb[20] dx=-13  dy=-30
+   9 sonic/climb[21] dx=-13  dy=-30
+
+======== sonic_climb_sideways_animation (112BAE, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/climb[22]
+   1 sonic/climb[23]
+   2 sonic/climb[24]
+   3 sonic/climb[25]
+   4 sonic/climb[26]
+   5 sonic/climb[27]
+
+======== sonic_skid_animations (112C60, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +003E   # facing 1
+offset +005C   # facing 2
+offset +007A   # facing 3
+offset +0098   # facing 4
+offset +00B6   # facing 5
+offset +00D4   # facing 6
+offset +00F2   # facing 7
+offset +0110   # facing 8
+offset +012E   # facing 9
+offset +014C   # facing 10
+offset +016A   # facing 11
+offset +0188   # facing 12
+offset +01A6   # facing 13
+offset +01C4   # facing 14
+offset +01E2   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/skid[53]
+   1 sonic/skid[48]
+   2 sonic/skid[49]
+   3 sonic/skid[50]
+   4 sonic/skid[51]
+   5 sonic/skid[52]
+   6 sonic/skid[53]
+
+# +003E: facing 1
+animation flagged
+   0 sonic/skid[47] flip_x
+   1 sonic/skid[42] flip_x
+   2 sonic/skid[43] flip_x
+   3 sonic/skid[44] flip_x
+   4 sonic/skid[45] flip_x
+   5 sonic/skid[46] flip_x
+   6 sonic/skid[47] flip_x
+
+# +005C: facing 2
+animation flagged
+   0 sonic/skid[41] flip_x
+   1 sonic/skid[36] flip_x
+   2 sonic/skid[37] flip_x
+   3 sonic/skid[38] flip_x
+   4 sonic/skid[39] flip_x
+   5 sonic/skid[40] flip_x
+   6 sonic/skid[41] flip_x
+
+# +007A: facing 3
+animation flagged
+   0 sonic/skid[35] flip_x
+   1 sonic/skid[30] flip_x
+   2 sonic/skid[31] flip_x
+   3 sonic/skid[32] flip_x
+   4 sonic/skid[33] flip_x
+   5 sonic/skid[34] flip_x
+   6 sonic/skid[35] flip_x
+
+# +0098: facing 4
+animation flagged
+   0 sonic/skid[29] flip_x
+   1 sonic/skid[24] flip_x
+   2 sonic/skid[25] flip_x
+   3 sonic/skid[26] flip_x
+   4 sonic/skid[27] flip_x
+   5 sonic/skid[28] flip_x
+   6 sonic/skid[29] flip_x
+
+# +00B6: facing 5
+animation flagged
+   0 sonic/skid[23] flip_x
+   1 sonic/skid[18] flip_x
+   2 sonic/skid[19] flip_x
+   3 sonic/skid[20] flip_x
+   4 sonic/skid[21] flip_x
+   5 sonic/skid[22] flip_x
+   6 sonic/skid[23] flip_x
+
+# +00D4: facing 6
+animation flagged
+   0 sonic/skid[17] flip_x
+   1 sonic/skid[12] flip_x
+   2 sonic/skid[13] flip_x
+   3 sonic/skid[14] flip_x
+   4 sonic/skid[15] flip_x
+   5 sonic/skid[16] flip_x
+   6 sonic/skid[17] flip_x
+
+# +00F2: facing 7
+animation flagged
+   0 sonic/skid[11] flip_x
+   1 sonic/skid[6] flip_x
+   2 sonic/skid[7] flip_x
+   3 sonic/skid[8] flip_x
+   4 sonic/skid[9] flip_x
+   5 sonic/skid[10] flip_x
+   6 sonic/skid[11] flip_x
+
+# +0110: facing 8
+animation flagged
+   0 sonic/skid[5]
+   1 sonic/skid[0]
+   2 sonic/skid[1]
+   3 sonic/skid[2]
+   4 sonic/skid[3]
+   5 sonic/skid[4]
+   6 sonic/skid[5]
+
+# +012E: facing 9
+animation flagged
+   0 sonic/skid[11]
+   1 sonic/skid[6]
+   2 sonic/skid[7]
+   3 sonic/skid[8]
+   4 sonic/skid[9]
+   5 sonic/skid[10]
+   6 sonic/skid[11]
+
+# +014C: facing 10
+animation flagged
+   0 sonic/skid[17]
+   1 sonic/skid[12]
+   2 sonic/skid[13]
+   3 sonic/skid[14]
+   4 sonic/skid[15]
+   5 sonic/skid[16]
+   6 sonic/skid[17]
+
+# +016A: facing 11
+animation flagged
+   0 sonic/skid[23]
+   1 sonic/skid[18]
+   2 sonic/skid[19]
+   3 sonic/skid[20]
+   4 sonic/skid[21]
+   5 sonic/skid[22]
+   6 sonic/skid[23]
+
+# +0188: facing 12
+animation flagged
+   0 sonic/skid[29]
+   1 sonic/skid[24]
+   2 sonic/skid[25]
+   3 sonic/skid[26]
+   4 sonic/skid[27]
+   5 sonic/skid[28]
+   6 sonic/skid[29]
+
+# +01A6: facing 13
+animation flagged
+   0 sonic/skid[35]
+   1 sonic/skid[30]
+   2 sonic/skid[31]
+   3 sonic/skid[32]
+   4 sonic/skid[33]
+   5 sonic/skid[34]
+   6 sonic/skid[35]
+
+# +01C4: facing 14
+animation flagged
+   0 sonic/skid[41]
+   1 sonic/skid[36]
+   2 sonic/skid[37]
+   3 sonic/skid[38]
+   4 sonic/skid[39]
+   5 sonic/skid[40]
+   6 sonic/skid[41]
+
+# +01E2: facing 15
+animation flagged
+   0 sonic/skid[47]
+   1 sonic/skid[42]
+   2 sonic/skid[43]
+   3 sonic/skid[44]
+   4 sonic/skid[45]
+   5 sonic/skid[46]
+   6 sonic/skid[47]
+
+======== sonic_hurt_animations (113260, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0046   # facing 1
+offset +0046   # facing 2
+offset +0046   # facing 3
+offset +006C   # facing 4
+offset +0092   # facing 5
+offset +0092   # facing 6
+offset +0092   # facing 7
+offset +00B8   # facing 8
+offset +00DE   # facing 9
+offset +00DE   # facing 10
+offset +00DE   # facing 11
+offset +0104   # facing 12
+offset +012A   # facing 13
+offset +012A   # facing 14
+offset +012A   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/hurt[36]
+   1 sonic/hurt[37]
+   2 sonic/hurt[38]
+   3 sonic/hurt[39]
+   4 sonic/hurt[40]
+   5 sonic/hurt[41]
+   6 sonic/hurt[42]
+   7 sonic/hurt[43]
+   8 sonic/hurt[44]
+
+# +0046: facings 1, 2, 3
+animation flagged
+   0 sonic/hurt[27] flip_x
+   1 sonic/hurt[28] flip_x
+   2 sonic/hurt[29] flip_x
+   3 sonic/hurt[30] flip_x
+   4 sonic/hurt[31] flip_x
+   5 sonic/hurt[32] flip_x
+   6 sonic/hurt[33] flip_x
+   7 sonic/hurt[34] flip_x
+   8 sonic/hurt[35] flip_x
+
+# +006C: facing 4
+animation flagged
+   0 sonic/hurt[18] flip_x
+   1 sonic/hurt[19] flip_x
+   2 sonic/hurt[20] flip_x
+   3 sonic/hurt[21] flip_x
+   4 sonic/hurt[22] flip_x
+   5 sonic/hurt[23] flip_x
+   6 sonic/hurt[24] flip_x
+   7 sonic/hurt[25] flip_x
+   8 sonic/hurt[26] flip_x
+
+# +0092: facings 5, 6, 7
+animation flagged
+   0 sonic/hurt[9] flip_x
+   1 sonic/hurt[10] flip_x
+   2 sonic/hurt[11] flip_x
+   3 sonic/hurt[12] flip_x
+   4 sonic/hurt[13] flip_x
+   5 sonic/hurt[14] flip_x
+   6 sonic/hurt[15] flip_x
+   7 sonic/hurt[16] flip_x
+   8 sonic/hurt[17] flip_x
+
+# +00B8: facing 8
+animation flagged
+   0 sonic/hurt[0]
+   1 sonic/hurt[1]
+   2 sonic/hurt[2]
+   3 sonic/hurt[3]
+   4 sonic/hurt[4]
+   5 sonic/hurt[5]
+   6 sonic/hurt[6]
+   7 sonic/hurt[7]
+   8 sonic/hurt[8]
+
+# +00DE: facings 9, 10, 11
+animation flagged
+   0 sonic/hurt[9]
+   1 sonic/hurt[10]
+   2 sonic/hurt[11]
+   3 sonic/hurt[12]
+   4 sonic/hurt[13]
+   5 sonic/hurt[14]
+   6 sonic/hurt[15]
+   7 sonic/hurt[16]
+   8 sonic/hurt[17]
+
+# +0104: facing 12
+animation flagged
+   0 sonic/hurt[18]
+   1 sonic/hurt[19]
+   2 sonic/hurt[20]
+   3 sonic/hurt[21]
+   4 sonic/hurt[22]
+   5 sonic/hurt[23]
+   6 sonic/hurt[24]
+   7 sonic/hurt[25]
+   8 sonic/hurt[26]
+
+# +012A: facings 13, 14, 15
+animation flagged
+   0 sonic/hurt[27]
+   1 sonic/hurt[28]
+   2 sonic/hurt[29]
+   3 sonic/hurt[30]
+   4 sonic/hurt[31]
+   5 sonic/hurt[32]
+   6 sonic/hurt[33]
+   7 sonic/hurt[34]
+   8 sonic/hurt[35]
+
+======== sonic_shocked_animations (113650, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +0020   # facing 2
+offset +0020   # facing 3
+offset +0042   # facing 4
+offset +0042   # facing 5
+offset +0042   # facing 6
+offset +0042   # facing 7
+offset +0064   # facing 8
+offset +0064   # facing 9
+offset +0064   # facing 10
+offset +0064   # facing 11
+offset +0086   # facing 12
+offset +0086   # facing 13
+offset +0086   # facing 14
+offset +0086   # facing 15
+
+# +0020: facings 0, 1, 2, 3
+animation flagged
+   0 sonic/shocked[6]
+   1 sonic/shocked[7]
+   2 sonic/shocked[8]
+   3 sonic/shocked[9]
+   4 sonic/shocked[10]
+   5 sonic/shocked[11]
+   6 sonic/shocked[8]
+   7 sonic/shocked[9]
+
+# +0042: facings 4, 5, 6, 7
+animation flagged
+   0 sonic/shocked[0] flip_x
+   1 sonic/shocked[1] flip_x
+   2 sonic/shocked[2] flip_x
+   3 sonic/shocked[3] flip_x
+   4 sonic/shocked[4] flip_x
+   5 sonic/shocked[5] flip_x
+   6 sonic/shocked[2] flip_x
+   7 sonic/shocked[3] flip_x
+
+# +0064: facings 8, 9, 10, 11
+animation flagged
+   0 sonic/shocked[0]
+   1 sonic/shocked[1]
+   2 sonic/shocked[2]
+   3 sonic/shocked[3]
+   4 sonic/shocked[4]
+   5 sonic/shocked[5]
+   6 sonic/shocked[2]
+   7 sonic/shocked[3]
+
+# +0086: facings 12, 13, 14, 15
+animation flagged
+   0 sonic/shocked[6] flip_x
+   1 sonic/shocked[7] flip_x
+   2 sonic/shocked[8] flip_x
+   3 sonic/shocked[9] flip_x
+   4 sonic/shocked[10] flip_x
+   5 sonic/shocked[11] flip_x
+   6 sonic/shocked[8] flip_x
+   7 sonic/shocked[9] flip_x
+
+======== sonic_bounce_records (1139E8, bounce_records) ========
+# [bounce_direction] records: the direction, sprite_flags (40 = x flip) and the animation's offset
+# from the table's start
+0: direction 0x0200  sprite_flags 0x00  animation +0x18
+1: direction 0x0300  sprite_flags 0x40  animation +0x18
+2: direction 0x0000  sprite_flags 0x40  animation +0x2C
+3: direction 0x0100  sprite_flags 0x00  animation +0x2C
+
+======== sonic_bounce_200_animation (113A00, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/bounce[9]
+   1 sonic/bounce[10]
+   2 sonic/bounce[11]
+   3 sonic/bounce[12]
+   4 sonic/bounce[13]
+   5 sonic/bounce[14]
+   6 sonic/bounce[15]
+   7 sonic/bounce[16]
+   8 sonic/bounce[17]
+
+======== sonic_bounce_000_animation (113A14, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/bounce[0]
+   1 sonic/bounce[1]
+   2 sonic/bounce[2]
+   3 sonic/bounce[3]
+   4 sonic/bounce[4]
+   5 sonic/bounce[5]
+   6 sonic/bounce[6]
+   7 sonic/bounce[7]
+   8 sonic/bounce[8]
+
+======== sonic_drift_animation (113AA8, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/drift[0]
+   1 sonic/drift[1]
+   2 sonic/drift[2]
+   3 sonic/drift[1]
+
+======== sonic_geyser_hop_animation (113AF0, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/geyser_hop[0]
+   1 sonic/geyser_hop[1]
+   2 sonic/geyser_hop[2]
+   3 sonic/geyser_hop[3]
+   4 sonic/geyser_hop[4]
+
+======== sonic_shrink_away_animation (113B14, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/shrink_away[0]
+   1 sonic/shrink_away[1]
+   2 sonic/shrink_away[2]
+   3 sonic/shrink_away[3]
+   4 sonic/shrink_away[4]
+   5 sonic/shrink_away[5]
+
+======== sonic_state_1b_animation (113B3E, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/flex[0]
+   1 sonic/flex[0]
+   2 sonic/flex[1]
+   3 sonic/flex[2]
+   4 sonic/flex[3]
+   5 sonic/flex[4]
+   6 sonic/flex[5]
+   7 sonic/flex[6]
+
+======== sonic_opening_run_animation (113B74, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/opening_scene[14]
+   1 sonic/opening_scene[15]
+   2 sonic/opening_scene[16]
+   3 sonic/opening_scene[17]
+   4 sonic/opening_scene[18]
+   5 sonic/opening_scene[19]
+   6 sonic/opening_scene[20]
+   7 sonic/opening_scene[21]
+   8 sonic/opening_scene[22]
+   9 sonic/opening_scene[23]
+  10 sonic/opening_scene[24]
+  11 sonic/opening_scene[25]
+
+======== sonic_opening_voice_animation (113B8E, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/opening_scene[2]
+   1 sonic/opening_scene[3]
+   2 sonic/opening_scene[4]
+   3 sonic/opening_scene[5]
+   4 sonic/opening_scene[6]
+   5 sonic/opening_scene[7]
+   6 sonic/opening_scene[8]
+   7 sonic/opening_scene[9]
+   8 sonic/opening_scene[10]
+   9 sonic/opening_scene[11]
+  10 sonic/opening_scene[12]
+  11 sonic/opening_scene[13]
+
+======== sonic_stuck_animation (113C10, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/stuck[1]
+   1 sonic/stuck[2]
+   2 sonic/stuck[3]
+   3 sonic/stuck[4]
+   4 sonic/stuck[3]
+   5 sonic/stuck[2]
+
+======== sonic_stuck_struggle_animations (113C3A, anim_pointers) ========
+# Pointers to animations of frames, chosen by how far the player got in escaping
+# (stuck: escape_progress / 0x5555; trapped: escape_progress >> 16).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+pointer 0x113C46   # sonic_stuck_struggle_level_animations
+pointer 0x113C4C   # sonic_stuck_struggle_level_animations + 0x6
+pointer 0x113C52   # sonic_stuck_struggle_level_animations + 0xC
+
+======== sonic_stuck_struggle_level_animations (113C46, anim_frames_list) ========
+# Animations of frames, one after the other (each one reached by its own pointer).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 sonic/stuck[5]
+   1 sonic/stuck[6]
+
+# +0006
+animation frames
+   0 sonic/stuck[6]
+   1 sonic/stuck[7]
+
+# +000C
+animation frames
+   0 sonic/stuck[7]
+   1 sonic/stuck[8]
+
+======== sonic_stuck_escape_animation (113C58, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/stuck[9]
+   1 sonic/stuck[10]
+
+======== sonic_palette_list (113E3D, sprite_palette_lists) ========
+# sprite palette lists: the last index (animate_sign wraps after it), then the sprite palette words
+# (sprite_palette: the palette, the bits above it the mixer's priority group); the first one, at
+# +2, is what player_reset and the flashes put back as the player's palette
+last 1: 8130 8340 8130
+
+======== sonic_stage_08_palette_list (113E55, sprite_palette_lists) ========
+# sprite palette lists: the last index (animate_sign wraps after it), then the sprite palette words
+# (sprite_palette: the palette, the bits above it the mixer's priority group); the first one, at
+# +2, is what player_reset and the flashes put back as the player's palette
+last 1: C130 C340 C130
+
+======== sonic_floor_8_ride_animation (1140D4, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/floor_8_sequence[0]
+   1 sonic/floor_8_sequence[1]
+   2 sonic/floor_8_sequence[2]
+
+======== sonic_floor_8_landing_animation (1140EC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/floor_8_sequence[13]
+   1 sonic/floor_8_sequence[14]
+   2 sonic/floor_8_sequence[15]
+   3 sonic/floor_8_sequence[14]
+   4 sonic/floor_8_sequence[13]
+   5 sonic/floor_8_sequence[16]
+   6 sonic/floor_8_sequence[17]
+   7 sonic/floor_8_sequence[16]
+
+======== sonic_stun_recover_animation (114244, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/stunned[1]
+   1 sonic/stunned[2]
+   2 sonic/stunned[1]
+   3 sonic/stunned[2]
+   4 sonic/stunned[1]
+   5 sonic/stunned[2]
+   6 sonic/stunned[1]
+   7 sonic/stunned[2]
+   8 sonic/stunned[3]
+   9 sonic/stunned[4]
+  10 sonic/stunned[5]
+  11 sonic/stunned[6]
+  12 sonic/stunned[7]
+  13 sonic/stunned[7]
+
+======== sonic_tumble_animations (11430E, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0056   # facing 1
+offset +0056   # facing 2
+offset +0056   # facing 3
+offset +008C   # facing 4
+offset +00C2   # facing 5
+offset +00C2   # facing 6
+offset +00C2   # facing 7
+offset +00F8   # facing 8
+offset +012E   # facing 9
+offset +012E   # facing 10
+offset +012E   # facing 11
+offset +0164   # facing 12
+offset +019A   # facing 13
+offset +019A   # facing 14
+offset +019A   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 sonic/tumble[48]
+   1 sonic/tumble[49]
+   2 sonic/tumble[50]
+   3 sonic/tumble[51]
+   4 sonic/tumble[52]
+   5 sonic/tumble[53]
+   6 sonic/tumble[54]
+   7 sonic/tumble[55]
+   8 sonic/tumble[56]
+   9 sonic/tumble[57]
+  10 sonic/tumble[58]
+  11 sonic/tumble[59]
+  12 sonic/hurt[44]
+
+# +0056: facings 1, 2, 3
+animation flagged
+   0 sonic/tumble[36] flip_x
+   1 sonic/tumble[37] flip_x
+   2 sonic/tumble[38] flip_x
+   3 sonic/tumble[39] flip_x
+   4 sonic/tumble[40] flip_x
+   5 sonic/tumble[41] flip_x
+   6 sonic/tumble[42] flip_x
+   7 sonic/tumble[43] flip_x
+   8 sonic/tumble[44] flip_x
+   9 sonic/tumble[45] flip_x
+  10 sonic/tumble[46] flip_x
+  11 sonic/tumble[47] flip_x
+  12 sonic/hurt[35] flip_x
+
+# +008C: facing 4
+animation flagged
+   0 sonic/tumble[24] flip_x
+   1 sonic/tumble[25] flip_x
+   2 sonic/tumble[26] flip_x
+   3 sonic/tumble[27] flip_x
+   4 sonic/tumble[28] flip_x
+   5 sonic/tumble[29] flip_x
+   6 sonic/tumble[30] flip_x
+   7 sonic/tumble[31] flip_x
+   8 sonic/tumble[32] flip_x
+   9 sonic/tumble[33] flip_x
+  10 sonic/tumble[34] flip_x
+  11 sonic/tumble[35] flip_x
+  12 sonic/hurt[26] flip_x
+
+# +00C2: facings 5, 6, 7
+animation flagged
+   0 sonic/tumble[12] flip_x
+   1 sonic/tumble[13] flip_x
+   2 sonic/tumble[14] flip_x
+   3 sonic/tumble[15] flip_x
+   4 sonic/tumble[16] flip_x
+   5 sonic/tumble[17] flip_x
+   6 sonic/tumble[18] flip_x
+   7 sonic/tumble[19] flip_x
+   8 sonic/tumble[20] flip_x
+   9 sonic/tumble[21] flip_x
+  10 sonic/tumble[22] flip_x
+  11 sonic/tumble[23] flip_x
+  12 sonic/hurt[17] flip_x
+
+# +00F8: facing 8
+animation flagged
+   0 sonic/tumble[0]
+   1 sonic/tumble[1]
+   2 sonic/tumble[2]
+   3 sonic/tumble[3]
+   4 sonic/tumble[4]
+   5 sonic/tumble[5]
+   6 sonic/tumble[6]
+   7 sonic/tumble[7]
+   8 sonic/tumble[8]
+   9 sonic/tumble[9]
+  10 sonic/tumble[10]
+  11 sonic/tumble[11]
+  12 sonic/hurt[8]
+
+# +012E: facings 9, 10, 11
+animation flagged
+   0 sonic/tumble[12]
+   1 sonic/tumble[13]
+   2 sonic/tumble[14]
+   3 sonic/tumble[15]
+   4 sonic/tumble[16]
+   5 sonic/tumble[17]
+   6 sonic/tumble[18]
+   7 sonic/tumble[19]
+   8 sonic/tumble[20]
+   9 sonic/tumble[21]
+  10 sonic/tumble[22]
+  11 sonic/tumble[23]
+  12 sonic/hurt[17]
+
+# +0164: facing 12
+animation flagged
+   0 sonic/tumble[24]
+   1 sonic/tumble[25]
+   2 sonic/tumble[26]
+   3 sonic/tumble[27]
+   4 sonic/tumble[28]
+   5 sonic/tumble[29]
+   6 sonic/tumble[30]
+   7 sonic/tumble[31]
+   8 sonic/tumble[32]
+   9 sonic/tumble[33]
+  10 sonic/tumble[34]
+  11 sonic/tumble[35]
+  12 sonic/hurt[26]
+
+# +019A: facings 13, 14, 15
+animation flagged
+   0 sonic/tumble[36]
+   1 sonic/tumble[37]
+   2 sonic/tumble[38]
+   3 sonic/tumble[39]
+   4 sonic/tumble[40]
+   5 sonic/tumble[41]
+   6 sonic/tumble[42]
+   7 sonic/tumble[43]
+   8 sonic/tumble[44]
+   9 sonic/tumble[45]
+  10 sonic/tumble[46]
+  11 sonic/tumble[47]
+  12 sonic/hurt[35]
+
+======== sonic_knocked_out_animations (11487E, anim_knocked_out) ========
+# Knocked out (player_state_tumbling with no health left): [facing >> 2] the sprite flags
+# and the offset from this table to the animation of frames (animation_speed 3: a step
+# lasts 3 frames).
+
+# +0000
+entry +0044 flip_x   # facings 0-3
+entry +0010 flip_x   # facings 4-7
+entry +0010   # facings 8-11
+entry +0044   # facings 12-15
+
+# +0010
+animation frames
+   0 sonic/knocked_out[0]
+   1 sonic/knocked_out[1]
+   2 sonic/knocked_out[2]
+   3 sonic/knocked_out[3]
+   4 sonic/knocked_out[4]
+   5 sonic/knocked_out[5]
+   6 sonic/knocked_out[6]
+   7 sonic/knocked_out[7]
+   8 sonic/knocked_out[8]
+   9 sonic/knocked_out[8]
+  10 sonic/knocked_out[8]
+  11 sonic/knocked_out[8]
+  12 sonic/knocked_out[8]
+  13 sonic/knocked_out[8]
+  14 sonic/knocked_out[8]
+  15 sonic/knocked_out[8]
+  16 sonic/knocked_out[9]
+  17 sonic/knocked_out[10]
+  18 sonic/knocked_out[11]
+  19 sonic/knocked_out[12]
+  20 sonic/knocked_out[13]
+  21 sonic/knocked_out[14]
+  22 sonic/knocked_out[15]
+  23 sonic/knocked_out[16]
+  24 sonic/knocked_out[17]
+
+# +0044
+animation frames
+   0 sonic/knocked_out[18]
+   1 sonic/knocked_out[19]
+   2 sonic/knocked_out[20]
+   3 sonic/knocked_out[21]
+   4 sonic/knocked_out[22]
+   5 sonic/knocked_out[23]
+   6 sonic/knocked_out[24]
+   7 sonic/knocked_out[25]
+   8 sonic/knocked_out[26]
+   9 sonic/knocked_out[26]
+  10 sonic/knocked_out[26]
+  11 sonic/knocked_out[26]
+  12 sonic/knocked_out[26]
+  13 sonic/knocked_out[26]
+  14 sonic/knocked_out[26]
+  15 sonic/knocked_out[26]
+  16 sonic/knocked_out[27]
+  17 sonic/knocked_out[28]
+  18 sonic/knocked_out[29]
+  19 sonic/knocked_out[30]
+  20 sonic/knocked_out[31]
+  21 sonic/knocked_out[32]
+  22 sonic/knocked_out[33]
+  23 sonic/knocked_out[34]
+  24 sonic/knocked_out[35]
+
+======== sonic_seesaw_launch_animation (1149D6, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/seesaw_launch[0]
+   1 sonic/seesaw_launch[1]
+   2 sonic/seesaw_launch[2]
+   3 sonic/seesaw_launch[3]
+   4 sonic/seesaw_launch[4]
+
+======== sonic_trapped_animation (1149FA, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/trapped[0]
+   1 sonic/trapped[1]
+   2 sonic/trapped[2]
+   3 sonic/trapped[3]
+   4 sonic/trapped[1]
+   5 sonic/trapped[4]
+   6 sonic/trapped[1]
+   7 sonic/trapped[2]
+   8 sonic/trapped[5]
+   9 sonic/trapped[5]
+  10 sonic/trapped[5]
+  11 sonic/trapped[6]
+  12 sonic/trapped[7]
+  13 sonic/trapped[6]
+  14 sonic/trapped[5]
+  15 sonic/trapped[8]
+  16 sonic/trapped[9]
+  17 sonic/trapped[8]
+  18 sonic/trapped[6]
+  19 sonic/trapped[7]
+  20 sonic/trapped[6]
+  21 sonic/trapped[5]
+  22 sonic/trapped[8]
+  23 sonic/trapped[9]
+  24 sonic/trapped[8]
+  25 sonic/trapped[10]
+  26 sonic/trapped[10]
+  27 sonic/trapped[10]
+
+======== sonic_trap_struggle_animations (114AA0, anim_pointers) ========
+# Pointers to animations of frames, chosen by how far the player got in escaping
+# (stuck: escape_progress / 0x5555; trapped: escape_progress >> 16).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+pointer 0x114AD0   # sonic_trap_struggle_level_animations
+pointer 0x114AD6   # sonic_trap_struggle_level_animations + 0x6
+pointer 0x114ADC   # sonic_trap_struggle_level_animations + 0xC
+pointer 0x114AE2   # sonic_trap_struggle_level_animations + 0x12
+
+======== sonic_trap_struggle_level_animations (114AD0, anim_frames_list) ========
+# Animations of frames, one after the other (each one reached by its own pointer).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 sonic/trapped[10]
+   1 sonic/trapped[11]
+
+# +0006
+animation frames
+   0 sonic/trapped[11]
+   1 sonic/trapped[12]
+
+# +000C
+animation frames
+   0 sonic/trapped[12]
+   1 sonic/trapped[13]
+
+# +0012
+animation frames
+   0 sonic/trapped[13]
+   1 sonic/trapped[14]
+
+======== sonic_pit_sinking_animation (114B18, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/pit_sinking[0]
+   1 sonic/pit_sinking[1]
+   2 sonic/pit_sinking[2]
+
+======== sonic_head_pattern_script (17280A, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 0 col 0
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 4 17C2
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C2
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C8
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C8
+count_up 6 17C6
+count_up 6 17C6
+count_up 2 17C4
+count_up 6 17C0
+count_up 6 17C0
+count_up 2 17C0
+count_up 2 17C4
+count_up 6 17C0
+count_up 6 17C0
+count_up 2 17C0
+count_up 2 17CA
+count_up 6 17C6
+count_up 6 17C6
+count_up 2 17C6
+count_up 2 17CA
+count_up 6 17C6
+count_up 6 17C6
+count_up 2 17C6
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 4 17C2
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C2
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C8
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C8
+count_up 6 17C6
+count_up 6 17C6
+count_up 2 17C4
+count_up 6 17C0
+count_up 6 17C0
+count_up 2 17C0
+count_up 2 17C4
+count_up 6 17C0
+count_up 6 17C0
+count_up 2 17C0
+count_up 2 17CA
+count_up 6 17C6
+count_up 6 17C6
+count_up 2 17C6
+count_up 2 17CA
+count_up 6 17C6
+count_up 6 17C6
+count_up 2 17C6
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C0
+count_up 6 17C0
+count_up 4 17C0
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+count_up 6 17C6
+count_up 6 17C6
+count_up 4 17C6
+end

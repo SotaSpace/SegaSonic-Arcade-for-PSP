@@ -1,0 +1,58 @@
+{
+ "sheet": "stage_05/cage",
+ "description": "cage_start: ten bars; cage_bar_animation 7058 straight, 7060 bent, 7068 broken (cage_bar_update); the unused clipped_copy_sprite_start (stage_10.c) also starts with 7058",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x109A0C"
+ ],
+ "rows": [
+  {
+   "row": "bar_break",
+   "first": 0,
+   "frames": 3
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "7058",
+   "x": 0,
+   "y": 0,
+   "width": 24,
+   "height": 224,
+   "word": "12BB83",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "7060",
+   "x": 26,
+   "y": 0,
+   "width": 32,
+   "height": 224,
+   "word": "12BE23",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "7068",
+   "x": 60,
+   "y": 0,
+   "width": 32,
+   "height": 224,
+   "word": "12C1A3",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

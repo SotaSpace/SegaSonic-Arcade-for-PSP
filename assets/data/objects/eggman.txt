@@ -1,0 +1,203 @@
+# objects/eggman.txt: Eggman: his booth, his speech scripts, his scene with the button box
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== eggman_booth_frames (012C35, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: eggman/booth[0]
+01: eggman/booth[1]
+02: eggman/booth[2]
+03: eggman/booth[14]
+04: eggman/booth[15]
+05: eggman/booth[16]
+06: eggman/booth[17]
+07: eggman/booth[18]
+08: eggman/booth[19]
+09: eggman/booth[20]
+0A: eggman/booth[21]
+0B: eggman/booth[22]
+0C: eggman/booth[23]
+0D: eggman/booth[24]
+0E: eggman/booth[25]
+
+======== eggman_booth_frame_durations (012C53, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 03 03 03 03 02 03 05 05 05 03 02 02 02 02 14
+
+======== eggman_booth_steps (012C62, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 00 01 02 00 01 02 00 01 02 00 01 02 00 01 02 00
+10: 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E
+
+======== eggman_teleport_steps (0134E5, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 00 01 00 02 01 03 02 04 03 05 04 06 05 07 08 09
+10: 0A 0B 0C 0D 0E 0C 0D 0E 0C 0D 0E 0C 0D 0E 0C 0D
+20: 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D
+30: 1E 1F 1E 1D 1C 1B 1C 1D 1E 1F 1E 1D 1C 1B 19 18
+40: 17 16 15 14 13 12 11 10 0F 0B 0A 09 08 07 05 06
+50: 04 05 03 04 02 03 01 02 00 01 00 FF
+
+======== eggman_teleport_frames (013541, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: eggman/teleport[17]
+01: eggman/teleport[18]
+02: eggman/teleport[19]
+03: eggman/teleport[20]
+04: eggman/teleport[21]
+05: eggman/teleport[22]
+06: eggman/teleport[23]
+07: eggman/teleport[24]
+08: eggman/teleport[25]
+09: eggman/teleport[26]
+0A: eggman/teleport[27]
+0B: eggman/teleport[28]
+0C: eggman/teleport[0]
+0D: eggman/teleport[1]
+0E: eggman/teleport[2]
+0F: eggman/teleport[3]
+10: eggman/teleport[4]
+11: eggman/teleport[5]
+12: eggman/teleport[6]
+13: eggman/teleport[7]
+14: eggman/teleport[8]
+15: eggman/teleport[35]
+16: eggman/teleport[36]
+17: eggman/teleport[37]
+18: eggman/teleport[38]
+19: eggman/teleport[39]
+1A: eggman/teleport[29]
+1B: eggman/teleport[30]
+1C: eggman/teleport[31]
+1D: eggman/teleport[32]
+1E: eggman/teleport[33]
+1F: eggman/teleport[34]
+
+======== eggman_teleport_durations (013581, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 0002 0002 0002 0002 0002 0002 0002 0002
+08: 0002 0002 0002 0002 0002 0002 0002 0002
+10: 0002 003C 0004 0004 0004 0004 0004 0004
+18: 0004 0004 0004 0004 0004 0004 0004 0004
+20: 0004 0004 0003 0003 0003 0003 001E 0003
+28: 0003 0003 0003 0003 0003 0003 0003 0003
+30: 0003 0003 0003 0003 0003 0003 0003 0003
+38: 0003 0003 0003 0003 0003 0078 0003 0003
+40: 0003 0003 0003 0003 0003 0003 0003 0003
+48: 0003 0002 0002 0002 0002 0002 0002 0002
+50: 0002 0002 0002 0002 0002 0002 0002 0002
+58: 0002 0002 0002
+
+======== eggman_talk_steps (014255, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 00 01 00 02 00 01 02 00 02 01
+
+======== eggman_press_durations (01425F, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0002 0002 0008 0002 0001 003C 001E
+
+======== eggman_talk_frames (01426D, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: eggman/scene[0]
+01: eggman/scene[1]
+02: eggman/scene[2]
+
+======== eggman_press_frames (014273, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: eggman/scene[3]
+01: eggman/scene[4]
+02: eggman/scene[5]
+03: eggman/scene[6]
+04: eggman/scene[7]
+05: eggman/scene[7]
+06: eggman/scene[0]
+
+======== eggman_run_frames (014281, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: eggman/scene[8]
+01: eggman/scene[9]
+02: eggman/scene[10]
+03: eggman/scene[11]
+04: eggman/scene[12]
+05: eggman/scene[13]
+06: eggman/scene[14]
+07: eggman/scene[15]
+
+======== eggman_scene_texts (014291, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 16 17 18
+
+======== eggman_scene_text_durations (014294, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0078 0078 0078
+
+======== eggman_scene_sounds (01429A, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 003E 0032 0030
+
+======== button_box_steps (014345, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 00 01 02 03 04 05 06 07 08 07 08 07 08 09 0A 0B
+10: 0C 0B 0C 0D 0E 0D 0C 0B 0A 09 08 07 06 05 04 03
+20: 02 01 00
+
+======== button_box_durations (014368, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 0003 0003 0003 0003 0003 0003 0003 0003
+08: 0003 0003 0003 0003 0003 0003 0002 0002
+10: 0002 0002 0002 0002 003C 0002 0002 0002
+18: 0002 0002 0002 0002 0002 0002 0002 0002
+20: 0002 0002 0002
+
+======== button_box_frames (0143AE, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: eggman/button_box[0]
+01: eggman/button_box[1]
+02: eggman/button_box[2]
+03: eggman/button_box[3]
+04: eggman/button_box[4]
+05: eggman/button_box[5]
+06: eggman/button_box[6]
+07: eggman/button_box[7]
+08: eggman/button_box[8]
+09: eggman/button_box[9]
+0A: eggman/button_box[10]
+0B: eggman/button_box[11]
+0C: eggman/button_box[12]
+0D: eggman/button_box[13]
+0E: eggman/button_box[14]
+
+======== eggman_speech_scripts (085DE3, eggman_speech_scripts) ========
+# eggman_speech_scripts (eggman_speech_run): by field 04 the offset of the script; each command waits
+# 'delay' frames, then: booth (spawn_eggman_booth), message (spawn_message_box at screen x, y: the kind of
+# message_box_kinds, shown 'frames'), sound (play_sound id), hold (stays there, nothing more), end and
+# end_4 (the object is removed).
+kind  list +0008  # kind 00
+kind  list +0022  # kind 01
+kind  list +003C  # kind 02
+kind  list +0056  # kind 03
+
+# +0008: kind 00
+booth  delay 16
+message  delay 12  x 0x00A0  y 0x0040  kind 0x0011  frames 136
+sound  delay 0  id 0x0074
+end  delay 0
+
+# +0022: kind 01
+booth  delay 16
+message  delay 12  x 0x00A0  y 0x0040  kind 0x0014  frames 136
+sound  delay 0  id 0x003B
+end  delay 0
+
+# +003C: kind 02
+booth  delay 1
+message  delay 12  x 0x00A0  y 0x0040  kind 0x0009  frames 136
+sound  delay 0  id 0x007A
+end  delay 0
+
+# +0056: kind 03
+booth  delay 1
+message  delay 12  x 0x00A0  y 0x0040  kind 0x0015  frames 136
+sound  delay 0  id 0x0030
+end  delay 0

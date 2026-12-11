@@ -1,0 +1,1527 @@
+# player/player.txt: the players' data: starting, movement, states, effects and the HUD (positions, texts,
+# gauges)
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== player_objects (002405, object_handler_list) ========
+# reset_objects_from_list (start_player_objects, start_player_objects_alt): the count of objects,
+# then the handler each one starts in, one a line (the address, its name in the comment).
+count 6
+handler 0x0027F2  # player_1_start
+handler 0x0027FA  # player_2_start
+handler 0x002802  # player_3_start
+handler 0x00BE20  # shadow_1_start
+handler 0x00BE28  # shadow_2_start
+handler 0x00BE30  # shadow_3_start
+
+======== player_objects_alt (00241F, object_handler_list) ========
+# reset_objects_from_list (start_player_objects, start_player_objects_alt): the count of objects,
+# then the handler each one starts in, one a line (the address, its name in the comment).
+count 6
+handler 0x00291F  # player_start_stage
+handler 0x00291F  # player_start_stage
+handler 0x00291F  # player_start_stage
+handler 0x00BE20  # shadow_1_start
+handler 0x00BE28  # shadow_2_start
+handler 0x00BE30  # shadow_3_start
+
+======== unused_002439 (002439, words) ========
+000F F000 00FF FF00 03FF FFC0 0FFF FFF0
+0FFF FFF0 3FFF FFFC 3FFF FFFC 3FFF FFFC
+3FFF FFFC 0FFF FFF0 0FFF FFF0 03FF FFC0
+00FF FF00 000F F000
+
+======== floor_4_slow_run_steps (0050AF, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: FF FF 00 00 FF FF FF 00 00 FF 00
+
+======== player_state_out_of_game_padding (005E23, bytes) ========
+00
+
+======== player_stage_exit_stage_4_padding (007499, bytes) ========
+00
+
+======== player_state_scene_thrown_padding (007C09, bytes) ========
+00
+
+======== player_effect_animation (009BF7, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/player_splash[0]
+   1 effects/player_splash[1]
+   2 effects/player_splash[2]
+   3 effects/player_splash[3]
+   4 effects/player_splash[4]
+   5 effects/player_splash[5]
+
+======== floor_8_idle_animation_sonic (009C05, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/floor_8_sequence[3]
+   1 sonic/floor_8_sequence[4]
+   2 sonic/floor_8_sequence[5]
+   3 sonic/floor_8_sequence[6]
+   4 sonic/floor_8_sequence[7]
+   5 sonic/floor_8_sequence[8]
+
+======== floor_8_escape_animation_sonic (009C13, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/floor_8_sequence[9]
+   1 sonic/floor_8_sequence[10]
+   2 sonic/floor_8_sequence[11]
+   3 sonic/floor_8_sequence[12]
+
+======== floor_8_idle_animation_ray (009C1D, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/floor_8_sequence[3]
+   1 ray/floor_8_sequence[4]
+   2 ray/floor_8_sequence[5]
+   3 ray/floor_8_sequence[6]
+   4 ray/floor_8_sequence[7]
+   5 ray/floor_8_sequence[8]
+
+======== floor_8_escape_animation_ray (009C2B, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/floor_8_sequence[9]
+   1 ray/floor_8_sequence[10]
+   2 ray/floor_8_sequence[11]
+   3 ray/floor_8_sequence[12]
+
+======== floor_8_idle_animation_mighty (009C35, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/floor_8_sequence[3]
+   1 mighty/floor_8_sequence[4]
+   2 mighty/floor_8_sequence[5]
+   3 mighty/floor_8_sequence[6]
+   4 mighty/floor_8_sequence[7]
+   5 mighty/floor_8_sequence[8]
+
+======== floor_8_escape_animation_mighty (009C43, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 mighty/floor_8_sequence[9]
+   1 mighty/floor_8_sequence[10]
+   2 mighty/floor_8_sequence[11]
+   3 mighty/floor_8_sequence[12]
+
+======== flail_animation_sonic (009C4D, anim_flagged) ========
+# An animation of (sprite flags, frame) steps (animate_step_with_flags): the
+# flags (flip_x/flip_y) are ORed into sprite_flags.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation flagged
+   0 sonic/flail[0]
+   1 sonic/flail[1]
+   2 sonic/flail[2]
+   3 sonic/flail[3]
+   4 sonic/flail[4]
+   5 sonic/flail[3] flip_x
+   6 sonic/flail[2] flip_x
+   7 sonic/flail[1] flip_x
+
+======== flail_animation_ray (009C6F, anim_flagged) ========
+# An animation of (sprite flags, frame) steps (animate_step_with_flags): the
+# flags (flip_x/flip_y) are ORed into sprite_flags.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation flagged
+   0 ray/flail[0]
+   1 ray/flail[1]
+   2 ray/flail[2]
+   3 ray/flail[3]
+   4 ray/flail[4]
+   5 ray/flail[3] flip_x
+   6 ray/flail[2] flip_x
+   7 ray/flail[1] flip_x
+
+======== flail_animation_mighty (009C91, anim_flagged) ========
+# An animation of (sprite flags, frame) steps (animate_step_with_flags): the
+# flags (flip_x/flip_y) are ORed into sprite_flags.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation flagged
+   0 mighty/flail[0]
+   1 mighty/flail[1]
+   2 mighty/flail[2]
+   3 mighty/flail[3]
+   4 mighty/flail[4]
+   5 mighty/flail[3] flip_x
+   6 mighty/flail[2] flip_x
+   7 mighty/flail[1] flip_x
+
+======== hud_name_positions_3p (00CD12, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 24 col 4
+row 24 col 16
+row 24 col 30
+
+======== hud_name_positions_2p (00CD18, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 24 col 4
+row 24 col 30
+
+======== unused_hud_name_offsets (00CD1C, words) ========
+0006 000D 0013
+
+======== hud_sonic_name_text (00CD22, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x0C "SONIC"
+
+======== hud_ray_name_text (00CD29, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x0A " RAY"
+
+======== hud_mighty_name_text (00CD2F, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "MIGHTY"
+
+======== hud_gauge_ring_palettes (00CD37, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 9: 88E0 8910 8920 8930 8940 8950 8940 8930 8920 8910
+
+======== hud_gauge_hit_palettes (00CD4D, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 2: 88E0 88F0 8900
+
+======== hud_gauge_low_health_palettes (00CD55, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 5: 88E0 88E0 88E0 88E0 88F0 8900
+
+======== hud_portrait_hurt_palettes_sonic (00CD63, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 2: 8850 8860 8870
+
+======== hud_portrait_hurt_palettes_ray (00CD6B, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 2: 88B0 88C0 88D0
+
+======== hud_portrait_hurt_palettes_mighty (00CD73, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 2: 8880 8890 88A0
+
+======== hud_portrait_low_health_palettes_sonic (00CD7B, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 5: 8850 8850 8850 8850 8860 8870
+
+======== hud_portrait_low_health_palettes_ray (00CD89, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 5: 88B0 88B0 88B0 88B0 88C0 88D0
+
+======== hud_portrait_low_health_palettes_mighty (00CD97, sprite_palette_cycles) ========
+# sprite palette cycles (animate_hud, animate_sign, cycle_part_palettes): the last index (the cycle goes
+# back to the first word after it), then the sprite palette words, one a step (sprite_palette: the
+# palette, the bits above it the mixer's priority group); the comments mark where each list starts
+last 5: 8880 8880 8880 8880 8890 88A0
+
+======== hud_no_continue_text (00CDA5, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "   No   "
+          "Continue"
+
+======== sink_depth_limits (00E453, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 2100 0800 0100
+
+======== climb_zone_effect_animation (00E459, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/climb_zone_splash[0]
+   1 effects/climb_zone_splash[1]
+   2 effects/climb_zone_splash[2]
+   3 effects/climb_zone_splash[3]
+
+======== unused_00E463 (00E463, words) ========
+0003 BFB0 BFB8 BFC0 BFC8
+
+======== intro_marker_animation (00E46D, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 intro/player_marker[0]
+   1 intro/player_marker[1]
+   2 intro/player_marker[2]
+   3 intro/player_marker[3]
+   4 intro/player_marker[3]
+   5 intro/player_marker[3]
+   6 intro/player_marker[4]
+   7 intro/player_marker[5]
+   8 intro/player_marker[6]
+   9 intro/player_marker[6]
+  10 intro/player_marker[6]
+  11 intro/player_marker[6]
+
+======== check_player_contacts_padding (00E487, bytes) ========
+00
+
+======== player_block_offsets (08E2D5, player_block_offsets) ========
+# player_block_offsets: per player the offset of its block from 208000 (R25): 400, 600, 800.
+player  offset 0x00000400  # player 00
+player  offset 0x00000600  # player 01
+player  offset 0x00000800  # player 02
+
+======== player_select_title_palettes (09037B, palette_table) ========
+# Sprite palette words (sprite_palette: the palette, the mixer group above
+# it), one a line, by index.
+palette  word 0x8DD0  # index 00
+palette  word 0x8DE0  # index 01
+palette  word 0x8DF0  # index 02
+palette  word 0x8E00  # index 03
+palette  word 0x8E10  # index 04
+palette  word 0x8E20  # index 05
+palette  word 0x8E30  # index 06
+palette  word 0x8E40  # index 07
+palette  word 0x8E50  # index 08
+palette  word 0x8E60  # index 09
+palette  word 0x8E70  # index 0A
+palette  word 0x8E80  # index 0B
+palette  word 0x8E90  # index 0C
+
+======== start_prompt_positions_2p (09FFD4, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 24 col 1
+row 24 col 27
+
+======== credit_positions_2p (09FFE0, cells_and_padding) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line; then the FF bytes that
+# fill the chip up to the reset code at 09FFF0
+row 26 col 3
+row 26 col 28
+bytes FF FF FF FF FF FF FF FF FF FF FF FF
+
+======== high_code_chip_padding (09FFF6, words) ========
+FFFF FFFF FFFF FFFF FFFF
+
+======== floor_slope_direction_tables (10DF4A, floor_slopes_from_directions) ========
+# floor_slopes: 8 bytes a slope type (a floor block's 'slope'; 00 = flat). flags bit 1: the floor rises
+# along x (else along y); factor: how much the floor's z changes per unit along that axis (find_floor:
+# (distance >> 12) x factor >> 4; the camera and compute_scroll_drift scale speeds by it); directions:
+# the slope's (speed factor, direction) pairs in slope_speed_direction_pairs, by direction >> 6
+# (player_steer, compute_ground_speed). The table is cut where the code reads its fields
+# (floor_slopes, floor_slope_factors = +2, floor_slope_direction_tables = +6): each piece holds the
+# fields from there on.
+slope 00  directions 0x10DFCC
+slope 01  flags 0x8001  factor -23170  directions 0x10E0CC
+slope 02  flags 0x8000  factor  23170  directions 0x10E08C
+slope 03  flags 0x8003  factor -23170  directions 0x10E04C
+slope 04  flags 0x8002  factor  23170  directions 0x10E04C
+slope 05  flags 0xFF01  factor -69512  directions 0x10E00C
+slope 06  flags 0xFF00  factor  69512  directions 0x10E00C
+slope 07  flags 0xFF03  factor -69512  directions 0x10DFCC
+slope 08  flags 0x0002  factor      0  directions 0x10DFCC
+slope 09  flags 0x0001  factor      0  directions 0x10DFCC
+slope 0A  flags 0x0000  factor      0  directions 0x10DFCC
+slope 0B  flags 0x0003  factor      0  directions 0x10DFCC
+slope 0C  flags 0x0002  factor      0  directions 0x10DFCC
+slope 0D  flags 0x0001  factor      0  directions 0x10E10C
+slope 0E  flags 0x0000  factor   7723  directions 0x10E10C
+slope 0F  flags 0x0003  factor  -7723  directions 0x10E10C
+slope 10  flags 0x0002  factor      0  directions 0x10E10C
+
+======== slope_speed_direction_pairs (10DFCC, slope_pairs) ========
+# slope_speed_direction_pairs: per slope (floor_slope_direction_tables offsets: +0x00, +0x40 ...) 16
+# pairs by direction >> 6: the speed factor (0x1000 = 1.0) and the direction
+# +0x00
+0: factor 0x1000  direction 0x0000
+1: factor 0x0B61  direction 0x0023
+2: factor 0x0666  direction 0x0080
+3: factor 0x0686  direction 0x0147
+4: factor 0x0B89  direction 0x01A0
+5: factor 0x101F  direction 0x01C3
+6: factor 0x12AB  direction 0x01D8
+7: factor 0x129D  direction 0x01EA
+8: factor 0x1000  direction 0x0200
+9: factor 0x0B61  direction 0x0223
+A: factor 0x0666  direction 0x0280
+B: factor 0x0686  direction 0x0347
+C: factor 0x0B89  direction 0x03A0
+D: factor 0x101F  direction 0x03C3
+E: factor 0x12AB  direction 0x03D8
+F: factor 0x129D  direction 0x03EA
+# +0x40
+0: factor 0x0B89  direction 0x0360
+1: factor 0x0686  direction 0x03B9
+2: factor 0x0666  direction 0x0080
+3: factor 0x0B61  direction 0x00DD
+4: factor 0x1000  direction 0x0100
+5: factor 0x12A0  direction 0x0115
+6: factor 0x12AB  direction 0x0128
+7: factor 0x101F  direction 0x013D
+8: factor 0x0B89  direction 0x0160
+9: factor 0x0686  direction 0x01B9
+A: factor 0x0666  direction 0x0280
+B: factor 0x0B61  direction 0x02DD
+C: factor 0x1000  direction 0x0300
+D: factor 0x12A0  direction 0x0315
+E: factor 0x12AB  direction 0x0328
+F: factor 0x101F  direction 0x033D
+# +0x80
+0: factor 0x1000  direction 0x0000
+1: factor 0x0D62  direction 0x0033
+2: factor 0x0AAB  direction 0x0080
+3: factor 0x09EF  direction 0x00EC
+4: factor 0x0BED  direction 0x014C
+5: factor 0x0ECF  direction 0x0189
+6: factor 0x10DF  direction 0x01B5
+7: factor 0x114E  direction 0x01D9
+8: factor 0x1000  direction 0x0200
+9: factor 0x0D62  direction 0x0233
+A: factor 0x0AAB  direction 0x0280
+B: factor 0x09EF  direction 0x02EC
+C: factor 0x0BED  direction 0x034C
+D: factor 0x0ECF  direction 0x0389
+E: factor 0x10DD  direction 0x03B4
+F: factor 0x114E  direction 0x03D9
+# +0xC0
+0: factor 0x0BED  direction 0x03B4
+1: factor 0x09EF  direction 0x0014
+2: factor 0x0AAB  direction 0x0080
+3: factor 0x0D62  direction 0x00CD
+4: factor 0x1000  direction 0x0100
+5: factor 0x1151  direction 0x0127
+6: factor 0x10DD  direction 0x014C
+7: factor 0x0ECF  direction 0x0177
+8: factor 0x0BED  direction 0x01B4
+9: factor 0x09EF  direction 0x0214
+A: factor 0x0AAB  direction 0x0280
+B: factor 0x0D62  direction 0x02CD
+C: factor 0x1000  direction 0x0300
+D: factor 0x1151  direction 0x0327
+E: factor 0x10DD  direction 0x034C
+F: factor 0x0ECF  direction 0x0377
+# +0x100
+0: factor 0x23D2  direction 0x004C
+1: factor 0x243E  direction 0x0064
+2: factor 0x1FFF  direction 0x0080
+3: factor 0x1842  direction 0x00AA
+4: factor 0x1000  direction 0x0100
+5: factor 0x0F01  direction 0x019C
+6: factor 0x16A1  direction 0x0200
+7: factor 0x1EC9  direction 0x022E
+8: factor 0x23D2  direction 0x024C
+9: factor 0x243E  direction 0x0264
+A: factor 0x1FFF  direction 0x0280
+B: factor 0x1842  direction 0x02AA
+C: factor 0x1000  direction 0x0300
+D: factor 0x0F01  direction 0x039C
+E: factor 0x16A1  direction 0x0000
+F: factor 0x1EC9  direction 0x002E
+# +0x140
+0: factor 0x0000  direction 0x0000
+1: factor 0x0000  direction 0x0040
+2: factor 0x0000  direction 0x0080
+3: factor 0x0000  direction 0x00C0
+4: factor 0x0000  direction 0x0100
+5: factor 0x0000  direction 0x0140
+6: factor 0x0000  direction 0x0180
+7: factor 0x0000  direction 0x01C0
+8: factor 0x0000  direction 0x0200
+9: factor 0x0000  direction 0x0240
+A: factor 0x0000  direction 0x0280
+B: factor 0x0000  direction 0x02C0
+C: factor 0x0000  direction 0x0300
+D: factor 0x0000  direction 0x0340
+E: factor 0x0000  direction 0x0380
+F: factor 0x0000  direction 0x03C0
+
+======== floor_types (10E14C, floor_types) ========
+# floor_types: a floor block's 'type' indexes 4-byte records: floor_type (what find_floor gives the
+# object: 1 run cycle by facing, 2 climbable wall (state 0A), 3 launcher (state 10), 4, 5, 0B and 7
+# with an attribute push the player, 7 a moving floor, 8 the floor type 8 sequence (state 25)...) and
+# attribute (floor_attribute). For floor types 2, 4, 5, 7 and 0B the attribute is a byte offset from
+# floor_types to a record past the 40 types (or 0); for 1 it is the facing base (floor_1_facing_bases).
+# The attribute records, labelled by that offset:
+#   climb_wall (floor type 2): axis 0 = the wall runs along y (along_min, along_length bound the
+#     player's y; pulling up puts it past x_max), else along x;
+#     x_per_rise (s16, the code reads it as floor_attribute_slopes); height: the climb (start_climb's
+#     climb_remaining, floor_attribute_wall_heights); top_z: z at the top (pulling up lands there);
+#     along_min, along_length: the stretch of the wall the player climbs on; rise: z gained per unit
+#     along the floor when the climb starts partway
+#   push (4, 5, 0B): push_x, push_y added to the player's push every frame
+#   moving_floor (7): the same push, and ride 01: the floor carries the player along x at
+#     moving_floor_object's speed (apply_moving_floor; the stage 9 ice platforms)
+# The table is cut where the code reads its fields (floor_types; floor_attribute_slopes = +4,
+# floor_attribute_wall_heights = +6): each piece holds the fields from there on.
+type 00  floor_type 0x00  unused 0x00  attribute 0x0000
+
+======== floor_attribute_wall_heights (10E152, floor_types_from_6) ========
+# floor_types: a floor block's 'type' indexes 4-byte records: floor_type (what find_floor gives the
+# object: 1 run cycle by facing, 2 climbable wall (state 0A), 3 launcher (state 10), 4, 5, 0B and 7
+# with an attribute push the player, 7 a moving floor, 8 the floor type 8 sequence (state 25)...) and
+# attribute (floor_attribute). For floor types 2, 4, 5, 7 and 0B the attribute is a byte offset from
+# floor_types to a record past the 40 types (or 0); for 1 it is the facing base (floor_1_facing_bases).
+# The attribute records, labelled by that offset:
+#   climb_wall (floor type 2): axis 0 = the wall runs along y (along_min, along_length bound the
+#     player's y; pulling up puts it past x_max), else along x;
+#     x_per_rise (s16, the code reads it as floor_attribute_slopes); height: the climb (start_climb's
+#     climb_remaining, floor_attribute_wall_heights); top_z: z at the top (pulling up lands there);
+#     along_min, along_length: the stretch of the wall the player climbs on; rise: z gained per unit
+#     along the floor when the climb starts partway
+#   push (4, 5, 0B): push_x, push_y added to the player's push every frame
+#   moving_floor (7): the same push, and ride 01: the floor carries the player along x at
+#     moving_floor_object's speed (apply_moving_floor; the stage 9 ice platforms)
+# The table is cut where the code reads its fields (floor_types; floor_attribute_slopes = +4,
+# floor_attribute_wall_heights = +6): each piece holds the fields from there on.
+type 01  attribute 0x00A0
+type 02  floor_type 0x01  unused 0x00  attribute 0x0000
+type 03  floor_type 0x03  unused 0x00  attribute 0x203C
+type 04  floor_type 0x02  unused 0x00  attribute 0x00B0
+type 05  floor_type 0x04  unused 0x00  attribute 0x0000
+type 06  floor_type 0x05  unused 0x00  attribute 0x0118
+type 07  floor_type 0x01  unused 0x00  attribute 0x0001
+type 08  floor_type 0x01  unused 0x00  attribute 0x0002
+type 09  floor_type 0x06  unused 0x00  attribute 0x0000
+type 0A  floor_type 0x02  unused 0x00  attribute 0x00C0
+type 0B  floor_type 0x01  unused 0x00  attribute 0x0003
+type 0C  floor_type 0x07  unused 0x00  attribute 0x0128
+type 0D  floor_type 0x07  unused 0x00  attribute 0x011C
+type 0E  floor_type 0x07  unused 0x00  attribute 0x0122
+type 0F  floor_type 0x08  unused 0x00  attribute 0x0128
+type 10  floor_type 0x07  unused 0x00  attribute 0x012E
+type 11  floor_type 0x07  unused 0x00  attribute 0x0134
+type 12  floor_type 0x07  unused 0x00  attribute 0x0128
+type 13  floor_type 0x09  unused 0x00  attribute 0x0000
+type 14  floor_type 0x01  unused 0x00  attribute 0x0005
+type 15  floor_type 0x0A  unused 0x00  attribute 0x0000
+type 16  floor_type 0x0A  unused 0x00  attribute 0x0001
+type 17  floor_type 0x0A  unused 0x00  attribute 0x0002
+type 18  floor_type 0x0B  unused 0x00  attribute 0x0140
+type 19  floor_type 0x0B  unused 0x00  attribute 0x0144
+type 1A  floor_type 0x0B  unused 0x00  attribute 0x0148
+type 1B  floor_type 0x0B  unused 0x00  attribute 0x014C
+type 1C  floor_type 0x02  unused 0x00  attribute 0x00D0
+type 1D  floor_type 0x07  unused 0x00  attribute 0x0128
+type 1E  floor_type 0x07  unused 0x00  attribute 0x0128
+type 1F  floor_type 0x07  unused 0x00  attribute 0x012E
+type 20  floor_type 0x02  unused 0x00  attribute 0x00E0
+type 21  floor_type 0x02  unused 0x00  attribute 0x00F0
+type 22  floor_type 0x0C  unused 0x00  attribute 0x0000
+type 23  floor_type 0x00  unused 0x00  attribute 0x0000
+type 24  floor_type 0x01  unused 0x00  attribute 0x0001
+type 25  floor_type 0x02  unused 0x00  attribute 0x0100
+type 26  floor_type 0x0C  unused 0x00  attribute 0x0000
+type 27  floor_type 0x0D  unused 0x00  attribute 0x0000
+climb_wall 0x0A0  axis 0x00  unused_1 0x00  unused_2 0x134E  x_per_rise 3276  height  304  top_z   32  along_min  5363  along_length 208  rise 3650  # types 01
+climb_wall 0x0B0  axis 0x00  unused_1 0x00  unused_2 0x134E  x_per_rise 3276  height  336  top_z  128  along_min  2000  along_length 113  rise    0  # types 04 (floor type 2)
+climb_wall 0x0C0  axis 0x00  unused_1 0x00  unused_2 0x134E  x_per_rise 1872  height 1112  top_z   16  along_min  2720  along_length 160  rise 4216  # types 0A (floor type 2)
+climb_wall 0x0D0  axis 0xFF  unused_1 0x00  unused_2 0x134E  x_per_rise 2221  height  456  top_z    0  along_min -1002  along_length 170  rise 5492  # types 1C (floor type 2)
+climb_wall 0x0E0  axis 0x00  unused_1 0x00  unused_2 0x134E  x_per_rise 2383  height  864  top_z  440  along_min  6917  along_length 176  rise 5006  # types 20 (floor type 2)
+climb_wall 0x0F0  axis 0x00  unused_1 0x00  unused_2 0x134E  x_per_rise 2299  height  448  top_z    0  along_min  5345  along_length 176  rise 5306  # types 21 (floor type 2)
+climb_wall 0x100  axis 0x00  unused_1 0x00  unused_2 0x134E  x_per_rise 1846  height  552  top_z 1328  along_min  3702  along_length  96  rise 6609  # types 25 (floor type 2)
+words 0x110  FF80 0000 0000 0000
+push 0x118  push_x -2759  push_y  5487  # types 06 (floor type 5)
+moving_floor 0x11C  push_x  2743  push_y 5487  ride 0x00  unused 0x00  # types 0D (floor type 7)
+moving_floor 0x122  push_x -2743  push_y 5487  ride 0x00  unused 0x00  # types 0E (floor type 7)
+moving_floor 0x128  push_x     0  push_y    0  ride 0x00  unused 0x00  # types 0C (floor type 7), 0F (floor type 8), 12 (floor type 7), 1D (floor type 7), 1E (floor type 7)
+moving_floor 0x12E  push_x     0  push_y    0  ride 0xFF  unused 0xFF  # types 10 (floor type 7), 1F (floor type 7)
+moving_floor 0x134  push_x     0  push_y    0  ride 0x01  unused 0x00  # types 11 (floor type 7)
+words 0x13A  0AB7 0AB7 0000
+push 0x140  push_x  4096  push_y -4096  # types 18 (floor type B)
+push 0x144  push_x -4096  push_y  4096  # types 19 (floor type B)
+push 0x148  push_x  2816  push_y  5632  # types 1A (floor type B)
+push 0x14C  push_x -2816  push_y  5632  # types 1B (floor type B)
+
+======== teetering_animations (1128AE, anim_teeter_offsets) ========
+# Teetering (player state 5): [character x 2 + variant] the offset from this table to a
+# teeter record (first frame, then the animation). Characters 0 Sonic, 1 Ray, 2 Mighty;
+# variant 0 the far edges (sides 0/1), 1 the near edges (sides 2/3).
+
+offset +0040   # Sonic, far edges: 0x1128EE sonic_far_edge_teeter_animation
+offset +000C   # Sonic, near edges: 0x1128BA sonic_near_edge_teeter_animation
+offset +0108   # Ray, far edges: 0x1129B6 ray_far_edge_teeter_animation
+offset +00D4   # Ray, near edges: 0x112982 ray_near_edge_teeter_animation
+offset +00A4   # Mighty, far edges: 0x112952 mighty_far_edge_teeter_animation
+offset +0070   # Mighty, near edges: 0x11291E mighty_near_edge_teeter_animation
+
+======== attack_power_3_effect_animations (113848, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +0036   # facing 2
+offset +0036   # facing 3
+offset +004C   # facing 4
+offset +004C   # facing 5
+offset +0062   # facing 6
+offset +0062   # facing 7
+offset +0078   # facing 8
+offset +0078   # facing 9
+offset +008E   # facing 10
+offset +008E   # facing 11
+offset +00A4   # facing 12
+offset +00A4   # facing 13
+offset +00BA   # facing 14
+offset +00BA   # facing 15
+
+# +0020: facings 0, 1
+animation flagged
+   0 effects/attack_spin[20]
+   1 effects/attack_spin[21]
+   2 effects/attack_spin[22]
+   3 effects/attack_spin[23]
+   4 effects/attack_spin[24]
+
+# +0036: facings 2, 3
+animation flagged
+   0 effects/attack_spin[15] flip_x
+   1 effects/attack_spin[16] flip_x
+   2 effects/attack_spin[17] flip_x
+   3 effects/attack_spin[18] flip_x
+   4 effects/attack_spin[19] flip_x
+
+# +004C: facings 4, 5
+animation flagged
+   0 effects/attack_spin[10] flip_x
+   1 effects/attack_spin[11] flip_x
+   2 effects/attack_spin[12] flip_x
+   3 effects/attack_spin[13] flip_x
+   4 effects/attack_spin[14] flip_x
+
+# +0062: facings 6, 7
+animation flagged
+   0 effects/attack_spin[5] flip_x
+   1 effects/attack_spin[6] flip_x
+   2 effects/attack_spin[7] flip_x
+   3 effects/attack_spin[8] flip_x
+   4 effects/attack_spin[9] flip_x
+
+# +0078: facings 8, 9
+animation flagged
+   0 effects/attack_spin[0]
+   1 effects/attack_spin[1]
+   2 effects/attack_spin[2]
+   3 effects/attack_spin[3]
+   4 effects/attack_spin[4]
+
+# +008E: facings 10, 11
+animation flagged
+   0 effects/attack_spin[5]
+   1 effects/attack_spin[6]
+   2 effects/attack_spin[7]
+   3 effects/attack_spin[8]
+   4 effects/attack_spin[9]
+
+# +00A4: facings 12, 13
+animation flagged
+   0 effects/attack_spin[10]
+   1 effects/attack_spin[11]
+   2 effects/attack_spin[12]
+   3 effects/attack_spin[13]
+   4 effects/attack_spin[14]
+
+# +00BA: facings 14, 15
+animation flagged
+   0 effects/attack_spin[15]
+   1 effects/attack_spin[16]
+   2 effects/attack_spin[17]
+   3 effects/attack_spin[18]
+   4 effects/attack_spin[19]
+
+======== attack_power_4_effect_animations (113918, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +0036   # facing 2
+offset +0036   # facing 3
+offset +004C   # facing 4
+offset +004C   # facing 5
+offset +0062   # facing 6
+offset +0062   # facing 7
+offset +0078   # facing 8
+offset +0078   # facing 9
+offset +008E   # facing 10
+offset +008E   # facing 11
+offset +00A4   # facing 12
+offset +00A4   # facing 13
+offset +00BA   # facing 14
+offset +00BA   # facing 15
+
+# +0020: facings 0, 1
+animation flagged
+   0 effects/attack_spin[45]
+   1 effects/attack_spin[46]
+   2 effects/attack_spin[47]
+   3 effects/attack_spin[48]
+   4 effects/attack_spin[49]
+
+# +0036: facings 2, 3
+animation flagged
+   0 effects/attack_spin[40] flip_x
+   1 effects/attack_spin[41] flip_x
+   2 effects/attack_spin[42] flip_x
+   3 effects/attack_spin[43] flip_x
+   4 effects/attack_spin[44] flip_x
+
+# +004C: facings 4, 5
+animation flagged
+   0 effects/attack_spin[35] flip_x
+   1 effects/attack_spin[36] flip_x
+   2 effects/attack_spin[37] flip_x
+   3 effects/attack_spin[38] flip_x
+   4 effects/attack_spin[39] flip_x
+
+# +0062: facings 6, 7
+animation flagged
+   0 effects/attack_spin[30] flip_x
+   1 effects/attack_spin[31] flip_x
+   2 effects/attack_spin[32] flip_x
+   3 effects/attack_spin[33] flip_x
+   4 effects/attack_spin[34] flip_x
+
+# +0078: facings 8, 9
+animation flagged
+   0 effects/attack_spin[25]
+   1 effects/attack_spin[26]
+   2 effects/attack_spin[27]
+   3 effects/attack_spin[28]
+   4 effects/attack_spin[29]
+
+# +008E: facings 10, 11
+animation flagged
+   0 effects/attack_spin[30]
+   1 effects/attack_spin[31]
+   2 effects/attack_spin[32]
+   3 effects/attack_spin[33]
+   4 effects/attack_spin[34]
+
+# +00A4: facings 12, 13
+animation flagged
+   0 effects/attack_spin[35]
+   1 effects/attack_spin[36]
+   2 effects/attack_spin[37]
+   3 effects/attack_spin[38]
+   4 effects/attack_spin[39]
+
+# +00BA: facings 14, 15
+animation flagged
+   0 effects/attack_spin[40]
+   1 effects/attack_spin[41]
+   2 effects/attack_spin[42]
+   3 effects/attack_spin[43]
+   4 effects/attack_spin[44]
+
+======== drift_minus_x_start_animation (113AB2, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/drift[0]
+   1 sonic/drift[8]
+   2 sonic/drift[9]
+
+======== drift_minus_x_animation (113ABA, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/drift[10]
+   1 sonic/drift[11]
+   2 sonic/drift[12]
+   3 sonic/drift[11]
+
+======== drift_plus_x_start_animation (113AC4, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/drift[0]
+   1 sonic/drift[3]
+   2 sonic/drift[4]
+
+======== drift_plus_x_animation (113ACC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 sonic/drift[5]
+   1 sonic/drift[6]
+   2 sonic/drift[7]
+   3 sonic/drift[6]
+
+======== stuck_effect_animation (113CA6, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 effects/stuck_impact[0]
+   1 effects/stuck_impact[1]
+
+# +0006: no reader of this piece reads these bytes as part of it: kept as they are
+bytes 04 04 03 02 01 00 00 00 02 00 00 00 00 00 01 80
+bytes 01 80 00 00 00 00 03 80 02 80 03 00 00 00 00 00
+bytes 00 00 00 00 00
+
+======== ledge_recover_headings (113CD1, u16x4) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0180 0280 0380 0080
+
+======== floor_type_player_states (113CD9, floor_type_player_states) ========
+# floor_type_player_states: by floor_type, the player state the floor forces (player_move; 00 none):
+# 02 climbable wall -> 0A (climbing), 03 -> 10 (launched), 08 -> 25 (the floor type 8 sequence).
+floor_type 00  state 0x00
+floor_type 01  state 0x00
+floor_type 02  state 0x0A
+floor_type 03  state 0x10
+floor_type 04  state 0x00
+floor_type 05  state 0x00
+floor_type 06  state 0x00
+floor_type 07  state 0x00
+floor_type 08  state 0x25
+floor_type 09  state 0x00
+floor_type 0A  state 0x00
+floor_type 0B  state 0x00
+floor_type 0C  state 0x00
+floor_type 0D  state 0x00
+
+======== screen_edge_scroll_carry_flags (113CE7, screen_edge_scroll_carry_flags) ========
+# screen_edge_scroll_carry_flags (keep_player_on_screen): by row and screen edge, FF = when that edge
+# pushes a player back, the scroll also carries the player along. row = camera_scroll_direction >> 8
+# (the direction in quarters: 0-3), + 4 when the direction lies between two quarters (its low byte
+# is not 0).
+row 0  top 0x00  right 0x00  bottom 0xFF  left 0x00
+row 1  top 0x00  right 0x00  bottom 0x00  left 0xFF
+row 2  top 0xFF  right 0x00  bottom 0x00  left 0x00
+row 3  top 0x00  right 0xFF  bottom 0x00  left 0x00
+row 4  top 0x00  right 0x00  bottom 0xFF  left 0xFF
+row 5  top 0xFF  right 0x00  bottom 0x00  left 0xFF
+row 6  top 0xFF  right 0xFF  bottom 0x00  left 0x00
+row 7  top 0x00  right 0xFF  bottom 0xFF  left 0x00
+# after the table: words no code found reads
+words 000C 8130 0074 8140 00DC 8150
+
+======== skid_dust_animation (113D13, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 effects/skid_dust[0]
+   1 effects/skid_dust[1]
+   2 effects/skid_dust[2]
+   3 effects/skid_dust[3]
+   4 effects/skid_dust[4]
+   5 effects/skid_dust[5]
+
+# +000E: no reader of this piece reads these bytes as part of it: kept as they are
+words 0103 0103 0103 0002 0002 0002 0002 0002
+words 0300 0100 0300 0100 0300 0100 0200 0000
+words 0200 0000 0200 0000 0200 0000 0200 0000
+words 0280 0380 0080 0180
+
+======== player_palette_lists (113D59, player_palette_list_table) ========
+# player_palette_lists (player_reset): per stage, each character's palette list (player 80
+# palette_list; the player's palette is the list's word +2)
+stage 00: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 01: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 02: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 03: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 04: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 05: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 06: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 07: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 08: sonic sonic_stage_08_palette_list  ray ray_stage_08_palette_list  mighty mighty_stage_08_palette_list
+stage 09: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 0A: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 0B: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 0C: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 0D: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 0E: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 0F: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 10: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 11: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+stage 12: sonic sonic_palette_list  ray ray_palette_list  mighty mighty_palette_list
+
+======== floor_block_side_codes (113E95, floor_block_side_codes) ========
+# floor_block_side_codes: by outcode (where a point lies around a floor block: 1 past x max, 2 before
+# x min, 4 before y min, 8 past y max), the side: 0 y min side (or inside), 1 x max, 2 y max, 3 x min
+# (get_floor_block_side), and 4-7 the corners (get_floor_block_side_or_corner, unused).
+outcode 00  side 0x00
+outcode 01  side 0x01
+outcode 02  side 0x03
+outcode 03  side 0x00
+outcode 04  side 0x00
+outcode 05  side 0x05
+outcode 06  side 0x04
+outcode 07  side 0x00
+outcode 08  side 0x02
+outcode 09  side 0x06
+outcode 0A  side 0x07
+# after the table: 16 words (angles 0-3FF by their values) no code found reads
+words 0080 00A1 00CC 010F 0180 01F1 0234 025F
+words 0280 02A1 02CC 030F 0380 03F1 0034 005F
+
+======== heading_speed_factors (113EC0, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0200 01AA 0143 010F 0100 010F 0143 01AA
+8: 0200 01AA 0143 010F 0100 010F 0143 01AA
+
+======== screen_edge_push_directions (113EE0, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0200 0280
+2: 0300 0380
+4: 0000 0080
+6: 0100 0180
+8: 0000
+
+======== max_health_by_setting (113EF2, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 001E 0000
+2: 001E 0000
+4: 0018 0000
+6: 0018 0000
+8: 003E 0003
+A: 001A 0010
+C: 001A 001D
+E: 001A
+
+======== hud_gauge_positions_3p (113F10, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0020 00C7
+2: 0088 00C7
+4: 00F0 00C7
+
+======== hud_gauge_positions_2p (113F1C, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0020 00C7
+2: 00F0 00C7
+
+======== hud_portrait_positions_3p (113F24, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0008 00BE
+2: 0070 00BE
+4: 00D8 00BE
+
+======== hud_portrait_positions_2p (113F30, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0008 00BE
+2: 00D8 00BE
+
+======== hud_portrait_sprites (113F38, u16x2) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 89C8 8850
+2: 89D8 88B0
+4: 89D0 8880
+
+======== hud_stage_rings_positions (113F44, hud_stage_rings_positions) ========
+# hud_stage_rings_positions: by player, the text layer cell where draw_player_stage_rings (unused)
+# writes stage_rings in hex (0x310000 + position; the layer is 64 cells wide from 0xF000).
+player 0  position 0xFB8C  # row 23, column 6
+player 1  position 0xFBA6  # row 23, column 19
+player 2  position 0xFBC0  # row 23, column 32
+
+======== floor_1_facing_bases (113F4A, floor_1_facing_bases) ========
+# floor_1_facing_bases: on floor type 1, by floor_attribute (1-4), the first of the five facings
+# (base .. base + 4) that switch player_animate_run_cycle to the alternate run animations; entry 0
+# is not read.
+attribute 0  facing 0x00
+attribute 1  facing 0x00
+attribute 2  facing 0x04
+attribute 3  facing 0x08
+attribute 4  facing 0x0C
+
+======== fall_sprite_priorities (113F7F, s8x4) ========
+# s8 values, decimal; the index of each line's first value in hex
+00:      1      1      0      0
+04:      0      0      0      0
+08:      1      1      1      1
+0C:      2      2      2      2
+10:      2      2      0      2
+14:      1      0      2      2
+18:     -1     -1     -1     -1
+1C:      0      0      0      1
+
+======== hop_speeds_by_speed (113F9F, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:     -4     -5     -6     -7     -8     -8
+
+======== shrink_away_positions (113FAB, s16x2) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:    160    112
+2:   -480    112
+4:    480      0
+
+======== hud_prompt_positions_3p (113FB7, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 25 col 1
+row 25 col 14
+row 25 col 27
+
+======== hud_prompt_positions_2p (113FBD, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 25 col 1
+row 25 col 27
+
+======== hud_insert_coins_text (113FC1, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "Insert Coins"
+
+======== hud_push_start_text (113FCF, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "Push Start  "
+
+======== hud_wait_text (113FDD, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "    Wait    "
+
+======== hud_text_positions_3p (113FEB, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 23 col 1
+row 23 col 14
+row 23 col 27
+
+======== hud_text_positions_2p (113FF1, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 23 col 1
+row 23 col 27
+
+======== hud_message_blank_text (113FF5, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "             "
+          "             "
+          "             "
+          "             "
+
+======== opening_scene_player_positions (11402E, u16x3) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 00A0 00D0 0100
+03: 00A0 00D0 0100
+06: 00A0 00D0 0100
+09: 0060 00C0 00E0
+0C: 00A0 00D0 0100
+0F: 00E0 00C0 00E0
+12: 0060 00C0 00E0
+15: 00A0 00D0 0100
+18: 00E0 00C0 00E0
+
+======== attack_text (114064, c_string) ========
+# strings ended by a 0, one a line
+"ATTACK!"
+
+======== sinking_shadow_animation (11406C, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/sand_puff[0]
+   1 effects/sand_puff[1]
+   2 effects/sand_puff[2]
+
+======== player_state_stops_move (114074, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 00 00 00 FF 00 00 FF FF FF FF 00 00 00 FF FF FF
+10: 00 00 00 00 00 FF 00 00 00 00 00 FF 00 FF 00 00
+20: FF 00 00 00 00 00 00 FF FF FF 00 00 FF FF 00 FF
+30: 00 00 00 00 00 00 FF 00 00 00
+
+======== hud_continue_positions_3p (114122, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 23 col 1
+row 23 col 14
+row 23 col 27
+
+======== hud_continue_positions_2p (114128, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 23 col 1
+row 23 col 27
+
+======== hud_continue_text (11412C, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "CONTINUE ?"
+attr 0x00 "   "
+attr 0x00 "NAME ENTRY"
+attr 0x00 "PLAYER SELECT"
+
+======== hud_game_over_positions_3p (114158, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 25 col 1
+row 25 col 14
+row 25 col 27
+
+======== hud_game_over_positions_2p (11415E, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 25 col 1
+row 25 col 27
+
+======== hud_game_over_text (114162, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 " GAME OVER"
+attr 0x00 "Score"
+attr 0x02 "Score"
+attr 0x04 "Score"
+
+======== hud_ring_count_blank_text (114183, text_here) ========
+# print_text_here / print_text_lines texts: attribute (palette x 2 + the character's bit 8), the
+# characters, a 0; a further quoted line of the same text follows an FF (print_text_lines: next row)
+attr 0x00 "           "
+
+======== hud_ring_count_positions_3p (114190, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 26 col 4
+row 26 col 17
+row 26 col 30
+
+======== hud_ring_count_positions_2p (114196, text_cells) ========
+# text map cells (halfwords: 31F000 + row x 0x80 + column x 2), one a line
+row 26 col 4
+row 26 col 30
+
+======== tumble_effect_y_offsets (1142AE, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 0000 0000 0000 0000 0000 0008 0000 0004
+8: 0004 0000 0000
+
+======== tumble_effect_depth_offsets (1142C4, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:      8      8      8      8     -8     -8     -8     -8
+8:     -8     -8     -8     -8     -8      8      8      8
+
+======== blown_away_effect_animation (1142E4, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/burn[0]
+   1 effects/burn[1]
+   2 effects/burn[2]
+   3 effects/burn[3]
+   4 effects/burn[4]
+   5 effects/burn[5]
+   6 effects/burn[6]
+   7 effects/burn[7]
+
+======== tumble_effect_animation (1142F6, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/burn[0]
+   1 effects/burn[1]
+   2 effects/burn[2]
+   3 effects/burn[0]
+   4 effects/burn[1]
+   5 effects/burn[2]
+   6 effects/burn[3]
+   7 effects/burn[4]
+   8 effects/burn[5]
+   9 effects/burn[6]
+  10 effects/burn[7]
+
+======== pit_sinking_shadow_animation (114B30, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/pit_sinking_splash[0]
+   1 effects/pit_sinking_splash[1]
+   2 effects/pit_sinking_splash[2]
+
+======== edge_voice_scroll_ranges (114B38, edge_voice_scroll_ranges) ========
+# edge_voice_scroll_ranges: per stage, the scroll positions start .. start + length where
+# keep_player_on_screen plays the character's voice (39/43/4C) once when a screen edge pushes a
+# player and two or more play (length 0: never).
+stage 00  start 0x0000  length 0x0000
+stage 01  start 0x0000  length 0x0000
+stage 02  start 0x0000  length 0x0000
+stage 03  start 0x2000  length 0x4000
+stage 04  start 0x6000  length 0x2000
+stage 05  start 0x0000  length 0x0000
+stage 06  start 0x0000  length 0x0000
+stage 07  start 0x0000  length 0x0000
+stage 08  start 0x6300  length 0x1400
+stage 09  start 0x1D00  length 0x2800
+stage 0A  start 0x1300  length 0x2900
+stage 0B  start 0x0000  length 0x0000
+stage 0C  start 0x0000  length 0x0000
+stage 0D  start 0x0000  length 0x0000
+stage 0E  start 0x0000  length 0x0000
+stage 0F  start 0x0000  length 0x0000
+stage 10  start 0x2000  length 0x3000
+stage 11  start 0x0000  length 0x0000
+stage 12  start 0x0000  length 0x0000
+
+======== player_path_offsets (115528, player_path_offsets) ========
+# player_path_offsets: by path number + player (follow_player_path), the path's first record
+# (player_paths). Stored as offsets from player_path_offsets; 'none' = 0 (path 00 is no path).
+entry 00  none  # no path (path 00)
+entry 01  none  # no path (path 00)
+entry 02  0x1155D4  # player_paths, path 02, player 0
+entry 03  0x1155F6  # path 02, player 1
+entry 04  0x115618  # path 02, player 2
+entry 05  0x11563A  # path 05, player 0
+entry 06  0x11563A  # path 05, player 1
+entry 07  0x11563A  # path 05, player 2
+entry 08  0x115644  # path 08, player 0
+entry 09  0x11564E  # path 08, player 1
+entry 0A  0x115658  # path 08, player 2
+entry 0B  0x11566A  # path 0B, player 0
+entry 0C  0x11566A  # path 0B, player 1
+entry 0D  0x11566A  # path 0B, player 2
+entry 0E  0x115674  # path 0E, player 0
+entry 0F  0x115686  # path 0E, player 1
+entry 10  0x115698  # path 0E, player 2
+entry 11  0x115662  # path 11, player 0
+entry 12  0x115662  # path 11, player 1
+entry 13  0x115662  # path 11, player 2
+entry 14  0x1156AA  # path 14, player 0
+entry 15  0x1156AA  # path 14, player 1
+entry 16  0x1156AA  # path 14, player 2
+entry 17  0x1156E4  # path 17, player 0
+entry 18  0x1156E4  # path 17, player 1
+entry 19  0x1156E4  # path 17, player 2
+entry 1A  0x1156F6  # path 1A, player 0
+entry 1B  0x115710  # path 1A, player 1
+entry 1C  0x115732  # path 1A, player 2
+entry 1D  0x115754  # path 1D, player 0
+entry 1E  0x115754  # path 1D, player 1
+entry 1F  0x115754  # path 1D, player 2
+entry 20  0x11575E  # path 20, player 0
+entry 21  0x11575E  # path 20, player 1
+entry 22  0x11575E  # path 20, player 2
+entry 23  0x115768  # path 23, player 0
+entry 24  0x115768  # path 23, player 1
+entry 25  0x115768  # path 23, player 2
+entry 26  0x115772  # path 26, player 0
+entry 27  0x115772  # path 26, player 1
+entry 28  0x115772  # path 26, player 2
+entry 29  0x11577C  # path 29, player 0
+entry 2A  0x11578E  # path 29, player 1
+entry 2B  0x1157A0  # path 29, player 2
+entry 2C  0x1157B2  # path 2C, player 0
+entry 2D  0x1157B2  # path 2C, player 1
+entry 2E  0x1157B2  # path 2C, player 2
+entry 2F  0x1157BC  # path 2F, player 0
+entry 30  0x1157BC  # path 2F, player 1
+entry 31  0x1157BC  # path 2F, player 2
+entry 32  0x1157C6  # path 32, player 0
+entry 33  0x1157C6  # path 32, player 1
+entry 34  0x1157C6  # path 32, player 2
+entry 35  0x1157D8  # path 35, player 0
+entry 36  0x1157D8  # path 35, player 1
+entry 37  0x1157D8  # path 35, player 2
+entry 38  0x1157EA  # path 38, player 0
+entry 39  0x1157EA  # path 38, player 1
+entry 3A  0x1157EA  # path 38, player 2
+entry 3B  0x1157FC  # path 3B, player 0
+entry 3C  0x1157FC  # path 3B, player 1
+entry 3D  0x1157FC  # path 3B, player 2
+entry 3E  0x115806  # path 3E, player 0
+entry 3F  0x115820  # path 3E, player 1
+entry 40  0x11583A  # path 3E, player 2
+entry 41  0x115854  # path 41, player 0
+entry 42  0x115876  # path 41, player 1
+entry 43  0x115898  # path 41, player 2
+entry 44  0x1158BA  # path 44, player 0
+entry 45  0x1158D4  # path 44, player 1
+entry 46  0x1158EE  # path 44, player 2
+entry 47  0x115908  # path 47, player 0
+entry 48  0x115908  # path 47, player 1
+entry 49  0x115908  # path 47, player 2
+entry 4A  0x115912  # path 4A, player 0
+entry 4B  0x11592C  # path 4A, player 1
+entry 4C  0x115946  # path 4A, player 2
+entry 4D  0x115960  # path 4D, player 0
+entry 4E  0x11597A  # path 4D, player 1
+entry 4F  0x115994  # path 4D, player 2
+entry 50  0x1159AE  # path 50, player 0
+entry 51  0x1159C8  # path 50, player 1
+entry 52  0x1159E2  # path 50, player 2
+entry 53  0x1159FC  # path 53, player 0
+entry 54  0x115A0E  # path 53, player 1
+entry 55  0x115A20  # path 53, player 2
+
+======== player_paths (1155D4, player_paths) ========
+# The paths players walk on their own (follow_player_path): stage entries, goal exits, scripted walks.
+# player_path_offsets gives, per path number + player, the address of the path's first record. A record
+# is 'move' (walk at 'speed' toward x, y; flags bit 0: jump on the way (state 4), bit 1: go on to the
+# next record without arriving) or 'wait' (stand for 'frames'); 'end' (a word with bit 15 set) stops
+# the walk. A path without an 'end' runs on into the next one.
+path 0x1155D4
+move  speed 0x0300  x -3757  y 4006
+move  speed 0x0300  x -3552  y 4080  # 0x1155DC
+move  speed 0x0010  x -3568  y 4080  flags 0x0002  # 0x1155E4
+wait  frames 120  # 0x1155EC
+end
+path 0x1155F6
+move  speed 0x0320  x -3776  y 4006
+move  speed 0x0320  x -3552  y 4096  # 0x1155FE
+move  speed 0x0010  x -3568  y 4096  flags 0x0002  # 0x115606
+wait  frames 120  # 0x11560E
+end
+path 0x115618
+move  speed 0x0340  x -3776  y 4006
+move  speed 0x0340  x -3552  y 4112  # 0x115620
+move  speed 0x0010  x -3568  y 4112  flags 0x0002  # 0x115628
+wait  frames 120  # 0x115630
+end
+path 0x11563A
+wait  frames 240
+end
+path 0x115644
+move  speed 0x0360  x -4593  y 5494
+end
+path 0x11564E
+move  speed 0x0280  x -4593  y 5526
+end
+path 0x115658
+move  speed 0x0320  x -4593  y 5462
+end
+path 0x115662
+move  speed 0x03A0  x  -399  y 1129
+move  speed 0x0200  x  -297  y 1118  # 0x11566A
+end
+path 0x115674
+move  speed 0x0100  x   416  y 5424
+wait  frames 160  # 0x11567C
+end
+path 0x115686
+move  speed 0x00F0  x   416  y 5440
+wait  frames 160  # 0x11568E
+end
+path 0x115698
+move  speed 0x00E0  x   416  y 5456
+wait  frames 160  # 0x1156A0
+end
+path 0x1156AA
+wait  frames  40
+move  speed 0x0400  x  3456  y 4528  # 0x1156B2
+move  speed 0x0400  x  2592  y 4528  # 0x1156BA
+move  speed 0x0400  x  2592  y 4528  flags 0x0001  # 0x1156C2
+move  speed 0x0400  x  1856  y 4528  # 0x1156CA
+move  speed 0x0400  x  1856  y 4528  flags 0x0001  # 0x1156D2
+move  speed 0x0400  x -2209  y 4528  # 0x1156DA
+end
+path 0x1156E4
+move  speed 0x0400  x  2320  y 4315
+move  speed 0x0400  x  2432  y 4315  # 0x1156EC
+end
+path 0x1156F6
+move  speed 0x0400  x  4608  y 2208
+move  speed 0x0010  x  4616  y 2208  flags 0x0002  # 0x1156FE
+wait  frames 148  # 0x115706
+end
+path 0x115710
+move  speed 0x0300  x  4704  y 2208
+move  speed 0x0300  x  4592  y 2272  # 0x115718
+move  speed 0x0010  x  4608  y 2272  flags 0x0002  # 0x115720
+wait  frames 136  # 0x115728
+end
+path 0x115732
+move  speed 0x0200  x  4704  y 2208
+move  speed 0x0300  x  4576  y 2336  # 0x11573A
+move  speed 0x0010  x  4592  y 2336  flags 0x0002  # 0x115742
+wait  frames 124  # 0x11574A
+end
+path 0x115754
+wait  frames 112
+end
+path 0x11575E
+move  speed 0x0400  x  -960  y 2800
+end
+path 0x115768
+move  speed 0x0300  x  -704  y 2880
+end
+path 0x115772
+move  speed 0x0400  x -1378  y 5120
+end
+path 0x11577C
+move  speed 0x0400  x  4112  y 5385
+wait  frames 120  # 0x115784
+end
+path 0x11578E
+move  speed 0x03C0  x  4128  y 5388
+wait  frames 120  # 0x115796
+end
+path 0x1157A0
+move  speed 0x0380  x  4152  y 5392
+wait  frames 120  # 0x1157A8
+end
+path 0x1157B2
+move  speed 0x0400  x  1972  y 4736
+end
+path 0x1157BC
+move  speed 0x0500  x  -125  y 3664
+end
+path 0x1157C6
+move  speed 0x0400  x  3459  y 6427
+move  speed 0x0400  x  3588  y 6427  # 0x1157CE
+end
+path 0x1157D8
+move  speed 0x0400  x  1183  y 3827
+move  speed 0x0400  x  1327  y 3803  # 0x1157E0
+end
+path 0x1157EA
+move  speed 0x0400  x  -920  y 1101
+move  speed 0x0400  x  -920  y  976  # 0x1157F2
+end
+path 0x1157FC
+move  speed 0x0400  x  1329  y 1698
+end
+path 0x115806
+move  speed 0x0400  x  1952  y 2752
+move  speed 0x0010  x  1968  y 2768  flags 0x0002  # 0x11580E
+wait  frames  30  # 0x115816
+end
+path 0x115820
+move  speed 0x0400  x  1975  y 2768
+move  speed 0x0010  x  1984  y 2784  flags 0x0002  # 0x115828
+wait  frames  30  # 0x115830
+end
+path 0x11583A
+move  speed 0x0400  x  2000  y 2784
+move  speed 0x0010  x  2016  y 2800  flags 0x0002  # 0x115842
+wait  frames  30  # 0x11584A
+end
+path 0x115854
+move  speed 0x0400  x   -81  y  463
+move  speed 0x0400  x  -184  y  550  # 0x11585C
+move  speed 0x0010  x  -168  y  534  flags 0x0002  # 0x115864
+wait  frames  30  # 0x11586C
+end
+path 0x115876
+move  speed 0x0400  x   -81  y  463
+move  speed 0x0400  x  -152  y  582  # 0x11587E
+move  speed 0x0010  x  -136  y  566  flags 0x0002  # 0x115886
+wait  frames  30  # 0x11588E
+end
+path 0x115898
+move  speed 0x0400  x   -81  y  463
+move  speed 0x0400  x  -136  y  598  # 0x1158A0
+move  speed 0x0010  x  -120  y  582  flags 0x0002  # 0x1158A8
+wait  frames  30  # 0x1158B0
+end
+path 0x1158BA
+move  speed 0x0400  x   310  y 2114
+move  speed 0x0010  x   326  y 2114  flags 0x0002  # 0x1158C2
+wait  frames  30  # 0x1158CA
+end
+path 0x1158D4
+move  speed 0x0400  x   342  y 2114
+move  speed 0x0010  x   358  y 2114  flags 0x0002  # 0x1158DC
+wait  frames  30  # 0x1158E4
+end
+path 0x1158EE
+move  speed 0x0400  x   374  y 2114
+move  speed 0x0010  x   390  y 2114  flags 0x0002  # 0x1158F6
+wait  frames  30  # 0x1158FE
+end
+path 0x115908
+move  speed 0x0400  x -2183  y 4068
+end
+path 0x115912
+move  speed 0x0400  x  -702  y 1339
+move  speed 0x0010  x  -718  y 1339  flags 0x0002  # 0x11591A
+wait  frames  30  # 0x115922
+end
+path 0x11592C
+move  speed 0x0400  x  -670  y 1339
+move  speed 0x0010  x  -686  y 1339  flags 0x0002  # 0x115934
+wait  frames  30  # 0x11593C
+end
+path 0x115946
+move  speed 0x0400  x  -638  y 1339
+move  speed 0x0010  x  -654  y 1339  flags 0x0002  # 0x11594E
+wait  frames  30  # 0x115956
+end
+path 0x115960
+move  speed 0x0400  x   273  y 1035
+move  speed 0x0010  x   273  y 1051  flags 0x0002  # 0x115968
+wait  frames   2  # 0x115970
+end
+path 0x11597A
+move  speed 0x0400  x   320  y 1035
+move  speed 0x0010  x   320  y 1051  flags 0x0002  # 0x115982
+wait  frames   2  # 0x11598A
+end
+path 0x115994
+move  speed 0x0400  x   384  y 1035
+move  speed 0x0010  x   384  y 1051  flags 0x0002  # 0x11599C
+wait  frames   2  # 0x1159A4
+end
+path 0x1159AE
+move  speed 0x0400  x   272  y  870
+move  speed 0x0010  x   272  y  886  flags 0x0002  # 0x1159B6
+wait  frames   2  # 0x1159BE
+end
+path 0x1159C8
+move  speed 0x0400  x   304  y  870
+move  speed 0x0010  x   304  y  886  flags 0x0002  # 0x1159D0
+wait  frames   2  # 0x1159D8
+end
+path 0x1159E2
+move  speed 0x0400  x   336  y  870
+move  speed 0x0010  x   336  y  886  flags 0x0002  # 0x1159EA
+wait  frames   2  # 0x1159F2
+end
+path 0x1159FC
+move  speed 0x0400  x    70  y  726
+move  speed 0x0400  x    22  y  726  # 0x115A04
+end
+path 0x115A0E
+move  speed 0x0400  x    70  y  784
+move  speed 0x0400  x    22  y  784  # 0x115A16
+end
+path 0x115A20
+move  speed 0x0400  x    70  y  848
+move  speed 0x0400  x    22  y  848  # 0x115A28
+end

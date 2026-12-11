@@ -1,0 +1,242 @@
+{
+ "sheet": "stage_10/rope_bridge",
+ "description": "the rope bridge (rope_bridge_plank_update, draw_rope_bridge_ropes, stage_10.c)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10594E",
+  "0x105AAE"
+ ],
+ "rows": [
+  {
+   "row": "even_plank_fall",
+   "first": 0,
+   "frames": 8
+  },
+  {
+   "row": "odd_plank_fall",
+   "first": 8,
+   "frames": 7
+  },
+  {
+   "row": "rope",
+   "first": 15,
+   "frames": 1
+  },
+  {
+   "row": "slack_rope",
+   "first": 16,
+   "frames": 1
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "9CA0",
+   "x": 0,
+   "y": 0,
+   "width": 88,
+   "height": 47,
+   "word": "241E21",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "9CA8",
+   "x": 90,
+   "y": 0,
+   "width": 88,
+   "height": 53,
+   "word": "242026",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "9CB0",
+   "x": 180,
+   "y": 0,
+   "width": 80,
+   "height": 58,
+   "word": "24226D",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "9CB8",
+   "x": 262,
+   "y": 0,
+   "width": 80,
+   "height": 61,
+   "word": "2424B1",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "9CC0",
+   "x": 344,
+   "y": 0,
+   "width": 72,
+   "height": 65,
+   "word": "242713",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "9CC8",
+   "x": 418,
+   "y": 0,
+   "width": 72,
+   "height": 69,
+   "word": "24295C",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "9CD0",
+   "x": 492,
+   "y": 0,
+   "width": 72,
+   "height": 72,
+   "word": "242BC9",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "9CD8",
+   "x": 566,
+   "y": 0,
+   "width": 56,
+   "height": 76,
+   "word": "242E51",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "9CE0",
+   "x": 0,
+   "y": 78,
+   "width": 88,
+   "height": 38,
+   "word": "243065",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "9CE8",
+   "x": 90,
+   "y": 78,
+   "width": 88,
+   "height": 27,
+   "word": "243207",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "9CF0",
+   "x": 180,
+   "y": 78,
+   "width": 88,
+   "height": 24,
+   "word": "243330",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "9CF8",
+   "x": 270,
+   "y": 78,
+   "width": 88,
+   "height": 37,
+   "word": "243438",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 12,
+   "frame": "9D00",
+   "x": 360,
+   "y": 78,
+   "width": 80,
+   "height": 48,
+   "word": "2435CF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 13,
+   "frame": "9D08",
+   "x": 442,
+   "y": 78,
+   "width": 72,
+   "height": 60,
+   "word": "2437AF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 14,
+   "frame": "9D10",
+   "x": 516,
+   "y": 78,
+   "width": 64,
+   "height": 69,
+   "word": "2439CB",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 15,
+   "frame": "9D18",
+   "x": 0,
+   "y": 149,
+   "width": 8,
+   "height": 224,
+   "word": "243BF3",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 16,
+   "frame": "9D20",
+   "x": 0,
+   "y": 375,
+   "width": 24,
+   "height": 214,
+   "word": "243CD3",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

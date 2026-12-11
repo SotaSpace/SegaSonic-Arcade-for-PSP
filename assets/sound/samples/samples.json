@@ -1,0 +1,1234 @@
+{
+ "notes": [
+  "Each WAV goes back into the sound region at 'offset', one byte a WAV sample: +m is 128 + m and -m is 127 - m (the RF5C68's sign and magnitude), 255 is never used. A sample ends at the end byte (FFh) the build puts after it; it can grow up to the next piece's offset.",
+  "'samples' are its numbers in pcm_sample_headers; an unused piece is data no header points at.",
+  "The rate is nominal: the driver sets the pitch of every note."
+ ],
+ "pieces": [
+  {
+   "file": "sample_00.wav",
+   "offset": "100000",
+   "samples": [
+    "00"
+   ]
+  },
+  {
+   "file": "sample_01.wav",
+   "offset": "101300",
+   "samples": [
+    "01"
+   ]
+  },
+  {
+   "file": "sample_02.wav",
+   "offset": "103700",
+   "samples": [
+    "02"
+   ]
+  },
+  {
+   "file": "sample_03.wav",
+   "offset": "105900",
+   "samples": [
+    "03"
+   ]
+  },
+  {
+   "file": "sample_04.wav",
+   "offset": "107800",
+   "samples": [
+    "04"
+   ]
+  },
+  {
+   "file": "sample_05.wav",
+   "offset": "10A900",
+   "samples": [
+    "05"
+   ]
+  },
+  {
+   "file": "sample_06.wav",
+   "offset": "10BC00",
+   "samples": [
+    "06"
+   ]
+  },
+  {
+   "file": "sample_07.wav",
+   "offset": "10C900",
+   "samples": [
+    "07"
+   ]
+  },
+  {
+   "file": "sample_08.wav",
+   "offset": "10E200",
+   "samples": [
+    "08"
+   ]
+  },
+  {
+   "file": "sample_09.wav",
+   "offset": "10EB00",
+   "samples": [
+    "09"
+   ]
+  },
+  {
+   "file": "sample_0A.wav",
+   "offset": "110D00",
+   "samples": [
+    "0A"
+   ]
+  },
+  {
+   "file": "sample_0B.wav",
+   "offset": "112700",
+   "samples": [
+    "0B"
+   ]
+  },
+  {
+   "file": "sample_0C.wav",
+   "offset": "114400",
+   "samples": [
+    "0C"
+   ]
+  },
+  {
+   "file": "sample_0D.wav",
+   "offset": "115700",
+   "samples": [
+    "0D"
+   ]
+  },
+  {
+   "file": "sample_0E.wav",
+   "offset": "117200",
+   "samples": [
+    "0E"
+   ]
+  },
+  {
+   "file": "sample_0F.wav",
+   "offset": "118100",
+   "samples": [
+    "0F"
+   ]
+  },
+  {
+   "file": "sample_10.wav",
+   "offset": "118F00",
+   "samples": [
+    "10"
+   ]
+  },
+  {
+   "file": "sample_11.wav",
+   "offset": "11BA00",
+   "samples": [
+    "11"
+   ]
+  },
+  {
+   "file": "sample_12.wav",
+   "offset": "11EC00",
+   "samples": [
+    "12"
+   ]
+  },
+  {
+   "file": "sample_13.wav",
+   "offset": "121600",
+   "samples": [
+    "13"
+   ]
+  },
+  {
+   "file": "sample_14.wav",
+   "offset": "124F00",
+   "samples": [
+    "14"
+   ]
+  },
+  {
+   "file": "sample_15.wav",
+   "offset": "126D00",
+   "samples": [
+    "15"
+   ]
+  },
+  {
+   "file": "sample_16.wav",
+   "offset": "127900",
+   "samples": [
+    "16"
+   ]
+  },
+  {
+   "file": "sample_17.wav",
+   "offset": "12C900",
+   "samples": [
+    "17"
+   ]
+  },
+  {
+   "file": "sample_18.wav",
+   "offset": "12FA00",
+   "samples": [
+    "18"
+   ]
+  },
+  {
+   "file": "sample_19.wav",
+   "offset": "133700",
+   "samples": [
+    "19"
+   ]
+  },
+  {
+   "file": "sample_1A.wav",
+   "offset": "135300",
+   "samples": [
+    "1A"
+   ]
+  },
+  {
+   "file": "sample_1B.wav",
+   "offset": "135D00",
+   "samples": [
+    "1B"
+   ]
+  },
+  {
+   "file": "sample_1C.wav",
+   "offset": "136800",
+   "samples": [
+    "1C"
+   ]
+  },
+  {
+   "file": "sample_1D.wav",
+   "offset": "137600",
+   "samples": [
+    "1D"
+   ]
+  },
+  {
+   "file": "sample_1E.wav",
+   "offset": "138400",
+   "samples": [
+    "1E"
+   ]
+  },
+  {
+   "file": "sample_1F.wav",
+   "offset": "138D00",
+   "samples": [
+    "1F"
+   ]
+  },
+  {
+   "file": "sample_20.wav",
+   "offset": "13A400",
+   "samples": [
+    "20"
+   ]
+  },
+  {
+   "file": "sample_21.wav",
+   "offset": "13E100",
+   "samples": [
+    "21"
+   ]
+  },
+  {
+   "file": "sample_22.wav",
+   "offset": "145400",
+   "samples": [
+    "22"
+   ]
+  },
+  {
+   "file": "sample_23.wav",
+   "offset": "14CD00",
+   "samples": [
+    "23"
+   ]
+  },
+  {
+   "file": "sample_24.wav",
+   "offset": "14E300",
+   "samples": [
+    "24"
+   ]
+  },
+  {
+   "file": "sample_25.wav",
+   "offset": "158D00",
+   "samples": [
+    "25"
+   ]
+  },
+  {
+   "file": "sample_26.wav",
+   "offset": "15B100",
+   "samples": [
+    "26"
+   ]
+  },
+  {
+   "file": "sample_27.wav",
+   "offset": "15D800",
+   "samples": [
+    "27"
+   ]
+  },
+  {
+   "file": "sample_28.wav",
+   "offset": "15EC00",
+   "samples": [
+    "28"
+   ]
+  },
+  {
+   "file": "sample_29.wav",
+   "offset": "163900",
+   "samples": [
+    "29"
+   ]
+  },
+  {
+   "file": "sample_2A.wav",
+   "offset": "163E00",
+   "samples": [
+    "2A"
+   ]
+  },
+  {
+   "file": "sample_2B.wav",
+   "offset": "16A600",
+   "samples": [
+    "2B"
+   ]
+  },
+  {
+   "file": "sample_2C.wav",
+   "offset": "16B100",
+   "samples": [
+    "2C"
+   ]
+  },
+  {
+   "file": "sample_2D.wav",
+   "offset": "175A00",
+   "samples": [
+    "2D"
+   ]
+  },
+  {
+   "file": "sample_2E.wav",
+   "offset": "178900",
+   "samples": [
+    "2E"
+   ]
+  },
+  {
+   "file": "sample_2F.wav",
+   "offset": "179E00",
+   "samples": [
+    "2F"
+   ]
+  },
+  {
+   "file": "sample_AB.wav",
+   "offset": "17C700",
+   "samples": [
+    "AB"
+   ]
+  },
+  {
+   "file": "sample_AC.wav",
+   "offset": "17DE00",
+   "samples": [
+    "AC"
+   ]
+  },
+  {
+   "file": "sample_AD.wav",
+   "offset": "180000",
+   "samples": [
+    "AD"
+   ]
+  },
+  {
+   "file": "sample_AE.wav",
+   "offset": "181200",
+   "samples": [
+    "AE"
+   ]
+  },
+  {
+   "file": "sample_30.wav",
+   "offset": "200000",
+   "samples": [
+    "30"
+   ]
+  },
+  {
+   "file": "sample_31.wav",
+   "offset": "20B600",
+   "samples": [
+    "31"
+   ]
+  },
+  {
+   "file": "sample_32.wav",
+   "offset": "214B00",
+   "samples": [
+    "32"
+   ]
+  },
+  {
+   "file": "sample_33.wav",
+   "offset": "21DD00",
+   "samples": [
+    "33"
+   ]
+  },
+  {
+   "file": "sample_34.wav",
+   "offset": "224E00",
+   "samples": [
+    "34"
+   ]
+  },
+  {
+   "file": "sample_35.wav",
+   "offset": "22BC00",
+   "samples": [
+    "35"
+   ]
+  },
+  {
+   "file": "sample_36.wav",
+   "offset": "231900",
+   "samples": [
+    "36"
+   ]
+  },
+  {
+   "file": "sample_37.wav",
+   "offset": "237400",
+   "samples": [
+    "37"
+   ]
+  },
+  {
+   "file": "sample_38.wav",
+   "offset": "23C900",
+   "samples": [
+    "38"
+   ]
+  },
+  {
+   "file": "sample_39.wav",
+   "offset": "241E00",
+   "samples": [
+    "39"
+   ]
+  },
+  {
+   "file": "sample_3A.wav",
+   "offset": "247000",
+   "samples": [
+    "3A"
+   ]
+  },
+  {
+   "file": "sample_3B.wav",
+   "offset": "24C100",
+   "samples": [
+    "3B"
+   ]
+  },
+  {
+   "file": "sample_3C.wav",
+   "offset": "250C00",
+   "samples": [
+    "3C"
+   ]
+  },
+  {
+   "file": "sample_3D.wav",
+   "offset": "255400",
+   "samples": [
+    "3D"
+   ]
+  },
+  {
+   "file": "sample_3E.wav",
+   "offset": "259900",
+   "samples": [
+    "3E"
+   ]
+  },
+  {
+   "file": "sample_3F.wav",
+   "offset": "25D700",
+   "samples": [
+    "3F"
+   ]
+  },
+  {
+   "file": "sample_40.wav",
+   "offset": "260500",
+   "samples": [
+    "40"
+   ]
+  },
+  {
+   "file": "sample_41.wav",
+   "offset": "263200",
+   "samples": [
+    "41"
+   ]
+  },
+  {
+   "file": "sample_42.wav",
+   "offset": "265D00",
+   "samples": [
+    "42"
+   ]
+  },
+  {
+   "file": "sample_43.wav",
+   "offset": "268700",
+   "samples": [
+    "43"
+   ]
+  },
+  {
+   "file": "sample_44.wav",
+   "offset": "26B100",
+   "samples": [
+    "44"
+   ]
+  },
+  {
+   "file": "sample_45.wav",
+   "offset": "26D300",
+   "samples": [
+    "45"
+   ]
+  },
+  {
+   "file": "sample_46.wav",
+   "offset": "26F100",
+   "samples": [
+    "46"
+   ]
+  },
+  {
+   "file": "sample_47.wav",
+   "offset": "270E00",
+   "samples": [
+    "47"
+   ]
+  },
+  {
+   "file": "sample_48.wav",
+   "offset": "272A00",
+   "samples": [
+    "48"
+   ]
+  },
+  {
+   "file": "sample_49.wav",
+   "offset": "274100",
+   "samples": [
+    "49"
+   ]
+  },
+  {
+   "file": "sample_4A.wav",
+   "offset": "275600",
+   "samples": [
+    "4A"
+   ]
+  },
+  {
+   "file": "sample_4B.wav",
+   "offset": "276B00",
+   "samples": [
+    "4B"
+   ]
+  },
+  {
+   "file": "sample_4C.wav",
+   "offset": "278000",
+   "samples": [
+    "4C"
+   ]
+  },
+  {
+   "file": "sample_4D.wav",
+   "offset": "279300",
+   "samples": [
+    "4D"
+   ]
+  },
+  {
+   "file": "sample_4E.wav",
+   "offset": "27A500",
+   "samples": [
+    "4E"
+   ]
+  },
+  {
+   "file": "sample_4F.wav",
+   "offset": "27B600",
+   "samples": [
+    "4F"
+   ]
+  },
+  {
+   "file": "sample_50.wav",
+   "offset": "27C400",
+   "samples": [
+    "50"
+   ]
+  },
+  {
+   "file": "sample_51.wav",
+   "offset": "27CF00",
+   "samples": [
+    "51"
+   ]
+  },
+  {
+   "file": "sample_52.wav",
+   "offset": "27DB00",
+   "samples": [
+    "52"
+   ]
+  },
+  {
+   "file": "sample_53.wav",
+   "offset": "27E600",
+   "samples": [
+    "53"
+   ]
+  },
+  {
+   "file": "sample_54.wav",
+   "offset": "27F000",
+   "samples": [
+    "54"
+   ]
+  },
+  {
+   "file": "sample_55.wav",
+   "offset": "280000",
+   "samples": [
+    "55"
+   ]
+  },
+  {
+   "file": "sample_56.wav",
+   "offset": "286A00",
+   "samples": [
+    "56"
+   ]
+  },
+  {
+   "file": "sample_57.wav",
+   "offset": "296B00",
+   "samples": [
+    "57"
+   ]
+  },
+  {
+   "file": "sample_58.wav",
+   "offset": "2A1300",
+   "samples": [
+    "58"
+   ]
+  },
+  {
+   "file": "sample_59.wav",
+   "offset": "2A7300",
+   "samples": [
+    "59"
+   ]
+  },
+  {
+   "file": "sample_5A.wav",
+   "offset": "2AF000",
+   "samples": [
+    "5A"
+   ]
+  },
+  {
+   "file": "sample_5B.wav",
+   "offset": "2C4500",
+   "samples": [
+    "5B"
+   ]
+  },
+  {
+   "file": "sample_5C.wav",
+   "offset": "2D4100",
+   "samples": [
+    "5C"
+   ]
+  },
+  {
+   "file": "sample_5D.wav",
+   "offset": "2DB400",
+   "samples": [
+    "5D"
+   ]
+  },
+  {
+   "file": "sample_5E.wav",
+   "offset": "2EC600",
+   "samples": [
+    "5E"
+   ]
+  },
+  {
+   "file": "sample_5F.wav",
+   "offset": "300000",
+   "samples": [
+    "5F"
+   ]
+  },
+  {
+   "file": "sample_60.wav",
+   "offset": "304900",
+   "samples": [
+    "60"
+   ]
+  },
+  {
+   "file": "sample_61.wav",
+   "offset": "308D00",
+   "samples": [
+    "61"
+   ]
+  },
+  {
+   "file": "sample_62.wav",
+   "offset": "30CA00",
+   "samples": [
+    "62"
+   ]
+  },
+  {
+   "file": "sample_63.wav",
+   "offset": "310700",
+   "samples": [
+    "63"
+   ]
+  },
+  {
+   "file": "sample_64.wav",
+   "offset": "314200",
+   "samples": [
+    "64"
+   ]
+  },
+  {
+   "file": "sample_65.wav",
+   "offset": "317D00",
+   "samples": [
+    "65"
+   ]
+  },
+  {
+   "file": "sample_66.wav",
+   "offset": "31B700",
+   "samples": [
+    "66"
+   ]
+  },
+  {
+   "file": "sample_67.wav",
+   "offset": "31F000",
+   "samples": [
+    "67"
+   ]
+  },
+  {
+   "file": "sample_68.wav",
+   "offset": "322800",
+   "samples": [
+    "68"
+   ]
+  },
+  {
+   "file": "sample_69.wav",
+   "offset": "325D00",
+   "samples": [
+    "69"
+   ]
+  },
+  {
+   "file": "sample_6A.wav",
+   "offset": "329200",
+   "samples": [
+    "6A"
+   ]
+  },
+  {
+   "file": "sample_6B.wav",
+   "offset": "32C500",
+   "samples": [
+    "6B"
+   ]
+  },
+  {
+   "file": "sample_6C.wav",
+   "offset": "32F700",
+   "samples": [
+    "6C"
+   ]
+  },
+  {
+   "file": "sample_6D.wav",
+   "offset": "332900",
+   "samples": [
+    "6D"
+   ]
+  },
+  {
+   "file": "sample_6E.wav",
+   "offset": "335900",
+   "samples": [
+    "6E"
+   ]
+  },
+  {
+   "file": "sample_6F.wav",
+   "offset": "338900",
+   "samples": [
+    "6F"
+   ]
+  },
+  {
+   "file": "sample_70.wav",
+   "offset": "33B700",
+   "samples": [
+    "70"
+   ]
+  },
+  {
+   "file": "sample_71.wav",
+   "offset": "33E000",
+   "samples": [
+    "71"
+   ]
+  },
+  {
+   "file": "sample_72.wav",
+   "offset": "340800",
+   "samples": [
+    "72"
+   ]
+  },
+  {
+   "file": "sample_73.wav",
+   "offset": "342E00",
+   "samples": [
+    "73"
+   ]
+  },
+  {
+   "file": "sample_74.wav",
+   "offset": "345200",
+   "samples": [
+    "74"
+   ]
+  },
+  {
+   "file": "sample_75.wav",
+   "offset": "347600",
+   "samples": [
+    "75"
+   ]
+  },
+  {
+   "file": "sample_76.wav",
+   "offset": "349900",
+   "samples": [
+    "76"
+   ]
+  },
+  {
+   "file": "sample_77.wav",
+   "offset": "34BC00",
+   "samples": [
+    "77"
+   ]
+  },
+  {
+   "file": "sample_78.wav",
+   "offset": "34DC00",
+   "samples": [
+    "78"
+   ]
+  },
+  {
+   "file": "sample_79.wav",
+   "offset": "34FB00",
+   "samples": [
+    "79"
+   ]
+  },
+  {
+   "file": "sample_7A.wav",
+   "offset": "351600",
+   "samples": [
+    "7A"
+   ]
+  },
+  {
+   "file": "sample_7B.wav",
+   "offset": "353000",
+   "samples": [
+    "7B"
+   ]
+  },
+  {
+   "file": "sample_7C.wav",
+   "offset": "354A00",
+   "samples": [
+    "7C"
+   ]
+  },
+  {
+   "file": "sample_7D.wav",
+   "offset": "356400",
+   "samples": [
+    "7D"
+   ]
+  },
+  {
+   "file": "sample_7E.wav",
+   "offset": "357C00",
+   "samples": [
+    "7E"
+   ]
+  },
+  {
+   "file": "sample_7F.wav",
+   "offset": "359400",
+   "samples": [
+    "7F"
+   ]
+  },
+  {
+   "file": "sample_80.wav",
+   "offset": "35AC00",
+   "samples": [
+    "80"
+   ]
+  },
+  {
+   "file": "sample_81.wav",
+   "offset": "35C400",
+   "samples": [
+    "81"
+   ]
+  },
+  {
+   "file": "sample_82.wav",
+   "offset": "35DB00",
+   "samples": [
+    "82"
+   ]
+  },
+  {
+   "file": "sample_83.wav",
+   "offset": "35F200",
+   "samples": [
+    "83"
+   ]
+  },
+  {
+   "file": "sample_84.wav",
+   "offset": "360900",
+   "samples": [
+    "84"
+   ]
+  },
+  {
+   "file": "sample_85.wav",
+   "offset": "362000",
+   "samples": [
+    "85"
+   ]
+  },
+  {
+   "file": "sample_86.wav",
+   "offset": "363600",
+   "samples": [
+    "86"
+   ]
+  },
+  {
+   "file": "sample_87.wav",
+   "offset": "364C00",
+   "samples": [
+    "87"
+   ]
+  },
+  {
+   "file": "sample_88.wav",
+   "offset": "366200",
+   "samples": [
+    "88"
+   ]
+  },
+  {
+   "file": "sample_89.wav",
+   "offset": "367800",
+   "samples": [
+    "89"
+   ]
+  },
+  {
+   "file": "sample_8A.wav",
+   "offset": "368E00",
+   "samples": [
+    "8A"
+   ]
+  },
+  {
+   "file": "sample_8B.wav",
+   "offset": "36A400",
+   "samples": [
+    "8B"
+   ]
+  },
+  {
+   "file": "sample_8C.wav",
+   "offset": "36B900",
+   "samples": [
+    "8C"
+   ]
+  },
+  {
+   "file": "sample_8D.wav",
+   "offset": "36CD00",
+   "samples": [
+    "8D"
+   ]
+  },
+  {
+   "file": "sample_8E.wav",
+   "offset": "36E100",
+   "samples": [
+    "8E"
+   ]
+  },
+  {
+   "file": "sample_8F.wav",
+   "offset": "36F400",
+   "samples": [
+    "8F"
+   ]
+  },
+  {
+   "file": "sample_90.wav",
+   "offset": "370700",
+   "samples": [
+    "90"
+   ]
+  },
+  {
+   "file": "sample_91.wav",
+   "offset": "371A00",
+   "samples": [
+    "91"
+   ]
+  },
+  {
+   "file": "sample_92.wav",
+   "offset": "372C00",
+   "samples": [
+    "92"
+   ]
+  },
+  {
+   "file": "sample_93.wav",
+   "offset": "373E00",
+   "samples": [
+    "93"
+   ]
+  },
+  {
+   "file": "sample_94.wav",
+   "offset": "374F00",
+   "samples": [
+    "94"
+   ]
+  },
+  {
+   "file": "sample_95.wav",
+   "offset": "376000",
+   "samples": [
+    "95"
+   ]
+  },
+  {
+   "file": "sample_96.wav",
+   "offset": "377100",
+   "samples": [
+    "96"
+   ]
+  },
+  {
+   "file": "sample_97.wav",
+   "offset": "378200",
+   "samples": [
+    "97"
+   ]
+  },
+  {
+   "file": "sample_98.wav",
+   "offset": "379200",
+   "samples": [
+    "98"
+   ]
+  },
+  {
+   "file": "sample_99.wav",
+   "offset": "37A200",
+   "samples": [
+    "99"
+   ]
+  },
+  {
+   "file": "sample_9A.wav",
+   "offset": "37B200",
+   "samples": [
+    "9A"
+   ]
+  },
+  {
+   "file": "sample_9B.wav",
+   "offset": "37C000",
+   "samples": [
+    "9B"
+   ]
+  },
+  {
+   "file": "sample_9C.wav",
+   "offset": "37CE00",
+   "samples": [
+    "9C"
+   ]
+  },
+  {
+   "file": "sample_9D.wav",
+   "offset": "37DB00",
+   "samples": [
+    "9D"
+   ]
+  },
+  {
+   "file": "sample_9E.wav",
+   "offset": "37E800",
+   "samples": [
+    "9E"
+   ]
+  },
+  {
+   "file": "sample_9F.wav",
+   "offset": "37F400",
+   "samples": [
+    "9F"
+   ]
+  },
+  {
+   "file": "sample_A0.wav",
+   "offset": "380000",
+   "samples": [
+    "A0"
+   ]
+  },
+  {
+   "file": "sample_A1.wav",
+   "offset": "38D700",
+   "samples": [
+    "A1"
+   ]
+  },
+  {
+   "file": "sample_A2.wav",
+   "offset": "396E00",
+   "samples": [
+    "A2"
+   ]
+  },
+  {
+   "file": "sample_A3.wav",
+   "offset": "39F300",
+   "samples": [
+    "A3"
+   ]
+  },
+  {
+   "file": "sample_A4.wav",
+   "offset": "3A6600",
+   "samples": [
+    "A4"
+   ]
+  },
+  {
+   "file": "sample_A5.wav",
+   "offset": "3ACC00",
+   "samples": [
+    "A5"
+   ]
+  },
+  {
+   "file": "sample_A6.wav",
+   "offset": "3B2B00",
+   "samples": [
+    "A6"
+   ]
+  },
+  {
+   "file": "sample_A7.wav",
+   "offset": "3B7B00",
+   "samples": [
+    "A7"
+   ]
+  },
+  {
+   "file": "sample_A8.wav",
+   "offset": "3BC900",
+   "samples": [
+    "A8"
+   ]
+  },
+  {
+   "file": "sample_A9.wav",
+   "offset": "3C1300",
+   "samples": [
+    "A9"
+   ]
+  },
+  {
+   "file": "sample_AA.wav",
+   "offset": "3C1D00",
+   "samples": [
+    "AA"
+   ]
+  }
+ ]
+}

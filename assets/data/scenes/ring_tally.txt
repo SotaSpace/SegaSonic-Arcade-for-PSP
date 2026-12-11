@@ -1,0 +1,47 @@
+# scenes/ring_tally.txt: the ring tally after a stage
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== percent_digit_sprites (098908, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ring_tally/total[1]
+01: ring_tally/total[2]
+02: ring_tally/total[3]
+03: ring_tally/total[4]
+04: ring_tally/total[5]
+05: ring_tally/total[6]
+06: ring_tally/total[7]
+07: ring_tally/total[8]
+08: ring_tally/total[9]
+09: ring_tally/total[10]
+
+======== ring_tally_character_sounds (098E7D, ring_tally_character_sounds) ========
+# ring_tally_character_sounds (update_ring_tally_panel): by character, the voice when it gets the bonus.
+character  sound 0x48  # character 00
+character  sound 0x4F  # character 01
+character  sound 0x6C  # character 02
+
+======== ring_tally_digits (098E8E, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: ring_tally/panel[1]
+01: ring_tally/panel[2]
+02: ring_tally/panel[3]
+03: ring_tally/panel[4]
+04: ring_tally/panel[5]
+05: ring_tally/panel[6]
+06: ring_tally/panel[7]
+07: ring_tally/panel[8]
+08: ring_tally/panel[9]
+09: ring_tally/panel[10]
+
+======== ring_tally_portraits (098EA2, ring_tally_portraits) ========
+# ring_tally_portraits (build_ring_tally_panel): per character (0 Sonic, 1 Ray, 2 Mighty) the
+# address of its record: the palette (| 8000), the portrait's sprite, then two more sprite
+# words the panel keeps a pointer to (its field 0E).
+character  portrait 0x098EAE ring_tally_portraits+0xC   # Sonic
+character  portrait 0x098EB6 ring_tally_portraits+0x14  # Ray
+character  portrait 0x098EBE ring_tally_portraits+0x1C  # Mighty
+portrait  palette 0x0CD0  frame ring_tally/portraits[0]  frame_2 ring_tally/portraits[1]  frame_3 ring_tally/portraits[2]
+portrait  palette 0x0CE0  frame ring_tally/portraits[3]  frame_2 ring_tally/portraits[4]  frame_3 ring_tally/portraits[5]
+portrait  palette 0x0CF0  frame ring_tally/portraits[6]  frame_2 ring_tally/portraits[7]  frame_3 ring_tally/portraits[8]

@@ -1,0 +1,128 @@
+{
+ "sheet": "stage_03/floor_block",
+ "description": "the stone floor blocks that crumble at stage 3's finale (stage_03_floor_block_start, stage_03_floor_block_kinds)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x108DCC"
+ ],
+ "rows": [
+  {
+   "row": "blocks",
+   "first": 0,
+   "frames": 3
+  },
+  {
+   "row": "crumble",
+   "first": 3,
+   "frames": 2
+  },
+  {
+   "row": "tall_block_crumble",
+   "first": 5,
+   "frames": 3
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "6770",
+   "x": 0,
+   "y": 0,
+   "width": 128,
+   "height": 112,
+   "word": "0E7695",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "6778",
+   "x": 130,
+   "y": 0,
+   "width": 128,
+   "height": 112,
+   "word": "0E7D95",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "6780",
+   "x": 260,
+   "y": 0,
+   "width": 128,
+   "height": 64,
+   "word": "0E8495",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "6788",
+   "x": 0,
+   "y": 114,
+   "width": 128,
+   "height": 59,
+   "word": "0E8895",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "6790",
+   "x": 130,
+   "y": 114,
+   "width": 128,
+   "height": 43,
+   "word": "0E8C45",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "6798",
+   "x": 0,
+   "y": 175,
+   "width": 96,
+   "height": 96,
+   "word": "0E8EF5",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "67A0",
+   "x": 98,
+   "y": 175,
+   "width": 96,
+   "height": 96,
+   "word": "0E9375",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "67A8",
+   "x": 196,
+   "y": 175,
+   "width": 96,
+   "height": 88,
+   "word": "0E97F5",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

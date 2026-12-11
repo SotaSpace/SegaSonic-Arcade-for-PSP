@@ -1,0 +1,340 @@
+{
+ "sheet": "stage_04/flame_machine",
+ "description": "stage 4's flame machine at the end (object types 7-9: flame_machine_init, its pieces and objects)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10972C",
+  "0x10974C",
+  "0x10950C",
+  "0x10978C",
+  "0x1097CC",
+  "0x002524",
+  "0x1097EC",
+  "0x10980C"
+ ],
+ "rows": [
+  {
+   "row": "cannons",
+   "first": 0,
+   "frames": 2
+  },
+  {
+   "row": "rods",
+   "first": 2,
+   "frames": 5
+  },
+  {
+   "row": "housing",
+   "first": 7,
+   "frames": 2
+  },
+  {
+   "row": "back_wall",
+   "first": 9,
+   "frames": 2
+  },
+  {
+   "row": "unused_brick_wall",
+   "first": 11,
+   "frames": 1
+  },
+  {
+   "row": "shadows",
+   "first": 12,
+   "frames": 3
+  },
+  {
+   "row": "capsule",
+   "first": 15,
+   "frames": 1
+  },
+  {
+   "row": "capsule_spark",
+   "first": 16,
+   "frames": 7
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "61C8",
+   "x": 0,
+   "y": 0,
+   "width": 208,
+   "height": 156,
+   "word": "0C00BD",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "61D0",
+   "x": 210,
+   "y": 0,
+   "width": 208,
+   "height": 156,
+   "word": "0C1095",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "6230",
+   "x": 0,
+   "y": 158,
+   "width": 80,
+   "height": 45,
+   "word": "0C4C6D",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "6238",
+   "x": 82,
+   "y": 158,
+   "width": 80,
+   "height": 45,
+   "word": "0C4E2F",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "6240",
+   "x": 164,
+   "y": 158,
+   "width": 80,
+   "height": 45,
+   "word": "0C4FF1",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "6248",
+   "x": 246,
+   "y": 158,
+   "width": 80,
+   "height": 45,
+   "word": "0C51B3",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "6250",
+   "x": 328,
+   "y": 158,
+   "width": 80,
+   "height": 45,
+   "word": "0C5375",
+   "slot": 1,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "6258",
+   "x": 0,
+   "y": 205,
+   "width": 200,
+   "height": 128,
+   "word": "0C5537",
+   "slot": 2,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 8,
+   "frame": "6260",
+   "x": 202,
+   "y": 205,
+   "width": 200,
+   "height": 128,
+   "word": "0C61B7",
+   "slot": 2,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 9,
+   "frame": "6268",
+   "x": 0,
+   "y": 335,
+   "width": 176,
+   "height": 98,
+   "word": "0C6E37",
+   "slot": 3,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 10,
+   "frame": "6270",
+   "x": 178,
+   "y": 335,
+   "width": 176,
+   "height": 91,
+   "word": "0C76A3",
+   "slot": 3,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 11,
+   "frame": "6300",
+   "x": 0,
+   "y": 435,
+   "width": 128,
+   "height": 135,
+   "word": "0CE1AF",
+   "slot": 4,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 12,
+   "frame": "6970",
+   "x": 0,
+   "y": 572,
+   "width": 56,
+   "height": 26,
+   "word": "0F0B3D",
+   "slot": 5,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 13,
+   "frame": "6978",
+   "x": 58,
+   "y": 572,
+   "width": 120,
+   "height": 68,
+   "word": "0F0BF3",
+   "slot": 5,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 14,
+   "frame": "6980",
+   "x": 180,
+   "y": 572,
+   "width": 40,
+   "height": 13,
+   "word": "0F0FEF",
+   "slot": 5,
+   "palette_from": "nearby",
+   "opaque": false
+  },
+  {
+   "index": 15,
+   "frame": "6B18",
+   "x": 0,
+   "y": 642,
+   "width": 64,
+   "height": 46,
+   "word": "0F95D1",
+   "slot": 6,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 16,
+   "frame": "6B20",
+   "x": 0,
+   "y": 690,
+   "width": 32,
+   "height": 24,
+   "word": "0F9741",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 17,
+   "frame": "6B28",
+   "x": 34,
+   "y": 690,
+   "width": 32,
+   "height": 25,
+   "word": "0F97A1",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 18,
+   "frame": "6B30",
+   "x": 68,
+   "y": 690,
+   "width": 32,
+   "height": 26,
+   "word": "0F9805",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 19,
+   "frame": "6B38",
+   "x": 102,
+   "y": 690,
+   "width": 32,
+   "height": 25,
+   "word": "0F986D",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 20,
+   "frame": "6B40",
+   "x": 136,
+   "y": 690,
+   "width": 32,
+   "height": 25,
+   "word": "0F98D1",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 21,
+   "frame": "6B48",
+   "x": 170,
+   "y": 690,
+   "width": 32,
+   "height": 24,
+   "word": "0F9935",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 22,
+   "frame": "6B50",
+   "x": 204,
+   "y": 690,
+   "width": 32,
+   "height": 24,
+   "word": "0F9995",
+   "slot": 7,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

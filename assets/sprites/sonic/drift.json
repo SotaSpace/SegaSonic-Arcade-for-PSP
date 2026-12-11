@@ -1,0 +1,198 @@
+{
+ "sheet": "sonic/drift",
+ "description": "Sonic sitting in the air, carried along with the scroll (state 25, the floor type 8 sequence: player_move_with_scroll); the plus_x/minus_x rows are drawn for every character (Ray and Mighty show these Sonic drawings in their colours)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x1057EE"
+ ],
+ "rows": [
+  {
+   "row": "slow",
+   "first": 0,
+   "frames": 3
+  },
+  {
+   "row": "plus_x_start",
+   "first": 3,
+   "frames": 2
+  },
+  {
+   "row": "plus_x",
+   "first": 5,
+   "frames": 3
+  },
+  {
+   "row": "minus_x_start",
+   "first": 8,
+   "frames": 2
+  },
+  {
+   "row": "minus_x",
+   "first": 10,
+   "frames": 3
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "19D8",
+   "x": 0,
+   "y": 0,
+   "width": 48,
+   "height": 40,
+   "word": "024AA0",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 1,
+   "frame": "19E0",
+   "x": 50,
+   "y": 0,
+   "width": 48,
+   "height": 40,
+   "word": "024B90",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 2,
+   "frame": "19E8",
+   "x": 100,
+   "y": 0,
+   "width": 48,
+   "height": 40,
+   "word": "024C80",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 3,
+   "frame": "19F0",
+   "x": 0,
+   "y": 42,
+   "width": 48,
+   "height": 40,
+   "word": "024D70",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 4,
+   "frame": "19F8",
+   "x": 50,
+   "y": 42,
+   "width": 48,
+   "height": 40,
+   "word": "024E60",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 5,
+   "frame": "1A00",
+   "x": 0,
+   "y": 84,
+   "width": 48,
+   "height": 40,
+   "word": "024F50",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 6,
+   "frame": "1A08",
+   "x": 50,
+   "y": 84,
+   "width": 48,
+   "height": 40,
+   "word": "025040",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 7,
+   "frame": "1A10",
+   "x": 100,
+   "y": 84,
+   "width": 48,
+   "height": 40,
+   "word": "025130",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 8,
+   "frame": "1A18",
+   "x": 0,
+   "y": 126,
+   "width": 48,
+   "height": 40,
+   "word": "025220",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 9,
+   "frame": "1A20",
+   "x": 50,
+   "y": 126,
+   "width": 48,
+   "height": 40,
+   "word": "025310",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 10,
+   "frame": "1A28",
+   "x": 0,
+   "y": 168,
+   "width": 48,
+   "height": 40,
+   "word": "025400",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 11,
+   "frame": "1A30",
+   "x": 50,
+   "y": 168,
+   "width": 48,
+   "height": 40,
+   "word": "0254F0",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  },
+  {
+   "index": 12,
+   "frame": "1A38",
+   "x": 100,
+   "y": 168,
+   "width": 48,
+   "height": 40,
+   "word": "0255E0",
+   "slot": 0,
+   "palette_from": "nearby",
+   "opaque": true
+  }
+ ]
+}

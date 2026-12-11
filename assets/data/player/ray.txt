@@ -1,0 +1,2579 @@
+# player/ray.txt: Ray's animations
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== ray_standing_animations (10FB4C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0042   # facing 1
+offset +0064   # facing 2
+offset +0086   # facing 3
+offset +00A8   # facing 4
+offset +00CA   # facing 5
+offset +00EC   # facing 6
+offset +010E   # facing 7
+offset +0130   # facing 8
+offset +0152   # facing 9
+offset +0174   # facing 10
+offset +0196   # facing 11
+offset +01B8   # facing 12
+offset +01DA   # facing 13
+offset +01FC   # facing 14
+offset +021E   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/standing[40]
+   1 ray/standing[41]
+   2 ray/standing[42]
+   3 ray/standing[41]
+   4 ray/standing[40]
+   5 ray/standing[43]
+   6 ray/standing[44]
+   7 ray/standing[43]
+
+# +0042: facing 1
+animation flagged
+   0 ray/standing[35] flip_x
+   1 ray/standing[36] flip_x
+   2 ray/standing[37] flip_x
+   3 ray/standing[36] flip_x
+   4 ray/standing[35] flip_x
+   5 ray/standing[38] flip_x
+   6 ray/standing[39] flip_x
+   7 ray/standing[38] flip_x
+
+# +0064: facing 2
+animation flagged
+   0 ray/standing[30] flip_x
+   1 ray/standing[31] flip_x
+   2 ray/standing[32] flip_x
+   3 ray/standing[31] flip_x
+   4 ray/standing[30] flip_x
+   5 ray/standing[33] flip_x
+   6 ray/standing[34] flip_x
+   7 ray/standing[33] flip_x
+
+# +0086: facing 3
+animation flagged
+   0 ray/standing[25] flip_x
+   1 ray/standing[26] flip_x
+   2 ray/standing[27] flip_x
+   3 ray/standing[26] flip_x
+   4 ray/standing[25] flip_x
+   5 ray/standing[28] flip_x
+   6 ray/standing[29] flip_x
+   7 ray/standing[28] flip_x
+
+# +00A8: facing 4
+animation flagged
+   0 ray/standing[20] flip_x
+   1 ray/standing[21] flip_x
+   2 ray/standing[22] flip_x
+   3 ray/standing[21] flip_x
+   4 ray/standing[20] flip_x
+   5 ray/standing[23] flip_x
+   6 ray/standing[24] flip_x
+   7 ray/standing[23] flip_x
+
+# +00CA: facing 5
+animation flagged
+   0 ray/standing[15] flip_x
+   1 ray/standing[16] flip_x
+   2 ray/standing[17] flip_x
+   3 ray/standing[16] flip_x
+   4 ray/standing[15] flip_x
+   5 ray/standing[18] flip_x
+   6 ray/standing[19] flip_x
+   7 ray/standing[18] flip_x
+
+# +00EC: facing 6
+animation flagged
+   0 ray/standing[10] flip_x
+   1 ray/standing[11] flip_x
+   2 ray/standing[12] flip_x
+   3 ray/standing[11] flip_x
+   4 ray/standing[10] flip_x
+   5 ray/standing[13] flip_x
+   6 ray/standing[14] flip_x
+   7 ray/standing[13] flip_x
+
+# +010E: facing 7
+animation flagged
+   0 ray/standing[5] flip_x
+   1 ray/standing[6] flip_x
+   2 ray/standing[7] flip_x
+   3 ray/standing[6] flip_x
+   4 ray/standing[5] flip_x
+   5 ray/standing[8] flip_x
+   6 ray/standing[9] flip_x
+   7 ray/standing[8] flip_x
+
+# +0130: facing 8
+animation flagged
+   0 ray/standing[0]
+   1 ray/standing[1]
+   2 ray/standing[2]
+   3 ray/standing[1]
+   4 ray/standing[0]
+   5 ray/standing[3]
+   6 ray/standing[4]
+   7 ray/standing[3]
+
+# +0152: facing 9
+animation flagged
+   0 ray/standing[5]
+   1 ray/standing[6]
+   2 ray/standing[7]
+   3 ray/standing[6]
+   4 ray/standing[5]
+   5 ray/standing[8]
+   6 ray/standing[9]
+   7 ray/standing[8]
+
+# +0174: facing 10
+animation flagged
+   0 ray/standing[10]
+   1 ray/standing[11]
+   2 ray/standing[12]
+   3 ray/standing[11]
+   4 ray/standing[10]
+   5 ray/standing[13]
+   6 ray/standing[14]
+   7 ray/standing[13]
+
+# +0196: facing 11
+animation flagged
+   0 ray/standing[15]
+   1 ray/standing[16]
+   2 ray/standing[17]
+   3 ray/standing[16]
+   4 ray/standing[15]
+   5 ray/standing[18]
+   6 ray/standing[19]
+   7 ray/standing[18]
+
+# +01B8: facing 12
+animation flagged
+   0 ray/standing[20]
+   1 ray/standing[21]
+   2 ray/standing[22]
+   3 ray/standing[21]
+   4 ray/standing[20]
+   5 ray/standing[23]
+   6 ray/standing[24]
+   7 ray/standing[23]
+
+# +01DA: facing 13
+animation flagged
+   0 ray/standing[25]
+   1 ray/standing[26]
+   2 ray/standing[27]
+   3 ray/standing[26]
+   4 ray/standing[25]
+   5 ray/standing[28]
+   6 ray/standing[29]
+   7 ray/standing[28]
+
+# +01FC: facing 14
+animation flagged
+   0 ray/standing[30]
+   1 ray/standing[31]
+   2 ray/standing[32]
+   3 ray/standing[31]
+   4 ray/standing[30]
+   5 ray/standing[33]
+   6 ray/standing[34]
+   7 ray/standing[33]
+
+# +021E: facing 15
+animation flagged
+   0 ray/standing[35]
+   1 ray/standing[36]
+   2 ray/standing[37]
+   3 ray/standing[36]
+   4 ray/standing[35]
+   5 ray/standing[38]
+   6 ray/standing[39]
+   7 ray/standing[38]
+
+======== ray_walking_animations (11060C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0062   # facing 1
+offset +00A4   # facing 2
+offset +00E6   # facing 3
+offset +0128   # facing 4
+offset +016A   # facing 5
+offset +01AC   # facing 6
+offset +01EE   # facing 7
+offset +0230   # facing 8
+offset +0272   # facing 9
+offset +02B4   # facing 10
+offset +02F6   # facing 11
+offset +0338   # facing 12
+offset +037A   # facing 13
+offset +03BC   # facing 14
+offset +03FE   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/walking[128]
+   1 ray/walking[129]
+   2 ray/walking[130]
+   3 ray/walking[131]
+   4 ray/walking[132]
+   5 ray/walking[133]
+   6 ray/walking[134]
+   7 ray/walking[135]
+   8 ray/walking[136]
+   9 ray/walking[137]
+  10 ray/walking[138]
+  11 ray/walking[139]
+  12 ray/walking[140]
+  13 ray/walking[141]
+  14 ray/walking[142]
+  15 ray/walking[143]
+
+# +0062: facing 1
+animation flagged
+   0 ray/walking[112] flip_x
+   1 ray/walking[113] flip_x
+   2 ray/walking[114] flip_x
+   3 ray/walking[115] flip_x
+   4 ray/walking[116] flip_x
+   5 ray/walking[117] flip_x
+   6 ray/walking[118] flip_x
+   7 ray/walking[119] flip_x
+   8 ray/walking[120] flip_x
+   9 ray/walking[121] flip_x
+  10 ray/walking[122] flip_x
+  11 ray/walking[123] flip_x
+  12 ray/walking[124] flip_x
+  13 ray/walking[125] flip_x
+  14 ray/walking[126] flip_x
+  15 ray/walking[127] flip_x
+
+# +00A4: facing 2
+animation flagged
+   0 ray/walking[96] flip_x
+   1 ray/walking[97] flip_x
+   2 ray/walking[98] flip_x
+   3 ray/walking[99] flip_x
+   4 ray/walking[100] flip_x
+   5 ray/walking[101] flip_x
+   6 ray/walking[102] flip_x
+   7 ray/walking[103] flip_x
+   8 ray/walking[104] flip_x
+   9 ray/walking[105] flip_x
+  10 ray/walking[106] flip_x
+  11 ray/walking[107] flip_x
+  12 ray/walking[108] flip_x
+  13 ray/walking[109] flip_x
+  14 ray/walking[110] flip_x
+  15 ray/walking[111] flip_x
+
+# +00E6: facing 3
+animation flagged
+   0 ray/walking[80] flip_x
+   1 ray/walking[81] flip_x
+   2 ray/walking[82] flip_x
+   3 ray/walking[83] flip_x
+   4 ray/walking[84] flip_x
+   5 ray/walking[85] flip_x
+   6 ray/walking[86] flip_x
+   7 ray/walking[87] flip_x
+   8 ray/walking[88] flip_x
+   9 ray/walking[89] flip_x
+  10 ray/walking[90] flip_x
+  11 ray/walking[91] flip_x
+  12 ray/walking[92] flip_x
+  13 ray/walking[93] flip_x
+  14 ray/walking[94] flip_x
+  15 ray/walking[95] flip_x
+
+# +0128: facing 4
+animation flagged
+   0 ray/walking[64] flip_x
+   1 ray/walking[65] flip_x
+   2 ray/walking[66] flip_x
+   3 ray/walking[67] flip_x
+   4 ray/walking[68] flip_x
+   5 ray/walking[69] flip_x
+   6 ray/walking[70] flip_x
+   7 ray/walking[71] flip_x
+   8 ray/walking[72] flip_x
+   9 ray/walking[73] flip_x
+  10 ray/walking[74] flip_x
+  11 ray/walking[75] flip_x
+  12 ray/walking[76] flip_x
+  13 ray/walking[77] flip_x
+  14 ray/walking[78] flip_x
+  15 ray/walking[79] flip_x
+
+# +016A: facing 5
+animation flagged
+   0 ray/walking[48] flip_x
+   1 ray/walking[49] flip_x
+   2 ray/walking[50] flip_x
+   3 ray/walking[51] flip_x
+   4 ray/walking[52] flip_x
+   5 ray/walking[53] flip_x
+   6 ray/walking[54] flip_x
+   7 ray/walking[55] flip_x
+   8 ray/walking[56] flip_x
+   9 ray/walking[57] flip_x
+  10 ray/walking[58] flip_x
+  11 ray/walking[59] flip_x
+  12 ray/walking[60] flip_x
+  13 ray/walking[61] flip_x
+  14 ray/walking[62] flip_x
+  15 ray/walking[63] flip_x
+
+# +01AC: facing 6
+animation flagged
+   0 ray/walking[32] flip_x
+   1 ray/walking[33] flip_x
+   2 ray/walking[34] flip_x
+   3 ray/walking[35] flip_x
+   4 ray/walking[36] flip_x
+   5 ray/walking[37] flip_x
+   6 ray/walking[38] flip_x
+   7 ray/walking[39] flip_x
+   8 ray/walking[40] flip_x
+   9 ray/walking[41] flip_x
+  10 ray/walking[42] flip_x
+  11 ray/walking[43] flip_x
+  12 ray/walking[44] flip_x
+  13 ray/walking[45] flip_x
+  14 ray/walking[46] flip_x
+  15 ray/walking[47] flip_x
+
+# +01EE: facing 7
+animation flagged
+   0 ray/walking[16] flip_x
+   1 ray/walking[17] flip_x
+   2 ray/walking[18] flip_x
+   3 ray/walking[19] flip_x
+   4 ray/walking[20] flip_x
+   5 ray/walking[21] flip_x
+   6 ray/walking[22] flip_x
+   7 ray/walking[23] flip_x
+   8 ray/walking[24] flip_x
+   9 ray/walking[25] flip_x
+  10 ray/walking[26] flip_x
+  11 ray/walking[27] flip_x
+  12 ray/walking[28] flip_x
+  13 ray/walking[29] flip_x
+  14 ray/walking[30] flip_x
+  15 ray/walking[31] flip_x
+
+# +0230: facing 8
+animation flagged
+   0 ray/walking[0]
+   1 ray/walking[1]
+   2 ray/walking[2]
+   3 ray/walking[3]
+   4 ray/walking[4]
+   5 ray/walking[5]
+   6 ray/walking[6]
+   7 ray/walking[7]
+   8 ray/walking[8]
+   9 ray/walking[9]
+  10 ray/walking[10]
+  11 ray/walking[11]
+  12 ray/walking[12]
+  13 ray/walking[13]
+  14 ray/walking[14]
+  15 ray/walking[15]
+
+# +0272: facing 9
+animation flagged
+   0 ray/walking[16]
+   1 ray/walking[17]
+   2 ray/walking[18]
+   3 ray/walking[19]
+   4 ray/walking[20]
+   5 ray/walking[21]
+   6 ray/walking[22]
+   7 ray/walking[23]
+   8 ray/walking[24]
+   9 ray/walking[25]
+  10 ray/walking[26]
+  11 ray/walking[27]
+  12 ray/walking[28]
+  13 ray/walking[29]
+  14 ray/walking[30]
+  15 ray/walking[31]
+
+# +02B4: facing 10
+animation flagged
+   0 ray/walking[32]
+   1 ray/walking[33]
+   2 ray/walking[34]
+   3 ray/walking[35]
+   4 ray/walking[36]
+   5 ray/walking[37]
+   6 ray/walking[38]
+   7 ray/walking[39]
+   8 ray/walking[40]
+   9 ray/walking[41]
+  10 ray/walking[42]
+  11 ray/walking[43]
+  12 ray/walking[44]
+  13 ray/walking[45]
+  14 ray/walking[46]
+  15 ray/walking[47]
+
+# +02F6: facing 11
+animation flagged
+   0 ray/walking[48]
+   1 ray/walking[49]
+   2 ray/walking[50]
+   3 ray/walking[51]
+   4 ray/walking[52]
+   5 ray/walking[53]
+   6 ray/walking[54]
+   7 ray/walking[55]
+   8 ray/walking[56]
+   9 ray/walking[57]
+  10 ray/walking[58]
+  11 ray/walking[59]
+  12 ray/walking[60]
+  13 ray/walking[61]
+  14 ray/walking[62]
+  15 ray/walking[63]
+
+# +0338: facing 12
+animation flagged
+   0 ray/walking[64]
+   1 ray/walking[65]
+   2 ray/walking[66]
+   3 ray/walking[67]
+   4 ray/walking[68]
+   5 ray/walking[69]
+   6 ray/walking[70]
+   7 ray/walking[71]
+   8 ray/walking[72]
+   9 ray/walking[73]
+  10 ray/walking[74]
+  11 ray/walking[75]
+  12 ray/walking[76]
+  13 ray/walking[77]
+  14 ray/walking[78]
+  15 ray/walking[79]
+
+# +037A: facing 13
+animation flagged
+   0 ray/walking[80]
+   1 ray/walking[81]
+   2 ray/walking[82]
+   3 ray/walking[83]
+   4 ray/walking[84]
+   5 ray/walking[85]
+   6 ray/walking[86]
+   7 ray/walking[87]
+   8 ray/walking[88]
+   9 ray/walking[89]
+  10 ray/walking[90]
+  11 ray/walking[91]
+  12 ray/walking[92]
+  13 ray/walking[93]
+  14 ray/walking[94]
+  15 ray/walking[95]
+
+# +03BC: facing 14
+animation flagged
+   0 ray/walking[96]
+   1 ray/walking[97]
+   2 ray/walking[98]
+   3 ray/walking[99]
+   4 ray/walking[100]
+   5 ray/walking[101]
+   6 ray/walking[102]
+   7 ray/walking[103]
+   8 ray/walking[104]
+   9 ray/walking[105]
+  10 ray/walking[106]
+  11 ray/walking[107]
+  12 ray/walking[108]
+  13 ray/walking[109]
+  14 ray/walking[110]
+  15 ray/walking[111]
+
+# +03FE: facing 15
+animation flagged
+   0 ray/walking[112]
+   1 ray/walking[113]
+   2 ray/walking[114]
+   3 ray/walking[115]
+   4 ray/walking[116]
+   5 ray/walking[117]
+   6 ray/walking[118]
+   7 ray/walking[119]
+   8 ray/walking[120]
+   9 ray/walking[121]
+  10 ray/walking[122]
+  11 ray/walking[123]
+  12 ray/walking[124]
+  13 ray/walking[125]
+  14 ray/walking[126]
+  15 ray/walking[127]
+
+======== ray_running_animations (110FCC, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/running[80]
+   1 ray/running[81]
+   2 ray/running[82]
+   3 ray/running[83]
+   4 ray/running[84]
+   5 ray/running[85]
+   6 ray/running[86]
+   7 ray/running[87]
+   8 ray/running[88]
+   9 ray/running[89]
+
+# +004A: facing 1
+animation flagged
+   0 ray/running[70] flip_x
+   1 ray/running[71] flip_x
+   2 ray/running[72] flip_x
+   3 ray/running[73] flip_x
+   4 ray/running[74] flip_x
+   5 ray/running[75] flip_x
+   6 ray/running[76] flip_x
+   7 ray/running[77] flip_x
+   8 ray/running[78] flip_x
+   9 ray/running[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 ray/running[60] flip_x
+   1 ray/running[61] flip_x
+   2 ray/running[62] flip_x
+   3 ray/running[63] flip_x
+   4 ray/running[64] flip_x
+   5 ray/running[65] flip_x
+   6 ray/running[66] flip_x
+   7 ray/running[67] flip_x
+   8 ray/running[68] flip_x
+   9 ray/running[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 ray/running[50] flip_x
+   1 ray/running[51] flip_x
+   2 ray/running[52] flip_x
+   3 ray/running[53] flip_x
+   4 ray/running[54] flip_x
+   5 ray/running[55] flip_x
+   6 ray/running[56] flip_x
+   7 ray/running[57] flip_x
+   8 ray/running[58] flip_x
+   9 ray/running[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 ray/running[40] flip_x
+   1 ray/running[41] flip_x
+   2 ray/running[42] flip_x
+   3 ray/running[43] flip_x
+   4 ray/running[44] flip_x
+   5 ray/running[45] flip_x
+   6 ray/running[46] flip_x
+   7 ray/running[47] flip_x
+   8 ray/running[48] flip_x
+   9 ray/running[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 ray/running[30] flip_x
+   1 ray/running[31] flip_x
+   2 ray/running[32] flip_x
+   3 ray/running[33] flip_x
+   4 ray/running[34] flip_x
+   5 ray/running[35] flip_x
+   6 ray/running[36] flip_x
+   7 ray/running[37] flip_x
+   8 ray/running[38] flip_x
+   9 ray/running[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 ray/running[20] flip_x
+   1 ray/running[21] flip_x
+   2 ray/running[22] flip_x
+   3 ray/running[23] flip_x
+   4 ray/running[24] flip_x
+   5 ray/running[25] flip_x
+   6 ray/running[26] flip_x
+   7 ray/running[27] flip_x
+   8 ray/running[28] flip_x
+   9 ray/running[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 ray/running[10] flip_x
+   1 ray/running[11] flip_x
+   2 ray/running[12] flip_x
+   3 ray/running[13] flip_x
+   4 ray/running[14] flip_x
+   5 ray/running[15] flip_x
+   6 ray/running[16] flip_x
+   7 ray/running[17] flip_x
+   8 ray/running[18] flip_x
+   9 ray/running[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 ray/running[0]
+   1 ray/running[1]
+   2 ray/running[2]
+   3 ray/running[3]
+   4 ray/running[4]
+   5 ray/running[5]
+   6 ray/running[6]
+   7 ray/running[7]
+   8 ray/running[8]
+   9 ray/running[9]
+
+# +019A: facing 9
+animation flagged
+   0 ray/running[10]
+   1 ray/running[11]
+   2 ray/running[12]
+   3 ray/running[13]
+   4 ray/running[14]
+   5 ray/running[15]
+   6 ray/running[16]
+   7 ray/running[17]
+   8 ray/running[18]
+   9 ray/running[19]
+
+# +01C4: facing 10
+animation flagged
+   0 ray/running[20]
+   1 ray/running[21]
+   2 ray/running[22]
+   3 ray/running[23]
+   4 ray/running[24]
+   5 ray/running[25]
+   6 ray/running[26]
+   7 ray/running[27]
+   8 ray/running[28]
+   9 ray/running[29]
+
+# +01EE: facing 11
+animation flagged
+   0 ray/running[30]
+   1 ray/running[31]
+   2 ray/running[32]
+   3 ray/running[33]
+   4 ray/running[34]
+   5 ray/running[35]
+   6 ray/running[36]
+   7 ray/running[37]
+   8 ray/running[38]
+   9 ray/running[39]
+
+# +0218: facing 12
+animation flagged
+   0 ray/running[40]
+   1 ray/running[41]
+   2 ray/running[42]
+   3 ray/running[43]
+   4 ray/running[44]
+   5 ray/running[45]
+   6 ray/running[46]
+   7 ray/running[47]
+   8 ray/running[48]
+   9 ray/running[49]
+
+# +0242: facing 13
+animation flagged
+   0 ray/running[50]
+   1 ray/running[51]
+   2 ray/running[52]
+   3 ray/running[53]
+   4 ray/running[54]
+   5 ray/running[55]
+   6 ray/running[56]
+   7 ray/running[57]
+   8 ray/running[58]
+   9 ray/running[59]
+
+# +026C: facing 14
+animation flagged
+   0 ray/running[60]
+   1 ray/running[61]
+   2 ray/running[62]
+   3 ray/running[63]
+   4 ray/running[64]
+   5 ray/running[65]
+   6 ray/running[66]
+   7 ray/running[67]
+   8 ray/running[68]
+   9 ray/running[69]
+
+# +0296: facing 15
+animation flagged
+   0 ray/running[70]
+   1 ray/running[71]
+   2 ray/running[72]
+   3 ray/running[73]
+   4 ray/running[74]
+   5 ray/running[75]
+   6 ray/running[76]
+   7 ray/running[77]
+   8 ray/running[78]
+   9 ray/running[79]
+
+======== ray_running_fast_animations (11180C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/running_fast[80]
+   1 ray/running_fast[81]
+   2 ray/running_fast[82]
+   3 ray/running_fast[83]
+   4 ray/running_fast[84]
+   5 ray/running_fast[85]
+   6 ray/running_fast[86]
+   7 ray/running_fast[87]
+   8 ray/running_fast[88]
+   9 ray/running_fast[89]
+
+# +004A: facing 1
+animation flagged
+   0 ray/running_fast[70] flip_x
+   1 ray/running_fast[71] flip_x
+   2 ray/running_fast[72] flip_x
+   3 ray/running_fast[73] flip_x
+   4 ray/running_fast[74] flip_x
+   5 ray/running_fast[75] flip_x
+   6 ray/running_fast[76] flip_x
+   7 ray/running_fast[77] flip_x
+   8 ray/running_fast[78] flip_x
+   9 ray/running_fast[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 ray/running_fast[60] flip_x
+   1 ray/running_fast[61] flip_x
+   2 ray/running_fast[62] flip_x
+   3 ray/running_fast[63] flip_x
+   4 ray/running_fast[64] flip_x
+   5 ray/running_fast[65] flip_x
+   6 ray/running_fast[66] flip_x
+   7 ray/running_fast[67] flip_x
+   8 ray/running_fast[68] flip_x
+   9 ray/running_fast[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 ray/running_fast[50] flip_x
+   1 ray/running_fast[51] flip_x
+   2 ray/running_fast[52] flip_x
+   3 ray/running_fast[53] flip_x
+   4 ray/running_fast[54] flip_x
+   5 ray/running_fast[55] flip_x
+   6 ray/running_fast[56] flip_x
+   7 ray/running_fast[57] flip_x
+   8 ray/running_fast[58] flip_x
+   9 ray/running_fast[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 ray/running_fast[40] flip_x
+   1 ray/running_fast[41] flip_x
+   2 ray/running_fast[42] flip_x
+   3 ray/running_fast[43] flip_x
+   4 ray/running_fast[44] flip_x
+   5 ray/running_fast[45] flip_x
+   6 ray/running_fast[46] flip_x
+   7 ray/running_fast[47] flip_x
+   8 ray/running_fast[48] flip_x
+   9 ray/running_fast[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 ray/running_fast[30] flip_x
+   1 ray/running_fast[31] flip_x
+   2 ray/running_fast[32] flip_x
+   3 ray/running_fast[33] flip_x
+   4 ray/running_fast[34] flip_x
+   5 ray/running_fast[35] flip_x
+   6 ray/running_fast[36] flip_x
+   7 ray/running_fast[37] flip_x
+   8 ray/running_fast[38] flip_x
+   9 ray/running_fast[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 ray/running_fast[20] flip_x
+   1 ray/running_fast[21] flip_x
+   2 ray/running_fast[22] flip_x
+   3 ray/running_fast[23] flip_x
+   4 ray/running_fast[24] flip_x
+   5 ray/running_fast[25] flip_x
+   6 ray/running_fast[26] flip_x
+   7 ray/running_fast[27] flip_x
+   8 ray/running_fast[28] flip_x
+   9 ray/running_fast[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 ray/running_fast[10] flip_x
+   1 ray/running_fast[11] flip_x
+   2 ray/running_fast[12] flip_x
+   3 ray/running_fast[13] flip_x
+   4 ray/running_fast[14] flip_x
+   5 ray/running_fast[15] flip_x
+   6 ray/running_fast[16] flip_x
+   7 ray/running_fast[17] flip_x
+   8 ray/running_fast[18] flip_x
+   9 ray/running_fast[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 ray/running_fast[0]
+   1 ray/running_fast[1]
+   2 ray/running_fast[2]
+   3 ray/running_fast[3]
+   4 ray/running_fast[4]
+   5 ray/running_fast[5]
+   6 ray/running_fast[6]
+   7 ray/running_fast[7]
+   8 ray/running_fast[8]
+   9 ray/running_fast[9]
+
+# +019A: facing 9
+animation flagged
+   0 ray/running_fast[10]
+   1 ray/running_fast[11]
+   2 ray/running_fast[12]
+   3 ray/running_fast[13]
+   4 ray/running_fast[14]
+   5 ray/running_fast[15]
+   6 ray/running_fast[16]
+   7 ray/running_fast[17]
+   8 ray/running_fast[18]
+   9 ray/running_fast[19]
+
+# +01C4: facing 10
+animation flagged
+   0 ray/running_fast[20]
+   1 ray/running_fast[21]
+   2 ray/running_fast[22]
+   3 ray/running_fast[23]
+   4 ray/running_fast[24]
+   5 ray/running_fast[25]
+   6 ray/running_fast[26]
+   7 ray/running_fast[27]
+   8 ray/running_fast[28]
+   9 ray/running_fast[29]
+
+# +01EE: facing 11
+animation flagged
+   0 ray/running_fast[30]
+   1 ray/running_fast[31]
+   2 ray/running_fast[32]
+   3 ray/running_fast[33]
+   4 ray/running_fast[34]
+   5 ray/running_fast[35]
+   6 ray/running_fast[36]
+   7 ray/running_fast[37]
+   8 ray/running_fast[38]
+   9 ray/running_fast[39]
+
+# +0218: facing 12
+animation flagged
+   0 ray/running_fast[40]
+   1 ray/running_fast[41]
+   2 ray/running_fast[42]
+   3 ray/running_fast[43]
+   4 ray/running_fast[44]
+   5 ray/running_fast[45]
+   6 ray/running_fast[46]
+   7 ray/running_fast[47]
+   8 ray/running_fast[48]
+   9 ray/running_fast[49]
+
+# +0242: facing 13
+animation flagged
+   0 ray/running_fast[50]
+   1 ray/running_fast[51]
+   2 ray/running_fast[52]
+   3 ray/running_fast[53]
+   4 ray/running_fast[54]
+   5 ray/running_fast[55]
+   6 ray/running_fast[56]
+   7 ray/running_fast[57]
+   8 ray/running_fast[58]
+   9 ray/running_fast[59]
+
+# +026C: facing 14
+animation flagged
+   0 ray/running_fast[60]
+   1 ray/running_fast[61]
+   2 ray/running_fast[62]
+   3 ray/running_fast[63]
+   4 ray/running_fast[64]
+   5 ray/running_fast[65]
+   6 ray/running_fast[66]
+   7 ray/running_fast[67]
+   8 ray/running_fast[68]
+   9 ray/running_fast[69]
+
+# +0296: facing 15
+animation flagged
+   0 ray/running_fast[70]
+   1 ray/running_fast[71]
+   2 ray/running_fast[72]
+   3 ray/running_fast[73]
+   4 ray/running_fast[74]
+   5 ray/running_fast[75]
+   6 ray/running_fast[76]
+   7 ray/running_fast[77]
+   8 ray/running_fast[78]
+   9 ray/running_fast[79]
+
+======== ray_alternate_run_animations (11204C, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +004A   # facing 1
+offset +0074   # facing 2
+offset +009E   # facing 3
+offset +00C8   # facing 4
+offset +00F2   # facing 5
+offset +011C   # facing 6
+offset +0146   # facing 7
+offset +0170   # facing 8
+offset +019A   # facing 9
+offset +01C4   # facing 10
+offset +01EE   # facing 11
+offset +0218   # facing 12
+offset +0242   # facing 13
+offset +026C   # facing 14
+offset +0296   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/alternate_run[80]
+   1 ray/alternate_run[81]
+   2 ray/alternate_run[82]
+   3 ray/alternate_run[83]
+   4 ray/alternate_run[84]
+   5 ray/alternate_run[85]
+   6 ray/alternate_run[86]
+   7 ray/alternate_run[87]
+   8 ray/alternate_run[88]
+   9 ray/alternate_run[89]
+
+# +004A: facing 1
+animation flagged
+   0 ray/alternate_run[70] flip_x
+   1 ray/alternate_run[71] flip_x
+   2 ray/alternate_run[72] flip_x
+   3 ray/alternate_run[73] flip_x
+   4 ray/alternate_run[74] flip_x
+   5 ray/alternate_run[75] flip_x
+   6 ray/alternate_run[76] flip_x
+   7 ray/alternate_run[77] flip_x
+   8 ray/alternate_run[78] flip_x
+   9 ray/alternate_run[79] flip_x
+
+# +0074: facing 2
+animation flagged
+   0 ray/alternate_run[60] flip_x
+   1 ray/alternate_run[61] flip_x
+   2 ray/alternate_run[62] flip_x
+   3 ray/alternate_run[63] flip_x
+   4 ray/alternate_run[64] flip_x
+   5 ray/alternate_run[65] flip_x
+   6 ray/alternate_run[66] flip_x
+   7 ray/alternate_run[67] flip_x
+   8 ray/alternate_run[68] flip_x
+   9 ray/alternate_run[69] flip_x
+
+# +009E: facing 3
+animation flagged
+   0 ray/alternate_run[50] flip_x
+   1 ray/alternate_run[51] flip_x
+   2 ray/alternate_run[52] flip_x
+   3 ray/alternate_run[53] flip_x
+   4 ray/alternate_run[54] flip_x
+   5 ray/alternate_run[55] flip_x
+   6 ray/alternate_run[56] flip_x
+   7 ray/alternate_run[57] flip_x
+   8 ray/alternate_run[58] flip_x
+   9 ray/alternate_run[59] flip_x
+
+# +00C8: facing 4
+animation flagged
+   0 ray/alternate_run[40] flip_x
+   1 ray/alternate_run[41] flip_x
+   2 ray/alternate_run[42] flip_x
+   3 ray/alternate_run[43] flip_x
+   4 ray/alternate_run[44] flip_x
+   5 ray/alternate_run[45] flip_x
+   6 ray/alternate_run[46] flip_x
+   7 ray/alternate_run[47] flip_x
+   8 ray/alternate_run[48] flip_x
+   9 ray/alternate_run[49] flip_x
+
+# +00F2: facing 5
+animation flagged
+   0 ray/alternate_run[30] flip_x
+   1 ray/alternate_run[31] flip_x
+   2 ray/alternate_run[32] flip_x
+   3 ray/alternate_run[33] flip_x
+   4 ray/alternate_run[34] flip_x
+   5 ray/alternate_run[35] flip_x
+   6 ray/alternate_run[36] flip_x
+   7 ray/alternate_run[37] flip_x
+   8 ray/alternate_run[38] flip_x
+   9 ray/alternate_run[39] flip_x
+
+# +011C: facing 6
+animation flagged
+   0 ray/alternate_run[20] flip_x
+   1 ray/alternate_run[21] flip_x
+   2 ray/alternate_run[22] flip_x
+   3 ray/alternate_run[23] flip_x
+   4 ray/alternate_run[24] flip_x
+   5 ray/alternate_run[25] flip_x
+   6 ray/alternate_run[26] flip_x
+   7 ray/alternate_run[27] flip_x
+   8 ray/alternate_run[28] flip_x
+   9 ray/alternate_run[29] flip_x
+
+# +0146: facing 7
+animation flagged
+   0 ray/alternate_run[10] flip_x
+   1 ray/alternate_run[11] flip_x
+   2 ray/alternate_run[12] flip_x
+   3 ray/alternate_run[13] flip_x
+   4 ray/alternate_run[14] flip_x
+   5 ray/alternate_run[15] flip_x
+   6 ray/alternate_run[16] flip_x
+   7 ray/alternate_run[17] flip_x
+   8 ray/alternate_run[18] flip_x
+   9 ray/alternate_run[19] flip_x
+
+# +0170: facing 8
+animation flagged
+   0 ray/alternate_run[0]
+   1 ray/alternate_run[1]
+   2 ray/alternate_run[2]
+   3 ray/alternate_run[3]
+   4 ray/alternate_run[4]
+   5 ray/alternate_run[5]
+   6 ray/alternate_run[6]
+   7 ray/alternate_run[7]
+   8 ray/alternate_run[8]
+   9 ray/alternate_run[9]
+
+# +019A: facing 9
+animation flagged
+   0 ray/alternate_run[10]
+   1 ray/alternate_run[11]
+   2 ray/alternate_run[12]
+   3 ray/alternate_run[13]
+   4 ray/alternate_run[14]
+   5 ray/alternate_run[15]
+   6 ray/alternate_run[16]
+   7 ray/alternate_run[17]
+   8 ray/alternate_run[18]
+   9 ray/alternate_run[19]
+
+# +01C4: facing 10
+animation flagged
+   0 ray/alternate_run[20]
+   1 ray/alternate_run[21]
+   2 ray/alternate_run[22]
+   3 ray/alternate_run[23]
+   4 ray/alternate_run[24]
+   5 ray/alternate_run[25]
+   6 ray/alternate_run[26]
+   7 ray/alternate_run[27]
+   8 ray/alternate_run[28]
+   9 ray/alternate_run[29]
+
+# +01EE: facing 11
+animation flagged
+   0 ray/alternate_run[30]
+   1 ray/alternate_run[31]
+   2 ray/alternate_run[32]
+   3 ray/alternate_run[33]
+   4 ray/alternate_run[34]
+   5 ray/alternate_run[35]
+   6 ray/alternate_run[36]
+   7 ray/alternate_run[37]
+   8 ray/alternate_run[38]
+   9 ray/alternate_run[39]
+
+# +0218: facing 12
+animation flagged
+   0 ray/alternate_run[40]
+   1 ray/alternate_run[41]
+   2 ray/alternate_run[42]
+   3 ray/alternate_run[43]
+   4 ray/alternate_run[44]
+   5 ray/alternate_run[45]
+   6 ray/alternate_run[46]
+   7 ray/alternate_run[47]
+   8 ray/alternate_run[48]
+   9 ray/alternate_run[49]
+
+# +0242: facing 13
+animation flagged
+   0 ray/alternate_run[50]
+   1 ray/alternate_run[51]
+   2 ray/alternate_run[52]
+   3 ray/alternate_run[53]
+   4 ray/alternate_run[54]
+   5 ray/alternate_run[55]
+   6 ray/alternate_run[56]
+   7 ray/alternate_run[57]
+   8 ray/alternate_run[58]
+   9 ray/alternate_run[59]
+
+# +026C: facing 14
+animation flagged
+   0 ray/alternate_run[60]
+   1 ray/alternate_run[61]
+   2 ray/alternate_run[62]
+   3 ray/alternate_run[63]
+   4 ray/alternate_run[64]
+   5 ray/alternate_run[65]
+   6 ray/alternate_run[66]
+   7 ray/alternate_run[67]
+   8 ray/alternate_run[68]
+   9 ray/alternate_run[69]
+
+# +0296: facing 15
+animation flagged
+   0 ray/alternate_run[70]
+   1 ray/alternate_run[71]
+   2 ray/alternate_run[72]
+   3 ray/alternate_run[73]
+   4 ray/alternate_run[74]
+   5 ray/alternate_run[75]
+   6 ray/alternate_run[76]
+   7 ray/alternate_run[77]
+   8 ray/alternate_run[78]
+   9 ray/alternate_run[79]
+
+# +02C0: no reader of this piece reads these bytes as part of it: kept as they are
+words 0007
+
+======== ray_attack_jump_animations (1126CE, anim_facing_jumps) ========
+# The jump, per facing (0-15): the take-off step (sprite flags and frame, set at once),
+# then the animation of (sprite flags, frame) steps (player_animate_jumping,
+# player_launch: animation = record + 4; animation_speed 1 at attack power 4, else 2,
+# 3 when launched).
+
+# +0000: per facing 0-15, where its take-off step starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +003A   # facing 2
+offset +003A   # facing 3
+offset +0054   # facing 4
+offset +0054   # facing 5
+offset +006E   # facing 6
+offset +006E   # facing 7
+offset +0088   # facing 8
+offset +0088   # facing 9
+offset +00A2   # facing 10
+offset +00A2   # facing 11
+offset +00BC   # facing 12
+offset +00BC   # facing 13
+offset +00D6   # facing 14
+offset +00D6   # facing 15
+
+# +0020: facings 0, 1
+step ray/attack_jump[24]
+animation flagged
+   0 ray/attack_jump[25]
+   1 ray/attack_jump[26]
+   2 ray/attack_jump[27]
+   3 ray/attack_jump[28]
+   4 ray/attack_jump[29]
+
+# +003A: facings 2, 3
+step ray/attack_jump[18] flip_x
+animation flagged
+   0 ray/attack_jump[19] flip_x
+   1 ray/attack_jump[20] flip_x
+   2 ray/attack_jump[21] flip_x
+   3 ray/attack_jump[22] flip_x
+   4 ray/attack_jump[23] flip_x
+
+# +0054: facings 4, 5
+step ray/attack_jump[12] flip_x
+animation flagged
+   0 ray/attack_jump[13] flip_x
+   1 ray/attack_jump[14] flip_x
+   2 ray/attack_jump[15] flip_x
+   3 ray/attack_jump[16] flip_x
+   4 ray/attack_jump[17] flip_x
+
+# +006E: facings 6, 7
+step ray/attack_jump[6] flip_x
+animation flagged
+   0 ray/attack_jump[7] flip_x
+   1 ray/attack_jump[8] flip_x
+   2 ray/attack_jump[9] flip_x
+   3 ray/attack_jump[10] flip_x
+   4 ray/attack_jump[11] flip_x
+
+# +0088: facings 8, 9
+step ray/attack_jump[0]
+animation flagged
+   0 ray/attack_jump[1]
+   1 ray/attack_jump[2]
+   2 ray/attack_jump[3]
+   3 ray/attack_jump[4]
+   4 ray/attack_jump[5]
+
+# +00A2: facings 10, 11
+step ray/attack_jump[6]
+animation flagged
+   0 ray/attack_jump[7]
+   1 ray/attack_jump[8]
+   2 ray/attack_jump[9]
+   3 ray/attack_jump[10]
+   4 ray/attack_jump[11]
+
+# +00BC: facings 12, 13
+step ray/attack_jump[12]
+animation flagged
+   0 ray/attack_jump[13]
+   1 ray/attack_jump[14]
+   2 ray/attack_jump[15]
+   3 ray/attack_jump[16]
+   4 ray/attack_jump[17]
+
+# +00D6: facings 14, 15
+step ray/attack_jump[18]
+animation flagged
+   0 ray/attack_jump[19]
+   1 ray/attack_jump[20]
+   2 ray/attack_jump[21]
+   3 ray/attack_jump[22]
+   4 ray/attack_jump[23]
+
+======== ray_plain_jump_animations (1127BE, anim_facing_jumps) ========
+# The jump, per facing (0-15): the take-off step (sprite flags and frame, set at once),
+# then the animation of (sprite flags, frame) steps (player_animate_jumping,
+# player_launch: animation = record + 4; animation_speed 1 at attack power 4, else 2,
+# 3 when launched).
+
+# +0000: per facing 0-15, where its take-off step starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +003A   # facing 2
+offset +003A   # facing 3
+offset +0054   # facing 4
+offset +0054   # facing 5
+offset +006E   # facing 6
+offset +006E   # facing 7
+offset +0088   # facing 8
+offset +0088   # facing 9
+offset +00A2   # facing 10
+offset +00A2   # facing 11
+offset +00BC   # facing 12
+offset +00BC   # facing 13
+offset +00D6   # facing 14
+offset +00D6   # facing 15
+
+# +0020: facings 0, 1
+step ray/plain_jump[24]
+animation flagged
+   0 ray/plain_jump[25]
+   1 ray/plain_jump[26]
+   2 ray/plain_jump[27]
+   3 ray/plain_jump[28]
+   4 ray/plain_jump[29]
+
+# +003A: facings 2, 3
+step ray/plain_jump[18] flip_x
+animation flagged
+   0 ray/plain_jump[19] flip_x
+   1 ray/plain_jump[20] flip_x
+   2 ray/plain_jump[21] flip_x
+   3 ray/plain_jump[22] flip_x
+   4 ray/plain_jump[23] flip_x
+
+# +0054: facings 4, 5
+step ray/plain_jump[12] flip_x
+animation flagged
+   0 ray/plain_jump[13] flip_x
+   1 ray/plain_jump[14] flip_x
+   2 ray/plain_jump[15] flip_x
+   3 ray/plain_jump[16] flip_x
+   4 ray/plain_jump[17] flip_x
+
+# +006E: facings 6, 7
+step ray/plain_jump[6] flip_x
+animation flagged
+   0 ray/plain_jump[7] flip_x
+   1 ray/plain_jump[8] flip_x
+   2 ray/plain_jump[9] flip_x
+   3 ray/plain_jump[10] flip_x
+   4 ray/plain_jump[11] flip_x
+
+# +0088: facings 8, 9
+step ray/plain_jump[0]
+animation flagged
+   0 ray/plain_jump[1]
+   1 ray/plain_jump[2]
+   2 ray/plain_jump[3]
+   3 ray/plain_jump[4]
+   4 ray/plain_jump[5]
+
+# +00A2: facings 10, 11
+step ray/plain_jump[6]
+animation flagged
+   0 ray/plain_jump[7]
+   1 ray/plain_jump[8]
+   2 ray/plain_jump[9]
+   3 ray/plain_jump[10]
+   4 ray/plain_jump[11]
+
+# +00BC: facings 12, 13
+step ray/plain_jump[12]
+animation flagged
+   0 ray/plain_jump[13]
+   1 ray/plain_jump[14]
+   2 ray/plain_jump[15]
+   3 ray/plain_jump[16]
+   4 ray/plain_jump[17]
+
+# +00D6: facings 14, 15
+step ray/plain_jump[18]
+animation flagged
+   0 ray/plain_jump[19]
+   1 ray/plain_jump[20]
+   2 ray/plain_jump[21]
+   3 ray/plain_jump[22]
+   4 ray/plain_jump[23]
+
+======== ray_near_edge_teeter_animation (112982, anim_teeter) ========
+# A teeter record (player state 5): the frame shown at once, then the animation of
+# frames (animation = record + 2). Falling off (state 6) plays the moving animation
+# at animation + 0x1C, the one right after this record.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+frame ray/teeter[0]
+animation frames
+   0 ray/teeter[1]
+   1 ray/teeter[2]
+   2 ray/teeter[3]
+   3 ray/teeter[4]
+   4 ray/teeter[5]
+   5 ray/teeter[6]
+   6 ray/teeter[7]
+   7 ray/teeter[8]
+   8 ray/teeter[9]
+   9 ray/teeter[10]
+  10 ray/teeter[11]
+  11 ray/teeter[12]
+  12 ray/teeter[13]
+
+======== ray_near_edge_fall_animation (1129A0, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 ray/edge_fall[0] dx=-8   dy=16
+   1 ray/edge_fall[1] dx=0    dy=0
+   2 ray/edge_fall[2] dx=-8   dy=8
+   3 ray/edge_fall[3] dx=4    dy=14
+   4 ray/edge_fall[4] dx=2    dy=10
+
+======== ray_far_edge_teeter_animation (1129B6, anim_teeter) ========
+# A teeter record (player state 5): the frame shown at once, then the animation of
+# frames (animation = record + 2). Falling off (state 6) plays the moving animation
+# at animation + 0x1C, the one right after this record.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+frame ray/teeter[14]
+animation frames
+   0 ray/teeter[15]
+   1 ray/teeter[16]
+   2 ray/teeter[17]
+   3 ray/teeter[18]
+   4 ray/teeter[19]
+   5 ray/teeter[20]
+   6 ray/teeter[21]
+   7 ray/teeter[22]
+   8 ray/teeter[23]
+   9 ray/teeter[24]
+  10 ray/teeter[25]
+  11 ray/teeter[26]
+  12 ray/teeter[27]
+
+======== ray_far_edge_fall_animation (1129D4, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 ray/edge_fall[5] dx=-16  dy=8
+   1 ray/edge_fall[6] dx=0    dy=0
+   2 ray/edge_fall[7] dx=0    dy=3
+   3 ray/edge_fall[8] dx=-8   dy=13
+
+======== ray_far_edge_hang_animations (112AD2, anim_edge_hang) ========
+# Hanging from an edge (player states 7 and 8): the code reaches each part at a fixed
+# offset from the start of the set (player_animate_falling and player_state_over_edge
+# pick the far or the near set by the ledge side).
+
+# +0000: hanging on (state 7, animation_speed 1)
+animation frames
+   0 ray/edge_hang[15]
+   1 ray/edge_hang[16]
+   2 ray/edge_hang[17]
+   3 ray/edge_hang[18]
+   4 ray/edge_hang[19]
+   5 ray/edge_hang[20]
+   6 ray/edge_hang[21]
+   7 ray/edge_hang[22]
+   8 ray/edge_hang[23]
+   9 ray/edge_hang[24]
+
+# +0016: climbing back (state 7: animation += 0x16, animation_speed 2)
+animation frames
+   0 ray/edge_hang[25]
+   1 ray/edge_hang[26]
+   2 ray/edge_hang[27]
+   3 ray/edge_hang[28]
+   4 ray/edge_hang[29]
+
+# +0022: the slip effect, an object of its own (animation + 0x22, animation_speed 3)
+animation frames
+   0 effects/edge_slip_puff[0]
+   1 effects/edge_slip_puff[0]
+   2 effects/edge_slip_puff[1]
+   3 effects/edge_slip_puff[2]
+   4 effects/edge_slip_puff[3]
+   5 effects/edge_slip_puff[4]
+   6 effects/edge_slip_puff[5]
+   7 effects/edge_slip_puff[6]
+   8 effects/edge_slip_puff[6]
+
+# +0036: state 8 at its start (animation + 0x36)
+frame ray/edge_drop[18]
+
+# +0038: state 8 when the slip effect appears (animation + 0x38)
+frame ray/edge_drop[19]
+
+# +003A: Ray: the slip pieces' animation (spawn_slip_pieces, animation + 0x3A, animation_speed 4)
+animation frames
+   0 ray/edge_drop[0]
+   1 ray/edge_drop[1]
+   2 ray/edge_drop[2]
+   3 ray/edge_drop[3]
+   4 ray/edge_drop[4]
+   5 ray/edge_drop[5]
+   6 ray/edge_drop[6]
+   7 ray/edge_drop[7]
+
+======== ray_near_edge_hang_animations (112B1E, anim_edge_hang) ========
+# Hanging from an edge (player states 7 and 8): the code reaches each part at a fixed
+# offset from the start of the set (player_animate_falling and player_state_over_edge
+# pick the far or the near set by the ledge side).
+
+# +0000: hanging on (state 7, animation_speed 1)
+animation frames
+   0 ray/edge_hang[0]
+   1 ray/edge_hang[1]
+   2 ray/edge_hang[2]
+   3 ray/edge_hang[3]
+   4 ray/edge_hang[4]
+   5 ray/edge_hang[5]
+   6 ray/edge_hang[6]
+   7 ray/edge_hang[7]
+   8 ray/edge_hang[8]
+   9 ray/edge_hang[9]
+
+# +0016: climbing back (state 7: animation += 0x16, animation_speed 2)
+animation frames
+   0 ray/edge_hang[10]
+   1 ray/edge_hang[11]
+   2 ray/edge_hang[12]
+   3 ray/edge_hang[13]
+   4 ray/edge_hang[14]
+
+# +0022: the slip effect, an object of its own (animation + 0x22, animation_speed 3)
+animation frames
+   0 effects/edge_slip_puff[0]
+   1 effects/edge_slip_puff[0]
+   2 effects/edge_slip_puff[1]
+   3 effects/edge_slip_puff[2]
+   4 effects/edge_slip_puff[3]
+   5 effects/edge_slip_puff[4]
+   6 effects/edge_slip_puff[5]
+   7 effects/edge_slip_puff[6]
+   8 effects/edge_slip_puff[6]
+
+# +0036: state 8 at its start (animation + 0x36)
+frame ray/edge_drop[16]
+
+# +0038: state 8 when the slip effect appears (animation + 0x38)
+frame ray/edge_drop[17]
+
+# +003A: Ray: the slip pieces' animation (spawn_slip_pieces, animation + 0x3A, animation_speed 4)
+animation frames
+   0 ray/edge_drop[8]
+   1 ray/edge_drop[9]
+   2 ray/edge_drop[10]
+   3 ray/edge_drop[11]
+   4 ray/edge_drop[12]
+   5 ray/edge_drop[13]
+   6 ray/edge_drop[14]
+   7 ray/edge_drop[15]
+
+======== ray_climb_animation (112C0E, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/climb[0]
+   1 ray/climb[1]
+   2 ray/climb[2]
+   3 ray/climb[3]
+   4 ray/climb[4]
+   5 ray/climb[5]
+   6 ray/climb[6]
+   7 ray/climb[7]
+   8 ray/climb[8]
+   9 ray/climb[9]
+  10 ray/climb[10]
+  11 ray/climb[11]
+
+======== ray_climb_over_animation (112C28, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 ray/climb[12] dx=0    dy=-6
+   1 ray/climb[13] dx=-1   dy=-8
+   2 ray/climb[14] dx=-2   dy=-10
+   3 ray/climb[15] dx=-4   dy=-14
+   4 ray/climb[16] dx=-6   dy=-20
+   5 ray/climb[17] dx=-9   dy=-26
+   6 ray/climb[18] dx=-11  dy=-26
+   7 ray/climb[19] dx=-11  dy=-27
+   8 ray/climb[20] dx=-13  dy=-30
+   9 ray/climb[21] dx=-13  dy=-30
+
+======== ray_climb_sideways_animation (112C52, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/climb[22]
+   1 ray/climb[23]
+   2 ray/climb[24]
+   3 ray/climb[25]
+   4 ray/climb[26]
+   5 ray/climb[27]
+
+======== ray_skid_animations (113060, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +003E   # facing 1
+offset +005C   # facing 2
+offset +007A   # facing 3
+offset +0098   # facing 4
+offset +00B6   # facing 5
+offset +00D4   # facing 6
+offset +00F2   # facing 7
+offset +0110   # facing 8
+offset +012E   # facing 9
+offset +014C   # facing 10
+offset +016A   # facing 11
+offset +0188   # facing 12
+offset +01A6   # facing 13
+offset +01C4   # facing 14
+offset +01E2   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/skid[53]
+   1 ray/skid[48]
+   2 ray/skid[49]
+   3 ray/skid[50]
+   4 ray/skid[51]
+   5 ray/skid[52]
+   6 ray/skid[53]
+
+# +003E: facing 1
+animation flagged
+   0 ray/skid[47] flip_x
+   1 ray/skid[42] flip_x
+   2 ray/skid[43] flip_x
+   3 ray/skid[44] flip_x
+   4 ray/skid[45] flip_x
+   5 ray/skid[46] flip_x
+   6 ray/skid[47] flip_x
+
+# +005C: facing 2
+animation flagged
+   0 ray/skid[41] flip_x
+   1 ray/skid[36] flip_x
+   2 ray/skid[37] flip_x
+   3 ray/skid[38] flip_x
+   4 ray/skid[39] flip_x
+   5 ray/skid[40] flip_x
+   6 ray/skid[41] flip_x
+
+# +007A: facing 3
+animation flagged
+   0 ray/skid[35] flip_x
+   1 ray/skid[30] flip_x
+   2 ray/skid[31] flip_x
+   3 ray/skid[32] flip_x
+   4 ray/skid[33] flip_x
+   5 ray/skid[34] flip_x
+   6 ray/skid[35] flip_x
+
+# +0098: facing 4
+animation flagged
+   0 ray/skid[29] flip_x
+   1 ray/skid[24] flip_x
+   2 ray/skid[25] flip_x
+   3 ray/skid[26] flip_x
+   4 ray/skid[27] flip_x
+   5 ray/skid[28] flip_x
+   6 ray/skid[29] flip_x
+
+# +00B6: facing 5
+animation flagged
+   0 ray/skid[23] flip_x
+   1 ray/skid[18] flip_x
+   2 ray/skid[19] flip_x
+   3 ray/skid[20] flip_x
+   4 ray/skid[21] flip_x
+   5 ray/skid[22] flip_x
+   6 ray/skid[23] flip_x
+
+# +00D4: facing 6
+animation flagged
+   0 ray/skid[17] flip_x
+   1 ray/skid[12] flip_x
+   2 ray/skid[13] flip_x
+   3 ray/skid[14] flip_x
+   4 ray/skid[15] flip_x
+   5 ray/skid[16] flip_x
+   6 ray/skid[17] flip_x
+
+# +00F2: facing 7
+animation flagged
+   0 ray/skid[11] flip_x
+   1 ray/skid[6] flip_x
+   2 ray/skid[7] flip_x
+   3 ray/skid[8] flip_x
+   4 ray/skid[9] flip_x
+   5 ray/skid[10] flip_x
+   6 ray/skid[11] flip_x
+
+# +0110: facing 8
+animation flagged
+   0 ray/skid[5]
+   1 ray/skid[0]
+   2 ray/skid[1]
+   3 ray/skid[2]
+   4 ray/skid[3]
+   5 ray/skid[4]
+   6 ray/skid[5]
+
+# +012E: facing 9
+animation flagged
+   0 ray/skid[11]
+   1 ray/skid[6]
+   2 ray/skid[7]
+   3 ray/skid[8]
+   4 ray/skid[9]
+   5 ray/skid[10]
+   6 ray/skid[11]
+
+# +014C: facing 10
+animation flagged
+   0 ray/skid[17]
+   1 ray/skid[12]
+   2 ray/skid[13]
+   3 ray/skid[14]
+   4 ray/skid[15]
+   5 ray/skid[16]
+   6 ray/skid[17]
+
+# +016A: facing 11
+animation flagged
+   0 ray/skid[23]
+   1 ray/skid[18]
+   2 ray/skid[19]
+   3 ray/skid[20]
+   4 ray/skid[21]
+   5 ray/skid[22]
+   6 ray/skid[23]
+
+# +0188: facing 12
+animation flagged
+   0 ray/skid[29]
+   1 ray/skid[24]
+   2 ray/skid[25]
+   3 ray/skid[26]
+   4 ray/skid[27]
+   5 ray/skid[28]
+   6 ray/skid[29]
+
+# +01A6: facing 13
+animation flagged
+   0 ray/skid[35]
+   1 ray/skid[30]
+   2 ray/skid[31]
+   3 ray/skid[32]
+   4 ray/skid[33]
+   5 ray/skid[34]
+   6 ray/skid[35]
+
+# +01C4: facing 14
+animation flagged
+   0 ray/skid[41]
+   1 ray/skid[36]
+   2 ray/skid[37]
+   3 ray/skid[38]
+   4 ray/skid[39]
+   5 ray/skid[40]
+   6 ray/skid[41]
+
+# +01E2: facing 15
+animation flagged
+   0 ray/skid[47]
+   1 ray/skid[42]
+   2 ray/skid[43]
+   3 ray/skid[44]
+   4 ray/skid[45]
+   5 ray/skid[46]
+   6 ray/skid[47]
+
+======== ray_hurt_animations (113500, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0046   # facing 1
+offset +0046   # facing 2
+offset +0046   # facing 3
+offset +006C   # facing 4
+offset +0092   # facing 5
+offset +0092   # facing 6
+offset +0092   # facing 7
+offset +00B8   # facing 8
+offset +00DE   # facing 9
+offset +00DE   # facing 10
+offset +00DE   # facing 11
+offset +0104   # facing 12
+offset +012A   # facing 13
+offset +012A   # facing 14
+offset +012A   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/hurt[36]
+   1 ray/hurt[37]
+   2 ray/hurt[38]
+   3 ray/hurt[39]
+   4 ray/hurt[40]
+   5 ray/hurt[41]
+   6 ray/hurt[42]
+   7 ray/hurt[43]
+   8 ray/hurt[44]
+
+# +0046: facings 1, 2, 3
+animation flagged
+   0 ray/hurt[27] flip_x
+   1 ray/hurt[28] flip_x
+   2 ray/hurt[29] flip_x
+   3 ray/hurt[30] flip_x
+   4 ray/hurt[31] flip_x
+   5 ray/hurt[32] flip_x
+   6 ray/hurt[33] flip_x
+   7 ray/hurt[34] flip_x
+   8 ray/hurt[35] flip_x
+
+# +006C: facing 4
+animation flagged
+   0 ray/hurt[18] flip_x
+   1 ray/hurt[19] flip_x
+   2 ray/hurt[20] flip_x
+   3 ray/hurt[21] flip_x
+   4 ray/hurt[22] flip_x
+   5 ray/hurt[23] flip_x
+   6 ray/hurt[24] flip_x
+   7 ray/hurt[25] flip_x
+   8 ray/hurt[26] flip_x
+
+# +0092: facings 5, 6, 7
+animation flagged
+   0 ray/hurt[9] flip_x
+   1 ray/hurt[10] flip_x
+   2 ray/hurt[11] flip_x
+   3 ray/hurt[12] flip_x
+   4 ray/hurt[13] flip_x
+   5 ray/hurt[14] flip_x
+   6 ray/hurt[15] flip_x
+   7 ray/hurt[16] flip_x
+   8 ray/hurt[17] flip_x
+
+# +00B8: facing 8
+animation flagged
+   0 ray/hurt[0]
+   1 ray/hurt[1]
+   2 ray/hurt[2]
+   3 ray/hurt[3]
+   4 ray/hurt[4]
+   5 ray/hurt[5]
+   6 ray/hurt[6]
+   7 ray/hurt[7]
+   8 ray/hurt[8]
+
+# +00DE: facings 9, 10, 11
+animation flagged
+   0 ray/hurt[9]
+   1 ray/hurt[10]
+   2 ray/hurt[11]
+   3 ray/hurt[12]
+   4 ray/hurt[13]
+   5 ray/hurt[14]
+   6 ray/hurt[15]
+   7 ray/hurt[16]
+   8 ray/hurt[17]
+
+# +0104: facing 12
+animation flagged
+   0 ray/hurt[18]
+   1 ray/hurt[19]
+   2 ray/hurt[20]
+   3 ray/hurt[21]
+   4 ray/hurt[22]
+   5 ray/hurt[23]
+   6 ray/hurt[24]
+   7 ray/hurt[25]
+   8 ray/hurt[26]
+
+# +012A: facings 13, 14, 15
+animation flagged
+   0 ray/hurt[27]
+   1 ray/hurt[28]
+   2 ray/hurt[29]
+   3 ray/hurt[30]
+   4 ray/hurt[31]
+   5 ray/hurt[32]
+   6 ray/hurt[33]
+   7 ray/hurt[34]
+   8 ray/hurt[35]
+
+======== ray_shocked_animations (1137A0, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0020   # facing 1
+offset +0020   # facing 2
+offset +0020   # facing 3
+offset +0042   # facing 4
+offset +0042   # facing 5
+offset +0042   # facing 6
+offset +0042   # facing 7
+offset +0064   # facing 8
+offset +0064   # facing 9
+offset +0064   # facing 10
+offset +0064   # facing 11
+offset +0086   # facing 12
+offset +0086   # facing 13
+offset +0086   # facing 14
+offset +0086   # facing 15
+
+# +0020: facings 0, 1, 2, 3
+animation flagged
+   0 ray/shocked[6]
+   1 ray/shocked[7]
+   2 ray/shocked[8]
+   3 ray/shocked[9]
+   4 ray/shocked[10]
+   5 ray/shocked[11]
+   6 ray/shocked[8]
+   7 ray/shocked[9]
+
+# +0042: facings 4, 5, 6, 7
+animation flagged
+   0 ray/shocked[0] flip_x
+   1 ray/shocked[1] flip_x
+   2 ray/shocked[2] flip_x
+   3 ray/shocked[3] flip_x
+   4 ray/shocked[4] flip_x
+   5 ray/shocked[5] flip_x
+   6 ray/shocked[2] flip_x
+   7 ray/shocked[3] flip_x
+
+# +0064: facings 8, 9, 10, 11
+animation flagged
+   0 ray/shocked[0]
+   1 ray/shocked[1]
+   2 ray/shocked[2]
+   3 ray/shocked[3]
+   4 ray/shocked[4]
+   5 ray/shocked[5]
+   6 ray/shocked[2]
+   7 ray/shocked[3]
+
+# +0086: facings 12, 13, 14, 15
+animation flagged
+   0 ray/shocked[6] flip_x
+   1 ray/shocked[7] flip_x
+   2 ray/shocked[8] flip_x
+   3 ray/shocked[9] flip_x
+   4 ray/shocked[10] flip_x
+   5 ray/shocked[11] flip_x
+   6 ray/shocked[8] flip_x
+   7 ray/shocked[9] flip_x
+
+======== ray_bounce_records (113A28, bounce_records) ========
+# [bounce_direction] records: the direction, sprite_flags (40 = x flip) and the animation's offset
+# from the table's start
+0: direction 0x0200  sprite_flags 0x00  animation +0x18
+1: direction 0x0300  sprite_flags 0x40  animation +0x18
+2: direction 0x0000  sprite_flags 0x40  animation +0x2C
+3: direction 0x0100  sprite_flags 0x00  animation +0x2C
+
+======== ray_bounce_200_animation (113A40, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/bounce[9]
+   1 ray/bounce[10]
+   2 ray/bounce[11]
+   3 ray/bounce[12]
+   4 ray/bounce[13]
+   5 ray/bounce[14]
+   6 ray/bounce[15]
+   7 ray/bounce[16]
+   8 ray/bounce[17]
+
+======== ray_bounce_000_animation (113A54, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/bounce[0]
+   1 ray/bounce[1]
+   2 ray/bounce[2]
+   3 ray/bounce[3]
+   4 ray/bounce[4]
+   5 ray/bounce[5]
+   6 ray/bounce[6]
+   7 ray/bounce[7]
+   8 ray/bounce[8]
+
+======== ray_drift_animation (113AD6, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/drift[0]
+   1 ray/drift[1]
+   2 ray/drift[2]
+
+======== ray_geyser_hop_animation (113AFC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/geyser_hop[0]
+   1 ray/geyser_hop[1]
+   2 ray/geyser_hop[2]
+   3 ray/geyser_hop[3]
+   4 ray/geyser_hop[4]
+
+======== ray_shrink_away_animation (113B22, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/shrink_away[0]
+   1 ray/shrink_away[1]
+   2 ray/shrink_away[2]
+   3 ray/shrink_away[3]
+   4 ray/shrink_away[4]
+   5 ray/shrink_away[5]
+
+======== ray_state_1b_animation (113B50, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/flex[0]
+   1 ray/flex[0]
+   2 ray/flex[1]
+   3 ray/flex[2]
+   4 ray/flex[3]
+   5 ray/flex[4]
+   6 ray/flex[5]
+   7 ray/flex[6]
+
+======== ray_opening_run_animation (113BA8, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/opening_scene[1]
+   1 ray/opening_scene[2]
+   2 ray/opening_scene[3]
+   3 ray/opening_scene[4]
+   4 ray/opening_scene[5]
+   5 ray/opening_scene[6]
+   6 ray/opening_scene[7]
+   7 ray/opening_scene[8]
+   8 ray/opening_scene[9]
+   9 ray/opening_scene[10]
+  10 ray/opening_scene[11]
+  11 ray/opening_scene[12]
+
+======== ray_opening_voice_animation (113BC2, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/opening_scene[13]
+   1 ray/opening_scene[14]
+   2 ray/opening_scene[15]
+   3 ray/opening_scene[16]
+   4 ray/opening_scene[17]
+   5 ray/opening_scene[18]
+   6 ray/opening_scene[19]
+   7 ray/opening_scene[20]
+   8 ray/opening_scene[21]
+   9 ray/opening_scene[22]
+  10 ray/opening_scene[23]
+  11 ray/opening_scene[24]
+
+======== ray_stuck_animation (113C1E, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/stuck[1]
+   1 ray/stuck[2]
+   2 ray/stuck[3]
+   3 ray/stuck[4]
+   4 ray/stuck[3]
+   5 ray/stuck[2]
+
+======== ray_stuck_struggle_animations (113C5E, anim_pointers) ========
+# Pointers to animations of frames, chosen by how far the player got in escaping
+# (stuck: escape_progress / 0x5555; trapped: escape_progress >> 16).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+pointer 0x113C6A   # ray_stuck_struggle_level_animations
+pointer 0x113C70   # ray_stuck_struggle_level_animations + 0x6
+pointer 0x113C76   # ray_stuck_struggle_level_animations + 0xC
+
+======== ray_stuck_struggle_level_animations (113C6A, anim_frames_list) ========
+# Animations of frames, one after the other (each one reached by its own pointer).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 ray/stuck[5]
+   1 ray/stuck[6]
+
+# +0006
+animation frames
+   0 ray/stuck[6]
+   1 ray/stuck[7]
+
+# +000C
+animation frames
+   0 ray/stuck[7]
+   1 ray/stuck[8]
+
+======== ray_stuck_escape_animation (113C7C, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/stuck[9]
+   1 ray/stuck[10]
+
+======== ray_palette_list (113E45, sprite_palette_lists) ========
+# sprite palette lists: the last index (animate_sign wraps after it), then the sprite palette words
+# (sprite_palette: the palette, the bits above it the mixer's priority group); the first one, at
+# +2, is what player_reset and the flashes put back as the player's palette
+last 1: 8140 8720 8140
+
+======== ray_stage_08_palette_list (113E5D, sprite_palette_lists) ========
+# sprite palette lists: the last index (animate_sign wraps after it), then the sprite palette words
+# (sprite_palette: the palette, the bits above it the mixer's priority group); the first one, at
+# +2, is what player_reset and the flashes put back as the player's palette
+last 1: C140 C720 C140
+
+======== ray_floor_8_ride_animation (1140DC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/floor_8_sequence[0]
+   1 ray/floor_8_sequence[1]
+   2 ray/floor_8_sequence[2]
+
+======== ray_floor_8_landing_animation (1140FE, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/floor_8_sequence[13]
+   1 ray/floor_8_sequence[14]
+   2 ray/floor_8_sequence[15]
+   3 ray/floor_8_sequence[14]
+   4 ray/floor_8_sequence[13]
+   5 ray/floor_8_sequence[16]
+   6 ray/floor_8_sequence[17]
+   7 ray/floor_8_sequence[16]
+
+======== ray_stun_recover_animation (114262, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/stunned[7]
+   1 ray/stunned[8]
+   2 ray/stunned[7]
+   3 ray/stunned[8]
+   4 ray/stunned[7]
+   5 ray/stunned[8]
+   6 ray/stunned[7]
+   7 ray/stunned[8]
+   8 ray/stunned[9]
+   9 ray/stunned[10]
+  10 ray/stunned[11]
+  11 ray/stunned[12]
+  12 ray/stunned[13]
+  13 ray/stunned[13]
+
+======== ray_stunned_animation (11429E, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/stunned[0]
+   1 ray/stunned[1]
+   2 ray/stunned[2]
+   3 ray/stunned[3]
+   4 ray/stunned[4]
+   5 ray/stunned[5]
+   6 ray/stunned[6]
+
+======== ray_tumble_animations (1144DE, anim_facing) ========
+# Per facing (the player's facing, 0-15) an animation of (sprite flags, frame) steps.
+# The player handlers point animation at table + offset[facing] (skidding: facing + 8)
+# and step it with animate_step_with_flags. Standing, skidding (speed 3), shocked
+# (speed 2) and tumbling (speed 4) step on the timer, animation_speed frames a step;
+# walking and running step when walk_cycle wraps (it grows with the speed); hurt and
+# the attack effect (the player's animation_frame) pick the step themselves.
+
+# +0000: per facing 0-15, where its animation starts (bytes from the start of the table)
+offset +0020   # facing 0
+offset +0056   # facing 1
+offset +0056   # facing 2
+offset +0056   # facing 3
+offset +008C   # facing 4
+offset +00C2   # facing 5
+offset +00C2   # facing 6
+offset +00C2   # facing 7
+offset +00F8   # facing 8
+offset +012E   # facing 9
+offset +012E   # facing 10
+offset +012E   # facing 11
+offset +0164   # facing 12
+offset +019A   # facing 13
+offset +019A   # facing 14
+offset +019A   # facing 15
+
+# +0020: facing 0
+animation flagged
+   0 ray/tumble[48]
+   1 ray/tumble[49]
+   2 ray/tumble[50]
+   3 ray/tumble[51]
+   4 ray/tumble[52]
+   5 ray/tumble[53]
+   6 ray/tumble[54]
+   7 ray/tumble[55]
+   8 ray/tumble[56]
+   9 ray/tumble[57]
+  10 ray/tumble[58]
+  11 ray/tumble[59]
+  12 ray/hurt[44]
+
+# +0056: facings 1, 2, 3
+animation flagged
+   0 ray/tumble[36] flip_x
+   1 ray/tumble[37] flip_x
+   2 ray/tumble[38] flip_x
+   3 ray/tumble[39] flip_x
+   4 ray/tumble[40] flip_x
+   5 ray/tumble[41] flip_x
+   6 ray/tumble[42] flip_x
+   7 ray/tumble[43] flip_x
+   8 ray/tumble[44] flip_x
+   9 ray/tumble[45] flip_x
+  10 ray/tumble[46] flip_x
+  11 ray/tumble[47] flip_x
+  12 ray/hurt[35] flip_x
+
+# +008C: facing 4
+animation flagged
+   0 ray/tumble[24] flip_x
+   1 ray/tumble[25] flip_x
+   2 ray/tumble[26] flip_x
+   3 ray/tumble[27] flip_x
+   4 ray/tumble[28] flip_x
+   5 ray/tumble[29] flip_x
+   6 ray/tumble[30] flip_x
+   7 ray/tumble[31] flip_x
+   8 ray/tumble[32] flip_x
+   9 ray/tumble[33] flip_x
+  10 ray/tumble[34] flip_x
+  11 ray/tumble[35] flip_x
+  12 ray/hurt[26] flip_x
+
+# +00C2: facings 5, 6, 7
+animation flagged
+   0 ray/tumble[12] flip_x
+   1 ray/tumble[13] flip_x
+   2 ray/tumble[14] flip_x
+   3 ray/tumble[15] flip_x
+   4 ray/tumble[16] flip_x
+   5 ray/tumble[17] flip_x
+   6 ray/tumble[18] flip_x
+   7 ray/tumble[19] flip_x
+   8 ray/tumble[20] flip_x
+   9 ray/tumble[21] flip_x
+  10 ray/tumble[22] flip_x
+  11 ray/tumble[23] flip_x
+  12 ray/hurt[17] flip_x
+
+# +00F8: facing 8
+animation flagged
+   0 ray/tumble[0]
+   1 ray/tumble[1]
+   2 ray/tumble[2]
+   3 ray/tumble[3]
+   4 ray/tumble[4]
+   5 ray/tumble[5]
+   6 ray/tumble[6]
+   7 ray/tumble[7]
+   8 ray/tumble[8]
+   9 ray/tumble[9]
+  10 ray/tumble[10]
+  11 ray/tumble[11]
+  12 ray/hurt[8]
+
+# +012E: facings 9, 10, 11
+animation flagged
+   0 ray/tumble[12]
+   1 ray/tumble[13]
+   2 ray/tumble[14]
+   3 ray/tumble[15]
+   4 ray/tumble[16]
+   5 ray/tumble[17]
+   6 ray/tumble[18]
+   7 ray/tumble[19]
+   8 ray/tumble[20]
+   9 ray/tumble[21]
+  10 ray/tumble[22]
+  11 ray/tumble[23]
+  12 ray/hurt[17]
+
+# +0164: facing 12
+animation flagged
+   0 ray/tumble[24]
+   1 ray/tumble[25]
+   2 ray/tumble[26]
+   3 ray/tumble[27]
+   4 ray/tumble[28]
+   5 ray/tumble[29]
+   6 ray/tumble[30]
+   7 ray/tumble[31]
+   8 ray/tumble[32]
+   9 ray/tumble[33]
+  10 ray/tumble[34]
+  11 ray/tumble[35]
+  12 ray/hurt[26]
+
+# +019A: facings 13, 14, 15
+animation flagged
+   0 ray/tumble[36]
+   1 ray/tumble[37]
+   2 ray/tumble[38]
+   3 ray/tumble[39]
+   4 ray/tumble[40]
+   5 ray/tumble[41]
+   6 ray/tumble[42]
+   7 ray/tumble[43]
+   8 ray/tumble[44]
+   9 ray/tumble[45]
+  10 ray/tumble[46]
+  11 ray/tumble[47]
+  12 ray/hurt[35]
+
+======== ray_knocked_out_animations (1148F6, anim_knocked_out) ========
+# Knocked out (player_state_tumbling with no health left): [facing >> 2] the sprite flags
+# and the offset from this table to the animation of frames (animation_speed 3: a step
+# lasts 3 frames).
+
+# +0000
+entry +0044 flip_x   # facings 0-3
+entry +0010 flip_x   # facings 4-7
+entry +0010   # facings 8-11
+entry +0044   # facings 12-15
+
+# +0010
+animation frames
+   0 ray/knocked_out[0]
+   1 ray/knocked_out[1]
+   2 ray/knocked_out[2]
+   3 ray/knocked_out[3]
+   4 ray/knocked_out[4]
+   5 ray/knocked_out[5]
+   6 ray/knocked_out[6]
+   7 ray/knocked_out[7]
+   8 ray/knocked_out[8]
+   9 ray/knocked_out[8]
+  10 ray/knocked_out[8]
+  11 ray/knocked_out[8]
+  12 ray/knocked_out[8]
+  13 ray/knocked_out[8]
+  14 ray/knocked_out[8]
+  15 ray/knocked_out[8]
+  16 ray/knocked_out[9]
+  17 ray/knocked_out[10]
+  18 ray/knocked_out[11]
+  19 ray/knocked_out[12]
+  20 ray/knocked_out[13]
+  21 ray/knocked_out[14]
+  22 ray/knocked_out[15]
+  23 ray/knocked_out[16]
+  24 ray/knocked_out[17]
+
+# +0044
+animation frames
+   0 ray/knocked_out[18]
+   1 ray/knocked_out[19]
+   2 ray/knocked_out[20]
+   3 ray/knocked_out[21]
+   4 ray/knocked_out[22]
+   5 ray/knocked_out[23]
+   6 ray/knocked_out[24]
+   7 ray/knocked_out[25]
+   8 ray/knocked_out[26]
+   9 ray/knocked_out[26]
+  10 ray/knocked_out[26]
+  11 ray/knocked_out[26]
+  12 ray/knocked_out[26]
+  13 ray/knocked_out[26]
+  14 ray/knocked_out[26]
+  15 ray/knocked_out[26]
+  16 ray/knocked_out[27]
+  17 ray/knocked_out[28]
+  18 ray/knocked_out[29]
+  19 ray/knocked_out[30]
+  20 ray/knocked_out[31]
+  21 ray/knocked_out[32]
+  22 ray/knocked_out[33]
+  23 ray/knocked_out[34]
+  24 ray/knocked_out[35]
+
+======== ray_seesaw_launch_animation (1149E2, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/seesaw_launch[0]
+   1 ray/seesaw_launch[1]
+   2 ray/seesaw_launch[2]
+   3 ray/seesaw_launch[3]
+   4 ray/seesaw_launch[4]
+
+======== ray_trapped_animation (114A34, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/trapped[0]
+   1 ray/trapped[1]
+   2 ray/trapped[2]
+   3 ray/trapped[3]
+   4 ray/trapped[1]
+   5 ray/trapped[4]
+   6 ray/trapped[1]
+   7 ray/trapped[2]
+   8 ray/trapped[5]
+   9 ray/trapped[5]
+  10 ray/trapped[5]
+  11 ray/trapped[5]
+  12 ray/trapped[6]
+  13 ray/trapped[7]
+  14 ray/trapped[8]
+  15 ray/trapped[9]
+  16 ray/trapped[5]
+  17 ray/trapped[6]
+  18 ray/trapped[7]
+  19 ray/trapped[8]
+  20 ray/trapped[9]
+  21 ray/trapped[10]
+  22 ray/trapped[10]
+  23 ray/trapped[10]
+
+======== ray_trap_struggle_animations (114AB0, anim_pointers) ========
+# Pointers to animations of frames, chosen by how far the player got in escaping
+# (stuck: escape_progress / 0x5555; trapped: escape_progress >> 16).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+pointer 0x114AE8   # ray_trap_struggle_level_animations
+pointer 0x114AEE   # ray_trap_struggle_level_animations + 0x6
+pointer 0x114AF4   # ray_trap_struggle_level_animations + 0xC
+pointer 0x114AFA   # ray_trap_struggle_level_animations + 0x12
+
+======== ray_trap_struggle_level_animations (114AE8, anim_frames_list) ========
+# Animations of frames, one after the other (each one reached by its own pointer).
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+# +0000
+animation frames
+   0 ray/trapped[10]
+   1 ray/trapped[11]
+
+# +0006
+animation frames
+   0 ray/trapped[11]
+   1 ray/trapped[12]
+
+# +000C
+animation frames
+   0 ray/trapped[12]
+   1 ray/trapped[13]
+
+# +0012
+animation frames
+   0 ray/trapped[13]
+   1 ray/trapped[14]
+
+======== ray_pit_sinking_animation (114B20, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 ray/pit_sinking[0]
+   1 ray/pit_sinking[1]
+   2 ray/pit_sinking[2]

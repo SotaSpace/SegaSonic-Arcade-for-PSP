@@ -1,0 +1,123 @@
+{
+ "sheet": "effects/burn",
+ "description": "flames and smoke streaming off a player blown away (state 1F, blown_away_effect_animation, palette 8360) or tumbling after a burn (state 20, tumble_effect_animation)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x105C4E"
+ ],
+ "rows": [
+  {
+   "row": "flames",
+   "first": 0,
+   "frames": 3
+  },
+  {
+   "row": "smoke_trail",
+   "first": 3,
+   "frames": 5
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "5AB8",
+   "x": 0,
+   "y": 0,
+   "width": 24,
+   "height": 36,
+   "word": "0AF654",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 1,
+   "frame": "5AC0",
+   "x": 26,
+   "y": 0,
+   "width": 24,
+   "height": 36,
+   "word": "0AF6C0",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 2,
+   "frame": "5AC8",
+   "x": 52,
+   "y": 0,
+   "width": 24,
+   "height": 36,
+   "word": "0AF72C",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 3,
+   "frame": "5AD0",
+   "x": 0,
+   "y": 38,
+   "width": 56,
+   "height": 24,
+   "word": "0AF798",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 4,
+   "frame": "5AD8",
+   "x": 58,
+   "y": 38,
+   "width": 40,
+   "height": 24,
+   "word": "0AF840",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 5,
+   "frame": "5AE0",
+   "x": 100,
+   "y": 38,
+   "width": 56,
+   "height": 24,
+   "word": "0AF8B8",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 6,
+   "frame": "5AE8",
+   "x": 158,
+   "y": 38,
+   "width": 56,
+   "height": 24,
+   "word": "0AF960",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  },
+  {
+   "index": 7,
+   "frame": "5AF0",
+   "x": 216,
+   "y": 38,
+   "width": 48,
+   "height": 16,
+   "word": "0AFA08",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": false
+  }
+ ]
+}

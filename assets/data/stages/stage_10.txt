@@ -1,0 +1,7322 @@
+# stages/stage_10.txt: stage 10, the river: its spawn lists, floor blocks, restart points, palettes and
+# tilemaps, and its objects' data
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== stage_10_events (00250E, stage_events) ========
+# A stage's events (run_stage_events): once scroll_position reaches 'at', game_mode becomes 'game_mode'
+# (when the scroll is less than 0x100 past it, or on stage 0x11); 'unused' is not read. 'end' (FFFF).
+event  at 0x0000  game_mode 0x11  unused 0x00
+event  at 0x0C80  game_mode 0x19  unused 0x00
+end
+
+======== stage_10_name_banner (00277F, name_banner) ========
+# A stage's name banner (game_mode_stage_clear: stage_name_banners[stage]): its screen x and y,
+# then the animation of frames the banner plays (animation = record + 4, animation_speed 4).
+position  x 64  y 96
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 hud/stage_clear_banners[51]
+   1 hud/stage_clear_banners[52]
+   2 hud/stage_clear_banners[53]
+   3 hud/stage_clear_banners[54]
+   4 hud/stage_clear_banners[55]
+   5 hud/stage_clear_banners[56]
+   6 hud/stage_clear_banners[57]
+   7 hud/stage_clear_banners[58]
+   8 hud/stage_clear_banners[59]
+   9 hud/stage_clear_banners[60]
+  10 hud/stage_clear_banners[61]
+  11 hud/stage_clear_banners[62]
+
+======== mine_bubble_frames (013B3F, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/bubbles[0]
+01: stage_10/bubbles[1]
+02: stage_10/bubbles[2]
+03: stage_10/bubbles[3]
+04: stage_10/bubbles[4]
+05: stage_10/bubbles[5]
+06: stage_10/bubbles[6]
+07: stage_10/bubbles[7]
+08: stage_10/bubbles[8]
+09: stage_10/bubbles[9]
+0A: stage_10/bubbles[10]
+0B: stage_10/bubbles[11]
+0C: stage_10/bubbles[12]
+0D: stage_10/bubbles[13]
+0E: stage_10/bubbles[14]
+0F: stage_10/bubbles[15]
+10: stage_10/bubbles[16]
+11: stage_10/bubbles[17]
+12: stage_10/bubbles[18]
+13: stage_10/bubbles[19]
+
+======== mine_bubble_frames_2 (013B67, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/bubbles[20]
+01: stage_10/bubbles[21]
+02: stage_10/bubbles[22]
+03: stage_10/bubbles[23]
+04: stage_10/bubbles[24]
+05: stage_10/bubbles[25]
+06: stage_10/bubbles[26]
+07: stage_10/bubbles[27]
+08: stage_10/bubbles[28]
+09: stage_10/bubbles[29]
+0A: stage_10/bubbles[30]
+0B: stage_10/bubbles[31]
+0C: stage_10/bubbles[32]
+0D: stage_10/bubbles[33]
+0E: stage_10/bubbles[34]
+0F: stage_10/bubbles[35]
+10: stage_10/bubbles[36]
+11: stage_10/bubbles[37]
+12: stage_10/bubbles[38]
+13: stage_10/bubbles[39]
+
+======== mine_sink_steps (013EC7, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 00 01 02 01 00 03 04 03
+
+======== mine_frames (013ECF, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/mine[20]
+01: stage_10/mine[21]
+02: stage_10/mine[22]
+03: stage_10/mine[23]
+04: stage_10/mine[24]
+
+======== underwater_explosion_frames (013ED9, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/underwater_explosion[0]
+01: stage_10/underwater_explosion[1]
+02: stage_10/underwater_explosion[2]
+03: stage_10/underwater_explosion[3]
+04: stage_10/underwater_explosion[4]
+05: stage_10/underwater_explosion[5]
+06: stage_10/underwater_explosion[6]
+07: stage_10/underwater_explosion[7]
+08: stage_10/underwater_explosion[8]
+09: stage_10/underwater_explosion[9]
+0A: stage_10/underwater_explosion[10]
+0B: stage_10/underwater_explosion[11]
+0C: stage_10/underwater_explosion[12]
+0D: stage_10/underwater_explosion[13]
+0E: stage_10/underwater_explosion[14]
+0F: stage_10/underwater_explosion[15]
+10: stage_10/underwater_explosion[16]
+11: stage_10/underwater_explosion[17]
+12: stage_10/underwater_explosion[18]
+13: stage_10/underwater_explosion[19]
+14: stage_10/underwater_explosion[20]
+15: stage_10/underwater_explosion[21]
+
+======== underwater_explosion_durations (013F05, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 01 01 01 01 01 02 01 02 01 02 01 02 01 02 01 02
+10: 01 02 01 02 01 02
+
+======== mine_flash_steps (013F1B, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 00 01 02 03 04 05 05 05 04 03 02 01
+
+======== mine_splash_frames (013FF8, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/mine[25]
+01: stage_10/mine[26]
+02: stage_10/mine[27]
+03: stage_10/mine[28]
+04: stage_10/mine[29]
+05: stage_10/mine[30]
+06: stage_10/mine[31]
+07: stage_10/mine[32]
+08: stage_10/mine[33]
+09: stage_10/mine[34]
+0A: stage_10/mine[35]
+0B: stage_10/mine[36]
+0C: stage_10/mine[37]
+0D: stage_10/mine[38]
+0E: stage_10/mine[39]
+0F: stage_10/mine[40]
+10: stage_10/mine[41]
+11: stage_10/mine[42]
+12: stage_10/mine[43]
+13: stage_10/mine[44]
+14: stage_10/mine[45]
+15: stage_10/mine[46]
+16: stage_10/mine[47]
+17: stage_10/mine[48]
+18: stage_10/mine[49]
+19: stage_10/mine[50]
+
+======== mine_splash_spray_frames (01402C, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/mine[0]
+01: stage_10/mine[1]
+02: stage_10/mine[2]
+03: stage_10/mine[3]
+04: stage_10/mine[4]
+05: stage_10/mine[5]
+06: stage_10/mine[6]
+07: stage_10/mine[7]
+08: stage_10/mine[8]
+09: stage_10/mine[9]
+0A: stage_10/mine[10]
+0B: stage_10/mine[11]
+0C: stage_10/mine[12]
+0D: stage_10/mine[13]
+0E: stage_10/mine[14]
+0F: stage_10/mine[15]
+10: stage_10/mine[16]
+11: stage_10/mine[17]
+12: stage_10/mine[18]
+13: stage_10/mine[19]
+
+======== lid_trap_close_steps (014647, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 00 02 01 02
+
+======== lid_trap_lid_frames (01464B, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/lid_trap[3]
+01: stage_10/lid_trap[4]
+02: stage_10/lid_trap[5]
+
+======== unused_014907 (014907, words) ========
+7F30 7F38 7F40 7F48 7F50 7F58 7F60 7F68
+
+======== turtle_swim_frames (014917, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/turtle[13]
+01: stage_10/turtle[14]
+02: stage_10/turtle[15]
+03: stage_10/turtle[0]
+04: stage_10/turtle[1]
+05: stage_10/turtle[2]
+06: stage_10/turtle[3]
+07: stage_10/turtle[4]
+08: stage_10/turtle[5]
+09: stage_10/turtle[6]
+0A: stage_10/turtle[7]
+0B: stage_10/turtle[8]
+0C: stage_10/turtle[9]
+0D: stage_10/turtle[10]
+0E: stage_10/turtle[11]
+0F: stage_10/turtle[12]
+
+======== turtle_head_steps (014937, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 01 02 03 04 03 02 01 00 01 02 03 04 03 02 01 00
+
+======== turtle_head_frames (014947, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/turtle[25]
+01: stage_10/turtle[26]
+02: stage_10/turtle[27]
+03: stage_10/turtle[28]
+04: stage_10/turtle[29]
+
+======== turtle_swim_speeds (014951, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+0: 00D0 00B0 0090 0070 0050 0030 0020 0010
+8: 0020 0030 0050 0090 00B0 00D0 00F0 0100
+
+======== eel_head_frames (014FB8, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/eel[90]
+01: stage_10/eel[91]
+02: stage_10/eel[92]
+
+======== eel_head_retract_frames (014FBE, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/eel[84]
+01: stage_10/eel[85]
+02: stage_10/eel[86]
+03: stage_10/eel[83]
+
+======== eel_head_extend_frames (014FC6, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/eel[87]
+01: stage_10/eel[88]
+02: stage_10/eel[89]
+
+======== eel_part_frames (014FCC, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/eel[39]
+01: stage_10/eel[40]
+02: stage_10/eel[41]
+03: stage_10/eel[42]
+04: stage_10/eel[43]
+05: stage_10/eel[44]
+06: stage_10/eel[45]
+07: stage_10/eel[46]
+08: stage_10/eel[47]
+09: stage_10/eel[48]
+0A: stage_10/eel[49]
+0B: stage_10/eel[50]
+0C: stage_10/eel[51]
+0D: stage_10/eel[52]
+0E: stage_10/eel[53]
+0F: stage_10/eel[54]
+10: stage_10/eel[55]
+11: stage_10/eel[56]
+12: stage_10/eel[57]
+13: stage_10/eel[58]
+14: stage_10/eel[59]
+15: stage_10/eel[60]
+16: stage_10/eel[61]
+17: stage_10/eel[62]
+18: stage_10/eel[63]
+19: stage_10/eel[64]
+1A: stage_10/eel[65]
+1B: stage_10/eel[66]
+1C: stage_10/eel[67]
+1D: stage_10/eel[68]
+1E: stage_10/eel[69]
+
+======== eel_part_steps (01500A, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+00: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0B 0A 09
+10: 08 07 06 05 04 03 02 01
+
+======== eel_part_frames_2 (015022, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/eel[70]
+01: stage_10/eel[71]
+02: stage_10/eel[72]
+03: stage_10/eel[73]
+04: stage_10/eel[74]
+05: stage_10/eel[75]
+06: stage_10/eel[76]
+07: stage_10/eel[77]
+08: stage_10/eel[78]
+09: stage_10/eel[79]
+0A: stage_10/eel[80]
+0B: stage_10/eel[81]
+0C: stage_10/eel[82]
+
+======== eel_den_collapse_frames (015814, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: stage_10/eel_den[0]
+01: stage_10/eel_den[1]
+02: stage_10/eel_den[2]
+03: stage_10/eel_den[3]
+04: stage_10/eel_den[4]
+05: stage_10/eel_den[5]
+06: stage_10/eel_den[6]
+07: stage_10/eel_den[7]
+08: stage_10/eel_den[8]
+09: stage_10/eel_den[9]
+0A: stage_10/eel_den[10]
+0B: stage_10/eel_den[11]
+0C: stage_10/eel_den[12]
+0D: stage_10/eel_den[13]
+0E: stage_10/eel_den[14]
+0F: stage_10/eel_den[15]
+10: stage_10/eel_den[16]
+11: stage_10/eel_den[17]
+12: stage_10/eel_den[18]
+13: stage_10/eel_den[19]
+14: stage_10/eel_den[20]
+15: stage_10/eel_den[21]
+16: stage_10/eel_den[22]
+17: stage_10/eel_den[23]
+18: stage_10/eel_den[24]
+19: stage_10/eel_den[25]
+1A: stage_10/eel_den[26]
+1B: stage_10/eel_den[27]
+1C: stage_10/eel_den[28]
+1D: stage_10/eel_den[29]
+1E: stage_10/eel_den[30]
+1F: stage_10/eel_den[31]
+20: stage_10/eel_den[32]
+21: stage_10/eel_den[33]
+22: stage_10/eel_den[34]
+23: stage_10/eel_den[35]
+24: stage_10/eel_den[36]
+25: stage_10/eel_den[37]
+26: stage_10/eel_den[38]
+27: stage_10/eel_den[39]
+28: stage_10/eel_den[40]
+29: stage_10/eel_den[41]
+2A: stage_10/eel_den[42]
+2B: stage_10/eel_den[43]
+2C: stage_10/eel_den[44]
+
+======== init_stage_view_padding (0158E1, bytes) ========
+00
+
+======== stage_10_block_map (017C82, block_map_16) ========
+# one byte a block (hex), 16 blocks a row; the label is the row (decimal)
+row   0: 00 01 00 01 00 01 00 01 00 01 00 01 00 01 00 01
+row   1: 02 03 02 03 02 03 02 03 02 03 02 03 02 03 02 03
+row   2: 00 01 16 01 00 01 00 01 00 01 00 01 00 01 00 01
+row   3: 02 03 17 03 02 03 35 34 02 03 02 03 02 03 02 03
+row   4: 14 01 18 01 00 01 36 33 30 01 00 01 00 01 00 01
+row   5: 02 03 19 03 02 03 37 32 2F 03 02 03 02 03 02 03
+row   6: 00 01 1A 1D 00 01 00 31 2E 01 00 01 00 01 00 01
+row   7: 02 03 1B 1E 1C 03 02 03 2D 03 02 03 02 03 02 03
+row   8: 00 01 00 1F 1A 1D 00 01 2C 28 00 01 00 01 00 01
+row   9: 02 03 02 03 1B 1E 1C 03 2B 2A 27 03 02 03 02 03
+row  10: 00 01 00 01 00 1F 1A 1D 00 29 26 01 00 01 00 01
+row  11: 02 03 02 03 02 03 1B 1E 1C 03 25 03 02 03 02 03
+row  12: 00 01 00 01 00 01 00 1F 1A 21 24 01 00 01 00 01
+row  13: 02 03 02 03 02 03 02 03 1B 20 23 03 02 03 02 03
+row  14: 00 01 00 01 00 01 00 01 00 1F 22 01 00 01 00 01
+row  15: 02 03 02 03 02 03 02 03 02 03 02 03 02 03 02 03
+
+======== stage_10_section_directions_x (018896, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+00:  14654  14654      0      0      0      0  14654  14654
+08:  14654  14654  14654  14654  14654  14654  14654  11585
+10:   2317  -6084 -14654 -14654 -11585    454 -11585 -14654
+18: -14654 -14654  -2693
+
+======== stage_10_section_directions_y (018B48, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+00:  -7327  -7327  16384  16384  16384  16384   7327   7327
+08:   7327   7327   7327   7327   7327   7327   7327 -11585
+10: -16219 -15212  -7327  -7327 -11585 -16377 -11585  -7327
+18:  -7327  -7327 -16161
+
+======== stage_10_section_limits_x (018E46, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+00:      0    256    768    768    768    768    768    864
+08:   1376   1888   2400   2912   3424   3936   4448   4768
+10:   4800   4928   4896   4384   4064   4000   4016   3952
+18:   3792   3280   3120   3088
+
+======== stage_10_section_limits_y (019114, s16x8) ========
+# s16 values, decimal; the index of each line's first value in hex
+00:      0   -128   -384   -128    128    384    576    624
+08:    880   1136   1392   1648   1904   2160   2416   2576
+10:   2544   1648   1568   1312   1152   1088    512    448
+18:    368    112     32   -160
+
+======== stage_10_section_ends (019406, u16x8) ========
+# u16 values, hex; the index of each line's first value in hex
+00: 0000 0478 0D69 1169 1569 1969 1C69 1E16
+08: 2707 2FF8 38E9 41DA 4ACB 53BC 5CAD 6244
+10: 62F9 711D 7275 7B66 80FD 8267 8B67 8CD1
+18: 8F9C 988D 9B58 9E62 FFFF
+
+======== stage_10_scroll_modes (019818, scroll_modes) ========
+# A stage's scroll modes (init_stage_view's section setup, load_camera_start_section): per section the
+# scroll_mode and how many frames it lasts (scroll_mode_timer, scroll_mode_duration).
+section 00  mode 0x0007  duration 0
+section 01  mode 0x0007  duration 0
+section 02  mode 0x0007  duration 0
+section 03  mode 0x0007  duration 0
+section 04  mode 0x0007  duration 0
+section 05  mode 0x0007  duration 0
+section 06  mode 0x0007  duration 0
+section 07  mode 0x0007  duration 0
+section 08  mode 0x0007  duration 0
+section 09  mode 0x0007  duration 0
+section 0A  mode 0x0007  duration 0
+section 0B  mode 0x0007  duration 0
+section 0C  mode 0x0007  duration 0
+section 0D  mode 0x0007  duration 0
+section 0E  mode 0x0007  duration 0
+section 0F  mode 0x0007  duration 0
+section 10  mode 0x0007  duration 0
+section 11  mode 0x0007  duration 0
+section 12  mode 0x0007  duration 0
+section 13  mode 0x0007  duration 0
+section 14  mode 0x0007  duration 0
+section 15  mode 0x0007  duration 0
+section 16  mode 0x0007  duration 0
+section 17  mode 0x0007  duration 0
+section 18  mode 0x0007  duration 0
+section 19  mode 0x0007  duration 0
+section 1A  mode 0x0007  duration 0
+section 1B  mode 0x0007  duration 0
+section 1C  mode 0x0007  duration 0
+section 1D  mode 0x0007  duration 0
+section 1E  mode 0x0007  duration 0
+section 1F  mode 0x0007  duration 0
+section 20  mode 0x0007  duration 0
+section 21  mode 0x0007  duration 0
+section 22  mode 0x0007  duration 0
+section 23  mode 0x0007  duration 0
+section 24  mode 0x0007  duration 0
+section 25  mode 0x0007  duration 0
+section 26  mode 0x0007  duration 0
+section 27  mode 0x0007  duration 0
+section 28  mode 0x0007  duration 0
+section 29  mode 0x0007  duration 0
+section 2A  mode 0x0007  duration 0
+section 2B  mode 0x0007  duration 0
+section 2C  mode 0x0007  duration 0
+section 2D  mode 0x0007  duration 0
+section 2E  mode 0x0007  duration 0
+section 2F  mode 0x0007  duration 0
+section 30  mode 0x0007  duration 0
+section 31  mode 0x0007  duration 0
+section 32  mode 0x0007  duration 0
+section 33  mode 0x0007  duration 0
+section 34  mode 0x0007  duration 0
+section 35  mode 0x0007  duration 0
+section 36  mode 0x0007  duration 0
+section 37  mode 0x0007  duration 0
+section 38  mode 0x0007  duration 0
+section 39  mode 0x0007  duration 0
+section 3A  mode 0x0007  duration 0
+section 3B  mode 0x0007  duration 0
+
+======== stage_10_ring_rows (01F40C, ring_rows) ========
+# A stage's ring rows (spawn_ring_rows): once scroll_position reaches 'at', 'count' objects of the
+# stage_object_templates record 'template' (stored as its byte offset, 26 a record) from x, y in steps of
+# dx, dy (each with a shadow); the row waits while fewer free objects than 'count' are left. 'end' (FFFF).
+row  at 0x0180  template 1  count 5  x -326  y 1339  dx 64  dy 0
+row  at 0x2C00  template 5  count 4  x 297  y 2799  dx 0  dy 48
+row  at 0x2D00  template 5  count 1  x 263  y 3017  dx 0  dy 48
+row  at 0x3200  template 5  count 3  x 274  y 3298  dx 0  dy 48
+row  at 0x3A00  template 5  count 3  x 291  y 3915  dx 0  dy 48
+row  at 0x3A00  template 5  count 3  x 434  y 3915  dx 0  dy 48
+row  at 0x6E00  template 0  count 6  x 520  y 6927  dx 0  dy 32
+row  at 0x8800  template 0  count 6  x 812  y 5343  dx 0  dy 32
+end
+
+======== geyser_animation (08D81E, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 stage_10/geyser[0] dx=0    dy=0
+   1 stage_10/geyser[1] dx=0    dy=0
+   2 stage_10/geyser[2] dx=0    dy=0
+   3 stage_10/geyser[3] dx=0    dy=0
+   4 stage_10/geyser[4] dx=-8   dy=0
+   5 stage_10/geyser[5] dx=-23  dy=-3
+   6 stage_10/geyser[6] dx=-28  dy=1
+   7 stage_10/geyser[7] dx=-41  dy=-4
+   8 stage_10/geyser[8] dx=-58  dy=1
+   9 stage_10/geyser[9] dx=-67  dy=4
+  10 stage_10/geyser[10] dx=-68  dy=11
+  11 stage_10/geyser[11] dx=-60  dy=21
+  12 stage_10/geyser[12] dx=-62  dy=36
+
+======== geyser_jet_animation (08D854, anim_moving) ========
+# An animation of (frame, dx, dy) steps: the edge falls move the projected position
+# by dx/dy each step (animate_and_move); the climb over the top places the player at
+# the anchor + dx/dy (animate_around_anchor). The x/y flips negate them.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation moving
+   0 stage_10/geyser[13] dx=-64  dy=57
+   1 stage_10/geyser[14] dx=-65  dy=56
+   2 stage_10/geyser[15] dx=-61  dy=61
+
+======== geyser_row_patterns (08D862, geyser_row_patterns) ========
+# geyser_row_patterns (geyser_front_rise): by front the offset of its rows: one byte a row, which
+# geyser_row_delays pattern its five geysers take (both fronts share the list).
+front  rows +0004  # front 00
+front  rows +0004  # front 01
+
+# +0004: fronts 00, 01
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+row  pattern 0
+row  pattern 1
+
+======== geyser_row_delays (08D886, geyser_row_delays) ========
+# geyser_row_delays (geyser_front_rise): per pattern, the frames each of a row's five geysers waits
+# (field 80).
+pattern  geyser_0  0  geyser_1 20  geyser_2 40  geyser_3 60  geyser_4 80  # pattern 00
+pattern  geyser_0 80  geyser_1 60  geyser_2 40  geyser_3 20  geyser_4  0  # pattern 01
+
+======== geyser_fronts (08D89A, geyser_fronts) ========
+# geyser_fronts (geyser_front_init, geyser_front_rise): by front the offset of its record: the start and
+# top heights, its geyser list (geyser_lists), then the entries (read once scroll_position reaches 'at'
+# or the front rises to 'z'; the threshold is a screen y).
+# An entry is read once its keys are reached; it sets the screen threshold, the catch-up factor, the base
+# speed (1/16 pixel a frame) and 'wait' (frames before the next entry is read): past the threshold on
+# screen the object moves at the base speed, behind it at max(camera speed x factor >> 8, speed). A
+# negative factor is the end ('stop').
+front  record +0004  # front 00
+front  record +0036  # front 01
+
+# +0004: front 00
+rise  start 1216  top 480  geysers 0x08D902 geyser_lists
+entry  at 0x0000  z   0  threshold 224  factor  0  speed 0  wait 0
+entry  at 0x6500  z   0  threshold 224  factor 32  speed 8  wait 0
+entry  at 0xFFFF  z 448  threshold 224  factor  0  speed 0  wait 0
+stop  at 0x7600  z 0  threshold -1  factor -1
+
+# +0036: front 01
+rise  start 454  top 40  geysers 0x08D936 geyser_lists+0x34
+entry  at 0x0000  z 0  threshold 224  factor  0  speed 0  wait 0
+entry  at 0x8400  z 0  threshold 224  factor 32  speed 8  wait 0
+entry  at 0xFFFF  z 8  threshold 224  factor  0  speed 0  wait 0
+stop  at 0x9000  z 0  threshold -1  factor -1
+
+======== geyser_lists (08D902, geyser_lists) ========
+# geyser_lists (geyser_front_rise): from the front's offset (front 0 +00, front 1 +34), the geysers: once
+# scroll_position reaches 'at' a geyser starts at x, y, z, erupting from scroll position 'start'; 'end'
+# (FFFF) closes a list.
+# +0000
+geyser  at 0x6400  x 463  y 6916  z 1102  start 0x6500
+geyser  at 0x6500  x 467  y 6994  z 1015  start 0x6600
+geyser  at 0x6900  x 483  y 7055  z  706  start 0x6A00
+geyser  at 0x6C00  x 491  y 6972  z  550  start 0x6C80
+geyser  at 0x6C00  x 491  y 6912  z  550  start 0x6CA0
+end
+# +0034
+geyser  at 0x8180  x 769  y 5345  z 458  start 0x8230
+geyser  at 0x8180  x 772  y 5346  z 393  start 0x8230
+geyser  at 0x8300  x 777  y 5371  z 274  start 0x83A0
+geyser  at 0x8500  x 786  y 5346  z  94  start 0x8600
+geyser  at 0x8600  x 783  y 5346  z 165  start 0x8680
+geyser  at 0x8600  x 786  y 5456  z  94  start 0x8700
+geyser  at 0x8800  x 780  y 5340  z  48  start 0x8880
+end
+
+======== waterfall_parts (08D97E, part_lists) ========
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+list  parts 3
+part  frame stage_10/waterfall[0]  flags 0x100A  dx -72  dy  -2  palette 0xB010
+part  frame stage_10/waterfall[0]  flags 0x100A  dx  -8  dy -32  palette 0xB010
+part  frame stage_10/waterfall[0]  flags 0x100A  dx  56  dy -62  palette 0xB010
+
+======== waterfall_animation (08D998, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_10/waterfall[0]
+   1 stage_10/waterfall[1]
+   2 stage_10/waterfall[2]
+   3 stage_10/waterfall[3]
+   4 stage_10/waterfall[4]
+   5 stage_10/waterfall[5]
+   6 stage_10/waterfall[6]
+   7 stage_10/waterfall[7]
+
+======== river_raft_spawners (08D9AA, river_raft_spawners) ========
+# river_raft_spawners (river_raft_spawner_init, river_raft_spawner_update): by field 04 the offset of the
+# spawner: x, y, its floor height and the scroll position where it ends; then the rafts: each starts
+# 'distance' behind the spawner's y once the last one has moved on, with its speed and floor block (the
+# offset of a floor_blocks block: x and z come from it). 'loop' (8000) starts the list again; the 'end'
+# after it (FFFF) is never read.
+kind  record +0004  # kind 00
+kind  record +0088  # kind 01
+
+# +0004: kind 00
+spawner  x 668  y 6864  floor 472  end 0x8500
+raft  distance 176  speed 0x0180  floor_block 0x0000048E
+raft  distance 176  speed 0x0180  floor_block 0x000004A4
+raft  distance 176  speed 0x0180  floor_block 0x000004BA
+raft  distance 310  speed 0x0180  floor_block 0x0000048E
+raft  distance 310  speed 0x0180  floor_block 0x000004A4
+raft  distance 310  speed 0x0180  floor_block 0x000004BA
+raft  distance 444  speed 0x0180  floor_block 0x000004FC
+raft  distance 444  speed 0x0180  floor_block 0x00000512
+raft  distance 578  speed 0x0180  floor_block 0x000004A4
+raft  distance 578  speed 0x0180  floor_block 0x000004BA
+raft  distance 712  speed 0x0180  floor_block 0x0000048E
+raft  distance 712  speed 0x0180  floor_block 0x000004A4
+raft  distance 712  speed 0x0180  floor_block 0x000004BA
+raft  distance 846  speed 0x0180  floor_block 0x0000048E
+raft  distance 846  speed 0x0180  floor_block 0x000004A4
+loop
+end
+
+# +0088: kind 01
+spawner  x 961  y 5065  floor 32  end 0x9E00
+raft  distance  176  speed 0x0180  floor_block 0x0000053E
+raft  distance  176  speed 0x0180  floor_block 0x00000554
+raft  distance  176  speed 0x0180  floor_block 0x0000056A
+raft  distance  310  speed 0x0180  floor_block 0x0000053E
+raft  distance  310  speed 0x0180  floor_block 0x00000554
+raft  distance  310  speed 0x0180  floor_block 0x0000056A
+raft  distance  496  speed 0x0180  floor_block 0x0000053E
+raft  distance  496  speed 0x0180  floor_block 0x00000554
+raft  distance  496  speed 0x0180  floor_block 0x0000056A
+raft  distance  688  speed 0x0180  floor_block 0x000005AC
+raft  distance  688  speed 0x0180  floor_block 0x000005C2
+raft  distance  822  speed 0x0180  floor_block 0x000005AC
+raft  distance  822  speed 0x0180  floor_block 0x000005C2
+raft  distance 1008  speed 0x0180  floor_block 0x0000053E
+raft  distance 1008  speed 0x0180  floor_block 0x00000554
+raft  distance 1008  speed 0x0180  floor_block 0x0000056A
+loop
+end
+
+======== river_raft_unused_animation (08DABE, words) ========
+0002 8DF0 8DF8 8E00
+
+======== river_raft_fall_animation (08DAC6, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_10/river_raft[11]
+   1 stage_10/river_raft[12]
+   2 stage_10/river_raft[13]
+   3 stage_10/river_raft[14]
+   4 stage_10/river_raft[15]
+
+======== river_raft_foam_animation (08DAD2, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_10/river_raft[7]
+   1 stage_10/river_raft[8]
+   2 stage_10/river_raft[9]
+
+======== river_raft_unused_animation_2 (08DADA, words) ========
+0003 8DD0 8DD8 8DE0 8DE8 0004
+
+======== stone_block_positions (08DAF0, stone_block_positions) ========
+# stone_block_positions (stone_block_init): by field 04: x, y, z and a depth offset.
+block  x 530  y 6864  z 440  depth_offset  8  # kind 00
+block  x 530  y 7120  z 440  depth_offset 48  # kind 01
+block  x 828  y 5282  z   0  depth_offset  8  # kind 02
+block  x 828  y 5544  z   0  depth_offset 48  # kind 03
+
+======== geyser_line_starts (08DB10, geyser_line_starts) ========
+# geyser_line_starts (spawn_geyser_line): by front: x, y, z and the script (geyser_line_scripts).
+front  x 497  y 7111  z 440  script 0x08DB20 geyser_line_scripts       # front 00
+front  x 791  y 5543  z   0  script 0x08DB38 geyser_line_scripts+0x18  # front 01
+
+======== geyser_line_scripts (08DB20, geyser_line_scripts) ========
+# geyser_line_scripts (geyser_line_move): entries read once scroll_position reaches 'at' or the line
+# passes 'limit' (y): the speed and the frames to wait; a negative wait ends the script.
+entry  at 0x0000  limit    0  speed  0  wait 120  # +00
+entry  at 0x0000  limit    0  speed 16  wait   0  # +08
+entry  at 0xFFFF  limit 6869  speed -1  wait  -1  # +10
+entry  at 0x0000  limit    0  speed  0  wait 120  # +18
+entry  at 0x0000  limit    0  speed 16  wait   0  # +20
+entry  at 0xFFFF  limit 5285  speed -1  wait  -1  # +28
+
+======== geyser_burst_animation (08DB50, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_10/geyser_burst[0]
+   1 stage_10/geyser_burst[1]
+   2 stage_10/geyser_burst[2]
+   3 stage_10/geyser_burst[3]
+   4 stage_10/geyser_burst[4]
+   5 stage_10/geyser_burst[5]
+   6 stage_10/geyser_burst[6]
+   7 stage_10/geyser_burst[7]
+
+======== geyser_burst_spray_animation (08DB62, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_10/geyser_burst[8]
+   1 stage_10/geyser_burst[9]
+   2 stage_10/geyser_burst[10]
+   3 stage_10/geyser_burst[11]
+
+======== propeller_machine_parts (08DB6C, part_lists) ========
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+list  parts 11
+part  frame stage_10/propeller_machine[0]  flags 0x1004  dx   0  dy    0  palette 0x1250
+part  frame stage_10/propeller_machine[1]  flags 0x1004  dx -28  dy  -68  palette 0x1260
+part  frame stage_10/propeller_machine[2]  flags 0x100A  dx  48  dy  -91  palette 0x1260
+part  frame stage_10/propeller_machine[3]  flags 0x100A  dx  84  dy -109  palette 0x1260
+part  frame stage_10/propeller_machine[9]  flags 0x1000  dx  82  dy  -74  palette 0x1280
+part  frame stage_10/propeller_machine[4]  flags 0x1000  dx  88  dy  -68  palette 0x1270
+part  frame stage_10/propeller_machine[5]  flags 0x1002  dx  92  dy  -82  palette 0x1280
+part  frame stage_10/propeller_machine[4]  flags 0x1002  dx 126  dy  -78  palette 0x1270
+part  frame stage_10/propeller_machine[3]  flags 0x100A  dx  12  dy  -73  palette 0x1260
+part  frame stage_10/propeller_machine[5]  flags 0x1000  dx  56  dy  -48  palette 0x1280
+part  frame stage_10/propeller_machine[4]  flags 0x1000  dx  64  dy  -44  palette 0x1270
+
+======== propeller_machine_animation (08DBC6, propeller_machine_animation) ========
+# propeller_machine_animation (propeller_machine_chase): the last step, then per step two
+# frames, which the machine writes into its propeller parts.
+animation  last 3
+step  frame_a stage_10/propeller_machine[5]  frame_b stage_10/propeller_machine[9]   # step 0
+step  frame_a stage_10/propeller_machine[6]  frame_b stage_10/propeller_machine[10]  # step 1
+step  frame_a stage_10/propeller_machine[7]  frame_b stage_10/propeller_machine[11]  # step 2
+step  frame_a stage_10/propeller_machine[8]  frame_b stage_10/propeller_machine[12]  # step 3
+
+======== propeller_machine_path (08DBD8, propeller_machine_path) ========
+# propeller_machine_path (propeller_machine_chase): an entry is read once scroll_position reaches 'at'
+# or the machine's y reaches 'y' (it moves +y).
+# An entry is read once its keys are reached; it sets the screen threshold, the catch-up factor, the base
+# speed (1/16 pixel a frame) and 'wait' (frames before the next entry is read): past the threshold on
+# screen the object moves at the base speed, behind it at max(camera speed x factor >> 8, speed). A
+# negative factor is the end ('stop').
+entry  at 0x0000  y 32767  threshold    0  factor  0  speed  0  wait 180
+entry  at 0x0000  y 32767  threshold -144  factor 32  speed 16  wait   0
+entry  at 0xFFFF  y  6784  threshold -144  factor 32  speed  8  wait   0
+entry  at 0xFFFF  y  7094  threshold -144  factor  0  speed  0  wait   0
+stop  at 0x6800  y 32767  threshold -1  factor -1
+
+======== barred_gate_animation (08DC10, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 stage_10/barred_gate[0]
+   1 stage_10/barred_gate[1]
+   2 stage_10/barred_gate[2]
+   3 stage_10/barred_gate[3]
+   4 stage_10/barred_gate[4]
+
+======== scene_anchor_positions (08DC1C, scene_anchor_positions) ========
+# scene_anchor_positions: x, y, z of the anchor, and the scroll position where it ends.
+anchor  x 364  y 1293  z 1320  end 0x1B00  # anchor 00
+
+======== railing_parts (08DC24, part_lists) ========
+# Part lists of multi-part sprites (build_sprite_list, sprite_flags C000/D00x; the object's 04-07 point at
+# one): the number of parts, then each part's sprite frame, its flags (XORed with the object's), dx, dy
+# from the object's screen position (signed bytes, scaled with the object) and its palette word.
+list  parts 2
+part  frame stage_10/railing[0]  flags 0x1002  dx 0  dy   0  palette 0x9290
+part  frame stage_10/railing[1]  flags 0x1002  dx 0  dy 103  palette 0x9290
+
+======== rope_plank_frame (093F5B, stage_object_records_2_from_frame) ========
+# stage_object_records_2 (spawn_object_groups_2): the rope bridge planks' records, labelled by their offset
+# (a group's 'record'): sprite flags, frame and palette (or the part list's address for a multi-part sprite),
+# handler, field 48 (the animation; odd members get animation_2), hitbox sizes, field 96 (sprite offsets 64/65
+# are 2E/11 for all). The table is cut where rope_bridge_plank_update reads record 0's fields: each piece
+# holds the fields from there on.
+record  frame stage_10/rope_bridge[0]  # +000
+
+======== rope_plank_animation (093F63, stage_object_records_2_from_animation) ========
+# stage_object_records_2 (spawn_object_groups_2): the rope bridge planks' records, labelled by their offset
+# (a group's 'record'): sprite flags, frame and palette (or the part list's address for a multi-part sprite),
+# handler, field 48 (the animation; odd members get animation_2), hitbox sizes, field 96 (sprite offsets 64/65
+# are 2E/11 for all). The table is cut where rope_bridge_plank_update reads record 0's fields: each piece
+# holds the fields from there on.
+record  animation 0x093FB9 rope_bridge_plank_animations  # +000
+
+======== rope_plank_animation_2 (093F67, stage_object_records_2_from_animation_2) ========
+# stage_object_records_2 (spawn_object_groups_2): the rope bridge planks' records, labelled by their offset
+# (a group's 'record'): sprite flags, frame and palette (or the part list's address for a multi-part sprite),
+# handler, field 48 (the animation; odd members get animation_2), hitbox sizes, field 96 (sprite offsets 64/65
+# are 2E/11 for all). The table is cut where rope_bridge_plank_update reads record 0's fields: each piece
+# holds the fields from there on.
+record  animation_2 0x093FCB rope_bridge_plank_animations+0x12  # +000
+
+======== rope_plank_hitbox_size (093F6B, stage_object_records_2_from_box_x) ========
+# stage_object_records_2 (spawn_object_groups_2): the rope bridge planks' records, labelled by their offset
+# (a group's 'record'): sprite flags, frame and palette (or the part list's address for a multi-part sprite),
+# handler, field 48 (the animation; odd members get animation_2), hitbox sizes, field 96 (sprite offsets 64/65
+# are 2E/11 for all). The table is cut where rope_bridge_plank_update reads record 0's fields: each piece
+# holds the fields from there on.
+record  box_x 24  box_y 92  field_96 0xFFE0  # +000
+record  sprite_flags 0x1000  frame stage_10/rope_bridge[0]  palette 0xA1E0  handler 0x093ADE rope_bridge_plank_update  animation 0x093FB9 rope_bridge_plank_animations  animation_2 0x093FCB rope_bridge_plank_animations+0x12  box_x 24  box_y 92  field_96 0xFFE0  # +018
+record_parts  sprite_flags 0xD000  parts 0x093FDD wide_rope_bridge_plank_parts  handler 0x093ADE rope_bridge_plank_update  animation 0x093FB9 rope_bridge_plank_animations  animation_2 0x093FCB rope_bridge_plank_animations+0x12  box_x 24  box_y 184  field_96 0xFFE0  # +030
+record  sprite_flags 0x100A  frame stage_08/collapsing_bridge_plank[0]  palette 0x5250  handler 0x085F80 collapsing_bridge_plank_update  animation 0x087A91 collapsing_bridge_plank_animation  animation_2 0x087A91 collapsing_bridge_plank_animation  box_x 18  box_y 129  field_96 0xFFF0  # +048
+
+======== rope_bridge_plank_animations (093FB9, words) ========
+0007 9CA0 9CA8 9CB0 9CB8 9CC0 9CC8 9CD0
+9CD8 0007 9CA0 9CE0 9CE8 9CF0 9CF8 9D00
+9D08 9D10
+
+======== wide_rope_bridge_plank_parts (093FDD, words) ========
+0002 9CA0 1000 0000 81E0 9CA0 1000 2142
+81E0 0002 9CA0 1000 DEBD 81E0 9CA0 1000
+0000 81E0
+
+======== rope_bridge_rope_offsets (094001, rope_offsets) ========
+# rope_bridge_rope_offsets (rope_bridge_plank_update): the screen offsets (dx, dy) of a plank's two
+# ropes: record 0 for a plank, record 1 (wide_rope_bridge_rope_offsets) for the wide plank (kind 30).
+# The table is cut where the code reads its words: each piece holds the words from there on.
+ropes  rope_1_dx -28
+
+======== rope_bridge_rope_1_dy (094003, rope_offsets_from_rope_1_dy) ========
+# rope_bridge_rope_offsets (rope_bridge_plank_update): the screen offsets (dx, dy) of a plank's two
+# ropes: record 0 for a plank, record 1 (wide_rope_bridge_rope_offsets) for the wide plank (kind 30).
+# The table is cut where the code reads its words: each piece holds the words from there on.
+ropes  rope_1_dy -16
+
+======== rope_bridge_rope_2_dx (094005, rope_offsets_from_rope_2_dx) ========
+# rope_bridge_rope_offsets (rope_bridge_plank_update): the screen offsets (dx, dy) of a plank's two
+# ropes: record 0 for a plank, record 1 (wide_rope_bridge_rope_offsets) for the wide plank (kind 30).
+# The table is cut where the code reads its words: each piece holds the words from there on.
+ropes  rope_2_dx 32
+
+======== rope_bridge_rope_2_dy (094007, rope_offsets_from_rope_2_dy) ========
+# rope_bridge_rope_offsets (rope_bridge_plank_update): the screen offsets (dx, dy) of a plank's two
+# ropes: record 0 for a plank, record 1 (wide_rope_bridge_rope_offsets) for the wide plank (kind 30).
+# The table is cut where the code reads its words: each piece holds the words from there on.
+ropes  rope_2_dy 15
+
+======== wide_rope_bridge_rope_offsets (094009, rope_offsets) ========
+# rope_bridge_rope_offsets (rope_bridge_plank_update): the screen offsets (dx, dy) of a plank's two
+# ropes: record 0 for a plank, record 1 (wide_rope_bridge_rope_offsets) for the wide plank (kind 30).
+# The table is cut where the code reads its words: each piece holds the words from there on.
+ropes  rope_1_dx -28  rope_1_dy -16  rope_2_dx 98  rope_2_dy 48
+bytes 00
+
+======== stage_10_type_spawns (1012FA, stage_type_spawns) ========
+# Objects spawn_objects_by_type starts in this stage, sorted by scroll position: each record waits until
+# scroll_position passes 'at', then starts one object of 'type' (an index into object_types: its handler
+# and how many sprite pieces it takes) at projected (map screen) position x, y and height z; arg_1 and
+# arg_2 go to the object's spawn_arg_1 / spawn_arg_2 (fields 92, 94). 'end' (FFFF) closes the list.
+spawn  at 0x1D00  x 1514  y  505  z 1320  type 0x22  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x1E00  x 1633  y  534  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x1E00  x 1585  y  558  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x1E00  x 1537  y  582  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x2100  x 1729  y  582  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0001
+spawn  at 0x2100  x 1633  y  630  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x2200  x 1753  y  618  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x2200  x 1705  y  642  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x22F0  x 1825  y  630  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x22F0  x 1729  y  678  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x23F0  x 1849  y  666  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x23F0  x 1801  y  690  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x24E4  x 1921  y  678  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x24E0  x 1825  y  726  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x25E0  x 1945  y  714  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0001
+spawn  at 0x25E0  x 1897  y  738  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x2A80  x 2318  y  897  z 1320  type 0x21  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x2B80  x 2239  y  937  z 1320  type 0x21  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x2C80  x 2325  y  951  z 1320  type 0x21  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x2D00  x 2415  y  998  z 1320  type 0x21  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x3500  x 2808  y 1123  z 1320  type 0x23  arg_1 0x0100  arg_2 0x0807
+spawn  at 0x3500  x 2824  y 1176  z 1320  type 0x2B  arg_1 0x0001  arg_2 0x0000
+spawn  at 0x3580  x 2948  y 1254  z 1320  type 0x23  arg_1 0x0200  arg_2 0x0807
+spawn  at 0x3580  x 2962  y 1299  z 1320  type 0x2B  arg_1 0x0002  arg_2 0x0000
+spawn  at 0x3C00  x 3289  y 1364  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3C00  x 3241  y 1388  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3E80  x 3338  y 1395  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3E80  x 3290  y 1419  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3E80  x 3242  y 1443  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3F00  x 3352  y 1435  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3F00  x 3304  y 1459  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x3F20  x 3376  y 1471  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4000  x 3524  y 1472  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4020  x 3548  y 1508  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4100  x 3567  y 1548  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4100  x 3519  y 1572  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4120  x 3591  y 1584  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4600  x 3807  y 1649  z 1320  type 0x23  arg_1 0x0400  arg_2 0x0808
+spawn  at 0x4600  x 3828  y 1697  z 1320  type 0x2B  arg_1 0x0004  arg_2 0x0000
+spawn  at 0x4600  x 3885  y 1662  z 1320  type 0x23  arg_1 0x0501  arg_2 0x0807
+spawn  at 0x4600  x 3867  y 1679  z 1320  type 0x2B  arg_1 0x0005  arg_2 0x0000
+spawn  at 0x4B80  x 4076  y 1826  z 1320  type 0x22  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x4D00  x 4188  y 1809  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4D80  x 4212  y 1845  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x4F00  x 4188  y 1905  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0001
+spawn  at 0x4F80  x 4260  y 1917  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x5180  x 4424  y 1955  z 1320  type 0x22  arg_1 0x0000  arg_2 0x0000
+spawn  at 0x5680  x 4703  y 2108  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x5680  x 4743  y 2128  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x5700  x 4783  y 2148  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x5780  x 4823  y 2168  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0001
+spawn  at 0x5800  x 4863  y 2188  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0001
+spawn  at 0x5A00  x 4869  y 2216  z 1320  type 0x23  arg_1 0x0600  arg_2 0x0808
+spawn  at 0x5A00  x 4881  y 2259  z 1320  type 0x2B  arg_1 0x0006  arg_2 0x0000
+spawn  at 0x5A10  x 4993  y 2206  z 1320  type 0x23  arg_1 0x0700  arg_2 0x0808
+spawn  at 0x5A10  x 5010  y 2259  z 1320  type 0x2B  arg_1 0x0007  arg_2 0x0000
+spawn  at 0x5B00  x 4903  y 2200  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+spawn  at 0x5B20  x 4943  y 2220  z 1192  type 0x1E  arg_1 0x04C8  arg_2 0x0000
+end
+bytes FF FF
+
+======== stage_10_cycle_palettes_0 (108990, palette_frames) ========
+# cycle_palette's frames: one 16-colour palette a line, in the order the cycle shows them (a frame
+# goes to every row the caller names); #RRGGBB, '+' where bit 15 is set
+frame 00: #000000  #4A94D5  #3983C5  #4A94D5  #5AA4E6  #4A94D5  #529CDE  #529CDE  #418BCD  #418BCD  #000000  #000000  #000000  #000000  #000000  #000000
+frame 01: #000000  #4A94D5  #418BCD  #529CDE  #529CDE  #418BCD  #5AA4E6  #4A94D5  #3983C5  #4A94D5  #000000  #000000  #000000  #000000  #000000  #000000
+frame 02: #000000  #4A94D5  #4A94D5  #5AA4E6  #4A94D5  #3983C5  #529CDE  #418BCD  #418BCD  #529CDE  #000000  #000000  #000000  #000000  #000000  #000000
+frame 03: #000000  #4A94D5  #529CDE  #529CDE  #418BCD  #418BCD  #4A94D5  #3983C5  #4A94D5  #5AA4E6  #000000  #000000  #000000  #000000  #000000  #000000
+frame 04: #000000  #4A94D5  #5AA4E6  #4A94D5  #3983C5  #4A94D5  #418BCD  #418BCD  #529CDE  #529CDE  #000000  #000000  #000000  #000000  #000000  #000000
+frame 05: #000000  #4A94D5  #529CDE  #418BCD  #418BCD  #529CDE  #3983C5  #4A94D5  #5AA4E6  #4A94D5  #000000  #000000  #000000  #000000  #000000  #000000
+frame 06: #000000  #4A94D5  #4A94D5  #3983C5  #4A94D5  #5AA4E6  #418BCD  #529CDE  #529CDE  #418BCD  #000000  #000000  #000000  #000000  #000000  #000000
+frame 07: #000000  #4A94D5  #418BCD  #418BCD  #529CDE  #529CDE  #4A94D5  #5AA4E6  #4A94D5  #3983C5  #000000  #000000  #000000  #000000  #000000  #000000
+
+======== stage_10_cycle_palettes_1 (108A90, palette_frames) ========
+# cycle_palette's frames: one 16-colour palette a line, in the order the cycle shows them (a frame
+# goes to every row the caller names); #RRGGBB, '+' where bit 15 is set
+frame 00: #DEA473  #3162C5  #3973CD  #4A8BD5  #62A4E6  #7BBDF6  #62A4E6  #4A8BD5  #3973CD  #000000  #000000  #2983D5  #E6E6E6  #104A94  #83BDCD  #000000
+frame 01: #DEA473  #3973CD  #3162C5  #3973CD  #4A8BD5  #62A4E6  #7BBDF6  #62A4E6  #4A8BD5  #000000  #000000  #5AA4CD  #B4D5DE  #104A94  #5AA4CD  #000000
+frame 02: #DEA473  #4A8BD5  #3973CD  #3162C5  #3973CD  #4A8BD5  #62A4E6  #7BBDF6  #62A4E6  #000000  #000000  #83BDCD  #83BDCD  #104A94  #2983D5  #000000
+frame 03: #DEA473  #62A4E6  #4A8BD5  #3973CD  #3162C5  #3973CD  #4A8BD5  #62A4E6  #7BBDF6  #000000  #000000  #B4D5DE  #5AA4CD  #104A94  #5AA4CD  #000000
+frame 04: #DEA473  #7BBDF6  #62A4E6  #4A8BD5  #3973CD  #3162C5  #3973CD  #4A8BD5  #62A4E6  #000000  #000000  #E6E6E6  #2983D5  #104A94  #83BDCD  #000000
+frame 05: #DEA473  #62A4E6  #7BBDF6  #62A4E6  #4A8BD5  #3973CD  #3162C5  #3973CD  #4A8BD5  #000000  #000000  #B4D5DE  #5AA4CD  #104A94  #B4D5DE  #000000
+frame 06: #DEA473  #4A8BD5  #62A4E6  #7BBDF6  #62A4E6  #4A8BD5  #3973CD  #3162C5  #3973CD  #000000  #000000  #83BDCD  #83BDCD  #104A94  #E6E6E6  #000000
+frame 07: #DEA473  #3973CD  #4A8BD5  #62A4E6  #7BBDF6  #62A4E6  #4A8BD5  #3973CD  #3162C5  #000000  #000000  #5AA4CD  #B4D5DE  #104A94  #B4D5DE  #000000
+
+======== stage_10_floor_blocks (10D93A, floor_block_list) ========
+# The floor blocks of a stage (floor_blocks): find_floor looks for the one under an object among
+# those find_nearby_floor_blocks found near the view. Each block's label is its offset (what an
+# object's floor_block holds). 'count' is how many blocks the stage has outlines for; the game
+# takes that count from floor_block_bounds and never reads this one.
+#
+# A block is a box of the map in ground coordinates: x_min..x_max, y_min..y_max (16.16, inclusive), its
+# floor at 'height' (z: larger is lower; 2048 = no floor, and find_floor does not keep 2047 or more as
+# the previous floor), 'type' an index into floor_types (the floor's behaviour and attribute), 'slope'
+# an index into floor_slopes (00 = flat), fall_priorities an index into fall_sprite_priorities (the
+# sprite priority by side while a player falls off it) and travel_direction the way the course runs over
+# the block (0/4 -y, 1 +x, 2 +y, 3 -x): embers and pacers move along it, the scroll drifts by it, and the
+# teetering and falling code takes its opposite as the side when the player is past none of the block's sides.
+count 48
+block 0x0000  x_min -1131.34766  x_max -810.57033  y_min 1153.97461  y_max 1334.99022  height  344  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0016  x_min -1131.34766  x_max -810.57033  y_min 1334.99023  y_max 1561.25975  height  344  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x002C  x_min  -814.57031  x_max -452.53908  y_min 1033.73633  y_max 1636.24413  height 2048  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0042  x_min  -452.53906  x_max  -90.50783  y_min 1033.73633  y_max 1636.24413  height 2048  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0058  x_min   -90.50781  x_max  271.52342  y_min 1033.73633  y_max 1636.24413  height 2048  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x006E  x_min   271.52344  x_max  708.53905  y_min 1033.73633  y_max 1636.24413  height 2048  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0084  x_min   226.26953  x_max  468.53905  y_min  897.97461  y_max 1516.00584  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x009A  x_min   226.26953  x_max  468.53905  y_min 1516.00586  y_max 1878.0371   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x00B0  x_min   226.26953  x_max  468.53905  y_min 1878.03711  y_max 2240.06834  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x00C6  x_min   226.26953  x_max  468.53905  y_min 2240.06836  y_max 2602.0996   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x00DC  x_min   226.26953  x_max  468.53905  y_min 2602.09961  y_max 2964.13084  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x00F2  x_min   226.26953  x_max  468.53905  y_min 2964.13086  y_max 3326.1621   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x0108  x_min   226.26953  x_max  468.53905  y_min 3326.16211  y_max 3688.19334  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x011E  x_min   226.26953  x_max  468.53905  y_min 3688.19336  y_max 4050.2246   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x0134  x_min   226.26953  x_max  468.53905  y_min 4050.22461  y_max 4412.25584  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x014A  x_min   226.26953  x_max  468.53905  y_min 4412.25586  y_max 4774.2871   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x0160  x_min   226.26953  x_max  468.53905  y_min 4774.28711  y_max 5136.31834  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x0176  x_min   226.26953  x_max  468.53905  y_min 5136.31836  y_max 5498.3496   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x018C  x_min   226.26953  x_max  468.53905  y_min 5498.34961  y_max 5860.38084  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x01A2  x_min   226.26953  x_max  468.53905  y_min 5860.38086  y_max 6222.4121   height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x01B8  x_min   226.26953  x_max  468.53905  y_min 6222.41211  y_max 6584.44334  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x01CE  x_min   226.26953  x_max  468.53905  y_min 6584.44336  y_max 6901.22069  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x01E4  x_min   226.26953  x_max  452.53905  y_min 6901.2207   y_max 7383.49022  height 1320  type 0x05  slope 0x00  fall_priorities 0x00  travel_direction 0x02
+block 0x01FA  x_min   452.53906  x_max  497.79295  y_min 6901.2207   y_max 7191.49022  height 1320  type 0x20  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0210  x_min   452.53906  x_max  497.79295  y_min 6901.2207   y_max 7191.49022  height 1320  type 0x20  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0226  x_min   497.79297  x_max  543.04686  y_min 6885.2207   y_max 7143.49022  height  440  type 0x23  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x023C  x_min   543.04688  x_max  769.31639  y_min 6901.2207   y_max 7127.49022  height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0252  x_min   543.04688  x_max  769.31639  y_min 6674.95117  y_max 6901.22069  height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0268  x_min   543.04688  x_max  769.31639  y_min 6448.68164  y_max 6674.95116  height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x027E  x_min   543.04688  x_max  769.31639  y_min 6222.41211  y_max 6448.68163  height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0294  x_min   543.04688  x_max  769.31639  y_min 5996.14258  y_max 6222.4121   height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x02AA  x_min   543.04688  x_max  769.31639  y_min 5769.87305  y_max 5996.14256  height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x02C0  x_min   543.04688  x_max  769.31639  y_min 5543.60352  y_max 5769.87303  height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x02D6  x_min   543.04688  x_max  769.31639  y_min 5189.33398  y_max 5543.6035   height 2048  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x02EC  x_min   769.3164   x_max  791.94334  y_min 5317.33398  y_max 5543.6035   height  472  type 0x21  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0302  x_min   769.3164   x_max  791.94334  y_min 5317.33398  y_max 5543.6035   height  472  type 0x21  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0318  x_min   791.94336  x_max  837.19725  y_min 5301.33398  y_max 5543.6035   height    0  type 0x23  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x032E  x_min   837.19727  x_max 1063.46678  y_min 5317.33398  y_max 5799.6035   height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0344  x_min   837.19727  x_max 1063.46678  y_min 5091.06445  y_max 5317.33397  height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x035A  x_min   837.19727  x_max 1063.46678  y_min 4864.79492  y_max 5091.06444  height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0370  x_min   837.19727  x_max 1063.46678  y_min 4638.52539  y_max 4864.7949   height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0386  x_min   837.19727  x_max 1063.46678  y_min 4412.25586  y_max 4638.52538  height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x039C  x_min   837.19727  x_max 1063.46678  y_min 4185.98633  y_max 4412.25584  height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x03B2  x_min   837.19727  x_max 1063.46678  y_min 3959.7168   y_max 4185.98631  height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x03C8  x_min   837.19727  x_max 1063.46678  y_min 3605.44727  y_max 3959.71678  height 2048  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x03DE  x_min  1063.4668   x_max 1108.72069  y_min 3477.44727  y_max 4004.97069  height   16  type 0x00  slope 0x03  fall_priorities 0x00  travel_direction 0x01
+block 0x03F4  x_min  1108.7207   x_max 1199.2285   y_min 3477.44727  y_max 4004.97069  height    0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x040A  x_min  1199.22852  x_max 1455.22852  y_min 3477.44727  y_max 4004.97069  height    0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+# past the count: blocks the game reaches only by their offset (objects, links)
+block 0x0420  x_min  -814.57031  x_max -111.00002  y_min 1289.73633  y_max 1380.24413  height  344  type 0x02  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0436  x_min  -463        x_max -111.00002  y_min 1289.73633  y_max 1380.24413  height  344  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x044C  x_min  -111        x_max  452.53905  y_min 1289.73633  y_max 1380.24413  height  344  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0462  x_min   241        x_max  452.53905  y_min 1289.73633  y_max 1380.24413  height  344  type 0x24  slope 0x00  fall_priorities 0x00  travel_direction 0x01
+block 0x0478  x_min   582        x_max  627.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x048E  x_min   628        x_max  673.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x04A4  x_min   674        x_max  719.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x04BA  x_min   720        x_max  765.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x04D0  x_min   544        x_max  588.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x04E6  x_min   589        x_max  634.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x04FC  x_min   635        x_max  680.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0512  x_min   681        x_max  726.99998  y_min 5189.33398  y_max 7127.49022  height  472  type 0x22  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0528  x_min   879        x_max  924.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x053E  x_min   925        x_max  970.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0554  x_min   971        x_max 1016.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x056A  x_min  1017        x_max 1062.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0580  x_min   837.19727  x_max  882.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x0596  x_min   883        x_max  928.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x05AC  x_min   929        x_max  974.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x05C2  x_min   975        x_max 1020.99998  y_min 3605.44727  y_max 5799.6035   height   32  type 0x26  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x05D8  x_min     0.00002  x_max    0        y_min    0        y_max    0        height    0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+block 0x05EE  x_min     1        x_max    0        y_min    0        y_max    0        height    0  type 0x00  slope 0x00  fall_priorities 0x00  travel_direction 0x00
+bytes 00 00 00 00
+
+======== stage_10_floor_block_bounds (10F386, floor_block_bounds) ========
+# The outlines of the stage's floor blocks on the map screen (projected coordinates):
+# find_nearby_floor_blocks tests 'count' of them every frame and lists the blocks whose outline
+# reaches view_x - 0x80 .. + 0x1C0, view_y - 0x80 .. + 0x160 (left/right x and top/bottom y bound
+# the box; then any corner within 0x240 x 0x1E0 of the view's corner counts). Record n belongs to
+# the floor block at offset n x 22, its label.
+count 48
+bounds 0x0000  left_x   16  left_y 1152  right_x  368  right_y 1104  top_x  240  top_y 1040  bottom_x  144  bottom_y 1216
+bounds 0x0016  left_x  144  left_y 1216  right_x  528  right_y 1184  top_x  368  top_y 1104  bottom_x  304  bottom_y 1296
+bounds 0x002C  left_x  336  left_y 1088  right_x  656  right_y  992  top_x  592  top_y  960  bottom_x  400  bottom_y 1120
+bounds 0x0042  left_x  592  left_y  960  right_x  912  right_y  864  top_x  848  top_y  832  bottom_x  656  bottom_y  992
+bounds 0x0058  left_x  848  left_y  832  right_x 1168  right_y  736  top_x 1104  top_y  704  bottom_x  912  bottom_y  864
+bounds 0x006E  left_x 1104  left_y  704  right_x 1296  right_y  672  top_x 1232  top_y  640  bottom_x 1168  bottom_y  736
+bounds 0x0084  left_x  976  left_y 1648  right_x 1392  right_y 1696  top_x 1136  top_y 1568  bottom_x 1232  bottom_y 1776
+bounds 0x009A  left_x 1232  left_y 1776  right_x 1648  right_y 1824  top_x 1392  top_y 1696  bottom_x 1488  bottom_y 1904
+bounds 0x00B0  left_x 1488  left_y 1904  right_x 1904  right_y 1952  top_x 1648  top_y 1824  bottom_x 1744  bottom_y 2032
+bounds 0x00C6  left_x 1744  left_y 2032  right_x 2160  right_y 2080  top_x 1904  top_y 1952  bottom_x 2000  bottom_y 2160
+bounds 0x00DC  left_x 2000  left_y 2160  right_x 2416  right_y 2208  top_x 2160  top_y 2080  bottom_x 2256  bottom_y 2288
+bounds 0x00F2  left_x 2256  left_y 2288  right_x 2672  right_y 2336  top_x 2416  top_y 2208  bottom_x 2512  bottom_y 2416
+bounds 0x0108  left_x 2512  left_y 2416  right_x 2928  right_y 2464  top_x 2672  top_y 2336  bottom_x 2768  bottom_y 2544
+bounds 0x011E  left_x 2768  left_y 2544  right_x 3184  right_y 2592  top_x 2928  top_y 2464  bottom_x 3024  bottom_y 2672
+bounds 0x0134  left_x 3024  left_y 2672  right_x 3440  right_y 2720  top_x 3184  top_y 2592  bottom_x 3280  bottom_y 2800
+bounds 0x014A  left_x 3280  left_y 2800  right_x 3696  right_y 2848  top_x 3440  top_y 2720  bottom_x 3536  bottom_y 2928
+bounds 0x0160  left_x 3536  left_y 2928  right_x 3952  right_y 2976  top_x 3696  top_y 2848  bottom_x 3792  bottom_y 3056
+bounds 0x0176  left_x 3792  left_y 3056  right_x 4208  right_y 3104  top_x 3952  top_y 2976  bottom_x 4048  bottom_y 3184
+bounds 0x018C  left_x 4048  left_y 3184  right_x 4464  right_y 3232  top_x 4208  top_y 3104  bottom_x 4304  bottom_y 3312
+bounds 0x01A2  left_x 4304  left_y 3312  right_x 4720  right_y 3360  top_x 4464  top_y 3232  bottom_x 4560  bottom_y 3440
+bounds 0x01B8  left_x 4560  left_y 3440  right_x 4976  right_y 3488  top_x 4720  top_y 3360  bottom_x 4816  bottom_y 3568
+bounds 0x01CE  left_x 4816  left_y 3568  right_x 5232  right_y 3616  top_x 4976  top_y 3488  bottom_x 5072  bottom_y 3696
+bounds 0x01E4  left_x 5072  left_y 3696  right_x 5360  right_y 3680  top_x 5232  top_y 3616  bottom_x 5200  bottom_y 3760
+bounds 0x01FA  left_x 5200  left_y 3600  right_x 5376  right_y 3232  top_x 5216  top_y 3152  bottom_x 5360  bottom_y 3680
+bounds 0x0210  left_x 5216  left_y 3152  right_x 5424  right_y 2768  top_x 5264  top_y 2688  bottom_x 5376  bottom_y 3232
+bounds 0x0226  left_x 5232  left_y 2704  right_x 5424  right_y 2768  top_x 5264  top_y 2688  bottom_x 5392  bottom_y 2784
+bounds 0x023C  left_x 5264  left_y 2704  right_x 5584  right_y 2704  top_x 5424  top_y 2624  bottom_x 5424  bottom_y 2784
+bounds 0x0252  left_x 5104  left_y 2624  right_x 5424  right_y 2624  top_x 5264  top_y 2544  bottom_x 5264  bottom_y 2704
+bounds 0x0268  left_x 4944  left_y 2544  right_x 5264  right_y 2544  top_x 5104  top_y 2464  bottom_x 5104  bottom_y 2624
+bounds 0x027E  left_x 4784  left_y 2464  right_x 5104  right_y 2464  top_x 4944  top_y 2384  bottom_x 4944  bottom_y 2544
+bounds 0x0294  left_x 4624  left_y 2384  right_x 4944  right_y 2384  top_x 4784  top_y 2304  bottom_x 4784  bottom_y 2464
+bounds 0x02AA  left_x 4464  left_y 2304  right_x 4784  right_y 2320  top_x 4608  top_y 2232  bottom_x 4640  bottom_y 2392
+bounds 0x02C0  left_x 4304  left_y 2224  right_x 4624  right_y 2224  top_x 4464  top_y 2144  bottom_x 4464  bottom_y 2304
+bounds 0x02D6  left_x 4144  left_y 2144  right_x 4464  right_y 2144  top_x 4304  top_y 2064  bottom_x 4304  bottom_y 2224
+bounds 0x02EC  left_x 4304  left_y 2064  right_x 4472  right_y 1912  top_x 4312  top_y 1832  bottom_x 4464  bottom_y 2144
+bounds 0x0302  left_x 4312  left_y 1832  right_x 4512  right_y 1664  top_x 4352  top_y 1584  bottom_x 4472  bottom_y 1912
+bounds 0x0318  left_x 4320  left_y 1600  right_x 4512  right_y 1664  top_x 4352  top_y 1584  bottom_x 4480  bottom_y 1680
+bounds 0x032E  left_x 4352  left_y 1600  right_x 4672  right_y 1600  top_x 4512  top_y 1520  bottom_x 4512  bottom_y 1680
+bounds 0x0344  left_x 4192  left_y 1520  right_x 4512  right_y 1520  top_x 4352  top_y 1440  bottom_x 4352  bottom_y 1600
+bounds 0x035A  left_x 4032  left_y 1440  right_x 4352  right_y 1440  top_x 4192  top_y 1360  bottom_x 4192  bottom_y 1520
+bounds 0x0370  left_x 3872  left_y 1360  right_x 4192  right_y 1360  top_x 4032  top_y 1280  bottom_x 4032  bottom_y 1440
+bounds 0x0386  left_x 3712  left_y 1280  right_x 4032  right_y 1280  top_x 3872  top_y 1200  bottom_x 3872  bottom_y 1360
+bounds 0x039C  left_x 3552  left_y 1200  right_x 3872  right_y 1200  top_x 3712  top_y 1120  bottom_x 3712  bottom_y 1280
+bounds 0x03B2  left_x 3392  left_y 1120  right_x 3712  right_y 1120  top_x 3552  top_y 1040  bottom_x 3552  bottom_y 1200
+bounds 0x03C8  left_x 3232  left_y 1040  right_x 3552  right_y 1040  top_x 3392  top_y  960  bottom_x 3392  bottom_y 1120
+bounds 0x03DE  left_x 3392  left_y  960  right_x 3616  right_y 1024  top_x 3424  top_y  928  bottom_x 3584  bottom_y 1056
+bounds 0x03F4  left_x 3424  left_y  928  right_x 3680  right_y  992  top_x 3488  top_y  896  bottom_x 3616  bottom_y 1024
+bounds 0x040A  left_x 3424  left_y  928  right_x 3680  right_y  992  top_x 3488  top_y  896  bottom_x 3616  bottom_y 1024
+# past the count: not tested
+bounds 0x0420  left_x    1  left_y 2208  right_x  752  right_y 2704  top_x  800  top_y 2408  bottom_x  652  bottom_y 2504
+bytes 84 03
+
+======== stage_10_restart_points (11547A, restart_points) ========
+# A stage's restart points. 'start' is where the players enter the stage (place_player_at_restart_point
+# at a stage start): x, y; player n at x + (n << spacing_shift). Then the points, sorted by scroll position:
+# update_restart_point keeps the first one whose 'until' the scroll position has not reached (FFFF: to the
+# end). kind 0 or 2: ground x, y (player n at x + 2n, player 2 at x - 2); kind 1: a point on the screen
+# (screen_x, screen_y) at height z, turned into ground coordinates through the view (player n 2 apart).
+# The stage's pointer (stage_restart_points) reaches the first point, 6 bytes in.
+start  spacing_shift 5  x -992  y 1307
+point  until 0x1CD2  kind 1  screen_y 112  screen_x 184  z  344
+point  until 0x6300  kind 1  screen_y 112  screen_x 160  z 1320
+point  until 0x6500  kind 0  x 457  y 6996
+point  until 0x6680  kind 0  x 462  y 6996
+point  until 0x6819  kind 0  x 468  y 6996
+point  until 0x69F2  kind 0  x 474  y 6996
+point  until 0x6C07  kind 0  x 480  y 6996
+point  until 0x6DE2  kind 0  x 486  y 6996
+point  until 0x6F40  kind 0  x 492  y 6996
+point  until 0x70D1  kind 0  x 495  y 6996
+point  until 0x71E0  kind 0  x 530  y 7006
+point  until 0x8200  kind 1  screen_y  80  screen_x  96  z  456
+point  until 0x842F  kind 0  x 768  y 5416
+point  until 0x8595  kind 0  x 773  y 5416
+point  until 0x873F  kind 0  x 778  y 5416
+point  until 0x88EA  kind 0  x 784  y 5416
+point  until 0x8A40  kind 0  x 787  y 5416
+point  until 0x8B80  kind 0  x 820  y 5428
+point  until 0x9D2B  kind 1  screen_y  80  screen_x  96  z   16
+bytes FF FF
+
+======== stage_10_tile_sets (14070C, tile_set_lists) ========
+# tile set lists (load_tile_set): pointers (u32) as stored, without the +100000 the game adds
+# (get_tile_set_list_bank, get_tile_set_script_bank); the comment names the place with it; 'end' is
+# FFFFFFFF, the end of a list
+0x040910  # tile_set_script_lists
+0x040918  # tile_set_script_lists+0x8
+0x040920  # tile_set_script_lists+0x10
+0x040928  # tile_set_script_lists+0x18
+0x040930  # tile_set_script_lists+0x20
+0x040934  # tile_set_script_lists+0x24
+0x04093C  # tile_set_script_lists+0x2C
+0x040944  # tile_set_script_lists+0x34
+0x04094C  # tile_set_script_lists+0x3C
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x040954  # tile_set_script_lists+0x44
+0x0415FC  # tile_set_script_lists+0xCEC
+0x041604  # tile_set_script_lists+0xCF4
+0x041608  # tile_set_script_lists+0xCF8
+0x041610  # tile_set_script_lists+0xD00
+0x041618  # tile_set_script_lists+0xD08
+0x041620  # tile_set_script_lists+0xD10
+0x04162C  # tile_set_script_lists+0xD1C
+0x041638  # tile_set_script_lists+0xD28
+0x041644  # tile_set_script_lists+0xD34
+0x041650  # tile_set_script_lists+0xD40
+0x04165C  # tile_set_script_lists+0xD4C
+0x041668  # tile_set_script_lists+0xD58
+0x041674  # tile_set_script_lists+0xD64
+0x041680  # tile_set_script_lists+0xD70
+0x04168C  # tile_set_script_lists+0xD7C
+0x041698  # tile_set_script_lists+0xD88
+0x0416A4  # tile_set_script_lists+0xD94
+0x0416B0  # tile_set_script_lists+0xDA0
+0x0416BC  # tile_set_script_lists+0xDAC
+0x0416C8  # tile_set_script_lists+0xDB8
+0x0416D4  # tile_set_script_lists+0xDC4
+0x0416E0  # tile_set_script_lists+0xDD0
+0x0416F0  # tile_set_script_lists+0xDE0
+0x041700  # tile_set_script_lists+0xDF0
+0x04170C  # tile_set_script_lists+0xDFC
+0x041718  # tile_set_script_lists+0xE08
+0x041724  # tile_set_script_lists+0xE14
+0x041730  # tile_set_script_lists+0xE20
+0x04173C  # tile_set_script_lists+0xE2C
+0x041748  # tile_set_script_lists+0xE38
+0x041754  # tile_set_script_lists+0xE44
+0x041760  # tile_set_script_lists+0xE50
+0x04176C  # tile_set_script_lists+0xE5C
+0x041778  # tile_set_script_lists+0xE68
+0x041784  # tile_set_script_lists+0xE74
+0x041790  # tile_set_script_lists+0xE80
+
+======== stage_10_tile_set_14_script (16360D, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 1 col 16
+fill 1 12C0
+address page 0F row 2 col 16
+count_up 3 12C1
+address page 0F row 3 col 16
+count_up 6 12C4
+address page 0F row 4 col 16
+count_up 7 12CA
+address page 0F row 5 col 16
+count_up 9 12D1
+address page 0F row 6 col 16
+count_up 4 12DA
+count_up 2 12C4
+count_up 2 12DE
+fill 1 12D1
+count_up 2 12E0
+address page 0F row 7 col 16
+count_up 2 12D5
+count_up 2 12E2
+count_up 4 12CA
+count_up 3 12DA
+count_up 2 12E4
+address page 0F row 8 col 16
+count_up 2 12C4
+count_up 2 12DE
+count_up 6 12D1
+count_up 2 12E2
+count_up 3 12E6
+address page 0F row 9 col 16
+count_up 4 12CA
+count_up 4 12DA
+count_up 2 12C4
+count_up 2 12DE
+fill 1 12D1
+count_up 3 12E9
+address page 0F row 10 col 16
+fill 16 12EC
+address page 0F row 11 col 16
+fill 16 12EC
+address page 0F row 12 col 16
+fill 16 12EC
+address page 0F row 13 col 16
+fill 16 12EC
+address page 0F row 14 col 16
+fill 16 12EC
+address page 0F row 15 col 16
+fill 16 12EC
+end
+
+======== stage_10_tile_set_16_script (1636BF, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 0 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 1 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 2 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 3 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 4 col 11
+count_up 2 1300
+count_up 3 1301
+count_up 6 130A
+address page 0F row 5 col 11
+count_up 2 1300
+fill 1 1301
+count_up 2 1304
+count_up 6 1310
+address page 0F row 6 col 11
+count_up 2 1300
+fill 1 1301
+count_up 2 1306
+count_up 6 130A
+address page 0F row 7 col 11
+count_up 2 1300
+fill 1 1301
+count_up 2 1308
+count_up 2 1310
+bytes 13: 16 0D
+count_up 2 1314
+address page 0F row 8 col 11
+count_up 2 1300
+fill 1 1301
+count_up 2 1317
+count_up 6 130A
+address page 0F row 9 col 11
+count_up 2 1300
+fill 1 1301
+count_up 2 1319
+count_up 6 1310
+address page 0F row 10 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 11 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 12 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 13 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 14 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 15 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+end
+
+======== stage_10_tile_set_17_script (1637D1, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 1 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 11 row 2 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 3 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 11 row 4 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 5 col 11
+bytes 13: 00 1B
+fill 3 1301
+count_up 6 1310
+address page 11 row 6 col 11
+bytes 13: 00 1C
+fill 3 1301
+count_up 6 130A
+address page 11 row 7 col 11
+bytes 13: 00 1D
+fill 3 1301
+count_up 6 1310
+address page 11 row 8 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 9 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 11 row 10 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 11 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 11 row 12 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 13 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 11 row 14 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 15 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+end
+
+======== stage_10_tile_set_18_script (1638C9, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 0 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 1 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 2 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 3 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 4 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 5 col 11
+bytes 13: 00 1B
+fill 3 1301
+count_up 6 1310
+address page 0F row 6 col 11
+bytes 13: 00 1C
+fill 3 1301
+count_up 6 130A
+address page 0F row 7 col 11
+bytes 13: 00 1D
+fill 3 1301
+count_up 6 1310
+address page 0F row 8 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 9 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 10 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 11 col 11
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 12 col 9
+count_up 2 1340
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 13 col 3
+count_up 5 1342
+fill 1 1345
+count_up 2 1347
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+address page 0F row 14 col 3
+count_up 8 1349
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 0F row 15 col 0
+count_up 2 1345
+fill 1 1345
+count_up 2 134B
+count_up 3 1351
+fill 1 1348
+count_up 2 1354
+count_up 2 1300
+fill 3 1301
+count_up 6 1310
+end
+
+======== stage_10_tile_set_19_script_1 (1639ED, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 02 count 1
+address page 02 row 8 col 0
+count_up 2 1280
+address page 02 row 9 col 0
+count_up 3 1282
+fill 1 1281
+address page 02 row 10 col 0
+count_up 4 1285
+count_up 2 1280
+address page 02 row 11 col 0
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 02 row 12 col 0
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 02 row 13 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 02 row 14 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 02 row 15 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+end
+
+======== stage_10_tile_set_19_script_0 (163A8E, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 0
+bytes 13: 4C 56
+fill 1 1350y
+bytes 13: 4D 57
+fill 1 1347y
+bytes 13: 58 4D
+count_down 2 1352
+fill 1 1359
+count_up 2 1300
+fill 3 1301
+count_up 6 130A
+address page 11 row 1 col 0
+count_up 2 135A
+fill 1 1355
+fill 1 1351y
+fill 1 1350
+fill 1 134Fy
+bytes 13: 55 51 5A 5C
+fill 1 1350y
+fill 1 1400
+fill 4 1301
+count_up 6 1310
+address page 11 row 2 col 0
+fill 1 135D
+fill 1 1347y
+bytes 13: 58 4D
+fill 1 1350y
+bytes 13: 51 5A 5C
+bytes 93: 50 47
+fill 1 135E
+fill 1 1401
+fill 4 1301
+count_up 6 130A
+address page 11 row 3 col 0
+count_up 4 135F
+bytes 13: 5A 5C 55 53 5E
+fill 1 134Fy
+fill 1 134C
+fill 1 1402
+fill 1 131E
+fill 3 1301
+count_up 6 1310
+address page 11 row 4 col 0
+count_up 4 1363
+fill 1 135D
+fill 1 1347y
+fill 1 1358
+count_down 2 134D
+bytes 13: 5B 4C 5B
+count_up 2 1403
+fill 2 1301
+count_up 6 130A
+address page 11 row 5 col 0
+count_up 4 1367
+count_up 4 135F
+bytes 13: 6B 5B 55 53
+count_up 2 1405
+fill 2 1301
+count_up 6 1310
+address page 11 row 6 col 0
+count_up 4 136C
+count_up 4 1363
+fill 1 135D
+fill 1 1347y
+fill 1 1358
+count_down 2 134D
+fill 1 135B
+count_up 2 1407
+count_up 6 130A
+address page 11 row 7 col 0
+count_up 4 1370
+count_up 4 1367
+count_up 4 135F
+bytes 13: 6B 5B 55 53
+count_up 2 1409
+count_up 4 1312
+address page 11 row 8 col 0
+count_up 4 1374
+count_up 4 136C
+count_up 4 1363
+fill 1 135D
+fill 1 1347y
+fill 1 1358
+count_down 2 134D
+fill 1 135B
+count_up 2 140B
+count_up 2 130E
+address page 11 row 9 col 0
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+count_up 4 135F
+bytes 13: 6B 5B 55 53
+count_up 2 140D
+address page 11 row 10 col 0
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 4 1363
+fill 1 135D
+fill 1 1347y
+fill 1 1358
+count_down 2 134D
+fill 1 135B
+address page 11 row 11 col 0
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+count_up 4 135F
+bytes 13: 6B 5B 55 53
+address page 11 row 12 col 0
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 4 1363
+fill 1 135D
+fill 1 1347y
+bytes 13: 58 4D
+address page 11 row 13 col 0
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+count_up 4 135F
+address page 11 row 14 col 0
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 4 1363
+address page 11 row 15 col 0
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+end
+
+======== stage_10_tile_set_1a_script_1 (163CEC, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 00 count 1
+address page 00 row 0 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 00 row 1 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 00 row 2 col 0
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 00 row 3 col 0
+count_up 4 128F
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 00 row 4 col 0
+fill 3 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 00 row 5 col 0
+fill 5 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 00 row 6 col 0
+fill 7 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 00 row 7 col 0
+fill 9 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+bytes 12: 81 94
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+address page 00 row 9 col 1
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 00 row 10 col 3
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+address page 00 row 11 col 5
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 00 row 12 col 7
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+address page 00 row 13 col 9
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 00 row 14 col 11
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+address page 00 row 15 col 13
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+end
+
+======== stage_10_tile_set_1a_script_0 (163F9A, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 0 col 0
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 0F row 1 col 0
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 0F row 2 col 0
+fill 1 138C
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 0F row 3 col 0
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+fill 1 139A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+fill 2 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+fill 2 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+address page 0F row 14 col 1
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+address page 0F row 15 col 3
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+end
+
+======== stage_10_tile_set_1b_script_1 (164299, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 02 count 1
+address page 02 row 0 col 15
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+address page 02 row 1 col 17
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+address page 02 row 2 col 19
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+address page 02 row 3 col 21
+count_down 2 1295
+fill 9 128F
+address page 02 row 4 col 23
+count_down 2 1295
+fill 7 128F
+address page 02 row 5 col 25
+count_down 2 1295
+fill 5 128F
+address page 02 row 6 col 27
+count_down 2 1295
+fill 3 128F
+address page 02 row 7 col 29
+count_down 2 1295
+fill 1 128F
+address page 02 row 8 col 31
+fill 1 1295
+end
+
+======== stage_10_tile_set_1b_script_0 (164312, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 5
+count_up 2 13B5
+fill 3 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+address page 11 row 1 col 7
+fill 3 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+address page 11 row 2 col 9
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+bytes 13: 99 8B
+address page 11 row 3 col 11
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+address page 11 row 4 col 13
+count_up 2 13B5
+fill 3 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+address page 11 row 5 col 15
+fill 3 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+address page 11 row 6 col 17
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+address page 11 row 7 col 19
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+fill 1 138D
+address page 11 row 8 col 21
+count_up 2 13B5
+fill 3 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+address page 11 row 9 col 23
+fill 3 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+address page 11 row 10 col 25
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+address page 11 row 11 col 27
+fill 3 13B5
+count_down 2 13B6
+address page 11 row 12 col 29
+count_up 2 13B5
+fill 1 13B5
+address page 11 row 13 col 31
+fill 1 13B5
+end
+
+======== stage_10_tile_set_1c_script_1 (164491, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 02 count 1
+address page 02 row 8 col 0
+count_up 2 1280
+address page 02 row 9 col 0
+count_up 3 1282
+fill 1 1281
+address page 02 row 10 col 0
+count_up 4 1285
+count_up 2 1280
+address page 02 row 11 col 0
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 02 row 12 col 0
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 02 row 13 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 02 row 14 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 02 row 15 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+end
+
+======== stage_10_tile_set_1c_script_0 (164532, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 3 col 0
+fill 1 135F
+address page 11 row 4 col 0
+count_up 3 1363
+address page 11 row 5 col 0
+count_up 4 1367
+fill 1 135F
+address page 11 row 6 col 0
+count_up 4 136C
+count_up 3 1363
+address page 11 row 7 col 0
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 11 row 8 col 0
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 11 row 9 col 0
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 11 row 10 col 0
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 11 row 11 col 0
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 11 row 12 col 0
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 11 row 13 col 0
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 11 row 14 col 0
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 11 row 15 col 0
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+end
+
+======== stage_10_tile_set_1d_script_1 (16463A, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 8 col 0
+count_up 2 1280
+address page 01 row 9 col 0
+count_up 3 1282
+fill 1 1281
+address page 01 row 10 col 0
+count_up 4 1285
+count_up 2 1280
+address page 01 row 11 col 0
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 01 row 12 col 0
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 01 row 13 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 01 row 14 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 01 row 15 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+end
+
+======== stage_10_tile_set_1d_script_0 (1646DB, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 10 count 1
+address page 10 row 3 col 0
+fill 1 135F
+address page 10 row 4 col 0
+count_up 3 1363
+address page 10 row 5 col 0
+count_up 4 1367
+fill 1 135F
+address page 10 row 6 col 0
+count_up 4 136C
+count_up 3 1363
+address page 10 row 7 col 0
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 10 row 8 col 0
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 10 row 9 col 0
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 10 row 10 col 0
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 10 row 11 col 0
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 10 row 12 col 0
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 10 row 13 col 0
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 10 row 14 col 0
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 10 row 15 col 0
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+end
+
+======== stage_10_tile_set_1e_script_1 (1647E3, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 03 count 1
+address page 03 row 0 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 1 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 03 row 2 col 0
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 3 col 0
+count_up 4 128F
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 03 row 4 col 0
+fill 3 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 5 col 0
+fill 5 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 03 row 6 col 0
+fill 7 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 7 col 0
+fill 9 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+bytes 12: 81 94
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+address page 03 row 9 col 1
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 03 row 10 col 3
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+address page 03 row 11 col 5
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 03 row 12 col 7
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+address page 03 row 13 col 9
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 03 row 14 col 11
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+address page 03 row 15 col 13
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+end
+
+======== stage_10_tile_set_1e_script_0 (164A91, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 12 count 1
+address page 12 row 0 col 0
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 12 row 1 col 0
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+address page 12 row 2 col 0
+fill 1 138C
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+address page 12 row 3 col 0
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+fill 1 139A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+fill 2 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+fill 2 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+address page 12 row 14 col 1
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+address page 12 row 15 col 3
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 2 1390
+end
+
+======== stage_10_tile_set_1f_script_1 (164D90, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 0 col 15
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+address page 01 row 1 col 17
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+address page 01 row 2 col 19
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+address page 01 row 3 col 21
+count_down 2 1295
+fill 9 128F
+address page 01 row 4 col 23
+count_down 2 1295
+fill 7 128F
+address page 01 row 5 col 25
+count_down 2 1295
+fill 5 128F
+address page 01 row 6 col 27
+count_down 2 1295
+fill 3 128F
+address page 01 row 7 col 29
+count_down 2 1295
+fill 1 128F
+address page 01 row 8 col 31
+fill 1 1295
+end
+
+======== stage_10_tile_set_1f_script_0 (164E09, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 10 count 1
+address page 10 row 0 col 5
+count_up 2 13B5
+fill 3 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+address page 10 row 1 col 7
+fill 3 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+address page 10 row 2 col 9
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+bytes 13: 99 8B
+address page 10 row 3 col 11
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+address page 10 row 4 col 13
+count_up 2 13B5
+fill 3 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+address page 10 row 5 col 15
+fill 3 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+address page 10 row 6 col 17
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+address page 10 row 7 col 19
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+fill 1 138D
+address page 10 row 8 col 21
+count_up 2 13B5
+fill 3 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+address page 10 row 9 col 23
+fill 3 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+address page 10 row 10 col 25
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+address page 10 row 11 col 27
+fill 3 13B5
+count_down 2 13B6
+address page 10 row 12 col 29
+count_up 2 13B5
+fill 1 13B5
+address page 10 row 13 col 31
+fill 1 13B5
+end
+
+======== stage_10_tile_set_20_script_1 (164F88, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 03 count 1
+address page 03 row 0 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 1 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 03 row 2 col 0
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 3 col 0
+count_up 4 128F
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 03 row 4 col 0
+fill 3 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 5 col 0
+fill 5 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 03 row 6 col 0
+fill 7 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 03 row 7 col 0
+fill 9 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+bytes 12: 81 94
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+address page 03 row 9 col 1
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 03 row 10 col 3
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+address page 03 row 11 col 5
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 03 row 12 col 7
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+address page 03 row 13 col 9
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+address page 03 row 14 col 11
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+address page 03 row 15 col 13
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+end
+
+======== stage_10_tile_set_20_script_0 (165236, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 12 count 1
+address page 12 row 0 col 0
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+skip 2
+count_up 3 1440
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+count_up 3 1443
+fill 1 138C
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+fill 1 1363
+count_up 3 1446
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+fill 1 1367
+count_up 3 1449
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+fill 1 136C
+count_up 3 1440
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+fill 1 1370
+count_up 3 1443
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+fill 1 1374
+count_up 3 1446
+fill 1 139A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+fill 1 1378
+count_up 3 1449
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+fill 1 1363
+count_up 3 1440
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 6 138A
+count_up 2 1384
+fill 1 137E
+count_up 3 1371
+fill 1 1367
+count_up 3 1443
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1389
+count_up 3 137F
+bytes 13: 77 6C
+count_up 3 1446
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 4 1382
+fill 1 137E
+count_up 3 1449
+fill 2 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 4 1386
+fill 1 137F
+count_up 3 1440
+fill 2 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 5 138A
+count_up 2 1540
+fill 1 144C
+address page 12 row 14 col 1
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+fill 1 1542
+address page 12 row 15 col 3
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 2 1390
+end
+
+======== stage_10_tile_set_21_script_1 (165557, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 01 count 1
+address page 01 row 8 col 0
+count_up 2 1280
+address page 01 row 9 col 0
+count_up 3 1282
+fill 1 1281
+address page 01 row 10 col 0
+count_up 4 1285
+count_up 2 1280
+address page 01 row 11 col 0
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 01 row 12 col 0
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 01 row 13 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 01 row 14 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 01 row 15 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+end
+
+======== stage_10_tile_set_21_script_0 (1655F8, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 10 count 1
+address page 10 row 0 col 29
+count_up 3 1440
+address page 10 row 1 col 29
+count_up 3 1443
+address page 10 row 2 col 29
+count_up 3 1446
+fill 1 135F
+skip 28
+count_up 3 1449
+count_up 3 1363
+skip 26
+count_up 3 1440
+count_up 4 1367
+fill 1 135F
+skip 24
+count_up 3 1443
+count_up 4 136C
+count_up 3 1363
+skip 22
+count_up 3 1446
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+skip 20
+count_up 3 1449
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+skip 18
+count_up 3 1440
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+skip 16
+count_up 3 1443
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+skip 14
+count_up 3 1446
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+skip 12
+count_up 3 1449
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+skip 10
+count_up 3 1440
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+skip 8
+count_up 3 1443
+count_up 3 137F
+fill 1 1377
+count_up 4 136C
+count_up 2 1363
+count_up 2 137C
+count_up 4 1374
+count_up 4 136C
+count_up 3 1363
+skip 6
+count_up 3 1446
+count_up 4 1382
+fill 1 137E
+count_up 3 1371
+count_up 4 1367
+count_up 4 1378
+count_up 4 1370
+count_up 4 1367
+fill 1 135F
+skip 4
+count_up 3 1449
+end
+
+======== stage_10_tile_set_22_script_1 (16573C, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 00 count 1
+address page 00 row 0 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+count_up 4 1296
+address page 00 row 1 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 2 129A
+fill 1 128A
+address page 00 row 2 col 0
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+address page 00 row 3 col 0
+count_up 4 128F
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 2 1289
+address page 00 row 4 col 0
+fill 3 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+address page 00 row 5 col 0
+fill 5 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 2 1289
+address page 00 row 6 col 0
+fill 7 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+address page 00 row 7 col 0
+fill 9 128F
+count_up 3 1290
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 2 1289
+address page 00 row 8 col 0
+fill 1 1294
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+bytes 12: 87 8C
+count_up 3 1285
+address page 00 row 9 col 1
+count_down 2 1295
+fill 10 128F
+count_up 3 1290
+fill 1 1282
+count_up 2 1289
+address page 00 row 10 col 3
+count_down 2 1295
+fill 10 128F
+fill 1 1293
+count_up 2 128D
+fill 1 1287
+address page 00 row 11 col 5
+count_down 2 1295
+fill 10 128F
+count_up 2 1290
+address page 00 row 12 col 7
+count_down 2 1295
+fill 10 128F
+address page 00 row 13 col 9
+count_down 2 1295
+fill 8 128F
+address page 00 row 14 col 11
+count_down 2 1295
+fill 6 128F
+address page 00 row 15 col 13
+count_down 2 1295
+fill 4 128F
+end
+
+======== stage_10_tile_set_22_script_0 (1658E9, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 0 col 0
+count_up 3 1386
+count_up 2 1543
+count_up 9 144D
+bytes 14: 4E 56 63
+count_up 2 1440
+address page 0F row 1 col 0
+count_up 5 138A
+count_up 2 1580
+count_up 9 1457
+fill 1 1464
+count_up 2 1443
+address page 0F row 2 col 0
+fill 1 138C
+count_up 6 1390
+count_up 2 1582
+fill 1 1455
+count_up 5 144E
+bytes 14: 60 65
+count_up 2 1446
+address page 0F row 3 col 0
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+bytes 13: 90 82
+bytes 15: 84 81
+count_up 4 1457
+bytes 14: 61 66
+count_up 2 1449
+address page 0F row 4 col 0
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 3 1386
+count_up 2 1582
+bytes 14: 55 4E
+count_up 2 1462
+count_up 2 1440
+address page 0F row 5 col 0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 5 138A
+count_up 2 1580
+count_up 2 1585
+count_up 2 1545
+address page 0F row 6 col 0
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+count_up 6 1390
+count_up 4 13C7
+address page 0F row 7 col 0
+fill 1 139A
+count_up 3 13A5
+count_up 4 138A
+count_up 3 1396
+bytes 13: 87 99
+count_up 2 138B
+fill 1 1390
+count_up 2 13CB
+fill 1 139A
+address page 0F row 8 col 0
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+count_up 4 138A
+count_up 2 139C
+count_up 2 1386
+address page 0F row 9 col 0
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+fill 1 1399
+count_up 3 138B
+count_up 3 139E
+fill 1 139B
+count_up 2 138A
+address page 0F row 10 col 0
+count_up 8 13B4
+bytes 13: 8C 90
+count_up 4 13A1
+fill 1 1399
+count_up 2 138B
+fill 1 1390
+address page 0F row 11 col 0
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A
+count_up 3 13A5
+count_up 4 138A
+count_up 2 1396
+address page 0F row 12 col 0
+fill 2 13B5
+count_up 3 13C0
+count_up 2 13B5
+fill 1 13C3
+count_up 3 13A8
+count_up 3 138B
+count_up 2 13AB
+count_up 2 139A
+address page 0F row 13 col 0
+fill 2 13B5
+bytes 13: B6 C4
+fill 2 13B5
+bytes 13: B6 C5
+count_up 3 13AD
+fill 1 138D
+count_up 4 13B0
+bytes 13: 99 8B
+address page 0F row 14 col 1
+count_up 2 13B5
+fill 3 13B5
+bytes 13: B6 C6
+count_up 8 13B4
+bytes 13: 8C 90
+address page 0F row 15 col 3
+fill 3 13B5
+count_down 2 13B6
+fill 2 13B5
+count_up 2 13BC
+fill 1 13B5
+count_up 2 13BE
+bytes 13: 8D 9A A5
+end
+
+======== stage_10_tile_set_23_script_1 (165AF5, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 02 count 1
+address page 02 row 8 col 0
+count_up 2 1280
+address page 02 row 9 col 0
+count_up 3 1282
+fill 1 1281
+address page 02 row 10 col 0
+count_up 4 1285
+count_up 2 1280
+address page 02 row 11 col 0
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 02 row 12 col 0
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 02 row 13 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+fill 1 1281
+address page 02 row 14 col 0
+count_up 3 1285
+fill 1 128C
+count_up 3 1285
+fill 1 128C
+count_up 4 1285
+count_up 2 1280
+address page 02 row 15 col 0
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+fill 1 1282
+count_up 3 1289
+count_up 3 1282
+count_up 4 129C
+end
+
+======== stage_10_tile_set_23_script_0 (165B96, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 0
+fill 1 1467
+count_up 3 1446
+count_up 2 1468
+count_up 8 144E
+bytes 14: 4E 6A 63
+count_up 3 1440
+bytes 14: 67 46
+address page 11 row 1 col 0
+fill 1 146B
+count_up 3 1449
+count_up 2 146C
+fill 1 145E
+count_up 8 1457
+bytes 14: 6E 64
+count_up 3 1443
+bytes 14: 6B 49
+address page 11 row 2 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 6F
+count_up 4 1452
+count_up 5 144E
+bytes 14: 70 65
+count_up 3 1446
+bytes 14: 68 40
+address page 11 row 3 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 71
+count_up 5 145A
+count_up 4 1457
+bytes 14: 72 66
+count_up 3 1449
+bytes 14: 6C 43
+address page 11 row 4 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 73
+count_up 8 144E
+bytes 14: 4E 74 63
+count_up 3 1440
+bytes 14: 67 46
+address page 11 row 5 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 75 5E
+count_up 8 1457
+bytes 14: 76 64
+count_up 3 1443
+bytes 14: 6B 49
+address page 11 row 6 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 77
+count_up 4 1452
+count_up 5 144E
+bytes 14: 78 65
+count_up 3 1446
+bytes 14: 68 40
+address page 11 row 7 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 79
+count_up 5 145A
+count_up 4 1457
+bytes 14: 7A 66
+count_up 3 1449
+bytes 14: 6C 43
+address page 11 row 8 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 7B
+count_up 8 144E
+bytes 14: 4E 7C 63
+count_up 3 1440
+address page 11 row 9 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 7D 5E
+count_up 8 1457
+bytes 14: 7E 64
+count_up 3 1443
+address page 11 row 10 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 7F
+count_up 4 1452
+count_up 5 144E
+bytes 14: 80 65
+count_up 3 1446
+address page 11 row 11 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 81
+count_up 5 145A
+count_up 4 1457
+bytes 14: 82 66
+count_up 3 1449
+address page 11 row 12 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 83
+count_up 8 144E
+bytes 14: 4E 84 63
+count_up 3 1440
+address page 11 row 13 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 85 5E
+count_up 8 1457
+bytes 14: 86 64
+count_up 3 1443
+address page 11 row 14 col 0
+fill 1 1547
+count_up 3 1440
+bytes 14: 67 87
+count_up 4 1452
+count_up 5 144E
+bytes 14: 88 65
+count_up 3 1446
+address page 11 row 15 col 0
+fill 1 1382
+bytes 15: 48 41
+bytes 14: 4C 6B 89
+count_up 5 145A
+count_up 4 1457
+bytes 14: 8A 66
+count_up 3 1449
+end
+
+======== stage_10_tile_set_24_script_0 (165DBE, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 0 col 0
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 148B
+count_up 7 144F
+count_up 2 144E
+fill 1 1496
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0F row 1 col 0
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 148D
+count_up 8 1457
+bytes 14: 57 97
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0F row 2 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 148F
+count_up 3 1453
+count_up 6 144E
+fill 1 1498
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0F row 3 col 0
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 2 1491
+count_up 4 145B
+count_up 5 1457
+fill 1 1499
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+address page 0F row 4 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 8B
+count_up 8 144E
+count_up 2 144E
+fill 1 149A
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0F row 5 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 93 5E
+count_up 8 1457
+bytes 14: 57 9B
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0F row 6 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 94
+count_up 4 1452
+count_up 6 144E
+fill 1 149C
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0F row 7 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 95
+count_up 5 145A
+count_up 5 1457
+fill 1 149D
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+address page 0F row 8 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 9E
+count_up 8 144E
+count_up 2 144E
+fill 1 14AC
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0F row 9 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 9F 5E
+count_up 8 1457
+bytes 14: 57 AD
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0F row 10 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 A0
+count_up 4 1452
+count_up 5 144E
+bytes 14: A1 AE
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0F row 11 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B A2
+count_up 5 145A
+count_up 4 1457
+bytes 14: A3 66
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0F row 12 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 A4
+count_up 8 144E
+bytes 14: 4E A5 63
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0F row 13 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C A6 5E
+count_up 8 1457
+bytes 14: A7 64
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0F row 14 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 A8
+count_up 4 1452
+count_up 5 144E
+bytes 14: A9 65
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0F row 15 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B AA
+count_up 5 145A
+count_up 4 1457
+bytes 14: AB 66
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+end
+
+======== stage_10_tile_set_25_script_0 (166048, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 8B AF
+count_up 7 144F
+count_up 2 144E
+fill 1 14B7
+count_up 3 1440
+fill 1 1467
+count_up 5 14B8
+address page 11 row 1 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 8D B0
+count_up 8 1457
+bytes 14: 57 BD
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+address page 11 row 2 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 8F B1
+count_up 3 1453
+count_up 6 144E
+fill 1 14C2
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 B8
+address page 11 row 3 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 91 B2
+count_up 4 145B
+count_up 5 1457
+fill 1 14C3
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 11 row 4 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 8B B3
+count_up 7 144F
+count_up 2 144E
+fill 1 14C4
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 40
+address page 11 row 5 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 8D B4
+count_up 8 1457
+bytes 14: 57 C5
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 43
+address page 11 row 6 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 8F B5
+count_up 3 1453
+count_up 6 144E
+fill 1 14C6
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 46
+address page 11 row 7 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 91 B6
+count_up 4 145B
+count_up 5 1457
+fill 1 14C7
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 11 row 8 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 8B C8
+count_up 7 144F
+count_up 2 144E
+fill 1 14D0
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 11 row 9 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 8D C9
+count_up 8 1457
+bytes 14: 57 D1
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 11 row 10 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 8F CA
+count_up 3 1453
+count_up 6 144E
+fill 1 14D2
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 11 row 11 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 91 CB
+count_up 4 145B
+count_up 5 1457
+fill 1 14D3
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 11 row 12 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 8B CC
+count_up 7 144F
+count_up 2 144E
+fill 1 14D4
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 11 row 13 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 8D CD
+count_up 8 1457
+bytes 14: 57 D5
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 11 row 14 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 8F CE
+count_up 3 1453
+count_up 6 144E
+fill 1 14D6
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 11 row 15 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 91 CF
+count_up 4 145B
+count_up 5 1457
+fill 1 14D7
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+end
+
+======== stage_10_tile_set_26_script_0 (166310, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 3 col 0
+fill 1 14D8
+address page 0F row 4 col 0
+count_up 2 14BB
+fill 1 14D9
+address page 0F row 5 col 0
+bytes 14: DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 6 col 0
+fill 1 14BB
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 7 col 0
+count_up 2 14C0
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 8 col 0
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 4 14E0
+address page 0F row 9 col 0
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 8 14E4
+address page 0F row 10 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 8F
+count_up 7 14EC
+count_up 2 14E2
+address page 0F row 11 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 91
+count_up 2 14F3
+count_up 2 145C
+count_up 2 14F5
+count_up 5 14E7
+address page 0F row 12 col 0
+fill 1 1467
+count_up 3 1446
+bytes 14: 68 8B F7
+count_up 5 144F
+count_up 5 14EE
+count_up 2 14E2
+address page 0F row 13 col 0
+fill 1 146B
+count_up 3 1449
+bytes 14: 6C 8D F8
+count_up 7 1457
+count_up 2 14F5
+fill 1 14E7
+count_up 2 14FB
+bytes 14: DC D8
+address page 0F row 14 col 0
+fill 1 1468
+count_up 3 1440
+bytes 14: 67 8F F9
+count_up 3 1453
+count_up 6 144E
+fill 1 14FD
+count_up 5 14B8
+fill 1 14D9
+address page 0F row 15 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 91 FA
+count_up 4 145B
+count_up 5 1457
+bytes 14: FE 49
+count_up 4 14BE
+count_up 2 14DB
+fill 1 14D8
+end
+
+======== stage_10_tile_set_26_script_1 (16644D, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0A count 1
+address page 0A row 0 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 2 1446
+address page 0A row 6 col 2
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 2 1449
+address page 0A row 7 col 4
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+fill 1 1441
+address page 0A row 8 col 6
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+fill 1 150B
+address page 0A row 9 col 8
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 2 14BE
+address page 0A row 10 col 10
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0A row 11 col 12
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+address page 0A row 12 col 14
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0A row 13 col 16
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0A row 14 col 18
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0A row 15 col 20
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+end
+
+======== stage_10_tile_set_27_script_0 (1667B0, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0C count 1
+address page 0C row 0 col 0
+bytes 14: 45 6B 49
+address page 0C row 1 col 0
+bytes 14: 48 68
+count_up 3 1440
+address page 0C row 2 col 0
+bytes 14: 4B 6C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 3 col 0
+bytes 14: 42 67
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0C row 4 col 0
+bytes 14: 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 5 col 0
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0C row 6 col 0
+bytes 14: 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 7 col 0
+bytes 14: 42 67
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0C row 8 col 0
+fill 1 150C
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 9 col 0
+fill 1 14C0
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0C row 10 col 0
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 11 col 0
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0C row 12 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 13 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0C row 14 col 0
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0C row 15 col 0
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+end
+
+======== stage_10_tile_set_28_script_0 (166A2C, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0B count 1
+address page 0B row 0 col 0
+bytes 14: 45 6B 49
+address page 0B row 1 col 0
+bytes 14: 48 68
+count_up 3 1440
+address page 0B row 2 col 0
+bytes 14: 4B 6C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 3 col 0
+bytes 14: 42 67
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0B row 4 col 0
+bytes 14: 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 5 col 0
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0B row 6 col 0
+bytes 14: 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 7 col 0
+bytes 14: 42 67
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0B row 8 col 0
+fill 1 150C
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 9 col 0
+fill 1 14C0
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0B row 10 col 0
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 11 col 0
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0B row 12 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 13 col 0
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0B row 14 col 0
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+address page 0B row 15 col 0
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+end
+
+======== stage_10_tile_set_29_script_0 (166CA8, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 10 count 1
+address page 10 row 0 col 11
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 10 row 1 col 13
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 10 row 2 col 15
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 10 row 3 col 17
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+address page 10 row 4 col 19
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+fill 1 14BA
+address page 10 row 5 col 21
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF
+address page 10 row 6 col 23
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 3 14B8
+address page 10 row 7 col 25
+count_up 3 1443
+bytes 14: 6B 49
+count_up 2 14BE
+address page 10 row 8 col 27
+bytes 14: 48 68
+count_up 3 1440
+address page 10 row 9 col 29
+count_up 3 1443
+address page 10 row 10 col 31
+fill 1 1448
+end
+
+======== stage_10_tile_set_29_script_1 (166D96, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0B count 1
+address page 0B row 0 col 22
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0B row 1 col 24
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0B row 2 col 26
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+address page 0B row 3 col 28
+fill 1 146C
+count_up 3 1443
+address page 0B row 4 col 30
+count_up 2 1447
+end
+
+======== stage_10_tile_set_2a_script_0 (166DE6, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 12 count 1
+address page 12 row 3 col 0
+fill 1 14D8
+address page 12 row 4 col 0
+count_up 2 14BB
+fill 1 14D9
+address page 12 row 5 col 0
+bytes 14: DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 6 col 0
+fill 1 14BB
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 7 col 0
+count_up 2 14C0
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 8 col 0
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 9 col 0
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 10 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 11 col 1
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 12 col 3
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 13 col 5
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 14 col 7
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 15 col 9
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+end
+
+======== stage_10_tile_set_2a_script_1 (166F24, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0D count 1
+address page 0D row 0 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 2 1446
+address page 0D row 6 col 2
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 2 1449
+address page 0D row 7 col 4
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+fill 1 1441
+address page 0D row 8 col 6
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+fill 1 150B
+address page 0D row 9 col 8
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 2 14BE
+address page 0D row 10 col 10
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0D row 11 col 12
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+address page 0D row 12 col 14
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0D row 13 col 16
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0D row 14 col 18
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0D row 15 col 20
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+end
+
+======== stage_10_tile_set_2b_script_0 (167287, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 11
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 11 row 1 col 13
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 11 row 2 col 15
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 11 row 3 col 17
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+address page 11 row 4 col 19
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+fill 1 14BA
+address page 11 row 5 col 21
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF
+address page 11 row 6 col 23
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 3 14B8
+address page 11 row 7 col 25
+count_up 3 1443
+bytes 14: 6B 49
+count_up 2 14BE
+address page 11 row 8 col 27
+bytes 14: 48 68
+count_up 3 1440
+address page 11 row 9 col 29
+count_up 3 1443
+address page 11 row 10 col 31
+fill 1 1448
+end
+
+======== stage_10_tile_set_2b_script_1 (167375, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0C count 1
+address page 0C row 0 col 22
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0C row 1 col 24
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0C row 2 col 26
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+address page 0C row 3 col 28
+fill 1 146C
+count_up 3 1443
+address page 0C row 4 col 30
+count_up 2 1447
+end
+
+======== stage_10_tile_set_2c_script_0 (1673C5, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 3 col 0
+fill 1 14D8
+address page 0F row 4 col 0
+count_up 2 14BB
+fill 1 14D9
+address page 0F row 5 col 0
+bytes 14: DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 6 col 0
+fill 1 14BB
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 7 col 0
+count_up 2 14C0
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 8 col 0
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 9 col 0
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 10 col 0
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 11 col 1
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 12 col 3
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 13 col 5
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 14 col 7
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 4 14B8
+count_up 2 14DD
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 15 col 9
+count_up 3 1443
+bytes 14: 6B 49
+count_up 4 14BE
+bytes 14: DB DF DA C1
+count_up 2 14DB
+fill 1 14D8
+end
+
+======== stage_10_tile_set_2c_script_1 (167503, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0A count 1
+address page 0A row 0 col 9
+count_up 3 1440
+fill 1 1467
+fill 1 150F
+count_up 8 1457
+bytes 14: 57 9B 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0A row 1 col 9
+count_up 3 1443
+fill 1 146B
+fill 1 1510
+count_up 3 1453
+count_up 6 144E
+bytes 14: 9C 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0A row 2 col 9
+count_up 3 1446
+fill 1 1468
+fill 1 1511
+count_up 4 145B
+count_up 5 1457
+bytes 14: 9D 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0A row 3 col 9
+count_up 3 1449
+fill 1 146C
+fill 1 1512
+count_up 7 144F
+count_up 2 144E
+bytes 14: AC 42 67
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0A row 4 col 9
+count_up 3 1440
+fill 1 1467
+fill 1 150F
+count_up 8 1457
+fill 1 1457
+bytes 15: 13 0C
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0A row 5 col 9
+count_up 3 1443
+fill 1 146B
+fill 1 1510
+count_up 3 1453
+count_up 6 144E
+fill 1 1514
+fill 1 14C0
+count_up 2 150D
+count_up 2 1441
+fill 1 1467
+count_up 2 1446
+address page 0A row 6 col 9
+count_up 3 1446
+fill 1 1468
+fill 1 1511
+count_up 4 145B
+count_up 5 1457
+fill 1 1515
+fill 1 1467
+count_up 2 14B8
+count_up 2 150B
+fill 1 146B
+count_up 2 1449
+address page 0A row 7 col 9
+count_up 3 1449
+fill 1 146C
+fill 1 1512
+count_up 7 144F
+count_up 2 144E
+fill 1 1516
+bytes 14: 6B 49
+count_up 3 14BE
+count_up 2 150D
+fill 1 1441
+address page 0A row 8 col 9
+count_up 3 1440
+fill 1 1467
+fill 1 150F
+count_up 8 1457
+fill 1 1457
+fill 1 1517
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 14B8
+fill 1 150B
+address page 0A row 9 col 9
+count_up 3 1443
+fill 1 146B
+fill 1 1510
+count_up 3 1453
+count_up 6 144E
+fill 1 1518
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 2 14BE
+address page 0A row 10 col 10
+count_up 2 1447
+fill 1 1468
+fill 1 1511
+count_up 4 145B
+count_up 5 1457
+fill 1 1515
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0A row 11 col 12
+fill 1 146C
+fill 1 1512
+count_up 7 144F
+count_up 2 144E
+fill 1 1516
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+address page 0A row 12 col 14
+count_up 8 1457
+fill 1 1457
+fill 1 1517
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+address page 0A row 13 col 16
+fill 1 1455
+count_up 6 144E
+fill 1 1518
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+address page 0A row 14 col 18
+count_up 5 1457
+fill 1 1515
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+address page 0A row 15 col 20
+fill 1 1455
+count_up 2 144E
+fill 1 1516
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+end
+
+======== stage_10_tile_set_2d_script_0 (167784, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0C count 1
+address page 0C row 0 col 9
+count_up 3 1440
+bytes 14: 67 B4
+count_up 8 1457
+bytes 14: 57 C5 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0C row 1 col 9
+count_up 3 1443
+bytes 14: 6B B5
+count_up 3 1453
+count_up 6 144E
+bytes 14: C6 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0C row 2 col 9
+count_up 3 1446
+bytes 14: 68 B6
+count_up 4 145B
+count_up 5 1457
+bytes 14: C7 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0C row 3 col 9
+count_up 3 1449
+bytes 14: 6C C8
+count_up 7 144F
+count_up 2 144E
+bytes 14: D0 42 67
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0C row 4 col 9
+count_up 3 1440
+bytes 14: 67 C9
+count_up 8 1457
+bytes 14: 57 D1 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0C row 5 col 9
+count_up 3 1443
+bytes 14: 6B CA
+count_up 3 1453
+count_up 6 144E
+bytes 14: D2 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0C row 6 col 9
+count_up 3 1446
+bytes 14: 68 CB
+count_up 4 145B
+count_up 5 1457
+bytes 14: D3 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0C row 7 col 9
+count_up 3 1449
+bytes 14: 6C CC
+count_up 7 144F
+count_up 2 144E
+bytes 14: D4 42 67
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0C row 8 col 9
+count_up 3 1440
+bytes 14: 67 CD
+count_up 8 1457
+bytes 14: 57 D5 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0C row 9 col 9
+count_up 3 1443
+bytes 14: 6B CE
+count_up 3 1453
+count_up 6 144E
+bytes 14: D6 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0C row 10 col 9
+count_up 3 1446
+bytes 14: 68 CF
+count_up 4 145B
+count_up 5 1457
+bytes 14: D7 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0C row 11 col 9
+count_up 3 1449
+bytes 14: 6C 8C
+count_up 7 144F
+count_up 2 144E
+bytes 14: 96 42 67
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+address page 0C row 12 col 9
+count_up 3 1440
+bytes 14: 67 8E
+count_up 8 1457
+bytes 14: 57 97 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 1443
+address page 0C row 13 col 9
+count_up 3 1443
+bytes 14: 6B 90
+count_up 3 1453
+count_up 6 144E
+bytes 14: 98 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0C row 14 col 9
+count_up 3 1446
+bytes 14: 68 92
+count_up 4 145B
+count_up 5 1457
+bytes 14: 99 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0C row 15 col 9
+count_up 3 1449
+fill 1 146C
+count_up 8 144E
+count_up 2 144E
+bytes 14: 9A 42 67
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+end
+
+======== stage_10_tile_set_2e_script_0 (1679DC, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 0 col 0
+bytes 14: 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 1 col 0
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 2 col 0
+bytes 14: 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+count_up 3 1503
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 3 col 1
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1449
+count_up 4 1506
+count_up 4 14E0
+address page 0F row 4 col 3
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+count_up 3 1440
+fill 1 150A
+count_up 7 14E5
+address page 0F row 5 col 5
+fill 1 1467
+count_up 3 1446
+count_up 3 1443
+fill 1 146B
+count_up 7 14EC
+count_up 2 14E2
+address page 0F row 6 col 7
+count_up 2 144A
+count_up 3 1446
+fill 1 1468
+count_up 2 14F3
+count_up 2 145C
+count_up 2 14F5
+count_up 5 14E7
+address page 0F row 7 col 7
+count_up 2 1441
+count_up 3 1449
+bytes 14: 6C F7
+count_up 5 144F
+count_up 5 14EE
+count_up 2 14E2
+address page 0F row 8 col 9
+count_up 3 1440
+bytes 14: 67 F8
+count_up 7 1457
+count_up 2 14F5
+fill 1 14E7
+count_up 2 14FB
+bytes 14: DC D8
+address page 0F row 9 col 9
+count_up 3 1443
+bytes 14: 6B F9
+count_up 3 1453
+count_up 6 144E
+fill 1 14FD
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 10 col 9
+count_up 3 1446
+bytes 14: 68 FA
+count_up 4 145B
+count_up 5 1457
+bytes 14: FE 4B 6C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 11 col 9
+count_up 3 1449
+bytes 14: 6C AF
+count_up 7 144F
+count_up 2 144E
+bytes 14: B7 42 67
+count_up 2 1446
+count_up 2 1501
+count_up 2 14BA
+address page 0F row 12 col 9
+count_up 3 1440
+bytes 14: 67 B0
+count_up 8 1457
+bytes 14: 57 BD 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+address page 0F row 13 col 9
+count_up 3 1443
+bytes 14: 6B B1
+count_up 3 1453
+count_up 6 144E
+bytes 14: C2 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0F row 14 col 9
+count_up 3 1446
+bytes 14: 68 B2
+count_up 4 145B
+count_up 5 1457
+bytes 14: C3 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0F row 15 col 9
+count_up 3 1449
+bytes 14: 6C B3
+count_up 7 144F
+count_up 2 144E
+bytes 14: C4 42 67
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+end
+
+======== stage_10_tile_set_2e_script_1 (167BFF, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0A count 1
+address page 0A row 0 col 7
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+address page 0A row 1 col 9
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+address page 0A row 2 col 11
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0A row 3 col 13
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 0A row 4 col 15
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 0A row 5 col 17
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 0A row 6 col 19
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0A row 7 col 21
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 0A row 8 col 23
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 0A row 9 col 25
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 0A row 10 col 27
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0A row 11 col 29
+count_up 2 1447
+fill 1 1468
+address page 0A row 12 col 31
+fill 1 146C
+end
+
+======== stage_10_tile_set_2f_script_0 (167D94, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 11 col 0
+bytes 14: BC D9
+address page 11 row 12 col 0
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 11 row 13 col 0
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 11 row 14 col 0
+bytes 14: 4B 6C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 11 row 15 col 0
+bytes 14: 42 67
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+end
+
+======== stage_10_tile_set_2f_script_1 (167DEF, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0C count 1
+address page 0C row 0 col 0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0C row 1 col 0
+count_up 8 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0C row 2 col 0
+fill 1 1449
+count_up 3 15C0
+fill 1 15C4
+count_up 2 15CC
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+fill 1 15C5
+address page 0C row 3 col 0
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 4 15C8
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0C row 4 col 0
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_down 2 15CD
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0C row 5 col 0
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 3 15CA
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+fill 1 15CB
+address page 0C row 6 col 0
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0C row 7 col 0
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 8 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+fill 1 15C4
+count_up 2 15CC
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+fill 1 15C5
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 4 15C8
+count_up 2 15CA
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_down 2 15CD
+count_up 2 15C4
+count_up 2 15C4
+address page 0C row 13 col 1
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 3 15CA
+fill 1 15CB
+address page 0C row 14 col 3
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_up 2 15C4
+address page 0C row 15 col 5
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+end
+
+======== stage_10_tile_set_30_script_0 (16816F, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0A count 1
+address page 0A row 8 col 0
+count_up 2 15C4
+address page 0A row 9 col 0
+count_up 2 15CA
+count_up 2 15CA
+address page 0A row 10 col 0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0A row 11 col 0
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0A row 12 col 0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0A row 13 col 0
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0A row 14 col 0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0A row 15 col 0
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+end
+
+======== stage_10_tile_set_31_script_0 (16821C, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 10 count 1
+address page 10 row 0 col 27
+count_up 2 144A
+fill 1 146C
+count_up 2 1443
+address page 10 row 1 col 29
+fill 1 1467
+count_up 2 1446
+address page 10 row 2 col 31
+fill 1 144A
+end
+
+======== stage_10_tile_set_32_script_0 (168242, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 12 count 1
+address page 12 row 0 col 0
+bytes 14: 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 1 col 0
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 2 col 0
+bytes 14: 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 3 col 1
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 4 col 3
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 5 col 5
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 6 col 7
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 7 col 9
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 8 col 11
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 9 col 13
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 12 row 10 col 15
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 12 row 11 col 17
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 2 14BA
+address page 12 row 12 col 19
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+address page 12 row 13 col 21
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 12 row 14 col 23
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 12 row 15 col 25
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+end
+
+======== stage_10_tile_set_32_script_1 (16847E, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0D count 1
+address page 0D row 0 col 7
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+address page 0D row 1 col 9
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+address page 0D row 2 col 11
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0D row 3 col 13
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 0D row 4 col 15
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 0D row 5 col 17
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 0D row 6 col 19
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0D row 7 col 21
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 0D row 8 col 23
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 0D row 9 col 25
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 0D row 10 col 27
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0D row 11 col 29
+count_up 2 1447
+fill 1 1468
+address page 0D row 12 col 31
+fill 1 146C
+end
+
+======== stage_10_tile_set_33_script_0 (168613, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 10 count 1
+address page 10 row 11 col 0
+bytes 14: BC D9
+address page 10 row 12 col 0
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 10 row 13 col 0
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 10 row 14 col 0
+bytes 14: 4B 6C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 10 row 15 col 0
+bytes 14: 42 67
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+end
+
+======== stage_10_tile_set_33_script_1 (16866E, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0B count 1
+address page 0B row 0 col 0
+count_up 2 15CE
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0B row 1 col 0
+count_up 2 15C6
+count_up 2 15CA
+count_up 4 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0B row 2 col 0
+fill 1 1449
+count_up 3 15C0
+fill 1 15C4
+count_up 2 15CC
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+fill 1 15C5
+address page 0B row 3 col 0
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 4 15C8
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0B row 4 col 0
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_down 2 15CD
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0B row 5 col 0
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 3 15CA
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+count_down 2 15CB
+fill 1 15CB
+address page 0B row 6 col 0
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0B row 7 col 0
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 8 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+fill 1 15C4
+count_up 2 15CC
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+count_down 2 15C5
+fill 1 15C5
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 2 15CA
+count_up 4 15C8
+count_up 2 15CA
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_down 2 15CD
+count_up 2 15C4
+count_up 2 15C4
+address page 0B row 13 col 1
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+count_up 3 15CA
+fill 1 15CB
+address page 0B row 14 col 3
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+bytes 14: 6B 49
+count_up 3 15C0
+count_up 2 15C4
+count_up 2 15C4
+address page 0B row 15 col 5
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 15C3
+count_up 2 15C6
+count_up 2 15CA
+end
+
+======== stage_10_tile_set_34_script_0 (1689F6, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0D count 1
+address page 0D row 0 col 0
+fill 1 1603
+count_up 2 1601
+count_up 3 161D
+fill 4 161F
+address page 0D row 1 col 0
+fill 1 1603
+count_up 2 1601
+count_up 3 161D
+fill 4 161F
+address page 0D row 2 col 0
+fill 1 1603
+count_up 2 1601
+count_up 3 161D
+fill 4 161F
+address page 0D row 3 col 0
+fill 1 1603
+count_up 2 1601
+count_up 3 161D
+fill 4 161F
+address page 0D row 4 col 0
+fill 1 1620
+count_up 2 1601
+count_up 3 161D
+fill 4 161F
+address page 0D row 5 col 0
+bytes 16: 49 21 02
+count_up 3 161D
+fill 4 161F
+address page 0D row 6 col 0
+bytes 16: 4A 22 02
+count_up 3 161D
+fill 4 161F
+address page 0D row 7 col 0
+count_up 2 1623
+fill 1 1602
+count_up 3 161D
+fill 4 161F
+address page 0D row 8 col 0
+count_up 2 1623
+fill 1 1602
+count_up 3 161D
+fill 4 161F
+address page 0D row 9 col 0
+count_up 2 1623
+fill 1 1602
+count_up 3 161D
+fill 4 161F
+address page 0D row 10 col 0
+count_down 2 1625
+fill 1 1602
+count_up 3 161D
+fill 4 161F
+address page 0D row 11 col 0
+count_up 2 1626
+fill 1 160F
+count_up 3 161D
+fill 4 161F
+address page 0D row 12 col 0
+count_up 2 15C4
+fill 1 160D
+count_up 3 1628
+fill 4 162A
+address page 0D row 13 col 0
+count_up 4 15C8
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+address page 0D row 14 col 0
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+address page 0D row 15 col 0
+count_up 2 15D6
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+count_up 2 15CA
+end
+
+======== stage_10_tile_set_35_script_0 (168B47, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0C count 1
+address page 0C row 0 col 16
+count_up 2 15CA
+count_up 2 15CA
+count_up 3 1600
+count_up 2 1601
+count_up 3 1601
+fill 4 1603
+address page 0C row 1 col 16
+count_up 2 15C4
+count_up 2 15C4
+count_up 3 1600
+count_up 2 1601
+count_up 3 1601
+fill 2 1603
+bytes 16: 40 03
+address page 0C row 2 col 16
+count_up 2 15CA
+count_up 2 15CA
+count_up 3 1600
+count_up 2 1601
+bytes 16: 01 04
+count_up 4 1641
+fill 1 1603
+address page 0C row 3 col 16
+count_up 2 15C4
+count_up 2 15C4
+count_up 3 1600
+count_up 2 1601
+bytes 16: 01 05 45
+count_up 2 1606
+count_up 2 1646
+address page 0C row 4 col 16
+count_up 2 15CA
+count_up 2 15CA
+fill 1 1608
+count_up 2 1601
+count_up 2 1601
+bytes 16: 01 05
+count_up 4 1609
+fill 1 1648
+address page 0C row 5 col 16
+count_up 2 15C4
+count_up 2 15C4
+count_up 3 160D
+count_up 2 1601
+bytes 16: 01 05
+count_up 4 1609
+fill 1 1610
+address page 0C row 6 col 16
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+count_up 3 160D
+bytes 16: 01 05
+count_up 4 1609
+fill 1 160C
+address page 0C row 7 col 16
+count_up 2 15D6
+count_up 3 15CA
+count_down 2 15CB
+fill 1 15CB
+count_up 2 160D
+fill 1 1611
+count_up 4 1609
+fill 1 160C
+address page 0C row 8 col 16
+count_up 4 15D8
+fill 1 15C4
+count_up 2 15C8
+bytes 15: C5 CC C5
+count_up 6 1612
+address page 0C row 9 col 16
+count_up 4 15DC
+count_up 2 15D6
+count_up 2 15CA
+fill 1 15CA
+count_up 2 15C8
+fill 1 15CB
+count_up 4 1618
+address page 0C row 10 col 16
+count_up 4 15D0
+count_up 4 15D8
+count_up 2 15C4
+count_up 2 15C4
+count_up 2 15C4
+bytes 16: 18 1C
+address page 0C row 11 col 16
+count_up 2 1440
+count_up 2 15D4
+count_up 4 15DC
+count_up 2 15D6
+count_up 2 15C8
+count_down 3 15CC
+fill 1 15CB
+address page 0C row 12 col 16
+count_up 3 1443
+fill 1 146B
+count_up 4 15D0
+count_up 4 15D8
+fill 1 15CC
+count_down 2 15C5
+fill 1 15CC
+address page 0C row 13 col 16
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+count_up 2 15D4
+count_up 4 15DC
+count_up 2 15D6
+count_up 2 15CA
+address page 0C row 14 col 16
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 4 15D0
+count_up 4 15D8
+address page 0C row 15 col 16
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+count_up 2 15D4
+count_up 4 15DC
+end
+
+======== stage_10_tile_set_36_script_0 (168D3A, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0F count 1
+address page 0F row 3 col 16
+bytes 14: BC D9
+address page 0F row 4 col 16
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 5 col 16
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 6 col 16
+bytes 14: 4B 6C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 7 col 16
+bytes 14: 42 67
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 8 col 16
+bytes 14: 45 6B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 9 col 16
+bytes 14: 48 68
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 3 14BA
+fill 1 14D9
+address page 0F row 10 col 16
+bytes 14: 4B 6C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+fill 1 14C1
+count_up 2 14DB
+fill 1 14D8
+address page 0F row 11 col 17
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+count_up 2 1501
+count_up 2 14BA
+address page 0F row 12 col 19
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 2 14FF
+address page 0F row 13 col 21
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 2 1446
+address page 0F row 14 col 23
+count_up 2 144A
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 2 1449
+address page 0F row 15 col 25
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+end
+
+======== stage_10_tile_set_36_script_1 (168E84, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 0A count 1
+address page 0A row 0 col 16
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 4 15D0
+address page 0A row 1 col 16
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 2 1440
+count_up 2 15D4
+address page 0A row 2 col 16
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0A row 3 col 16
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 0A row 4 col 16
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 0A row 5 col 17
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 0A row 6 col 19
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0A row 7 col 21
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+count_up 3 1446
+fill 1 1468
+address page 0A row 8 col 23
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+count_up 3 1449
+fill 1 146C
+address page 0A row 9 col 25
+count_up 2 1447
+fill 1 1468
+count_up 3 1440
+fill 1 1467
+address page 0A row 10 col 27
+fill 1 146C
+count_up 3 1443
+fill 1 146B
+address page 0A row 11 col 29
+count_up 2 1447
+fill 1 1468
+address page 0A row 12 col 31
+fill 1 146C
+end
+
+======== stage_10_tile_set_37_script_0 (168FDC, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 11 count 1
+address page 11 row 0 col 27
+count_up 2 144A
+fill 1 146C
+count_up 2 1443
+address page 11 row 1 col 29
+fill 1 1467
+count_up 2 1446
+address page 11 row 2 col 31
+fill 1 144A
+end
+
+======== stage_10_nbg3_script (17242A, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 05 count 1
+address page 05 row 0 col 0
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 12 1680
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1688
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 12 1680
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1688
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 12 1680
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1688
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 12 1680
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1680
+count_up 4 1688
+count_up 8 1684
+count_up 8 1684
+count_up 8 1684
+count_up 4 1684
+end

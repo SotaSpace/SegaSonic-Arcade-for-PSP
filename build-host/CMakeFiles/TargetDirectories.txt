@@ -1,0 +1,13 @@
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/s32runtime.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/sonic_data.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/segasonic_nsp.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/segasonic_apk_maker.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/sonic_game.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/sonic_game_headless.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/sonic_game_console.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/segasonic_console_headless.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/make_psp_pack.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/sonic.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/SegaSonic.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/edit_cache.dir
+C:/Users/ghuro/Downloads/SegaSonic_PSP_1.4_preview_source/SegaSonic_PSP_1.4_preview/build-host/CMakeFiles/rebuild_cache.dir

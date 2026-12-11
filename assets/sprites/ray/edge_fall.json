@@ -1,0 +1,135 @@
+{
+ "sheet": "ray/edge_fall",
+ "description": "Ray falling off a pit edge head over heels after teetering (state 6; ray_near_edge_fall_animation, ray_far_edge_fall_animation)",
+ "notes": [
+  "Each frame goes back into the sprite ROM at 'word' (32-bit words, bank << 20 | address), cut from the sheet at x, y (width, height in pixels); 'frame' is its number in the game (the offset of its record in sprite_frame_records). 'rows' are the sheet's animations, by the index of their first frame.",
+  "4-bit sheets: up to 8 palettes, 32 entries each ('palettes', by slot): a pixel is slot * 32 + its pen where the board draws it, slot * 32 + 16 + its pen where it does not, shown see-through: pen 0 and, unless the frame is 'opaque' (the game draws it so: the end code is a color), the end code 15 at a word's edges and what follows a word that ends with it. 8-bit sheets: the pixel is the pen; pen 0 is see-through, and so is pen 255 where the sheet's frames are not opaque (it is their end code, which the board does not draw).",
+  "'palettes' are where the colours are in the program ROM; a frame's 'palette_from' says how its palette was found: 'drawn' in the scenarios, 'nearby' (a frame no scenario draws, given its neighbour's) or 'chosen' by hand (sprite_palettes.json)."
+ ],
+ "bits": 4,
+ "palettes": [
+  "0x10580E"
+ ],
+ "rows": [
+  {
+   "row": "near_edge",
+   "first": 0,
+   "frames": 5
+  },
+  {
+   "row": "far_edge",
+   "first": 5,
+   "frames": 4
+  }
+ ],
+ "frames": [
+  {
+   "index": 0,
+   "frame": "4D18",
+   "x": 0,
+   "y": 0,
+   "width": 40,
+   "height": 40,
+   "word": "07C327",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 1,
+   "frame": "4D20",
+   "x": 42,
+   "y": 0,
+   "width": 40,
+   "height": 40,
+   "word": "07C3EF",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 2,
+   "frame": "4D28",
+   "x": 84,
+   "y": 0,
+   "width": 40,
+   "height": 40,
+   "word": "07C4B7",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 3,
+   "frame": "4D30",
+   "x": 126,
+   "y": 0,
+   "width": 48,
+   "height": 40,
+   "word": "07C57F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 4,
+   "frame": "4D38",
+   "x": 176,
+   "y": 0,
+   "width": 40,
+   "height": 40,
+   "word": "07C66F",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 5,
+   "frame": "4D40",
+   "x": 0,
+   "y": 42,
+   "width": 48,
+   "height": 40,
+   "word": "07C737",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 6,
+   "frame": "4D48",
+   "x": 50,
+   "y": 42,
+   "width": 40,
+   "height": 36,
+   "word": "07C827",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 7,
+   "frame": "4D50",
+   "x": 92,
+   "y": 42,
+   "width": 40,
+   "height": 40,
+   "word": "07C8DB",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  },
+  {
+   "index": 8,
+   "frame": "4D58",
+   "x": 134,
+   "y": 42,
+   "width": 40,
+   "height": 40,
+   "word": "07C9A3",
+   "slot": 0,
+   "palette_from": "drawn",
+   "opaque": true
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+# scenes/title.txt: the title screen: its pictures (tilemaps), palettes and animations
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== title_copyright_text (000644, text_list) ========
+# print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000), attribute
+# (the cell's high byte: palette x 2 + the character's bit 8), the characters; 'end' ends a list (0000)
+row 27 col 30 attr 0x00 "\xDA\xED\xDF\xE1\xDB\xCB\xD3\xD3\xCC"
+
+======== run_game_mode_padding (000651, bytes) ========
+00
+
+======== title_sonic_loop_frames (096E02, title_sonic_loop_frames) ========
+# title_sonic_loop_frames (the title, from title_sonic_step 14 on): one byte a step, the frame n (sprite
+# 5300 + (n - 1) x 8); FF loops back to the first.
+step  frame  21  # step 00
+step  frame  22  # step 01
+step  frame  23  # step 02
+step  frame  24  # step 03
+step  frame  25  # step 04
+step  frame  26  # step 05
+step  frame  25  # step 06
+step  frame  24  # step 07
+step  frame  23  # step 08
+step  frame  22  # step 09
+step  frame  21  # step 0A
+step  frame  20  # step 0B
+step  frame 255  # step 0C
+
+======== title_sonic_rise_heights (096E0F, title_sonic_rise_heights) ========
+# title_sonic_rise_heights (the title): by title_sonic_step (0-13 hex), Sonic's height above y 70 as he
+# rises out of the emblem; the last byte (FF) is not read.
+step  height   4  # step 00
+step  height  16  # step 01
+step  height  26  # step 02
+step  height  33  # step 03
+step  height  37  # step 04
+step  height  40  # step 05
+step  height  43  # step 06
+step  height  43  # step 07
+step  height  44  # step 08
+step  height  42  # step 09
+step  height  41  # step 0A
+step  height  41  # step 0B
+step  height  40  # step 0C
+step  height  39  # step 0D
+step  height  38  # step 0E
+step  height  44  # step 0F
+step  height  49  # step 10
+step  height  42  # step 11
+step  height  43  # step 12
+step  height  42  # step 13
+step  height 255  # step 14
+
+======== title_ray_frames (097316, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: title/ray[0]
+01: title/ray[1]
+02: title/ray[2]
+03: title/ray[3]
+04: title/ray[4]
+05: title/ray[5]
+06: title/ray[6]
+07: title/ray[7]
+08: title/ray[8]
+09: title/ray[9]
+0A: title/ray[10]
+0B: title/ray[11]
+0C: end
+
+======== title_mighty_frames (097330, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: title/mighty[11]
+01: title/mighty[12]
+02: title/mighty[13]
+03: title/mighty[14]
+04: title/mighty[15]
+05: title/mighty[16]
+06: title/mighty[17]
+07: title/mighty[18]
+08: title/mighty[19]
+09: title/mighty[20]
+0A: title/mighty[21]
+0B: title/mighty[20]
+0C: end
+
+======== timed_spawns (097419, timed_spawns_title) ========
+# Timed spawns (timed_spawner_run: the title): each record starts an object in
+# 'handler' once the spawner's frame count reaches 'at' (frames); the handler is stored as a
+# u16 offset from 0x0973B4. 'end' (FFFF FFFF) ends the list.
+spawn  at 0  handler 0x09756E  # title_clouds_1_drift
+spawn  at 60  handler 0x097BDA  # title_clouds_3_drift
+spawn  at 200  handler 0x097976  # title_clouds_2_drift
+spawn  at 200  handler 0x097435  # title_flying_craft_move
+spawn  at 300  handler 0x097BDA  # title_clouds_3_drift
+spawn  at 370  handler 0x097976  # title_clouds_2_drift
+end
+
+======== title_smoke_puff_frames (097538, title_smoke_puff_frames) ========
+# title_smoke_puff_frames (title_smoke_puff_animate): the puff's sprite every 3 frames; FFFF ends (the
+# puff is removed).
+00: title/flying_craft[2]
+01: title/flying_craft[3]
+02: title/flying_craft[4]
+03: title/flying_craft[4]
+04: title/flying_craft[5]
+05: title/flying_craft[6]
+06: title/flying_craft[7]
+07: title/flying_craft[8]
+08: title/flying_craft[9]
+09: end
+
+======== title_sky_cycle_palettes (097F69, palette_frames) ========
+# cycle_palette's frames: one 16-colour palette a line, in the order the cycle shows them (a frame
+# goes to every row the caller names); #RRGGBB, '+' where bit 15 is set
+frame 00: #292929  #0052F6  #006AF6  #007BF6  #0094FF  #0041F6  #0041F6  #004AF6  #0052F6  #0041F6  #0041F6  #0041F6  #004AFF  #FFFFFF+ #0020F6  #0041F6
+frame 01: #0041F6  #0052F6  #006AF6  #0073F6  #008BFF  #0041F6  #004AF6  #0052F6  #005AF6  #0041F6  #0039F6  #0039F6  #0039FF  #FFFFFF  #0020F6  #0041F6
+frame 02: #0041F6  #0052F6  #0062F6  #006AF6  #007BFF  #004AF6  #0052F6  #005AF6  #006AF6  #0039F6  #0031F6  #0029F6  #0029F6  #FFFFFF  #0020F6  #0041F6
+frame 03: #0041F6  #004AF6  #0052F6  #0062F6  #0073FF  #004AF6  #0062F6  #0062F6  #007BF6  #0039F6  #0039F6  #0031F6  #0031F6  #FFFFFF  #0020F6  #0041F6
+frame 04: #0041F6  #004AF6  #0052F6  #005AF6  #0062FF  #0052F6  #006AF6  #0073F6  #008BFF  #0039F6  #0041F6  #0039F6  #0041F6  #FFFFFF  #0020F6  #0041F6
+frame 05: #0041F6  #004AF6  #004AF6  #004AF6  #0052FF  #0052F6  #006AF6  #007BF6  #0094FF  #0041F6  #0041F6  #004AF6  #0052F6  #FFFFFF  #0020F6  #0041F6
+frame 06: #0041F6  #0041F6  #0041F6  #0041F6  #004AFF  #0052F6  #006AF6  #0073F6  #008BFF  #0041F6  #004AF6  #0052F6  #005AF6  #FFFFFF  #0020F6  #0041F6
+frame 07: #0041F6  #0041F6  #0039F6  #0039F6  #0039FF  #0052F6  #0062F6  #006AF6  #007BFF  #004AF6  #0052F6  #005AF6  #006AF6  #FFFFFF  #0020F6  #0041F6
+frame 08: #0041F6  #0039F6  #0031F6  #0029F6  #0029F6  #004AF6  #0052F6  #0062F6  #0073FF  #004AF6  #0062F6  #0062F6  #007BF6  #FFFFFF  #0020F6  #0041F6
+frame 09: #0041F6  #0039F6  #0039F6  #0031F6  #0031F6  #004AF6  #0052F6  #005AF6  #0062FF  #0052F6  #006AF6  #0073F6  #008BFF  #FFFFFF  #0020F6  #0041F6
+frame 0A: #0041F6  #0039F6  #0041F6  #0039F6  #0041F6  #004AF6  #004AF6  #004AF6  #0052FF  #0052F6  #006AF6  #007BF6  #0094FF  #FFFFFF  #0020F6  #0041F6
+frame 0B: #0041F6  #0041F6  #0041F6  #004AF6  #0052F6  #0041F6  #0041F6  #0041F6  #004AFF  #0052F6  #006AF6  #0073F6  #008BFF  #FFFFFF  #0020F6  #0041F6
+frame 0C: #0041F6  #0041F6  #004AF6  #0052F6  #005AF6  #0041F6  #0039F6  #0039F6  #0039FF  #0052F6  #0062F6  #006AF6  #007BFF  #FFFFFF  #0020F6  #0041F6
+frame 0D: #0041F6  #004AF6  #0052F6  #005AF6  #006AF6  #0039F6  #0031F6  #0029F6  #0029F6  #004AF6  #0052F6  #0062F6  #0073FF  #FFFFFF  #0020F6  #0041F6
+frame 0E: #0041F6  #004AF6  #0062F6  #0062F6  #007BF6  #0039F6  #0039F6  #0031F6  #0031F6  #004AF6  #0052F6  #005AF6  #0062FF  #FFFFFF  #0020F6  #0041F6
+frame 0F: #0041F6  #0052F6  #006AF6  #0073F6  #008BFF  #0039F6  #0041F6  #0039F6  #0041F6  #004AF6  #004AF6  #004AF6  #0052FF  #FFFFFF  #0020F6  #0041F6
+bytes 00
+
+======== start_ring_tally_padding (0983FD, bytes) ========
+00
+
+======== title_sky_script (172D11, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 05 count 1
+address page 05 row 0 col 0
+fill 128 1E80
+fill 64 1E80
+count_down 2 1E81
+fill 1 1E80
+count_up 13 1E82
+count_up 16 1E94
+count_up 5 1E8F
+fill 27 1E92
+fill 128 1E80
+fill 128 1E80
+end
+
+======== title_waving_background_script (172D41, vram_script) ========
+# vram script (run_vram_script): one command a line; syntax in tools/formats/scripts.py
+clear_pages page 00 count 1
+address page 00 row 8 col 0
+count_up 16 1EC0
+count_up 32 1EC0
+count_up 32 1ED0
+count_up 24 1EE0
+fill 3 1EF6
+count_up 2 1EF8
+fill 2 1EF6
+fill 1 1EFA
+count_up 8 1EF0
+fill 3 1EF6
+count_up 2 1EF8
+fill 2 1EF6
+fill 1 1EFA
+fill 64 1EF6
+end
+hex 00 FF*53886

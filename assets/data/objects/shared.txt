@@ -1,0 +1,518 @@
+# objects/shared.txt: the objects several stages use: rings, signs, scenery sprites, walls, the zones behind
+# the chasers, the pacer, the hold on a group leader
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== crawler_head_frames (012AD0, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: objects/crawler[8]
+01: objects/crawler[9]
+
+======== crawler_tail_frames (012AD4, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: objects/crawler[10]
+01: objects/crawler[11]
+
+======== crawler_walk_steps (012AD8, u8x16) ========
+# u8 values, hex; the index of each line's first value in hex
+0: 00 01 02 03 02 01 04 05 06 07 06 05
+
+======== crawler_segment_frames (012AE4, sprite_list) ========
+# sprite frames, one a line: the index (hex), then the frame (its sheet in assets/sprites and its index there)
+00: objects/crawler[0]
+01: objects/crawler[1]
+02: objects/crawler[2]
+03: objects/crawler[3]
+04: objects/crawler[4]
+05: objects/crawler[5]
+06: objects/crawler[6]
+07: objects/crawler[7]
+
+======== crawler_collision_boxes (012AF4, hit_boxes) ========
+# Hit boxes (6-byte records): hitbox_size_x, hitbox_size_y and the bytes hitbox_offset_x,
+# hitbox_offset_y (fields 10, 12, 7C, 7D: the box spans x + offset_x .. + size_x, the same in y).
+box 00  size_x 50  size_y 48  offset_x -4  offset_y -49
+box 01  size_x 62  size_y 64  offset_x -4  offset_y -46
+
+======== crawler_segment_offsets (012B00, s16x2_head8) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:     16     -8
+2:    -16      8
+# past what the code reads here: kept as it is
+bytes 45 00 39 00 05 CE 52 00 43 00 F0 C8
+
+======== crawler_tail_offsets (012B14, s16x2) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:      4    -16
+2:    -18      0
+
+======== crawler_head_offsets (012B1C, s16x2) ========
+# s16 values, decimal; the index of each line's first value in hex
+0:    -24      0
+2:     11     -7
+
+======== ring_animation (01F56E, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 objects/rings[0]
+   1 objects/rings[1]
+   2 objects/rings[2]
+   3 objects/rings[3]
+   4 objects/rings[4]
+   5 objects/rings[5]
+   6 objects/rings[6]
+   7 objects/rings[7]
+   8 objects/rings[8]
+   9 objects/rings[9]
+  10 objects/rings[10]
+  11 objects/rings[11]
+  12 objects/rings[12]
+  13 objects/rings[13]
+  14 objects/rings[14]
+  15 objects/rings[15]
+  16 objects/rings[16]
+  17 objects/rings[17]
+  18 objects/rings[18]
+  19 objects/rings[19]
+  20 objects/rings[20]
+  21 objects/rings[21]
+  22 objects/rings[22]
+  23 objects/rings[23]
+  24 objects/rings[24]
+  25 objects/rings[25]
+  26 objects/rings[26]
+  27 objects/rings[27]
+  28 objects/rings[28]
+  29 objects/rings[29]
+
+======== ring_glint_animation (01F5AC, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/ring_sparkle[16]
+   1 effects/ring_sparkle[17]
+   2 effects/ring_sparkle[18]
+   3 effects/ring_sparkle[19]
+   4 effects/ring_sparkle[20]
+   5 effects/ring_sparkle[21]
+   6 effects/ring_sparkle[22]
+   7 effects/ring_sparkle[23]
+   8 effects/ring_sparkle[24]
+   9 effects/ring_sparkle[25]
+  10 effects/ring_sparkle[26]
+  11 effects/ring_sparkle[27]
+  12 effects/ring_sparkle[28]
+  13 effects/ring_sparkle[29]
+  14 effects/ring_sparkle[30]
+  15 effects/ring_sparkle[31]
+
+======== ring_sparkle_animation (01F5CE, anim_frames) ========
+# An animation of frames (animate, animate_step): each step is a sprite frame.
+# A step lasts animation_speed frames, set by the code that starts the animation (not here).
+
+animation frames
+   0 effects/ring_sparkle[0]
+   1 effects/ring_sparkle[1]
+   2 effects/ring_sparkle[2]
+   3 effects/ring_sparkle[3]
+   4 effects/ring_sparkle[4]
+   5 effects/ring_sparkle[5]
+   6 effects/ring_sparkle[6]
+   7 effects/ring_sparkle[7]
+   8 effects/ring_sparkle[8]
+   9 effects/ring_sparkle[9]
+  10 effects/ring_sparkle[10]
+  11 effects/ring_sparkle[11]
+  12 effects/ring_sparkle[12]
+  13 effects/ring_sparkle[13]
+  14 effects/ring_sparkle[14]
+  15 effects/ring_sparkle[15]
+
+======== unused_01F5F0 (01F5F0, words) ========
+00CD
+
+======== floor_sign_sprites (084FA7, floor_sign_sprites) ========
+# floor_sign_sprites (floor_sign_start): by field 04, the sign's sprite frame; entry 1 is the first word
+# of screen_sign_kinds (6378).
+00: objects/signs[9]
+
+======== screen_sign_kinds (084FA9, screen_sign_kinds) ========
+# screen_sign_kinds (place_screen_sign): by kind, the sign's sprite frame, how long it shows (field 34,
+# frames) and its palette cycle (an offset from sign_palette_lists).
+kind  frame objects/signs[14]  duration 180  palettes 0x08515B sign_palette_lists+0xE   # kind 00
+kind  frame objects/signs[2]   duration 300  palettes 0x085165 sign_palette_lists+0x18  # kind 01
+
+======== pacer_end_positions (08519B, pacer_end_positions) ========
+# pacer_end_positions (player_pacer_start): by kind (field 04), the scroll position where the pacer ends
+# (field 34).
+kind  end 0x2600  # kind 00
+kind  end 0x5000  # kind 01
+kind  end 0x8F00  # kind 02
+kind  end 0x3400  # kind 03
+
+======== scenery_sprite_kinds (085D1F, scenery_sprite_kinds) ========
+# scenery_sprite_kinds (scenery_sprite_start): by field 04 the offset of the kind's record: sprite flags,
+# frame, palette, a depth offset (field 8A) and the handler.
+kind  record +001C  # kind 00
+kind  record +0028  # kind 01
+kind  record +0034  # kind 02
+kind  record +0040  # kind 03
+kind  record +004C  # kind 04
+kind  record +0058  # kind 05
+kind  record +0064  # kind 06
+kind  record +0070  # kind 07
+kind  record +007C  # kind 08
+kind  record +0088  # kind 09
+kind  record +0094  # kind 0A
+kind  record +00A0  # kind 0B
+kind  record +00AC  # kind 0C
+kind  record +00B8  # kind 0D
+
+# +001C: kind 00
+sprite  sprite_flags 0x1004  frame objects/scenery[0]  palette 0xC560  depth_offset -16  handler 0x08585F scenery_sprite_draw
+
+# +0028: kind 01
+sprite  sprite_flags 0x1004  frame objects/scenery[1]  palette 0x86E0  depth_offset -160  handler 0x085880 scenery_sprite_draw_until_offscreen
+
+# +0034: kind 02
+sprite  sprite_flags 0x1004  frame objects/scenery[2]  palette 0x86E0  depth_offset -40  handler 0x085880 scenery_sprite_draw_until_offscreen
+
+# +0040: kind 03
+sprite  sprite_flags 0x1006  frame objects/scenery[9]  palette 0x1110  depth_offset 0  handler 0x085880 scenery_sprite_draw_until_offscreen
+
+# +004C: kind 04
+sprite  sprite_flags 0x1004  frame stage_05/exit_door[1]  palette 0x1220  depth_offset 0  handler 0x08584C scenery_sprite_draw_until_you_failed
+
+# +0058: kind 05
+sprite  sprite_flags 0x1006  frame objects/scenery[3]  palette 0x10D0  depth_offset 0  handler 0x085880 scenery_sprite_draw_until_offscreen
+
+# +0064: kind 06
+sprite  sprite_flags 0x1005  frame objects/scenery[4]  palette 0x10D0  depth_offset 0  handler 0x08585F scenery_sprite_draw
+
+# +0070: kind 07
+sprite  sprite_flags 0x1006  frame objects/scenery[5]  palette 0x1180  depth_offset 0  handler 0x085880 scenery_sprite_draw_until_offscreen
+
+# +007C: kind 08
+sprite  sprite_flags 0x1005  frame objects/scenery[6]  palette 0x1180  depth_offset 0  handler 0x08585F scenery_sprite_draw
+
+# +0088: kind 09
+sprite  sprite_flags 0x1004  frame objects/scenery[7]  palette 0x1180  depth_offset 0  handler 0x08585F scenery_sprite_draw
+
+# +0094: kind 0A
+sprite  sprite_flags 0x1005  frame objects/scenery[8]  palette 0x1120  depth_offset 33  handler 0x0858D1 scenery_sprite_cycle_palette_start
+
+# +00A0: kind 0B
+sprite  sprite_flags 0x1004  frame objects/scenery[10]  palette 0x11E0  depth_offset 0  handler 0x08585F scenery_sprite_draw
+
+# +00AC: kind 0C
+sprite  sprite_flags 0x1004  frame objects/scenery[10]  palette 0x71E0  depth_offset 0  handler 0x08585F scenery_sprite_draw
+
+# +00B8: kind 0D
+sprite  sprite_flags 0x1004  frame objects/scenery[11]  palette 0x12D0  depth_offset 0  handler 0x0858A5 scenery_sprite_draw_wide_margin
+
+======== group_leader_hold_records (085F4D, group_leader_hold_records) ========
+# group_leader_hold_records (group_leader_hold_start): by field 04 the offset of the record: which group
+# leader (group_leaders[n]), the direction (0/4 y, 1 x, ...: the test against 'coordinate'), the scroll
+# position where the hold ends, and which flag it sets (0 group_leader_0_held, else
+# group_leaders_1_3_held).
+kind  record +000A  # kind 00
+kind  record +0012  # kind 01
+kind  record +001A  # kind 02
+kind  record +0022  # kind 03
+kind  record +002A  # kind 04
+
+# +000A: kind 00
+hold  leader 1  direction 1  coordinate 4128  end 0x9200  flag 0x0000
+
+# +0012: kind 01
+hold  leader 0  direction 2  coordinate 6208  end 0x9500  flag 0x0001
+
+# +001A: kind 02
+hold  leader 2  direction 1  coordinate 4496  end 0x9B00  flag 0x0000
+
+# +0022: kind 03
+hold  leader 2  direction 2  coordinate 5168  end 0x3900  flag 0x0000
+
+# +002A: kind 04
+hold  leader 2  direction 2  coordinate 5168  end 0x3900  flag 0x0001
+# no reader of this piece reads these bytes: kept as they are
+bytes 00
+
+======== wall_spawns (0903A2, wall_spawns) ========
+# wall_spawns (spawn_walls): per stage the offset of its list: once scroll_position reaches 'at' a wall
+# (wall_update) starts at x, y, z: removed once scroll_position reaches 'end' (0: once it has left the
+# screen), its look and box from the wall_kinds record at offset 'kind', 'parts' sprite parts (the box size per
+# part when the kind's is negative), 'depth' (field 37: depth_from_next). 'end' (FFFF) closes a list.
+stage  list +0026  # stage 00
+stage  list +06CE  # stage 01
+stage  list +06CE  # stage 02
+stage  list +016C  # stage 03
+stage  list +01C2  # stage 04
+stage  list +01D2  # stage 05
+stage  list +06CE  # stage 06
+stage  list +06CE  # stage 07
+stage  list +01F0  # stage 08
+stage  list +030A  # stage 09
+stage  list +03FA  # stage 0A
+stage  list +04F8  # stage 0B
+stage  list +056C  # stage 0C
+stage  list +0532  # stage 0D
+stage  list +056C  # stage 0E
+stage  list +0532  # stage 0F
+stage  list +05B4  # stage 10
+stage  list +06CE  # stage 11
+stage  list +06CE  # stage 12
+
+# +0026: stage 00
+wall  at 0x5A7A  end 0x0000  x 326  y 5380  z 0  kind 0x012C  parts 1  depth 0
+wall  at 0x5A7A  end 0x0000  x 326  y 5515  z 0  kind 0x0140  parts 1  depth 0
+wall  at 0x5A7A  end 0x0000  x 326  y 5376  z 0  kind 0x0154  parts 1  depth 0
+wall  at 0x5A7A  end 0x0000  x 456  y 5376  z 0  kind 0x0168  parts 1  depth 0
+end
+wall  at 0x0000  end 0x0000  x -260  y  360  z 424  kind 0x0000  parts 13  depth 255
+wall  at 0x0000  end 0x0000  x -260  y  598  z 424  kind 0x0000  parts 17  depth 255
+wall  at 0x0000  end 0x0000  x -558  y  565  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0000  end 0x0000  x -558  y  703  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0150  end 0x0000  x -558  y  842  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0270  end 0x0000  x -260  y  915  z 424  kind 0x0000  parts 19  depth 255
+wall  at 0x02F0  end 0x0000  x -558  y  980  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x04B0  end 0x0000  x -558  y 1118  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0650  end 0x0000  x -558  y 1256  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x06C0  end 0x0000  x -260  y 1272  z 424  kind 0x0000  parts 17  depth 255
+wall  at 0x07F0  end 0x0000  x -558  y 1394  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0990  end 0x0000  x -558  y 1532  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0AB0  end 0x0000  x -260  y 1588  z 424  kind 0x0000  parts 16  depth 255
+wall  at 0x0B30  end 0x0000  x -558  y 1670  z 424  kind 0x0000  parts  8  depth   0
+wall  at 0x0CD0  end 0x0000  x -558  y 1808  z 424  kind 0x0000  parts  5  depth   0
+wall  at 0x1000  end 0x0000  x -253  y 2053  z 424  kind 0x00C8  parts  4  depth 255
+wall  at 0x1000  end 0x0000  x -256  y 2211  z 424  kind 0x00DC  parts  4  depth   0
+wall  at 0x1000  end 0x0000  x -163  y 2041  z 352  kind 0x0078  parts  8  depth 255
+wall  at 0x1000  end 0x0000  x -166  y 2201  z 352  kind 0x008C  parts  8  depth   0
+end
+
+# +016C: stage 03
+wall  at 0x0000  end 0x0000  x  4713  y 2094  z 1080  kind 0x017C  parts 2  depth 0
+wall  at 0x0000  end 0x0000  x  4713  y 2257  z 1080  kind 0x0168  parts 5  depth 0
+wall  at 0x0A00  end 0x0000  x  4713  y 3021  z 1080  kind 0x0168  parts 7  depth 0
+wall  at 0x1500  end 0x0000  x  4713  y 4288  z 1080  kind 0x017C  parts 1  depth 0
+wall  at 0x1800  end 0x0000  x  4713  y 4389  z 1080  kind 0x017C  parts 2  depth 0
+wall  at 0x9C3D  end 0x0000  x -1437  y 2681  z    0  kind 0x012C  parts 2  depth 0
+end
+
+# +01C2: stage 04
+wall  at 0x0000  end 0x0A00  x -3592  y 3870  z 616  kind 0x0154  parts 2  depth 0
+end
+
+# +01D2: stage 05
+wall  at 0x0000  end 0x0000  x -400  y  736  z 0  kind 0x0168  parts 2  depth 0
+wall  at 0x0100  end 0x0000  x -400  y 1170  z 0  kind 0x0168  parts 1  depth 0
+end
+
+# +01F0: stage 08
+wall  at 0x0800  end 0x1000  x  -28  y  712  z    0  kind 0x0168  parts  2  depth 0
+wall  at 0x0800  end 0x1000  x -238  y  712  z    0  kind 0x0154  parts  2  depth 0
+wall  at 0x0800  end 0x1400  x  -28  y 1074  z  176  kind 0x0168  parts  3  depth 0
+wall  at 0x0800  end 0x1400  x -238  y 1074  z  176  kind 0x0154  parts  3  depth 0
+wall  at 0x0A10  end 0x1000  x -254  y 1024  z    0  kind 0x012C  parts  2  depth 0
+wall  at 0x1000  end 0x1C00  x  -28  y 1572  z  352  kind 0x0168  parts  3  depth 0
+wall  at 0x1000  end 0x1C00  x -238  y 1572  z  352  kind 0x0154  parts  3  depth 0
+wall  at 0x1700  end 0x2400  x  -28  y 2070  z  528  kind 0x0168  parts  3  depth 0
+wall  at 0x1700  end 0x2400  x -238  y 2070  z  528  kind 0x0154  parts  3  depth 0
+wall  at 0x1F00  end 0x2A00  x  -28  y 2568  z  704  kind 0x0168  parts  3  depth 0
+wall  at 0x1F00  end 0x2A00  x -238  y 2568  z  704  kind 0x0154  parts  3  depth 0
+wall  at 0x2500  end 0x3200  x  -28  y 3065  z  928  kind 0x0168  parts  3  depth 0
+wall  at 0x2500  end 0x3200  x -238  y 3065  z  928  kind 0x0154  parts  3  depth 0
+wall  at 0x2D00  end 0x3900  x  -28  y 3518  z 1152  kind 0x0168  parts  1  depth 0
+wall  at 0x2D00  end 0x3900  x -238  y 3518  z 1152  kind 0x0154  parts  1  depth 0
+wall  at 0x5D00  end 0x7E00  x  214  y 3654  z 1328  kind 0x012C  parts 13  depth 0
+wall  at 0x5D00  end 0x7E00  x  214  y 3864  z 1328  kind 0x0140  parts 13  depth 0
+wall  at 0x8900  end 0x9000  x 3111  y 3654  z 1328  kind 0x012C  parts  2  depth 0
+wall  at 0x8900  end 0xB000  x 3321  y 3639  z 1328  kind 0x0168  parts 15  depth 0
+wall  at 0x8900  end 0xB000  x 3111  y 3925  z 1328  kind 0x0154  parts 17  depth 0
+end
+
+# +030A: stage 09
+wall  at 0x08E1  end 0x3D00  x -480  y 1278  z 152  kind 0x0168  parts 21  depth 0
+wall  at 0x08E1  end 0x3D00  x -691  y 1278  z 152  kind 0x0154  parts  7  depth 0
+wall  at 0x1600  end 0x1D00  x -707  y 2584  z 120  kind 0x012C  parts  2  depth 0
+wall  at 0x3200  end 0x0000  x -480  y 5079  z 120  kind 0x017C  parts  1  depth 0
+wall  at 0x3200  end 0x0000  x -480  y 5170  z 120  kind 0x012C  parts  7  depth 0
+wall  at 0x4600  end 0x0000  x  861  y 5170  z 120  kind 0x012C  parts  2  depth 0
+wall  at 0x5900  end 0x9A00  x 1482  y 5170  z 424  kind 0x012C  parts  5  depth 0
+wall  at 0x5900  end 0x8000  x 1482  y 5380  z 424  kind 0x0140  parts  5  depth 0
+wall  at 0x5A00  end 0x9A00  x 2251  y 5170  z 424  kind 0x012C  parts  2  depth 0
+wall  at 0x5A00  end 0x8000  x 2251  y 5380  z 424  kind 0x0140  parts  2  depth 0
+wall  at 0x5E00  end 0x9A00  x 2590  y 5170  z 304  kind 0x012C  parts  3  depth 0
+wall  at 0x5E00  end 0x8000  x 2590  y 5380  z 304  kind 0x0140  parts  3  depth 0
+wall  at 0x6500  end 0x9A00  x 3065  y 5170  z 216  kind 0x012C  parts  2  depth 0
+wall  at 0x6500  end 0x8000  x 3065  y 5380  z 216  kind 0x0140  parts  2  depth 0
+wall  at 0x6A00  end 0x0000  x 3284  y 5170  z 216  kind 0x0168  parts  2  depth 0
+wall  at 0x6A00  end 0x0000  x 3276  y 5396  z 376  kind 0x0168  parts  3  depth 0
+wall  at 0x7000  end 0x0000  x 3276  y 5849  z 376  kind 0x0168  parts  2  depth 0
+end
+
+# +03FA: stage 0A
+wall  at 0xC000  end 0xD100  x 1386  y 2602  z 160  kind 0x0168  parts 2  depth 0
+wall  at 0xC000  end 0xD100  x 1386  y 2964  z 160  kind 0x01CC  parts 1  depth 0
+wall  at 0xC000  end 0xD100  x 1386  y 3010  z 160  kind 0x01F4  parts 1  depth 0
+wall  at 0xC000  end 0xD100  x 1160  y 2602  z 160  kind 0x0154  parts 4  depth 0
+wall  at 0xCA00  end 0xDA00  x 1131  y 3258  z 160  kind 0x0140  parts 4  depth 0
+wall  at 0xCA00  end 0xDA00  x 1402  y 3032  z 160  kind 0x012C  parts 3  depth 0
+wall  at 0xD300  end 0xDB00  x 2081  y 3016  z   0  kind 0x0168  parts 1  depth 0
+wall  at 0xD300  end 0xDB00  x 2081  y 3077  z   0  kind 0x0168  parts 1  depth 0
+wall  at 0xD300  end 0xDB00  x 1839  y 3258  z   0  kind 0x0154  parts 1  depth 0
+wall  at 0xD300  end 0xDB00  x 1839  y 3303  z   0  kind 0x0154  parts 1  depth 0
+wall  at 0xD700  end 0xE100  x 2081  y 3484  z   0  kind 0x0168  parts 1  depth 0
+wall  at 0xD700  end 0xE100  x 2081  y 3530  z   0  kind 0x0168  parts 1  depth 0
+wall  at 0xDA00  end 0xE100  x 1839  y 3711  z   0  kind 0x0154  parts 1  depth 0
+wall  at 0xDA00  end 0xE100  x 1839  y 3759  z   0  kind 0x0154  parts 1  depth 0
+wall  at 0xDD00  end 0xE600  x 2081  y 3940  z   0  kind 0x0168  parts 1  depth 0
+wall  at 0xDD00  end 0xE600  x 2081  y 3986  z   0  kind 0x0168  parts 1  depth 0
+wall  at 0xE000  end 0x0000  x 1839  y 4167  z   0  kind 0x0154  parts 1  depth 0
+wall  at 0xE000  end 0x0000  x 1839  y 4209  z   0  kind 0x0154  parts 1  depth 0
+end
+
+# +04F8: stage 0B
+wall  at 0x0000  end 0x11A8  x   441  y  623  z    0  kind 0x0168  parts 9  depth 0
+wall  at 0x0D00  end 0x1500  x   124  y  651  z    0  kind 0x012C  parts 2  depth 0
+wall  at 0x4800  end 0x0000  x -2275  y 3157  z 1216  kind 0x0168  parts 5  depth 0
+wall  at 0x5A00  end 0x0000  x -2275  y 4123  z 1216  kind 0x0168  parts 1  depth 0
+end
+
+# +0532: stages 0D, 0F
+wall  at 0x0000  end 0x1400  x  -62  y  197  z 48  kind 0x0168  parts 9  depth 0
+wall  at 0x0E00  end 0x0000  x  -62  y 1810  z 48  kind 0x012C  parts 7  depth 0
+wall  at 0x1F00  end 0x0000  x 1186  y 1810  z 48  kind 0x01E0  parts 2  depth 0
+wall  at 0x2000  end 0x0000  x 1354  y 1810  z 48  kind 0x01B8  parts 1  depth 0
+end
+
+# +056C: stages 0C, 0E
+wall  at 0x0000  end 0x1400  x  2081  y 1227  z 472  kind 0x0168  parts  9  depth 0
+wall  at 0x0F00  end 0x3800  x  -818  y 1273  z 472  kind 0x012C  parts 17  depth 0
+wall  at 0x3B00  end 0x0000  x  -815  y 1086  z   0  kind 0x0168  parts  1  depth 0
+wall  at 0x3B00  end 0x0000  x -1062  y 1070  z   0  kind 0x01B8  parts  1  depth 0
+wall  at 0x3B00  end 0x0000  x  -882  y 1070  z   0  kind 0x01B8  parts  1  depth 0
+end
+
+# +05B4: stage 10
+wall  at 0x0000  end 0x0300  x -819  y 1264  z  360  kind 0x0154  parts  1  depth 0
+wall  at 0x0B70  end 0x1000  x  444  y 1244  z  376  kind 0x0168  parts  1  depth 0
+wall  at 0x1900  end 0x3000  x  452  y 1155  z 1320  kind 0x0168  parts  8  depth 0
+wall  at 0x1900  end 0x3000  x  226  y 1155  z 1320  kind 0x0154  parts  8  depth 0
+wall  at 0x2600  end 0x4200  x  452  y 2603  z 1320  kind 0x0168  parts  8  depth 0
+wall  at 0x2600  end 0x4200  x  226  y 2603  z 1320  kind 0x0154  parts  8  depth 0
+wall  at 0x3800  end 0x5400  x  452  y 4051  z 1320  kind 0x0168  parts  8  depth 0
+wall  at 0x3800  end 0x5400  x  226  y 4051  z 1320  kind 0x0154  parts  8  depth 0
+wall  at 0x4A00  end 0x6700  x  452  y 5469  z 1320  kind 0x0168  parts  8  depth 0
+wall  at 0x4A00  end 0x6700  x  226  y 5461  z 1320  kind 0x0154  parts 10  depth 0
+wall  at 0x6000  end 0x6700  x  226  y 7104  z 1320  kind 0x0140  parts  2  depth 0
+wall  at 0x6F80  end 0x7500  x  452  y 6885  z  440  kind 0x01B8  parts  1  depth 0
+wall  at 0x6F80  end 0x7500  x  452  y 7094  z  440  kind 0x01A4  parts  1  depth 0
+wall  at 0x6F80  end 0x8600  x  753  y 5509  z  474  kind 0x0168  parts  9  depth 0
+wall  at 0x6F80  end 0x8600  x  543  y 5256  z  474  kind 0x0154  parts  9  depth 0
+wall  at 0x8200  end 0x8600  x  753  y 5239  z  474  kind 0x017C  parts  1  depth 0
+wall  at 0x8800  end 0x9000  x  746  y 5301  z    0  kind 0x01B8  parts  1  depth 0
+wall  at 0x8800  end 0x9000  x  746  y 5522  z    0  kind 0x01A4  parts  1  depth 0
+wall  at 0x8840  end 0xFFFF  x 1047  y 4003  z   34  kind 0x0168  parts  9  depth 0
+wall  at 0x8840  end 0xFFFF  x  837  y 3672  z   34  kind 0x0154  parts  9  depth 0
+end
+
+# +06CE: stages 01, 02, 06, 07, 11, 12
+end
+
+======== wall_kinds (090A72, wall_kinds) ========
+# wall_kinds (spawn_walls, build_wall_parts): 20-byte records, labelled by their offset (a wall's 'kind'):
+# hitbox and sprite offsets (signed bytes), the direction (field 24's high byte), the box size x and y (bit
+# 15 set: the size of one part, times the wall's part count), the palette, then the parts: each part steps
+# by step_x, step_y from the last and shows 'sprite' (FFFF: no parts, the wall is only a box), and when
+# second_sprite is not FFFF a second part (at second_step_x/y, palette 9FFE) goes with each. The table is
+# cut where the code reads its fields (wall_kinds, wall_kind_second_sprites = +12): each piece holds the
+# fields from there on.
+kind  box_offset_x 0  box_offset_y 0  sprite_offset_x 4  sprite_offset_y 0  direction 0  unused 0x00  box_x 0x800C  box_y 0x0010  palette 0x83E0  step_x 16  step_y -8  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  # +000
+
+======== wall_kind_second_sprites (090A84, wall_kinds_from_second_sprite) ========
+# wall_kinds (spawn_walls, build_wall_parts): 20-byte records, labelled by their offset (a wall's 'kind'):
+# hitbox and sprite offsets (signed bytes), the direction (field 24's high byte), the box size x and y (bit
+# 15 set: the size of one part, times the wall's part count), the palette, then the parts: each part steps
+# by step_x, step_y from the last and shows 'sprite' (FFFF: no parts, the wall is only a box), and when
+# second_sprite is not FFFF a second part (at second_step_x/y, palette 9FFE) goes with each. The table is
+# cut where the code reads its fields (wall_kinds, wall_kind_second_sprites = +12): each piece holds the
+# fields from there on.
+kind  second_sprite stage_09/spear_trap[3]  # +000
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x  4  sprite_offset_y  0  direction 2  unused 0x00  box_x 0x800C  box_y 0x0010  palette 0x83E0  step_x  16  step_y  -8  sprite stage_09/spear_trap[3]  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +014
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 12  sprite_offset_y -6  direction 0  unused 0x00  box_x 0x8017  box_y 0x0010  palette 0x83E0  step_x  16  step_y  -8  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  second_sprite stage_09/spear_trap[3]  # +028
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 12  sprite_offset_y -6  direction 2  unused 0x00  box_x 0x8017  box_y 0x0010  palette 0x83E0  step_x  16  step_y  -8  sprite stage_09/spear_trap[3]  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +03C
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 12  sprite_offset_y -6  direction 2  unused 0x00  box_x 0x8017  box_y 0x0010  palette 0x83E0  step_x  16  step_y  -8  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  second_sprite stage_09/spear_trap[3]  # +050
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 35  sprite_offset_y -4  direction 0  unused 0x00  box_x 0x805B  box_y 0x0010  palette 0x83E0  step_x  64  step_y -32  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  second_sprite stage_09/spear_trap[3]  # +064
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 35  sprite_offset_y -4  direction 2  unused 0x00  box_x 0x805B  box_y 0x0010  palette 0x83E0  step_x  64  step_y -32  sprite stage_09/spear_trap[3]  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +078
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 35  sprite_offset_y -4  direction 2  unused 0x00  box_x 0x805B  box_y 0x0010  palette 0x83E0  step_x  64  step_y -32  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  second_sprite stage_09/spear_trap[3]  # +08C
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 67  sprite_offset_y -4  direction 0  unused 0x00  box_x 0x80B5  box_y 0x0010  palette 0x83E0  step_x 127  step_y -64  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  second_sprite stage_09/spear_trap[3]  # +0A0
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 67  sprite_offset_y -4  direction 2  unused 0x00  box_x 0x80B5  box_y 0x0010  palette 0x83E0  step_x 127  step_y -64  sprite stage_09/spear_trap[3]  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +0B4
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 67  sprite_offset_y -4  direction 2  unused 0x00  box_x 0x80B5  box_y 0x0010  palette 0x83E0  step_x 127  step_y -64  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 4  second_sprite stage_09/spear_trap[3]  # +0C8
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x  4  sprite_offset_y  0  direction 0  unused 0x00  box_x 0x800C  box_y 0x0010  palette 0x83E0  step_x  16  step_y  -8  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 6  second_sprite stage_09/spear_trap[3]  # +0DC
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x  4  sprite_offset_y  0  direction 2  unused 0x00  box_x 0x800C  box_y 0x0010  palette 0x83E0  step_x  16  step_y  -8  sprite stage_09/spear_trap[3]  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +0F0
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 12  sprite_offset_y -6  direction 0  unused 0x00  box_x 0x8017  box_y 0x0010  palette 0x83E0  step_x  16  step_y -16  sprite stage_09/spear_trap[3]  second_step_x 12  second_step_y 7  second_sprite stage_09/spear_trap[3]  # +104
+kind  box_offset_x 0  box_offset_y -16  sprite_offset_x 12  sprite_offset_y -6  direction 2  unused 0x00  box_x 0x8017  box_y 0x0010  palette 0x83E0  step_x  16  step_y -16  sprite stage_09/spear_trap[3]  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +118
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 67  sprite_offset_y -4  direction 0  unused 0x00  box_x 0x80B5  box_y 0x0010  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +12C
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 67  sprite_offset_y -4  direction 2  unused 0x00  box_x 0x80B5  box_y 0x0010  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +140
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 67  sprite_offset_y -4  direction 3  unused 0x00  box_x 0x0010  box_y 0x80B5  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +154
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 67  sprite_offset_y -4  direction 1  unused 0x00  box_x 0x0010  box_y 0x80B5  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +168
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 35  sprite_offset_y -4  direction 1  unused 0x00  box_x 0x0010  box_y 0x805B  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +17C
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 35  sprite_offset_y -4  direction 3  unused 0x00  box_x 0x0010  box_y 0x805B  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +190
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 35  sprite_offset_y -4  direction 2  unused 0x00  box_x 0x805B  box_y 0x0010  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +1A4
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 35  sprite_offset_y -4  direction 0  unused 0x00  box_x 0x805B  box_y 0x0010  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +1B8
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 19  sprite_offset_y -4  direction 1  unused 0x00  box_x 0x0010  box_y 0x802E  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +1CC
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 19  sprite_offset_y -4  direction 0  unused 0x00  box_x 0x802E  box_y 0x0010  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +1E0
+kind  box_offset_x 0  box_offset_y   0  sprite_offset_x 10  sprite_offset_y -4  direction 1  unused 0x00  box_x 0x0010  box_y 0x8018  palette 0x83E0  step_x   0  step_y   0  sprite                 0xFFFF  second_step_x  0  second_step_y 0  second_sprite                 0xFFFF  # +1F4
+
+======== wall_editor_menu (090C7A, bytes) ========
+02 FA 02 50 61 74 74 65 72 6E 20 41 64 64 20 00
+82 FA 00 50 61 74 74 65 72 6E 20 53 75 62 20 00
+02 FB 00 4E 75 6D 62 65 72 20 41 64 64 20 20 00
+82 FB 00 4E 75 6D 62 65 72 20 53 75 62 20 20 00
+02 FC 00
+
+======== wall_editor_far_label (090CBD, text_list_from_characters) ========
+# the characters (ended by a 0) of a print_text_list record whose cell and attribute end the piece
+# before, then print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000),
+# attribute (the cell's high byte: palette x 2 + the character's bit 8), the characters
+"Oku         "
+row 25 col 1 attr 0x00 "Exit"
+
+======== wall_editor_near_label (090CD2, text_list_from_characters) ========
+# the characters (ended by a 0) of a print_text_list record whose cell and attribute end the piece
+# before, then print_text_list records: text cell (row 0-31, column 0-63 of the text map at 31F000),
+# attribute (the cell's high byte: palette x 2 + the character's bit 8), the characters
+"Temae       "
+row 18 col 1 attr 0x00 "Pattern No."
+row 17 col 1 attr 0x00 "Data No."
+
+======== crumbling_floor_animations (091FA9, words) ========
+0007 6CB0 0000 6CF0 0000 6CF8 0000 6D00
+0000 6CB8 0000 6CC0 0400 6CC8 0E00 6CD0
+1400 0007 6D08 0000 6D58 0000 6D60 0000
+6D68 0000 6D10 0000 6D18 0700 6D20 0D00
+6D28 0D00 0007 6D30 0000 6D58 0000 6D60
+0000 6D68 0000 6D38 0000 6D40 0700 6D48
+0D00 6D50 0D00 0007 6D70 0000 6D98 0000
+6DA0 0000 6DA8 0000 6D78 0000 6D80 0600
+6D88 0B00 6D90 0E00 0007 6DC8 0000 6DF0
+0000 6DF8 0000 6E00 0000 6DD0 0000 6DD8
+0400 6DE0 0600 6DE8 0A00 0007 6CB0 0000
+6CD8 0000 6CE0 0000 6CE8 0000 6CB8 0000
+6CC0 0400 6CC8 0E00 6CD0 1400 0007 6D70
+0000 6DB0 0000 6DB8 0000 6DC0 0000 6D78
+0000 6D80 0600 6D88 0B00 6D90 0E00 0007
+6E08 0000 6E10 0000 6E18 0000 6E20 0000
+6E20 0000 6E28 0000 6E30 0600 6E38 0B00
+0007 7350 0000 7358 0000 7360 0000 7368
+0000 7368 0000 7370 0400 7378 0C00 7380
+1000
+
+======== falling_grate_rattle_steps (0920DB, words) ========
+0003 7840 0000 7840 0100 7840 0000 7840
+0100

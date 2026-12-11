@@ -1,0 +1,3035 @@
+# instruments.txt: the instruments: the MIDI part templates, the programs (FM patch or sample), the FM
+# patches, the drum kits, the vibrato presets, the sample headers
+# A section a piece of the ROM, in the order of their addresses, each under its line
+#   ======== NAME (ADDRESS, format) ========
+# layout.json says where each piece goes back; a piece keeps its size.
+
+======== part_templates (001594, z80_part_templates) ========
+# part_templates: by CC 20's value, where the MIDI parts it copies to E300 start (8 parts, 48h bytes,
+# whatever follows: template 0 holds 5 parts, then template 1 begins); init_midi_parts copies
+# template 1 to E300 and template 0's 5 parts (2Dh bytes) to E348, the parts of channels A-E.
+# A part (9 bytes, field names of struct midi_part): on (bit 7: it plays), fixed_volume (bit 0: its
+# volume ignores music_volume); midi_channel, the channel it listens on (hex); volume 0-255 (CC 7's
+# value x 2 + 1); program N (instruments[N]) or drums N (drum kit N, program F0 + N); transpose
+# (semitones added to the note number); fm_detune (1/16 semitone steps, FM notes only); spare, bytes
+# 06-07 (nothing reads them: pad_06); effective_volume (the driver sets it from volume and
+# music_volume).
+template 0  0x15AE
+part on fixed_volume  midi_channel A  volume 255  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on fixed_volume  midi_channel B  volume 255  program 0    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on fixed_volume  midi_channel C  volume 255  program 0    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on fixed_volume  midi_channel D  volume 255  drums 2      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on fixed_volume  midi_channel E  volume 255  drums 1      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 1  0x15DB
+part on               midi_channel 0  volume 255  program 0    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 245  program 1    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 245  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 229  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 249  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 209  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 2  0x1623
+part on               midi_channel 0  volume 255  program 9    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 237  program 16   transpose   0  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 235  program 2    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 213  program 6    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 191  program 5    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 177  program 4    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 191  program 2    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 3  0x166B
+part on               midi_channel 0  volume 255  program 9    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 245  program 1    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 245  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 229  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 249  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 209  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 4  0x16B3
+part on               midi_channel 0  volume 255  program 0    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 229  program 16   transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 241  program 5    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 229  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 229  program 21   transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 243  program 21   transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 231  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 5  0x16FB
+part on               midi_channel 0  volume 217  program 9    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 231  program 19   transpose -24  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 255  program 5    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 243  program 5    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 227  program 29   transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 227  program 3    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 6  0x1743
+part on               midi_channel 0  volume 255  program 9    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 237  program 19   transpose -24  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 187  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 195  program 29   transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 241  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 219  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 7  0x178B
+part on               midi_channel 0  volume 249  program 0    transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 239  program 3    transpose   0  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 245  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 229  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 255  program 1    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 209  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 8  0x17D3
+part on               midi_channel 0  volume 227  program 0    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 241  program 1    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 231  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 209  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 233  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 209  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 9  0x181B
+part on               midi_channel 0  volume 219  program 0    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 189  program 7    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 211  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 203  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 199  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 209  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 255  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 10  0x1863
+part on               midi_channel 0  volume 255  program 9    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 245  program 1    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 227  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 229  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 243  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 187  program 8    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 229  program 19   transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 11  0x18AB
+part on               midi_channel 0  volume 253  program 0    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 207  program 3    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 189  program 3    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 217  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 227  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 207  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 209  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+template 12  0x18F3
+part on               midi_channel 0  volume 235  program 0    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 1  volume 205  program 6    transpose -12  fm_detune   0  spare 28 00  effective_volume 0
+part on               midi_channel 2  volume 195  program 2    transpose -12  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 3  volume 227  program 6    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 4  volume 223  program 12   transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 5  volume 217  program 2    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel 6  volume 223  program 4    transpose -24  fm_detune   0  spare 30 00  effective_volume 0
+part on               midi_channel F  volume 255  drums 0      transpose   0  fm_detune   0  spare 30 00  effective_volume 0
+
+======== instruments (00193B, z80_instruments) ========
+# instruments: by MIDI program (below F0; from F0 they are drum kits), a pointer to the instrument's
+# 5 bytes (37 programs here). fm: patch NN, the fm_patches number (hex); sample NN:
+# the pcm_sample_headers number (hex; the WAV assets/sound/samples/sample_NN.wav); flags 0xNN for
+# another first byte (its bit 1: FM). spare: byte 2, nothing reads it. pan (RF5C68: left and right
+# levels 0-15) and detune (1/16 semitone steps added to the pitch bend) are read for sample
+# instruments only.
+program 0  0x1985
+fm patch D4   spare 00  pan L15 R15  detune  +3
+
+program 1  0x198A
+fm patch 11   spare 00  pan L15 R15  detune  +3
+
+program 2  0x198F
+fm patch 93   spare 00  pan L15 R15  detune   0
+
+program 3  0x1994
+fm patch 39   spare 00  pan L15 R15  detune  +3
+
+program 4  0x1999
+fm patch 42   spare 00  pan L15 R15  detune  +3
+
+program 5  0x199E
+fm patch 74   spare 00  pan L15 R15  detune  +3
+
+program 6  0x19A3
+fm patch 81   spare 00  pan L15 R15  detune  +3
+
+program 7  0x19A8
+fm patch BB   spare 00  pan L15 R15  detune  +3
+
+program 8  0x19AD
+fm patch DB   spare 00  pan L15 R15  detune  +3
+
+program 9  0x19B2
+fm patch E6   spare 00  pan L15 R15  detune  +3
+
+program 10  0x19B7
+fm patch 13   spare 00  pan L15 R15  detune  +3
+
+program 11  0x19BC
+fm patch 93   spare 00  pan L15 R15  detune  -3
+
+program 12  0x19C1
+fm patch 03   spare 00  pan L15 R15  detune   0
+
+program 13  0x19C6
+fm patch 09   spare 00  pan L15 R15  detune   0
+
+program 14  0x19CB
+fm patch 13   spare 00  pan L15 R15  detune   0
+
+program 15  0x19D0
+sample 00     spare 00  pan L15 R15  detune  +3
+
+program 16  0x19D5
+sample 22     spare 00  pan L15 R15  detune  +2
+
+program 17  0x19DA
+sample 00     spare 00  pan L15 R15  detune  +3
+
+program 18  0x19DF
+fm patch 0F   spare 00  pan L15 R15  detune   0
+
+program 19  0x19E4
+fm patch 14   spare 00  pan L15 R15  detune   0
+
+program 20  0x19E9
+fm patch 17   spare 00  pan L15 R15  detune   0
+
+program 21  0x19EE
+fm patch 2B   spare 00  pan L15 R15  detune   0
+
+program 22  0x19F3
+fm patch 2C   spare 00  pan L15 R15  detune   0
+
+program 23  0x19F8
+fm patch 2E   spare 00  pan L15 R15  detune   0
+
+program 24  0x19FD
+fm patch 31   spare 00  pan L15 R15  detune   0
+
+program 25  0x1A02
+fm patch 36   spare 00  pan L15 R15  detune   0
+
+program 26  0x1A07
+fm patch 38   spare 00  pan L15 R15  detune   0
+
+program 27  0x1A0C
+fm patch 3D   spare 00  pan L15 R15  detune   0
+
+program 28  0x1A11
+fm patch 3E   spare 00  pan L15 R15  detune   0
+
+program 29  0x1A16
+fm patch 40   spare 00  pan L15 R15  detune   0
+
+program 30  0x1A1B
+fm patch BA   spare 00  pan L15 R15  detune   0
+
+program 31  0x1A20
+fm patch BD   spare 00  pan L15 R15  detune   0
+
+program 32  0x1A25
+fm patch AA   spare 00  pan L15 R15  detune   0
+
+program 33  0x1A2A
+sample 23     spare 00  pan L15 R15  detune   0
+
+program 34  0x1A2F
+sample 24     spare 00  pan L15 R15  detune +12
+
+program 35  0x1A34
+sample 2A     spare 00  pan L15 R15  detune +12
+
+program 36  0x1A39
+sample 2B     spare 00  pan L15 R15  detune +12
+
+======== fm_patches (00242E, z80_fm_patches) ========
+# fm_patches: by patch number (hex; instruments give it), a pointer to the 25 bytes of a YM3438 voice,
+# written as an FM patch editor shows it. load_fm_patch writes the first 21 to fm_patch_registers
+# (30-3C DT/MUL, 50-5C KS/AR, 60-6C AM/D1R, 70-7C D2R, 80-8C SL/RR, then B0 FB/ALG; the four
+# registers of a kind are operators 1, 3, 2, 4); the last 4 are the operators' TL (fm_level_registers):
+# 'fixed' (bit 7) is written as it is and kept when the volume changes; 'scaled' gets the note's
+# attenuation (velocity, part and music volume) added at note on and at every volume change.
+# DT 0-7 (0-3 up, 4-7 down), MUL 0-15, TL 0-127, KS 0-3, AR 0-31, AM 0-1, D1R 0-31, D2R 0-31, SL 0-15,
+# RR 0-15; algorithm 0-7, feedback 0-7. A patch holds no SSG-EG (fm_operator_init sets 90-9E to 0 and
+# nothing writes them again) and no L/R/AMS/PMS (B4 is C0 | the channel's modulation at note on).
+# spare_NN: bits of register NN outside its fields (written only when set).
+patch 00  0x262E
+  algorithm 7  feedback 0
+  op1  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  1  RR 15
+  op2  DT 0  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  1  RR 15
+  op3  DT 0  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  1  RR 15
+  op4  DT 0  MUL  4  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  1  RR 15
+
+patch 01  0x2647
+  algorithm 2  feedback 6
+  op1  DT 5  MUL  1  TL  35 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  2  SL  1  RR  1
+  op2  DT 3  MUL  3  TL  38 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  2  SL  1  RR  1
+  op3  DT 0  MUL 13  TL  45 fixed   KS 2  AR 25  AM 0  D1R  5  D2R  2  SL  1  RR  1
+  op4  DT 0  MUL  1  TL   0 scaled  KS 2  AR 20  AM 0  D1R  7  D2R  2  SL 10  RR  6
+
+patch 02  0x2660
+  algorithm 4  feedback 5
+  op1  DT 6  MUL  1  TL  31 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  2  SL  1  RR  1
+  op2  DT 0  MUL  3  TL   0 scaled  KS 2  AR 20  AM 0  D1R  5  D2R  2  SL  6  RR  6
+  op3  DT 0  MUL  1  TL  31 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  2  SL  1  RR  1
+  op4  DT 3  MUL  3  TL   0 scaled  KS 2  AR 20  AM 0  D1R  7  D2R  2  SL 10  RR  6
+
+patch 03  0x2679
+  algorithm 2  feedback 6
+  op1  DT 5  MUL  1  TL  38 fixed   KS 2  AR 25  AM 0  D1R  2  D2R  4  SL  1  RR  6
+  op2  DT 3  MUL  7  TL  36 fixed   KS 1  AR 21  AM 0  D1R 10  D2R  6  SL  2  RR  4
+  op3  DT 3  MUL  3  TL  32 fixed   KS 0  AR 25  AM 0  D1R  4  D2R  5  SL 15  RR  5
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 22  AM 0  D1R 15  D2R  4  SL  1  RR  7
+
+patch 04  0x2692
+  algorithm 2  feedback 7
+  op1  DT 3  MUL  1  TL  36 fixed   KS 2  AR 28  AM 0  D1R  4  D2R  3  SL  1  RR  7
+  op2  DT 0  MUL 12  TL  59 fixed   KS 3  AR 27  AM 0  D1R  9  D2R  1  SL  0  RR  2
+  op3  DT 6  MUL  4  TL  38 fixed   KS 2  AR 28  AM 0  D1R  4  D2R  3  SL  0  RR  6
+  op4  DT 0  MUL  1  TL   0 scaled  KS 3  AR 25  AM 0  D1R  3  D2R  0  SL 10  RR  5
+
+patch 05  0x26AB
+  algorithm 0  feedback 6
+  op1  DT 5  MUL  5  TL  52 fixed   KS 3  AR 24  AM 0  D1R  1  D2R  1  SL 15  RR  3
+  op2  DT 5  MUL  5  TL  41 fixed   KS 1  AR 24  AM 0  D1R 27  D2R  4  SL  2  RR  3
+  op3  DT 5  MUL  1  TL  16 fixed   KS 2  AR 22  AM 0  D1R  3  D2R  1  SL  3  RR  4
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 20  AM 0  D1R  8  D2R  1  SL  3  RR  5
+
+patch 06  0x26C4
+  algorithm 2  feedback 6
+  op1  DT 6  MUL  5  TL  35 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  2  SL  1  RR  2
+  op2  DT 5  MUL  4  TL  35 fixed   KS 2  AR 29  AM 0  D1R  7  D2R  2  SL  8  RR  1
+  op3  DT 0  MUL  3  TL  28 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  2  SL  1  RR  5
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 27  AM 0  D1R  7  D2R  2  SL 10  RR  7
+
+patch 07  0x26DD
+  algorithm 4  feedback 5
+  op1  DT 3  MUL  5  TL  30 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL 10  RR  3
+  op2  DT 5  MUL  6  TL   0 scaled  KS 0  AR 29  AM 0  D1R 10  D2R  2  SL  7  RR  7
+  op3  DT 3  MUL  5  TL  40 fixed   KS 2  AR 31  AM 0  D1R  3  D2R  2  SL 10  RR  3
+  op4  DT 3  MUL  6  TL   5 scaled  KS 0  AR 28  AM 0  D1R 10  D2R  2  SL  7  RR  7
+
+patch 08  0x26F6
+  algorithm 2  feedback 7
+  op1  DT 3  MUL  2  TL  30 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL 10  RR  3
+  op2  DT 1  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  7  RR  7
+  op3  DT 5  MUL  2  TL  40 fixed   KS 2  AR 31  AM 0  D1R  3  D2R  2  SL 10  RR  3
+  op4  DT 1  MUL  1  TL   5 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  7  RR  7
+
+patch 09  0x270F
+  algorithm 4  feedback 7
+  op1  DT 3  MUL 15  TL  40 fixed   KS 0  AR 31  AM 0  D1R 15  D2R 15  SL 15  RR 10
+  op2  DT 5  MUL  1  TL  20 scaled  KS 0  AR 31  AM 0  D1R  7  D2R  6  SL 15  RR  7
+  op3  DT 3  MUL  1  TL  20 fixed   KS 0  AR 31  AM 0  D1R  7  D2R  6  SL 15  RR  7
+  op4  DT 5  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  7  D2R  6  SL 15  RR  7
+
+patch 0A  0x2728
+  algorithm 4  feedback 3
+  op1  DT 6  MUL 15  TL  40 fixed   KS 2  AR 31  AM 0  D1R 15  D2R  8  SL  8  RR 10
+  op2  DT 0  MUL  1  TL  13 scaled  KS 3  AR 27  AM 0  D1R  7  D2R 10  SL  8  RR  6
+  op3  DT 2  MUL  1  TL  40 fixed   KS 2  AR 30  AM 0  D1R  6  D2R 11  SL 15  RR  6
+  op4  DT 5  MUL  1  TL   0 scaled  KS 1  AR 30  AM 0  D1R  7  D2R  0  SL 15  RR  7
+
+patch 0B  0x2741
+  algorithm 4  feedback 3
+  op1  DT 0  MUL  1  TL  24 fixed   KS 2  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  3
+  op2  DT 0  MUL  1  TL   7 scaled  KS 3  AR 31  AM 0  D1R 18  D2R  7  SL  2  RR  6
+  op3  DT 0  MUL  1  TL  17 fixed   KS 2  AR 31  AM 0  D1R  6  D2R 11  SL 15  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R  6  D2R  7  SL 15  RR  7
+
+patch 0C  0x275A
+  algorithm 4  feedback 6
+  op1  DT 3  MUL 15  TL  63 fixed   KS 0  AR 31  AM 0  D1R 14  D2R 15  SL  6  RR 14
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 18  D2R  6  SL  1  RR  8
+  op3  DT 0  MUL  1  TL  18 fixed   KS 1  AR 31  AM 0  D1R 15  D2R  5  SL  1  RR 11
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R 18  D2R  6  SL  1  RR  8
+
+patch 0D  0x2773
+  algorithm 4  feedback 3
+  op1  DT 3  MUL 15  TL  38 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  8  RR 10
+  op2  DT 0  MUL  1  TL  18 scaled  KS 0  AR 27  AM 0  D1R  7  D2R 10  SL  8  RR  6
+  op3  DT 5  MUL  1  TL  24 fixed   KS 0  AR 30  AM 0  D1R  6  D2R  0  SL 15  RR  6
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 30  AM 0  D1R  7  D2R  0  SL 15  RR  7
+
+patch 0E  0x278C
+  algorithm 6  feedback 6
+  op1  DT 0  MUL 15  TL  24 fixed   KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR  3
+  op2  DT 0  MUL  1  TL  17 scaled  KS 0  AR 31  AM 0  D1R 17  D2R 10  SL  0  RR  8
+  op3  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 14  D2R  7  SL  1  RR  6
+  op4  DT 0  MUL  1  TL  51 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  9  SL  0  RR  8
+
+patch 0F  0x27A5
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  1  TL  19 fixed   KS 2  AR 31  AM 0  D1R 10  D2R  1  SL  1  RR  2
+  op2  DT 5  MUL  1  TL   7 scaled  KS 2  AR  4  AM 0  D1R  1  D2R  2  SL  2  RR  3
+  op3  DT 3  MUL 14  TL  42 fixed   KS 2  AR 22  AM 0  D1R 12  D2R  8  SL  4  RR  4
+  op4  DT 5  MUL  1  TL   3 scaled  KS 2  AR 22  AM 0  D1R  4  D2R  1  SL  2  RR  5
+
+patch 10  0x27BE
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  1  TL  28 fixed   KS 1  AR  8  AM 0  D1R  3  D2R  1  SL  2  RR  7
+  op2  DT 5  MUL  1  TL  10 scaled  KS 2  AR 13  AM 0  D1R  1  D2R  1  SL  2  RR  5
+  op3  DT 3  MUL 14  TL  41 fixed   KS 2  AR 22  AM 0  D1R 12  D2R  8  SL  4  RR  4
+  op4  DT 5  MUL  1  TL   7 scaled  KS 2  AR 22  AM 0  D1R  4  D2R  1  SL  2  RR  5
+
+patch 11  0x27D7
+  algorithm 3  feedback 7
+  op1  DT 3  MUL 12  TL  41 fixed   KS 3  AR 31  AM 0  D1R  4  D2R  4  SL 15  RR  7
+  op2  DT 3  MUL  9  TL  32 fixed   KS 0  AR 31  AM 0  D1R  5  D2R  4  SL  0  RR  7
+  op3  DT 3  MUL  0  TL  15 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  4  SL  1  RR  7
+  op4  DT 3  MUL  1  TL   0 scaled  KS 3  AR 31  AM 0  D1R  1  D2R  2  SL 10  RR 12
+
+patch 12  0x27F0
+  algorithm 3  feedback 7
+  op1  DT 0  MUL 15  TL  34 fixed   KS 3  AR 31  AM 0  D1R 12  D2R 15  SL 15  RR  3
+  op2  DT 0  MUL  6  TL  34 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  5
+  op3  DT 0  MUL  0  TL  34 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  0  SL  5  RR  5
+  op4  DT 0  MUL  1  TL   0 scaled  KS 3  AR 31  AM 0  D1R  3  D2R  1  SL  5  RR 12
+
+patch 13  0x2809
+  algorithm 3  feedback 7
+  op1  DT 3  MUL 15  TL  54 fixed   KS 0  AR 13  AM 0  D1R 10  D2R  0  SL  5  RR  3
+  op2  DT 5  MUL  0  TL  29 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  0  SL  5  RR  5
+  op3  DT 1  MUL  0  TL  17 fixed   KS 0  AR 14  AM 0  D1R 10  D2R  0  SL  1  RR  5
+  op4  DT 5  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  4  D2R  5  SL 10  RR 12
+
+patch 14  0x2822
+  algorithm 2  feedback 7
+  op1  DT 0  MUL 12  TL  29 fixed   KS 0  AR 31  AM 0  D1R 12  D2R  4  SL  1  RR 10
+  op2  DT 1  MUL 15  TL  54 fixed   KS 3  AR 31  AM 0  D1R  2  D2R  4  SL 15  RR  6
+  op3  DT 0  MUL  1  TL  27 fixed   KS 0  AR 31  AM 0  D1R 12  D2R  4  SL  0  RR  6
+  op4  DT 7  MUL  3  TL   0 scaled  KS 2  AR 31  AM 0  D1R  5  D2R  7  SL  2  RR  7
+
+patch 15  0x283B
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  7  TL  26 fixed   KS 1  AR 31  AM 0  D1R  2  D2R  2  SL  5  RR  2
+  op2  DT 0  MUL  6  TL  28 fixed   KS 1  AR 31  AM 0  D1R  2  D2R  3  SL  7  RR  2
+  op3  DT 0  MUL  2  TL  35 fixed   KS 1  AR 31  AM 0  D1R 10  D2R  3  SL 10  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R  7  D2R  6  SL  6  RR  5
+
+patch 16  0x2854
+  algorithm 1  feedback 7
+  op1  DT 0  MUL 12  TL  40 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  7  SL 15  RR 10
+  op2  DT 0  MUL  1  TL  30 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  7  SL  3  RR  7
+  op3  DT 7  MUL 12  TL  60 fixed   KS 2  AR 31  AM 0  D1R 12  D2R  7  SL  3  RR  7
+  op4  DT 7  MUL  3  TL   0 scaled  KS 2  AR 31  AM 0  D1R 15  D2R  7  SL  3  RR  7
+
+patch 17  0x286D
+  algorithm 6  feedback 7
+  op1  DT 7  MUL  2  TL  24 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op2  DT 3  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  5
+  op3  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op4  DT 7  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  5
+
+patch 18  0x2886
+  algorithm 7  feedback 6
+  op1  DT 7  MUL  2  TL   7 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op2  DT 3  MUL  1  TL   7 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  5
+  op3  DT 3  MUL  4  TL   7 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op4  DT 7  MUL  0  TL   7 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  5
+
+patch 19  0x289F
+  algorithm 6  feedback 2
+  op1  DT 0  MUL  0  TL  23 fixed   KS 1  AR 30  AM 0  D1R 31  D2R  1  SL  0  RR  6
+  op2  DT 0  MUL  1  TL   0 scaled  KS 1  AR 20  AM 0  D1R 31  D2R  1  SL  0  RR 10
+  op3  DT 3  MUL  5  TL  30 scaled  KS 1  AR 13  AM 0  D1R 31  D2R  1  SL  0  RR  5
+  op4  DT 7  MUL  3  TL  15 scaled  KS 1  AR 20  AM 0  D1R 31  D2R  1  SL  0  RR 10
+
+patch 1A  0x28B8
+  algorithm 4  feedback 7
+  op1  DT 5  MUL 10  TL  32 fixed   KS 0  AR 22  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op2  DT 7  MUL  2  TL   8 scaled  KS 2  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  8
+  op3  DT 7  MUL  0  TL   7 fixed   KS 2  AR 24  AM 0  D1R  0  D2R  0  SL  0  RR  5
+  op4  DT 3  MUL  0  TL   8 scaled  KS 2  AR 12  AM 0  D1R  0  D2R  0  SL  0  RR  5
+
+patch 1B  0x28D1
+  algorithm 7  feedback 0
+  op1  DT 5  MUL  8  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op2  DT 2  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op4  DT 7  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 1C  0x28EA
+  algorithm 6  feedback 0
+  op1  DT 5  MUL 14  TL  35 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op2  DT 2  MUL  8  TL  10 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 3  MUL  4  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op4  DT 7  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 1D  0x2903
+  algorithm 7  feedback 1
+  op1  DT 5  MUL  5  TL  10 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op2  DT 2  MUL  3  TL   5 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 3  MUL  8  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op4  DT 7  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 1E  0x291C
+  algorithm 0  feedback 7
+  op1  DT 7  MUL  6  TL  34 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op2  DT 7  MUL  7  TL  34 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  8
+  op3  DT 3  MUL  1  TL  32 fixed   KS 0  AR 16  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op4  DT 3  MUL  2  TL   3 scaled  KS 0  AR 16  AM 0  D1R  0  D2R  0  SL  0  RR  8
+
+patch 1F  0x2935
+  algorithm 0  feedback 7
+  op1  DT 7  MUL  6  TL  34 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op2  DT 7  MUL  7  TL  34 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  8
+  op3  DT 3  MUL  1  TL  32 fixed   KS 0  AR 16  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op4  DT 3  MUL  2  TL   3 scaled  KS 0  AR 16  AM 0  D1R  0  D2R  0  SL  0  RR  8
+
+patch 20  0x294E
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  1  TL  10 fixed   KS 0  AR 26  AM 0  D1R 21  D2R  0  SL 15  RR  5
+  op2  DT 0  MUL  2  TL   0 scaled  KS 2  AR 28  AM 0  D1R 19  D2R  0  SL 15  RR 15
+  op3  DT 0  MUL  1  TL  32 fixed   KS 2  AR 31  AM 0  D1R 31  D2R 14  SL  0  RR  9
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 28  AM 0  D1R 17  D2R 13  SL 15  RR  6
+
+patch 21  0x2967
+  algorithm 4  feedback 4
+  op1  DT 7  MUL  1  TL  36 fixed   KS 0  AR 25  AM 0  D1R 18  D2R  0  SL  0  RR 15
+  op2  DT 3  MUL  0  TL  29 scaled  KS 0  AR 20  AM 0  D1R 15  D2R  0  SL  0  RR 15
+  op3  DT 3  MUL  2  TL   8 fixed   KS 0  AR 28  AM 0  D1R  4  D2R  0  SL  0  RR 15
+  op4  DT 3  MUL  1  TL   7 scaled  KS 0  AR 28  AM 0  D1R 15  D2R  0  SL  0  RR 15
+
+patch 22  0x2980
+  algorithm 7  feedback 3
+  op1  DT 5  MUL  6  TL  12 scaled  KS 0  AR 28  AM 0  D1R 28  D2R  0  SL 15  RR 15
+  op2  DT 3  MUL  1  TL  13 scaled  KS 2  AR 24  AM 0  D1R 15  D2R  0  SL  0  RR 15
+  op3  DT 7  MUL  3  TL  10 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  0  RR 15
+  op4  DT 2  MUL  2  TL  11 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  0  RR 15
+
+patch 23  0x2999
+  algorithm 7  feedback 0
+  op1  DT 0  MUL  1  TL   8 scaled  KS 3  AR 31  AM 0  D1R  5  D2R  0  SL  2  RR 10
+  op2  DT 0  MUL  4  TL   8 scaled  KS 3  AR 31  AM 0  D1R  5  D2R  0  SL  2  RR 10
+  op3  DT 0  MUL  0  TL   8 scaled  KS 3  AR 31  AM 0  D1R  5  D2R  0  SL  2  RR 10
+  op4  DT 0  MUL 12  TL   8 scaled  KS 3  AR 31  AM 0  D1R  5  D2R  0  SL  2  RR 10
+
+patch 24  0x29B2
+  algorithm 6  feedback 7
+  op1  DT 0  MUL  4  TL  33 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op2  DT 0  MUL  4  TL  12 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op3  DT 0  MUL  2  TL  12 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op4  DT 0  MUL  1  TL  12 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 10
+
+patch 25  0x29CB
+  algorithm 4  feedback 0
+  op1  DT 3  MUL  7  TL  40 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+  op2  DT 1  MUL  1  TL   9 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+  op3  DT 0  MUL  1  TL  23 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+  op4  DT 7  MUL  2  TL   9 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+
+patch 26  0x29E4
+  algorithm 7  feedback 3
+  op1  DT 3  MUL  3  TL  15 scaled  KS 0  AR 31  AM 0  D1R 13  D2R  1  SL 15  RR 11
+  op2  DT 3  MUL  2  TL  16 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  1  SL  0  RR 10
+  op3  DT 7  MUL  1  TL  16 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  1  SL  0  RR 10
+  op4  DT 3  MUL  1  TL  16 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  1  SL  0  RR 10
+
+patch 27  0x29FD
+  algorithm 6  feedback 7
+  op1  DT 0  MUL  1  TL  17 fixed   KS 0  AR 31  AM 0  D1R 25  D2R 30  SL  3  RR 15
+  op2  DT 3  MUL  3  TL  17 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+  op3  DT 0  MUL  2  TL  17 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+  op4  DT 7  MUL  1  TL  12 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR 15
+
+patch 28  0x2A16
+  algorithm 4  feedback 5
+  op1  DT 5  MUL  1  TL  31 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op2  DT 5  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 3  MUL  3  TL  35 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op4  DT 3  MUL  3  TL   2 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 29  0x2A2F
+  algorithm 7  feedback 5
+  op1  DT 7  MUL  4  TL  20 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op2  DT 5  MUL  3  TL   3 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 2A  0x2A48
+  algorithm 6  feedback 0
+  op1  DT 6  MUL  1  TL  30 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op2  DT 0  MUL  3  TL   5 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op4  DT 5  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 2B  0x2A61
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  26 fixed   KS 0  AR 20  AM 0  D1R  8  D2R  0  SL  1  RR  2
+  op2  DT 0  MUL  2  TL  18 scaled  KS 0  AR 14  AM 0  D1R  5  D2R  0  SL  1  RR  7
+  op3  DT 0  MUL  2  TL  39 scaled  KS 2  AR 12  AM 0  D1R  2  D2R  0  SL  1  RR  7
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 14  AM 0  D1R  5  D2R  0  SL  1  RR  7
+
+patch 2C  0x2A7A
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  31 fixed   KS 0  AR 31  AM 0  D1R  8  D2R  0  SL  0  RR  2
+  op2  DT 0  MUL  2  TL   1 scaled  KS 0  AR  8  AM 0  D1R  8  D2R  1  SL  1  RR  6
+  op3  DT 0  MUL  2  TL   1 scaled  KS 2  AR 10  AM 0  D1R  8  D2R  0  SL  1  RR  7
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 10  AM 0  D1R  8  D2R  0  SL  1  RR  6
+
+patch 2D  0x2A93
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  1  TL  30 fixed   KS 3  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op2  DT 0  MUL  2  TL   0 scaled  KS 0  AR 13  AM 0  D1R  2  D2R  0  SL  3  RR  7
+  op3  DT 0  MUL  1  TL  31 fixed   KS 3  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 12  AM 0  D1R  2  D2R  0  SL  3  RR  8
+
+patch 2E  0x2AAC
+  algorithm 2  feedback 7
+  op1  DT 7  MUL  0  TL  24 fixed   KS 2  AR 31  AM 0  D1R  9  D2R  0  SL  1  RR  3
+  op2  DT 6  MUL  0  TL  31 fixed   KS 2  AR  9  AM 0  D1R  9  D2R  0  SL 15  RR  5
+  op3  DT 3  MUL  0  TL  23 fixed   KS 1  AR 27  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 11  AM 0  D1R  3  D2R  0  SL  0  RR  6
+
+patch 2F  0x2AC5
+  algorithm 3  feedback 0
+  op1  DT 1  MUL  8  TL  18 fixed   KS 2  AR 27  AM 0  D1R 12  D2R  0  SL 12  RR  7
+  op2  DT 5  MUL  1  TL  22 fixed   KS 3  AR 31  AM 0  D1R 18  D2R  1  SL  2  RR  6
+  op3  DT 0  MUL  1  TL  28 fixed   KS 1  AR 31  AM 0  D1R 11  D2R 11  SL  2  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 14  AM 0  D1R  8  D2R 13  SL 15  RR  7
+
+patch 30  0x2ADE
+  algorithm 2  feedback 7
+  op1  DT 1  MUL  1  TL  26 fixed   KS 1  AR 25  AM 0  D1R 10  D2R  0  SL  1  RR  5
+  op2  DT 7  MUL  5  TL  14 fixed   KS 1  AR 25  AM 0  D1R 11  D2R  0  SL  5  RR  8
+  op3  DT 0  MUL  1  TL  46 fixed   KS 1  AR 28  AM 0  D1R 13  D2R  0  SL  2  RR  6
+  op4  DT 1  MUL  1  TL   0 scaled  KS 1  AR 14  AM 0  D1R  4  D2R  0  SL  0  RR  6
+
+patch 31  0x2AF7
+  algorithm 2  feedback 7
+  op1  DT 2  MUL  0  TL  33 fixed   KS 0  AR 30  AM 0  D1R 10  D2R  5  SL 10  RR  4
+  op2  DT 2  MUL  3  TL  37 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  7  SL  0  RR  8
+  op3  DT 6  MUL  0  TL  40 fixed   KS 0  AR 31  AM 0  D1R 11  D2R 10  SL  9  RR  6
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  8  SL  7  RR  7
+
+patch 32  0x2B10
+  algorithm 3  feedback 7
+  op1  DT 7  MUL  1  TL  30 fixed   KS 1  AR 25  AM 0  D1R  4  D2R  1  SL  1  RR  2
+  op2  DT 0  MUL  3  TL  32 fixed   KS 1  AR 25  AM 0  D1R  4  D2R  1  SL  1  RR  2
+  op3  DT 2  MUL  5  TL  37 fixed   KS 1  AR 25  AM 0  D1R  4  D2R  1  SL  1  RR  2
+  op4  DT 0  MUL  2  TL   0 scaled  KS 1  AR 10  AM 0  D1R  7  D2R  1  SL  1  RR  7
+
+patch 33  0x2B29
+  algorithm 3  feedback 7
+  op1  DT 6  MUL  1  TL  30 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op2  DT 0  MUL  2  TL  32 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op3  DT 2  MUL  3  TL  37 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op4  DT 0  MUL  2  TL   0 scaled  KS 1  AR 10  AM 0  D1R  5  D2R  0  SL  2  RR  7
+
+patch 34  0x2B42
+  algorithm 4  feedback 7
+  op1  DT 6  MUL  4  TL  28 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op2  DT 7  MUL  8  TL   5 scaled  KS 1  AR 10  AM 0  D1R  5  D2R  0  SL  2  RR  7
+  op3  DT 6  MUL  3  TL  25 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op4  DT 2  MUL  6  TL   0 scaled  KS 1  AR 10  AM 0  D1R  5  D2R  0  SL  2  RR  7
+
+patch 35  0x2B5B
+  algorithm 4  feedback 7
+  op1  DT 6  MUL  2  TL  30 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op2  DT 2  MUL  4  TL   5 scaled  KS 1  AR 10  AM 0  D1R  5  D2R  0  SL  2  RR  7
+  op3  DT 1  MUL  3  TL  28 fixed   KS 1  AR 25  AM 0  D1R  3  D2R  0  SL  2  RR  2
+  op4  DT 7  MUL  6  TL   0 scaled  KS 1  AR 10  AM 0  D1R  5  D2R  0  SL  2  RR  7
+
+patch 36  0x2B74
+  algorithm 2  feedback 4
+  op1  DT 5  MUL  5  TL  40 fixed   KS 1  AR 15  AM 0  D1R  4  D2R  3  SL  2  RR  5
+  op2  DT 3  MUL  3  TL  50 fixed   KS 1  AR 10  AM 0  D1R  8  D2R  0  SL 12  RR  7
+  op3  DT 2  MUL  0  TL  23 fixed   KS 1  AR 15  AM 0  D1R  4  D2R  3  SL  2  RR  5
+  op4  DT 3  MUL  0  TL   0 scaled  KS 1  AR 10  AM 0  D1R  8  D2R  0  SL  0  RR  5
+
+patch 37  0x2B8D
+  algorithm 2  feedback 6
+  op1  DT 3  MUL  0  TL  37 fixed   KS 1  AR 30  AM 0  D1R  4  D2R  2  SL  2  RR  6
+  op2  DT 7  MUL  5  TL  46 fixed   KS 1  AR 31  AM 0  D1R  8  D2R  0  SL 12  RR  8
+  op3  DT 3  MUL  0  TL  21 fixed   KS 0  AR 16  AM 0  D1R  5  D2R  2  SL  2  RR  6
+  op4  DT 7  MUL  0  TL   0 scaled  KS 0  AR 11  AM 0  D1R  5  D2R  0  SL  0  RR  6
+
+patch 38  0x2BA6
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  2  TL  34 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  2  RR  1
+  op2  DT 7  MUL  4  TL   2 scaled  KS 0  AR 12  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op3  DT 7  MUL  1  TL  24 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  1
+  op4  DT 3  MUL  2  TL   0 scaled  KS 0  AR 12  AM 0  D1R  0  D2R  0  SL  0  RR  5
+
+patch 39  0x2BBF
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  1  TL  26 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  2
+  op2  DT 7  MUL  2  TL   0 scaled  KS 0  AR 17  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op3  DT 7  MUL  0  TL  22 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  2
+  op4  DT 3  MUL  0  TL   0 scaled  KS 0  AR 17  AM 0  D1R 31  D2R  0  SL  0  RR  6
+
+patch 3A  0x2BD8
+  algorithm 2  feedback 7
+  op1  DT 3  MUL  2  TL  27 fixed   KS 1  AR 29  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op2  DT 1  MUL  4  TL  30 fixed   KS 1  AR 29  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op3  DT 5  MUL  6  TL  36 fixed   KS 1  AR 29  AM 0  D1R 31  D2R  0  SL  0  RR  4
+  op4  DT 0  MUL  4  TL   0 scaled  KS 1  AR 10  AM 0  D1R 31  D2R  0  SL  0  RR  6
+
+patch 3B  0x2BF1
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  23 fixed   KS 0  AR 31  AM 0  D1R  7  D2R  0  SL  1  RR  3
+  op2  DT 0  MUL  2  TL  13 scaled  KS 0  AR 14  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op3  DT 0  MUL  0  TL  12 scaled  KS 0  AR 14  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op4  DT 0  MUL  1  TL  12 scaled  KS 0  AR 14  AM 0  D1R 31  D2R  0  SL  0  RR  6
+
+patch 3C  0x2C0A
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  1  TL  28 fixed   KS 0  AR 26  AM 0  D1R  5  D2R  0  SL  1  RR  1
+  op2  DT 3  MUL  1  TL   8 scaled  KS 0  AR 12  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op3  DT 7  MUL  1  TL  21 fixed   KS 0  AR 26  AM 0  D1R  5  D2R  0  SL  1  RR  1
+  op4  DT 7  MUL  4  TL   8 scaled  KS 0  AR 12  AM 0  D1R 31  D2R  0  SL  0  RR  6
+
+patch 3D  0x2C23
+  algorithm 0  feedback 7
+  op1  DT 3  MUL  1  TL  32 fixed   KS 0  AR 23  AM 0  D1R 23  D2R  0  SL  1  RR  0
+  op2  DT 7  MUL  1  TL  17 fixed   KS 0  AR 24  AM 0  D1R 22  D2R  0  SL  1  RR  0
+  op3  DT 3  MUL  1  TL  33 fixed   KS 0  AR 26  AM 0  D1R 11  D2R  0  SL  0  RR  0
+  op4  DT 5  MUL  1  TL   0 scaled  KS 0  AR 17  AM 0  D1R  0  D2R  0  SL  0  RR  6
+
+patch 3E  0x2C3C
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  2  TL  27 fixed   KS 0  AR 31  AM 0  D1R  7  D2R  0  SL  1  RR  2
+  op2  DT 3  MUL  2  TL   0 scaled  KS 0  AR 11  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op3  DT 7  MUL  1  TL  18 fixed   KS 0  AR 31  AM 0  D1R  7  D2R  0  SL  1  RR  3
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 11  AM 0  D1R 31  D2R  0  SL  0  RR  5
+
+patch 3F  0x2C55
+  algorithm 2  feedback 7
+  op1  DT 1  MUL  1  TL  29 fixed   KS 3  AR 31  AM 0  D1R 31  D2R  9  SL  0  RR  4
+  op2  DT 0  MUL  1  TL  38 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  8  SL  0  RR  4
+  op3  DT 0  MUL  1  TL  24 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  7  SL  0  RR  4
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 26  AM 0  D1R 31  D2R  0  SL  0  RR  5
+
+patch 40  0x2C6E
+  algorithm 4  feedback 5
+  op1  DT 5  MUL  0  TL  23 fixed   KS 0  AR 25  AM 0  D1R  1  D2R  1  SL  1  RR  3
+  op2  DT 5  MUL  4  TL   0 scaled  KS 0  AR 20  AM 0  D1R  8  D2R  1  SL  8  RR  7
+  op3  DT 3  MUL  2  TL  25 fixed   KS 0  AR 25  AM 0  D1R  2  D2R  2  SL  1  RR  0
+  op4  DT 3  MUL  4  TL   5 scaled  KS 0  AR 20  AM 0  D1R  5  D2R  1  SL  3  RR  7
+
+patch 41  0x2C87
+  algorithm 4  feedback 4
+  op1  DT 5  MUL  0  TL  23 fixed   KS 0  AR 25  AM 0  D1R  1  D2R  1  SL  1  RR  3
+  op2  DT 5  MUL  4  TL   0 scaled  KS 0  AR 20  AM 0  D1R  8  D2R  1  SL  3  RR  7
+  op3  DT 3  MUL  1  TL  23 fixed   KS 0  AR 25  AM 0  D1R  1  D2R  1  SL  1  RR  0
+  op4  DT 3  MUL  3  TL   0 scaled  KS 0  AR 20  AM 0  D1R  8  D2R  1  SL  3  RR  7
+
+patch 42  0x2CA0
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  1  TL  24 fixed   KS 2  AR 14  AM 0  D1R 14  D2R  0  SL  1  RR  3
+  op2  DT 0  MUL  7  TL  40 fixed   KS 2  AR 14  AM 0  D1R 14  D2R  0  SL 15  RR 10
+  op3  DT 0  MUL  1  TL  39 fixed   KS 2  AR 13  AM 0  D1R 14  D2R  0  SL  1  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 19  AM 0  D1R  3  D2R  0  SL  0  RR 10
+
+patch 43  0x2CB9
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  27 fixed   KS 2  AR 14  AM 0  D1R  8  D2R  0  SL  1  RR  4
+  op2  DT 0  MUL  1  TL   0 scaled  KS 1  AR 18  AM 0  D1R  8  D2R  0  SL  1  RR  8
+  op3  DT 0  MUL  1  TL   0 scaled  KS 0  AR 20  AM 0  D1R 14  D2R  0  SL  1  RR  8
+  op4  DT 0  MUL  1  TL  27 scaled  KS 1  AR 12  AM 0  D1R  3  D2R  0  SL  1  RR 10
+
+patch 44  0x2CD2
+  algorithm 2  feedback 5
+  op1  DT 0  MUL  1  TL  27 fixed   KS 2  AR 12  AM 0  D1R 14  D2R  0  SL  1  RR  3
+  op2  DT 0  MUL  0  TL  33 fixed   KS 2  AR 12  AM 0  D1R 12  D2R  0  SL 15  RR 10
+  op3  DT 0  MUL  5  TL  41 fixed   KS 2  AR 12  AM 0  D1R 14  D2R  0  SL  1  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 19  AM 0  D1R  3  D2R  0  SL  0  RR 10
+
+patch 45  0x2CEB
+  algorithm 2  feedback 7
+  op1  DT 7  MUL  1  TL  32 fixed   KS 0  AR 15  AM 0  D1R  8  D2R  1  SL  1  RR  2
+  op2  DT 0  MUL  1  TL  42 fixed   KS 0  AR 16  AM 0  D1R 10  D2R  1  SL  1  RR  2
+  op3  DT 1  MUL  1  TL  45 fixed   KS 0  AR 15  AM 0  D1R  0  D2R  1  SL  1  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 16  AM 0  D1R  6  D2R  1  SL  1  RR  8
+
+patch 46  0x2D04
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  28 fixed   KS 0  AR 16  AM 0  D1R  7  D2R  1  SL  2  RR  4
+  op2  DT 0  MUL  2  TL   2 scaled  KS 1  AR 16  AM 0  D1R  8  D2R  0  SL  1  RR  8
+  op3  DT 0  MUL  2  TL   2 scaled  KS 1  AR 16  AM 0  D1R  8  D2R  0  SL  1  RR  8
+  op4  DT 0  MUL  2  TL   2 scaled  KS 1  AR 16  AM 0  D1R  8  D2R  0  SL  1  RR  8
+
+patch 47  0x2D1D
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  29 fixed   KS 1  AR 12  AM 0  D1R 11  D2R  1  SL  2  RR  8
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 15  AM 0  D1R  5  D2R  0  SL  2  RR  9
+  op3  DT 0  MUL  2  TL   6 scaled  KS 1  AR 16  AM 0  D1R  1  D2R  0  SL  2  RR 10
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 18  AM 0  D1R  2  D2R  0  SL  1  RR  9
+
+patch 48  0x2D36
+  algorithm 2  feedback 7
+  op1  DT 7  MUL  1  TL  40 fixed   KS 0  AR 15  AM 0  D1R  8  D2R  1  SL  1  RR  2
+  op2  DT 0  MUL  1  TL  41 fixed   KS 0  AR 16  AM 0  D1R 10  D2R  1  SL  1  RR  2
+  op3  DT 1  MUL  1  TL  45 fixed   KS 0  AR 15  AM 0  D1R  0  D2R  1  SL  1  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 14  AM 0  D1R  6  D2R  1  SL  1  RR  8
+
+patch 49  0x2D4F
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  1  TL  37 fixed   KS 0  AR 24  AM 0  D1R 10  D2R  0  SL  0  RR  9
+  op2  DT 0  MUL  1  TL  34 fixed   KS 0  AR 16  AM 0  D1R 13  D2R  0  SL 15  RR  9
+  op3  DT 0  MUL  3  TL  25 fixed   KS 0  AR 21  AM 0  D1R  8  D2R  0  SL  0  RR  6
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 20  AM 0  D1R  7  D2R  0  SL  1  RR 11
+
+patch 4A  0x2D68
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  1  TL  24 fixed   KS 2  AR 13  AM 0  D1R  9  D2R  1  SL  5  RR  2
+  op2  DT 0  MUL  1  TL  34 fixed   KS 0  AR  7  AM 0  D1R  0  D2R  2  SL  0  RR  2
+  op3  DT 0  MUL  1  TL  24 fixed   KS 0  AR  7  AM 0  D1R  0  D2R  2  SL  0  RR  2
+  op4  DT 0  MUL  2  TL   0 scaled  KS 1  AR 18  AM 0  D1R  3  D2R  0  SL  2  RR  8
+
+patch 4B  0x2D81
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  1  TL  21 fixed   KS 2  AR 13  AM 0  D1R  9  D2R  0  SL  2  RR  3
+  op2  DT 0  MUL  2  TL   0 scaled  KS 1  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR  8
+  op3  DT 0  MUL 15  TL  29 fixed   KS 2  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op4  DT 0  MUL  4  TL   7 scaled  KS 0  AR 31  AM 0  D1R 13  D2R  0  SL 15  RR  6
+
+patch 4C  0x2D9A
+  algorithm 3  feedback 7
+  op1  DT 7  MUL  1  TL  31 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  5  RR  5
+  op2  DT 3  MUL  2  TL  25 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op3  DT 3  MUL  1  TL  31 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  5  RR  5
+  op4  DT 7  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  1  SL  5  RR 10
+
+patch 4D  0x2DB3
+  algorithm 4  feedback 7
+  op1  DT 7  MUL  1  TL  28 fixed   KS 0  AR 15  AM 0  D1R  6  D2R  1  SL  2  RR  2
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 16  AM 0  D1R 15  D2R  1  SL  2  RR  7
+  op3  DT 1  MUL  1  TL  40 fixed   KS 0  AR 15  AM 0  D1R  0  D2R  1  SL  2  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 16  AM 0  D1R  6  D2R  1  SL  2  RR  8
+
+patch 4E  0x2DCC
+  algorithm 4  feedback 6
+  op1  DT 7  MUL  1  TL  20 fixed   KS 0  AR 15  AM 0  D1R  6  D2R  1  SL  2  RR  2
+  op2  DT 0  MUL  1  TL   5 scaled  KS 0  AR 16  AM 0  D1R 15  D2R  1  SL  3  RR  7
+  op3  DT 1  MUL  1  TL  28 fixed   KS 0  AR 15  AM 0  D1R  0  D2R  1  SL  2  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 16  AM 0  D1R  6  D2R  1  SL  2  RR  8
+
+patch 4F  0x2DE5
+  algorithm 3  feedback 7
+  op1  DT 5  MUL  1  TL  40 fixed   KS 1  AR 28  AM 0  D1R  5  D2R  3  SL 14  RR  3
+  op2  DT 0  MUL  2  TL  40 fixed   KS 1  AR 11  AM 0  D1R  5  D2R  0  SL 15  RR  3
+  op3  DT 3  MUL  1  TL  50 fixed   KS 1  AR 14  AM 0  D1R  5  D2R  0  SL  2  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 12  AM 0  D1R 16  D2R  0  SL  1  RR  7
+
+patch 50  0x2DFE
+  algorithm 4  feedback 7
+  op1  DT 5  MUL  1  TL  42 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op2  DT 1  MUL  1  TL   0 scaled  KS 0  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  8
+  op3  DT 7  MUL  1  TL  33 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  8
+
+patch 51  0x2E17
+  algorithm 3  feedback 7
+  op1  DT 7  MUL  1  TL   7 fixed   KS 1  AR 18  AM 0  D1R 14  D2R  3  SL  6  RR  5
+  op2  DT 0  MUL  2  TL  54 fixed   KS 1  AR 17  AM 0  D1R 16  D2R  2  SL  5  RR  5
+  op3  DT 3  MUL  1  TL  35 fixed   KS 2  AR 11  AM 0  D1R  4  D2R  0  SL  2  RR  5
+  op4  DT 1  MUL  1  TL   0 scaled  KS 1  AR 15  AM 0  D1R  4  D2R  0  SL  0  RR  8
+
+patch 52  0x2E30
+  algorithm 4  feedback 3
+  op1  DT 7  MUL  3  TL  26 fixed   KS 0  AR  8  AM 0  D1R 10  D2R  1  SL  3  RR 10
+  op2  DT 3  MUL  3  TL   0 scaled  KS 0  AR 15  AM 0  D1R  8  D2R  1  SL  3  RR 10
+  op3  DT 3  MUL  2  TL  29 fixed   KS 0  AR 20  AM 0  D1R 10  D2R  1  SL  5  RR 10
+  op4  DT 7  MUL  2  TL   0 scaled  KS 0  AR 15  AM 0  D1R  8  D2R  1  SL  3  RR 10
+
+patch 53  0x2E49
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  5  TL  69 fixed   KS 0  AR 21  AM 0  D1R 19  D2R  0  SL  5  RR  0
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 17  AM 0  D1R 14  D2R  0  SL  1  RR  8
+  op3  DT 0  MUL  2  TL  57 fixed   KS 0  AR 23  AM 0  D1R 16  D2R  0  SL  6  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 16  AM 0  D1R 15  D2R  0  SL  0  RR  9
+
+patch 54  0x2E62
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  2  TL  40 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op2  DT 0  MUL  2  TL   2 scaled  KS 0  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  8
+  op3  DT 5  MUL  4  TL  33 fixed   KS 0  AR 20  AM 0  D1R  3  D2R  2  SL 10  RR  2
+  op4  DT 3  MUL  2  TL  20 scaled  KS 0  AR 15  AM 0  D1R 10  D2R  2  SL 10  RR  8
+
+patch 55  0x2E7B
+  algorithm 6  feedback 0
+  op1  DT 0  MUL  2  TL  54 fixed   KS 0  AR 31  AM 0  D1R  8  D2R  1  SL  3  RR  3
+  op2  DT 0  MUL  1  TL  20 scaled  KS 0  AR 10  AM 0  D1R  8  D2R  1  SL  2  RR  6
+  op3  DT 0  MUL  1  TL   3 scaled  KS 0  AR 10  AM 0  D1R  8  D2R  0  SL  1  RR  7
+  op4  DT 0  MUL  1  TL   3 scaled  KS 0  AR 13  AM 0  D1R  8  D2R  0  SL  1  RR  6
+
+patch 56  0x2E94
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  1  TL  45 fixed   KS 1  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  2  TL  49 fixed   KS 0  AR 19  AM 0  D1R 11  D2R  0  SL  4  RR 11
+  op3  DT 0  MUL  4  TL  48 fixed   KS 1  AR 31  AM 0  D1R 15  D2R  0  SL  0  RR  9
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 19  AM 0  D1R 15  D2R  0  SL  0  RR  9
+
+patch 57  0x2EAD
+  algorithm 0  feedback 7
+  op1  DT 0  MUL  2  TL  44 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  1  SL  0  RR  3
+  op2  DT 0  MUL  2  TL  34 fixed   KS 0  AR 17  AM 0  D1R  0  D2R  1  SL  0  RR  3
+  op3  DT 0  MUL  2  TL  34 fixed   KS 0  AR 17  AM 0  D1R  0  D2R  1  SL  0  RR  3
+  op4  DT 0  MUL  1  TL   3 scaled  KS 0  AR 16  AM 0  D1R  2  D2R  1  SL  3  RR  8
+
+patch 58  0x2EC6
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  2  TL  35 fixed   KS 2  AR 14  AM 0  D1R  7  D2R  3  SL  1  RR  3
+  op2  DT 0  MUL  5  TL  35 fixed   KS 2  AR 14  AM 0  D1R  8  D2R  3  SL 15  RR  6
+  op3  DT 0  MUL  2  TL  40 fixed   KS 2  AR 15  AM 0  D1R  8  D2R  2  SL  1  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 18  AM 0  D1R  7  D2R  5  SL  0  RR  6
+
+patch 59  0x2EDF
+  algorithm 2  feedback 7
+  op1  DT 1  MUL  2  TL  32 fixed   KS 2  AR 14  AM 0  D1R  7  D2R  3  SL  1  RR  3
+  op2  DT 0  MUL  4  TL  35 fixed   KS 2  AR 14  AM 0  D1R  8  D2R  3  SL 15  RR  6
+  op3  DT 0  MUL  3  TL  42 fixed   KS 2  AR 15  AM 0  D1R  8  D2R  2  SL  5  RR  3
+  op4  DT 7  MUL  1  TL   0 scaled  KS 1  AR 18  AM 0  D1R  7  D2R  4  SL  0  RR  6
+
+patch 5A  0x2EF8
+  algorithm 2  feedback 7
+  op1  DT 3  MUL  1  TL  25 fixed   KS 3  AR 25  AM 0  D1R 11  D2R  0  SL  1  RR  3
+  op2  DT 3  MUL  9  TL  34 fixed   KS 3  AR 28  AM 0  D1R 12  D2R 12  SL  5  RR 11
+  op3  DT 3  MUL  2  TL  44 fixed   KS 1  AR 22  AM 0  D1R  0  D2R  0  SL  1  RR 11
+  op4  DT 3  MUL  4  TL   0 scaled  KS 1  AR 20  AM 0  D1R  6  D2R  0  SL  0  RR 11
+
+patch 5B  0x2F11
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  1  TL  24 fixed   KS 3  AR 22  AM 0  D1R  8  D2R  0  SL  3  RR  3
+  op2  DT 0  MUL  3  TL  24 fixed   KS 3  AR 22  AM 0  D1R  8  D2R  0  SL  3  RR  3
+  op3  DT 0  MUL  2  TL  64 fixed   KS 0  AR 22  AM 0  D1R 10  D2R  0  SL  1  RR  3
+  op4  DT 0  MUL  3  TL   0 scaled  KS 0  AR 17  AM 0  D1R  9  D2R  1  SL  0  RR  7
+
+patch 5C  0x2F2A
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  0  TL  31 fixed   KS 0  AR 21  AM 0  D1R 12  D2R  0  SL  0  RR  7
+  op2  DT 0  MUL  3  TL  27 fixed   KS 0  AR 19  AM 0  D1R 10  D2R  0  SL  0  RR  7
+  op3  DT 0  MUL  0  TL  45 fixed   KS 0  AR 22  AM 0  D1R 11  D2R  0  SL  0  RR  7
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 18  AM 0  D1R 11  D2R  0  SL  0  RR  8
+
+patch 5D  0x2F43
+  algorithm 0  feedback 7
+  op1  DT 0  MUL  0  TL  46 fixed   KS 0  AR 16  AM 0  D1R 23  D2R  0  SL  0  RR  6
+  op2  DT 0  MUL  1  TL  31 fixed   KS 0  AR 16  AM 0  D1R 31  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL  25 fixed   KS 0  AR 25  AM 0  D1R 31  D2R  0  SL  0  RR  7
+  op4  DT 0  MUL  2  TL   6 scaled  KS 0  AR 15  AM 0  D1R 31  D2R  0  SL  0  RR  9
+
+patch 5E  0x2F5C
+  algorithm 0  feedback 7
+  op1  DT 0  MUL  6  TL  32 fixed   KS 0  AR 21  AM 0  D1R 23  D2R  0  SL  8  RR  9
+  op2  DT 0  MUL  5  TL  34 fixed   KS 0  AR 30  AM 0  D1R 17  D2R  0  SL  2  RR  9
+  op3  DT 0  MUL  0  TL  23 fixed   KS 0  AR 16  AM 0  D1R  0  D2R  0  SL  0  RR  9
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 17  AM 0  D1R 15  D2R  0  SL  1  RR 10
+
+patch 5F  0x2F75
+  algorithm 0  feedback 7
+  op1  DT 3  MUL  5  TL  37 fixed   KS 0  AR 20  AM 0  D1R  5  D2R  0  SL  9  RR  9
+  op2  DT 0  MUL  5  TL  49 fixed   KS 0  AR 20  AM 0  D1R  8  D2R  0  SL  0  RR  9
+  op3  DT 1  MUL  0  TL  42 fixed   KS 0  AR 16  AM 0  D1R  2  D2R  0  SL  0  RR  9
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 14  AM 0  D1R  8  D2R  0  SL  1  RR  9
+
+patch 60  0x2F8E
+  algorithm 0  feedback 7
+  op1  DT 7  MUL  9  TL  34 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op2  DT 3  MUL  7  TL  39 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op3  DT 7  MUL  3  TL  31 fixed   KS 0  AR 15  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 14  AM 0  D1R  8  D2R  0  SL  1  RR  9
+
+patch 61  0x2FA7
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  5  TL  22 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op2  DT 7  MUL  6  TL  51 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op3  DT 0  MUL  1  TL  28 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op4  DT 0  MUL  1  TL   1 scaled  KS 0  AR 13  AM 0  D1R 31  D2R  0  SL  0  RR  9
+
+patch 62  0x2FC0
+  algorithm 0  feedback 6
+  op1  DT 0  MUL  5  TL  25 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  6
+  op2  DT 3  MUL  3  TL  51 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op3  DT 5  MUL  1  TL  28 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  0  RR  5
+  op4  DT 0  MUL  2  TL   1 scaled  KS 0  AR 13  AM 0  D1R 31  D2R  0  SL  0  RR  9
+
+patch 63  0x2FD9
+  algorithm 2  feedback 7
+  op1  DT 3  MUL  2  TL  34 fixed   KS 0  AR 20  AM 0  D1R 20  D2R  0  SL  5  RR 10
+  op2  DT 0  MUL  1  TL  34 fixed   KS 0  AR 20  AM 0  D1R 31  D2R 15  SL  0  RR 15
+  op3  DT 7  MUL  4  TL  62 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 18  AM 0  D1R  8  D2R  0  SL  1  RR 10
+
+patch 64  0x2FF2
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  2  TL  40 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  1  SL  6  RR  3
+  op2  DT 0  MUL  2  TL  50 fixed   KS 0  AR 24  AM 0  D1R 10  D2R  2  SL  2  RR  3
+  op3  DT 5  MUL  3  TL  56 fixed   KS 0  AR 31  AM 0  D1R  5  D2R  2  SL  2  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 16  AM 0  D1R  5  D2R  3  SL  5  RR  9
+
+patch 65  0x300B
+  algorithm 2  feedback 7
+  op1  DT 6  MUL  1  TL  27 fixed   KS 1  AR 29  AM 0  D1R  4  D2R  0  SL  1  RR  6
+  op2  DT 0  MUL  8  TL  39 fixed   KS 1  AR 29  AM 0  D1R 15  D2R  0  SL  5  RR  8
+  op3  DT 7  MUL  1  TL  37 fixed   KS 1  AR 29  AM 0  D1R 31  D2R  0  SL  0  RR  3
+  op4  DT 0  MUL  2  TL   1 scaled  KS 1  AR 16  AM 0  D1R 31  D2R  0  SL  0  RR 10
+
+patch 66  0x3024
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  0  TL  27 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  0  SL  0  RR  8
+  op2  DT 0  MUL  5  TL  71 fixed   KS 0  AR 31  AM 0  D1R  5  D2R  0  SL  0  RR  9
+  op3  DT 0  MUL  0  TL  31 fixed   KS 0  AR 30  AM 0  D1R  4  D2R  0  SL  1  RR  8
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 21  AM 0  D1R  3  D2R  0  SL  0  RR  9
+
+patch 67  0x303D
+  algorithm 0  feedback 7
+  op1  DT 7  MUL  8  TL  39 fixed   KS 1  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  6
+  op2  DT 3  MUL  3  TL  29 fixed   KS 1  AR 31  AM 0  D1R 10  D2R  0  SL 15  RR  9
+  op3  DT 7  MUL  3  TL  34 fixed   KS 0  AR 28  AM 0  D1R  6  D2R  0  SL 15  RR  8
+  op4  DT 3  MUL  1  TL   1 scaled  KS 1  AR 31  AM 0  D1R 18  D2R  8  SL  0  RR  8
+
+patch 68  0x3056
+  algorithm 0  feedback 7
+  op1  DT 0  MUL  5  TL  39 fixed   KS 0  AR 31  AM 0  D1R 16  D2R  3  SL 15  RR  3
+  op2  DT 0  MUL  7  TL  37 fixed   KS 0  AR 31  AM 0  D1R 16  D2R  3  SL 15  RR  3
+  op3  DT 0  MUL  2  TL  39 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  3  SL 15  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  1  SL 10  RR  8
+
+patch 69  0x306F
+  algorithm 2  feedback 0
+  op1  DT 3  MUL  7  TL  28 fixed   KS 1  AR 31  AM 0  D1R  7  D2R  3  SL  7  RR  2
+  op2  DT 7  MUL  9  TL  46 fixed   KS 1  AR  6  AM 0  D1R  8  D2R  6  SL  6  RR  5
+  op3  DT 0  MUL  1  TL  33 fixed   KS 1  AR 31  AM 0  D1R  2  D2R  2  SL  3  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R  5  D2R  5  SL  4  RR  3
+
+patch 6A  0x3088
+  algorithm 1  feedback 7
+  op1  DT 0  MUL  3  TL  24 fixed   KS 1  AR 31  AM 0  D1R 12  D2R  5  SL  3  RR  5
+  op2  DT 0  MUL 10  TL  31 fixed   KS 0  AR 31  AM 0  D1R 19  D2R 14  SL  2  RR  5
+  op3  DT 0  MUL  1  TL  42 fixed   KS 0  AR 31  AM 0  D1R 17  D2R  2  SL  2  RR  5
+  op4  DT 0  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R 31  D2R  8  SL  0  RR  6
+
+patch 6B  0x30A1
+  algorithm 6  feedback 7
+  op1  DT 0  MUL  1  TL  22 fixed   KS 2  AR 31  AM 0  D1R 14  D2R  0  SL 15  RR  2
+  op2  DT 0  MUL  1  TL   2 scaled  KS 1  AR 31  AM 0  D1R 11  D2R  0  SL 15  RR  5
+  op3  DT 0  MUL  1  TL   2 scaled  KS 1  AR 31  AM 0  D1R 12  D2R  0  SL 15  RR  5
+  op4  DT 0  MUL  1  TL   2 scaled  KS 2  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  5
+
+patch 6C  0x30BA
+  algorithm 1  feedback 7
+  op1  DT 0  MUL  2  TL  28 fixed   KS 1  AR 31  AM 0  D1R 10  D2R  4  SL  7  RR  0
+  op2  DT 0  MUL  1  TL  30 fixed   KS 2  AR 31  AM 0  D1R 10  D2R  4  SL  6  RR  0
+  op3  DT 0  MUL  2  TL  53 fixed   KS 1  AR 31  AM 0  D1R  8  D2R  4  SL  2  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 3  AR 16  AM 0  D1R  3  D2R  1  SL  4  RR  5
+
+patch 6D  0x30D3
+  algorithm 5  feedback 7
+  op1  DT 0  MUL  1  TL  26 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  2  RR  0
+  op2  DT 0  MUL  1  TL   4 scaled  KS 2  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  5
+  op3  DT 0  MUL  1  TL   4 scaled  KS 2  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  4
+  op4  DT 0  MUL  1  TL   4 scaled  KS 2  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  4
+
+patch 6E  0x30EC
+  algorithm 0  feedback 7
+  op1  DT 5  MUL  3  TL  30 fixed   KS 3  AR 31  AM 0  D1R  7  D2R  3  SL  2  RR  3
+  op2  DT 0  MUL  2  TL  30 fixed   KS 3  AR 31  AM 0  D1R  5  D2R  3  SL  1  RR  3
+  op3  DT 0  MUL  1  TL  30 fixed   KS 3  AR 31  AM 0  D1R  5  D2R  3  SL  2  RR  5
+  op4  DT 3  MUL  1  TL   0 scaled  KS 3  AR 31  AM 0  D1R 10  D2R  3  SL  2  RR  7
+
+patch 6F  0x3105
+  algorithm 2  feedback 7
+  op1  DT 5  MUL  3  TL  28 fixed   KS 2  AR 31  AM 0  D1R  5  D2R  3  SL  6  RR  3
+  op2  DT 0  MUL  4  TL  32 fixed   KS 3  AR 31  AM 0  D1R  5  D2R  2  SL  6  RR  3
+  op3  DT 1  MUL  1  TL  30 fixed   KS 2  AR 31  AM 0  D1R  3  D2R  3  SL  5  RR  4
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R 10  D2R  2  SL  7  RR  6
+
+patch 70  0x311E
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  2  TL  34 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  2  SL 15  RR  3
+  op2  DT 0  MUL  1  TL   8 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  3  RR 10
+  op3  DT 0  MUL  3  TL  29 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  2  SL 15  RR  3
+  op4  DT 0  MUL  1  TL   8 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  3  RR 10
+
+patch 71  0x3137
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  2  TL  30 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  2  SL 15  RR  3
+  op2  DT 0  MUL  2  TL   8 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  3  RR 10
+  op3  DT 3  MUL  3  TL  30 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  2  SL 15  RR  3
+  op4  DT 0  MUL  2  TL   8 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  3  RR 10
+
+patch 72  0x3150
+  algorithm 0  feedback 5
+  op1  DT 3  MUL  3  TL   8 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  0
+  op2  DT 3  MUL 15  TL  22 fixed   KS 0  AR 18  AM 0  D1R  1  D2R  1  SL  1  RR  9
+  op3  DT 1  MUL  7  TL  25 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  0
+  op4  DT 5  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 12  D2R  0  SL  1  RR  7
+
+patch 73  0x3169
+  algorithm 0  feedback 5
+  op1  DT 3  MUL  3  TL   8 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  0
+  op2  DT 3  MUL 15  TL  22 fixed   KS 0  AR 18  AM 0  D1R  1  D2R  1  SL  1  RR  7
+  op3  DT 1  MUL  7  TL  25 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  0
+  op4  DT 5  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 12  D2R  0  SL  1  RR  7
+
+patch 74  0x3182
+  algorithm 2  feedback 7
+  op1  DT 3  MUL  2  TL  26 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  1
+  op2  DT 3  MUL  3  TL  22 fixed   KS 0  AR 18  AM 0  D1R  2  D2R  1  SL  1  RR  9
+  op3  DT 1  MUL  4  TL  25 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  2  SL  1  RR  1
+  op4  DT 5  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  2  SL  1  RR  7
+
+patch 75  0x319B
+  algorithm 0  feedback 5
+  op1  DT 0  MUL  3  TL  20 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  0
+  op2  DT 3  MUL  6  TL  30 fixed   KS 0  AR 20  AM 0  D1R  1  D2R  1  SL  1  RR  0
+  op3  DT 3  MUL  4  TL  24 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  1  SL  1  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 12  D2R  7  SL  1  RR  7
+
+patch 76  0x31B4
+  algorithm 0  feedback 5
+  op1  DT 0  MUL  3  TL   5 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  1  RR  0
+  op2  DT 0  MUL 15  TL  38 fixed   KS 0  AR 25  AM 0  D1R  1  D2R  1  SL  1  RR  0
+  op3  DT 1  MUL  1  TL  27 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  3  RR  0
+  op4  DT 0  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R 14  D2R  1  SL  1  RR  7
+
+patch 77  0x31CD
+  algorithm 0  feedback 5
+  op1  DT 0  MUL  3  TL   7 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  1  RR  0
+  op2  DT 0  MUL 10  TL  38 fixed   KS 0  AR 25  AM 0  D1R  1  D2R  1  SL  1  RR  8
+  op3  DT 1  MUL  2  TL  27 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  3  RR  0
+  op4  DT 0  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R 14  D2R  1  SL  1  RR  7
+
+patch 78  0x31E6
+  algorithm 0  feedback 4
+  op1  DT 3  MUL  6  TL  25 fixed   KS 3  AR 31  AM 0  D1R  7  D2R  7  SL  2  RR  9
+  op2  DT 3  MUL  5  TL  55 fixed   KS 3  AR 31  AM 0  D1R  6  D2R  6  SL  1  RR  9
+  op3  DT 3  MUL  0  TL  19 fixed   KS 2  AR 31  AM 0  D1R  9  D2R  6  SL  1  RR  9
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R  6  D2R  8  SL 15  RR  9
+
+patch 79  0x31FF
+  algorithm 0  feedback 5
+  op1  DT 3  MUL  9  TL  23 fixed   KS 3  AR 31  AM 0  D1R 12  D2R  7  SL  2  RR  9
+  op2  DT 3  MUL  5  TL  50 fixed   KS 3  AR 31  AM 0  D1R  7  D2R  7  SL  1  RR  9
+  op3  DT 3  MUL  0  TL  20 fixed   KS 2  AR 31  AM 0  D1R 10  D2R  7  SL  1  RR  9
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R 10  D2R  9  SL 15  RR  9
+
+patch 7A  0x3218
+  algorithm 1  feedback 6
+  op1  DT 3  MUL  4  TL  23 fixed   KS 3  AR 31  AM 0  D1R 12  D2R  7  SL  2  RR  2
+  op2  DT 3  MUL  5  TL  50 fixed   KS 3  AR 31  AM 0  D1R  7  D2R  7  SL  1  RR  1
+  op3  DT 3  MUL  0  TL  20 fixed   KS 2  AR 31  AM 0  D1R 12  D2R  7  SL  1  RR  1
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R 11  D2R  9  SL 15  RR 15
+
+patch 7B  0x3231
+  algorithm 0  feedback 6
+  op1  DT 3  MUL  0  TL  20 fixed   KS 2  AR 30  AM 0  D1R 14  D2R  8  SL 11  RR  6
+  op2  DT 3  MUL  0  TL  50 fixed   KS 3  AR 15  AM 0  D1R 10  D2R  8  SL 11  RR  6
+  op3  DT 3  MUL  0  TL  20 fixed   KS 3  AR 28  AM 0  D1R  4  D2R  8  SL 11  RR  6
+  op4  DT 3  MUL  0  TL   0 scaled  KS 3  AR 28  AM 0  D1R  5  D2R  8  SL 11  RR  6
+
+patch 7C  0x324A
+  algorithm 0  feedback 3
+  op1  DT 3  MUL  7  TL  44 fixed   KS 2  AR 30  AM 0  D1R 13  D2R  8  SL 11  RR  6
+  op2  DT 3  MUL  0  TL  34 fixed   KS 3  AR 28  AM 0  D1R  6  D2R 10  SL 11  RR  6
+  op3  DT 3  MUL  0  TL  20 fixed   KS 0  AR 28  AM 0  D1R  4  D2R  3  SL  3  RR  6
+  op4  DT 3  MUL  1  TL   0 scaled  KS 2  AR 28  AM 0  D1R  1  D2R  5  SL  2  RR  6
+
+patch 7D  0x3263
+  algorithm 0  feedback 5
+  op1  DT 0  MUL  3  TL  30 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  1  SL 10  RR  0
+  op2  DT 5  MUL  0  TL  25 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  7
+  op3  DT 3  MUL  1  TL  22 fixed   KS 1  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 31  AM 0  D1R  2  D2R  3  SL  5  RR  6
+
+patch 7E  0x327C
+  algorithm 0  feedback 5
+  op1  DT 0  MUL  7  TL  30 fixed   KS 0  AR 31  AM 0  D1R 13  D2R  1  SL  3  RR  0
+  op2  DT 5  MUL  0  TL  22 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  7
+  op3  DT 3  MUL  0  TL  25 fixed   KS 1  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 20  AM 0  D1R  2  D2R  3  SL  5  RR  6
+
+patch 7F  0x3295
+  algorithm 0  feedback 5
+  op1  DT 5  MUL  2  TL  20 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  2  RR  0
+  op2  DT 3  MUL  5  TL  40 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  7
+  op3  DT 5  MUL  0  TL  21 fixed   KS 1  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  0
+  op4  DT 3  MUL  1  TL   0 scaled  KS 1  AR 20  AM 0  D1R  2  D2R  3  SL  5  RR  6
+
+patch 80  0x32AE
+  algorithm 1  feedback 7
+  op1  DT 0  MUL  1  TL  28 fixed   KS 0  AR 31  AM 0  D1R 16  D2R  7  SL 12  RR  8
+  op2  DT 7  MUL  1  TL  34 fixed   KS 1  AR 31  AM 0  D1R 17  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  0  TL  31 fixed   KS 1  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  8
+
+patch 81  0x32C7
+  algorithm 0  feedback 7
+  op1  DT 0  MUL  7  TL  34 fixed   KS 3  AR 31  AM 0  D1R  4  D2R  6  SL  0  RR  5
+  op2  DT 0  MUL  4  TL  34 fixed   KS 0  AR 31  AM 0  D1R 23  D2R  9  SL  0  RR  5
+  op3  DT 0  MUL  0  TL  14 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  4  SL  1  RR  5
+  op4  DT 0  MUL  1  TL   0 scaled  KS 3  AR 31  AM 0  D1R  0  D2R 27  SL 10  RR 12
+
+patch 82  0x32E0
+  algorithm 0  feedback 1
+  op1  DT 0  MUL 10  TL  36 fixed   KS 0  AR 31  AM 0  D1R 18  D2R  0  SL  2  RR  6
+  op2  DT 5  MUL  0  TL  45 fixed   KS 0  AR 31  AM 0  D1R 14  D2R  4  SL  2  RR  6
+  op3  DT 3  MUL  0  TL  19 fixed   KS 1  AR 31  AM 0  D1R 10  D2R  4  SL  2  RR  6
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 31  AM 0  D1R 10  D2R  3  SL  2  RR  6
+
+patch 83  0x32F9
+  algorithm 0  feedback 4
+  op1  DT 5  MUL 10  TL  20 fixed   KS 2  AR 31  AM 0  D1R 16  D2R 15  SL  5  RR  0
+  op2  DT 3  MUL  1  TL  43 fixed   KS 3  AR 24  AM 0  D1R 10  D2R  8  SL  5  RR  0
+  op3  DT 0  MUL  0  TL  23 fixed   KS 3  AR 28  AM 0  D1R  4  D2R  8  SL 11  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 3  AR 31  AM 0  D1R  4  D2R  8  SL 11  RR  6
+
+patch 84  0x3312
+  algorithm 0  feedback 3
+  op1  DT 0  MUL  7  TL  30 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  0  SL  5  RR  6
+  op2  DT 5  MUL  1  TL  45 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  4  SL  5  RR  0
+  op3  DT 3  MUL  0  TL  15 fixed   KS 1  AR 31  AM 0  D1R 12  D2R  4  SL  5  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R 10  D2R  3  SL  5  RR  6
+
+patch 85  0x332B
+  algorithm 2  feedback 7
+  op1  DT 5  MUL  1  TL  30 fixed   KS 0  AR 15  AM 0  D1R  8  D2R  3  SL  1  RR  3
+  op2  DT 0  MUL  4  TL  32 fixed   KS 0  AR 25  AM 0  D1R 11  D2R  3  SL  8  RR  3
+  op3  DT 3  MUL  0  TL  42 fixed   KS 0  AR 20  AM 0  D1R 10  D2R  3  SL  6  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 22  AM 0  D1R  5  D2R  5  SL  5  RR  7
+
+patch 86  0x3344
+  algorithm 1  feedback 7
+  op1  DT 0  MUL  2  TL  27 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 15
+  op2  DT 0  MUL  1  TL  50 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 15
+  op3  DT 0  MUL  2  TL  40 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 15
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  7
+
+patch 87  0x335D
+  algorithm 3  feedback 7
+  op1  DT 5  MUL  5  TL  30 fixed   KS 0  AR 20  AM 0  D1R  2  D2R  2  SL  2  RR  0
+  op2  DT 0  MUL  4  TL  40 fixed   KS 0  AR 15  AM 0  D1R 10  D2R  2  SL  2  RR  0
+  op3  DT 3  MUL  2  TL  40 fixed   KS 0  AR 20  AM 0  D1R  2  D2R  2  SL  2  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 11  AM 0  D1R  4  D2R  3  SL  2  RR  7
+
+patch 88  0x3376
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  7  TL  30 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  1  RR  3
+  op2  DT 5  MUL  4  TL  40 fixed   KS 0  AR 20  AM 0  D1R  2  D2R  1  SL  1  RR  3
+  op3  DT 3  MUL  2  TL  40 fixed   KS 1  AR 31  AM 0  D1R  3  D2R  2  SL  1  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 13  AM 0  D1R  4  D2R  3  SL  1  RR  7
+
+patch 89  0x338F
+  algorithm 7  feedback 4
+  op1  DT 0  MUL  2  TL   0 scaled  KS 0  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op2  DT 0  MUL  0  TL   5 scaled  KS 0  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op3  DT 5  MUL  1  TL   0 scaled  KS 0  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR  5
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR  5
+
+patch 8A  0x33A8
+  algorithm 1  feedback 4
+  op1  DT 0  MUL  2  TL  30 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  1  SL  2  RR  0
+  op2  DT 0  MUL  1  TL  20 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL  2  RR  0
+  op3  DT 5  MUL  1  TL  40 fixed   KS 0  AR 20  AM 0  D1R  4  D2R  3  SL  2  RR  0
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 18  AM 0  D1R  4  D2R  3  SL  2  RR  7
+
+patch 8B  0x33C1
+  algorithm 4  feedback 4
+  op1  DT 3  MUL  8  TL  30 fixed   KS 0  AR 31  AM 0  D1R  2  D2R  3  SL  2  RR  0
+  op2  DT 5  MUL  4  TL   0 scaled  KS 0  AR 31  AM 0  D1R  5  D2R  3  SL  2  RR  7
+  op3  DT 5  MUL  6  TL  30 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  3  SL  2  RR  0
+  op4  DT 3  MUL  3  TL   2 scaled  KS 0  AR 31  AM 0  D1R  5  D2R  3  SL  2  RR  7
+
+patch 8C  0x33DA
+  algorithm 2  feedback 4
+  op1  DT 3  MUL  2  TL  35 fixed   KS 0  AR 31  AM 0  D1R  7  D2R  1  SL  1  RR  2
+  op2  DT 0  MUL  4  TL  30 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL  4  RR  5
+  op3  DT 3  MUL  6  TL  40 fixed   KS 0  AR 31  AM 0  D1R  3  D2R  2  SL  4  RR  2
+  op4  DT 4  MUL  3  TL   0 scaled  KS 0  AR 15  AM 0  D1R  5  D2R  3  SL  3  RR  7
+
+patch 8D  0x33F3
+  algorithm 4  feedback 5
+  op1  DT 5  MUL  1  TL  22 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 5  MUL  4  TL   0 scaled  KS 0  AR 18  AM 0  D1R  5  D2R  0  SL  5  RR  7
+  op3  DT 3  MUL  2  TL  23 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 18  AM 0  D1R  5  D2R  0  SL  5  RR  7
+
+patch 8E  0x340C
+  algorithm 4  feedback 5
+  op1  DT 5  MUL  2  TL  25 fixed   KS 0  AR 31  AM 0  D1R  1  D2R  1  SL  1  RR  0
+  op2  DT 5  MUL  2  TL   0 scaled  KS 0  AR 15  AM 0  D1R  3  D2R  1  SL  2  RR  7
+  op3  DT 3  MUL  3  TL  23 fixed   KS 0  AR 31  AM 0  D1R  1  D2R  1  SL  1  RR  0
+  op4  DT 3  MUL  2  TL   5 scaled  KS 0  AR 15  AM 0  D1R  3  D2R  1  SL  2  RR  7
+
+patch 8F  0x3425
+  algorithm 4  feedback 2
+  op1  DT 5  MUL  2  TL  30 fixed   KS 0  AR 20  AM 0  D1R  1  D2R  1  SL  1  RR  0
+  op2  DT 5  MUL  1  TL   0 scaled  KS 0  AR 17  AM 0  D1R  3  D2R  1  SL  2  RR  7
+  op3  DT 3  MUL  3  TL  25 fixed   KS 0  AR 18  AM 0  D1R  2  D2R  1  SL  1  RR  0
+  op4  DT 3  MUL  1  TL   3 scaled  KS 1  AR 13  AM 0  D1R  8  D2R  1  SL  2  RR  7
+
+patch 90  0x343E
+  algorithm 3  feedback 7
+  op1  DT 7  MUL  2  TL  28 fixed   KS 0  AR 18  AM 0  D1R 14  D2R  0  SL  4  RR 10
+  op2  DT 3  MUL  1  TL  24 fixed   KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op3  DT 3  MUL  1  TL  29 fixed   KS 0  AR 18  AM 0  D1R 14  D2R  0  SL  5  RR 10
+  op4  DT 7  MUL  1  TL   0 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  1  SL  3  RR 10
+
+patch 91  0x3457
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  1  TL  26 fixed   KS 1  AR 18  AM 0  D1R  8  D2R  4  SL  1  RR  4
+  op2  DT 7  MUL  2  TL   0 scaled  KS 1  AR 19  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 7  MUL  0  TL  22 fixed   KS 1  AR 18  AM 0  D1R  8  D2R  4  SL  1  RR  4
+  op4  DT 3  MUL  0  TL   0 scaled  KS 1  AR 19  AM 0  D1R  0  D2R  0  SL  0  RR  6
+
+patch 92  0x3470
+  algorithm 4  feedback 6
+  op1  DT 3  MUL  2  TL  28 fixed   KS 0  AR 18  AM 0  D1R  6  D2R  1  SL  3  RR  7
+  op2  DT 3  MUL  2  TL   0 scaled  KS 0  AR 22  AM 0  D1R 14  D2R  1  SL 15  RR  9
+  op3  DT 7  MUL  3  TL  26 fixed   KS 0  AR 14  AM 0  D1R  6  D2R  1  SL  3  RR  7
+  op4  DT 7  MUL  3  TL   0 scaled  KS 0  AR 15  AM 0  D1R  6  D2R  1  SL  3  RR  9
+
+patch 93  0x3489
+  algorithm 4  feedback 0
+  op1  DT 1  MUL  1  TL   7 fixed   KS 0  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 20  AM 0  D1R 15  D2R  0  SL  1  RR 10
+  op3  DT 5  MUL  1  TL   7 fixed   KS 0  AR 18  AM 0  D1R  0  D2R  0  SL  0  RR 10
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 20  AM 0  D1R 15  D2R  0  SL  1  RR 10
+
+patch 94  0x34A2
+  algorithm 4  feedback 0
+  op1  DT 1  MUL  1  TL   7 fixed   KS 0  AR  8  AM 0  D1R  0  D2R 10  SL  0  RR 10
+  op2  DT 0  MUL  1  TL   9 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  0  RR 10
+  op3  DT 5  MUL  0  TL   7 fixed   KS 0  AR  8  AM 0  D1R  0  D2R 10  SL  0  RR 10
+  op4  DT 0  MUL  0  TL   9 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL  0  RR 10
+
+patch 95  0x34BB
+  algorithm 4  feedback 5
+  op1  DT 7  MUL  2  TL  21 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 7  MUL  8  TL   2 scaled  KS 0  AR 18  AM 0  D1R 10  D2R  0  SL  1  RR  6
+  op3  DT 3  MUL  4  TL  20 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 3  MUL  4  TL   2 scaled  KS 0  AR 18  AM 0  D1R 10  D2R  0  SL  1  RR  6
+
+patch 96  0x34D4
+  algorithm 1  feedback 3
+  op1  DT 6  MUL  0  TL  14 fixed   KS 0  AR 18  AM 0  D1R  7  D2R  5  SL  2  RR 12
+  op2  DT 5  MUL  9  TL  27 fixed   KS 0  AR  5  AM 0  D1R  5  D2R  5  SL  2  RR 12
+  op3  DT 2  MUL  1  TL  34 fixed   KS 0  AR 25  AM 0  D1R  2  D2R  0  SL  2  RR 12
+  op4  DT 2  MUL  2  TL   5 scaled  KS 0  AR 23  AM 0  D1R  3  D2R  0  SL  2  RR  9
+
+patch 97  0x34ED
+  algorithm 7  feedback 0
+  op1  DT 3  MUL  4  TL  17 scaled  KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op2  DT 3  MUL  1  TL  17 scaled  KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op3  DT 7  MUL  4  TL  17 scaled  KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op4  DT 7  MUL  1  TL  14 scaled  KS 0  AR 20  AM 0  D1R  0  D2R  0  SL  0  RR  6
+
+patch 98  0x3506
+  algorithm 4  feedback 6
+  op1  DT 0  MUL  1  TL  33 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 29  AM 0  D1R 25  D2R  0  SL  0  RR  6
+  op3  DT 1  MUL  3  TL  19 fixed   KS 0  AR 24  AM 0  D1R 22  D2R  2  SL  1  RR  5
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 25  AM 0  D1R 13  D2R  3  SL  1  RR  6
+
+patch 99  0x351F
+  algorithm 2  feedback 0
+  op1  DT 0  MUL  2  TL  25 fixed   KS 0  AR 31  AM 0  D1R 28  D2R  0  SL 15  RR  8
+  op2  DT 0  MUL 10  TL  40 fixed   KS 0  AR 31  AM 0  D1R 28  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  0  TL  10 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+
+patch 9A  0x3538
+  algorithm 4  feedback 7
+  op1  DT 0  MUL 10  TL   0 fixed   KS 0  AR 31  AM 0  D1R  0  D2R 27  SL  0  RR  8
+  op2  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 22  D2R  0  SL 10  RR  8
+  op3  DT 0  MUL  0  TL  10 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+
+patch 9B  0x3551
+  algorithm 4  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  0  SL  0  RR  8
+  op2  DT 0  MUL 15  TL  10 scaled  KS 0  AR 31  AM 0  D1R 25  D2R  5  SL 10  RR  8
+  op3  DT 0  MUL  0  TL  10 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR 15
+
+patch 9C  0x356A
+  algorithm 5  feedback 0
+  op1  DT 0  MUL  0  TL   7 fixed   KS 0  AR 31  AM 0  D1R 18  D2R 18  SL  1  RR 10
+  op2  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R 15  SL  5  RR 15
+  op3  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R 15  SL  5  RR 15
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R 15  SL  5  RR 15
+
+patch 9D  0x3583
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  2  TL   5 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 14  D2R 12  SL 14  RR 12
+  op3  DT 0  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 25  D2R  0  SL 15  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 16  D2R 15  SL 15  RR 10
+
+patch 9E  0x359C
+  algorithm 3  feedback 7
+  op1  DT 0  MUL 11  TL   0 fixed   KS 1  AR 31  AM 0  D1R  4  D2R  0  SL  0  RR  1
+  op2  DT 3  MUL  1  TL  24 fixed   KS 1  AR 31  AM 0  D1R 21  D2R  4  SL  6  RR  1
+  op3  DT 0  MUL  0  TL   0 fixed   KS 1  AR 31  AM 0  D1R 26  D2R  0  SL 15  RR 15
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 31  AM 0  D1R 11  D2R  0  SL 15  RR  7
+
+patch 9F  0x35B5
+  algorithm 4  feedback 7
+  op1  DT 0  MUL 15  TL   7 fixed   KS 0  AR 31  AM 0  D1R 23  D2R  0  SL  1  RR  8
+  op2  DT 0  MUL  0  TL   0 scaled  KS 0  AR 26  AM 0  D1R 17  D2R 15  SL  9  RR 12
+  op3  DT 0  MUL  0  TL  22 fixed   KS 0  AR 24  AM 0  D1R 26  D2R 20  SL  9  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 28  AM 0  D1R 14  D2R 16  SL  2  RR  9
+
+patch A0  0x35CE
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  0  TL  24 fixed   KS 0  AR 31  AM 0  D1R 23  D2R 23  SL 15  RR  6
+  op2  DT 0  MUL  0  TL  34 fixed   KS 0  AR 31  AM 0  D1R 23  D2R 23  SL 15  RR  6
+  op3  DT 0  MUL  0  TL   7 fixed   KS 0  AR 31  AM 0  D1R 20  D2R 20  SL 15  RR  3
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R 14  D2R 13  SL 15  RR  7
+
+patch A1  0x35E7
+  algorithm 3  feedback 7
+  op1  DT 0  MUL 11  TL   0 fixed   KS 1  AR 31  AM 0  D1R  4  D2R  0  SL  2  RR  1
+  op2  DT 3  MUL  1  TL  24 fixed   KS 1  AR 31  AM 0  D1R 21  D2R  4  SL  6  RR 15
+  op3  DT 0  MUL  0  TL   0 fixed   KS 1  AR 31  AM 0  D1R 26  D2R  0  SL 15  RR  7
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 31  AM 0  D1R 11  D2R  1  SL 15  RR  7
+
+patch A2  0x3600
+  algorithm 3  feedback 7
+  op1  DT 0  MUL 10  TL   0 fixed   KS 1  AR 31  AM 0  D1R  4  D2R  0  SL  0  RR  1
+  op2  DT 3  MUL  1  TL  15 fixed   KS 1  AR 31  AM 0  D1R 20  D2R  4  SL  6  RR  1
+  op3  DT 0  MUL  0  TL   0 fixed   KS 1  AR 31  AM 0  D1R 25  D2R  0  SL 15  RR 10
+  op4  DT 0  MUL  0  TL   0 scaled  KS 1  AR 31  AM 0  D1R 12  D2R  0  SL 15  RR  7
+
+patch A3  0x3619
+  algorithm 6  feedback 7
+  op1  DT 0  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  2  RR  0
+  op2  DT 0  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R 24  D2R 15  SL  9  RR  7
+  op3  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R 15  SL  0  RR  8
+  op4  DT 5  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R 15  SL  0  RR  8
+
+patch A4  0x3632
+  algorithm 6  feedback 7
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  2  RR  0
+  op2  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 20  D2R 15  SL  8  RR  7
+  op3  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R 16  SL  0  RR  8
+  op4  DT 5  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R 16  SL  0  RR  8
+
+patch A5  0x364B
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  8  TL   5 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  1  RR  0
+  op2  DT 0  MUL  4  TL   5 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  4  SL  1  RR  0
+  op3  DT 0  MUL 15  TL  80 fixed   KS 0  AR 31  AM 0  D1R 28  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL 12  TL  10 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  6  SL  0  RR  7
+
+patch A6  0x3664
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  2  TL   5 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  8  SL 10  RR  1
+  op2  DT 0  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  8  SL 10  RR  1
+  op3  DT 0  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  8  SL 10  RR  1
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 16  D2R 13  SL 10  RR  6
+
+patch A7  0x367D
+  algorithm 3  feedback 7
+  op1  DT 0  MUL  2  TL   5 fixed   KS 0  AR 26  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op2  DT 0  MUL  1  TL   0 fixed   KS 0  AR 26  AM 0  D1R  4  D2R  0  SL  0  RR  2
+  op3  DT 0  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 18  D2R  3  SL 10  RR  6
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 26  AM 0  D1R 18  D2R 10  SL 10  RR  8
+
+patch A8  0x3696
+  algorithm 2  feedback 7
+  op1  DT 0  MUL 10  TL   0 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  8  SL 10  RR  1
+  op2  DT 0  MUL  3  TL   0 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  8  SL 10  RR  1
+  op3  DT 0  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  8  SL 10  RR  1
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 16  D2R 13  SL 10  RR  6
+
+patch A9  0x36AF
+  algorithm 4  feedback 7
+  op1  DT 3  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R  5  D2R  7  SL  4  RR  3
+  op2  DT 6  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R 16  D2R 15  SL 14  RR  7
+  op3  DT 7  MUL  1  TL 127 fixed   KS 0  AR 31  AM 0  D1R 20  D2R 15  SL 15  RR  3
+  op4  DT 5  MUL  1  TL 127 scaled  KS 0  AR 31  AM 0  D1R 17  D2R 14  SL 13  RR  7
+
+patch AA  0x36C8
+  algorithm 4  feedback 5
+  op1  DT 0  MUL  5  TL  44 fixed   KS 1  AR 25  AM 0  D1R 23  D2R 23  SL  4  RR  7
+  op2  DT 0  MUL  1  TL   0 scaled  KS 1  AR 28  AM 0  D1R 22  D2R 17  SL  3  RR  5
+  op3  DT 0  MUL  5  TL  51 fixed   KS 1  AR 28  AM 0  D1R 14  D2R 11  SL  1  RR  5
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 28  AM 0  D1R 17  D2R 10  SL  3  RR  6
+
+patch AB  0x36E1
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  3  TL   5 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  1  RR  0
+  op2  DT 0  MUL  5  TL  15 scaled  KS 2  AR 31  AM 0  D1R 31  D2R  4  SL  1  RR  2
+  op3  DT 7  MUL  1  TL  14 fixed   KS 0  AR 25  AM 0  D1R 28  D2R  5  SL  3  RR  3
+  op4  DT 0  MUL  7  TL   4 scaled  KS 2  AR 31  AM 0  D1R 31  D2R  5  SL  7  RR  2
+
+patch AC  0x36FA
+  algorithm 0  feedback 5
+  op1  DT 2  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 21  D2R 19  SL  2  RR  6
+  op2  DT 6  MUL  8  TL  36 fixed   KS 0  AR 31  AM 0  D1R 21  D2R 12  SL  2  RR  6
+  op3  DT 3  MUL  7  TL  31 fixed   KS 0  AR 31  AM 0  D1R 21  D2R 13  SL  3  RR  6
+  op4  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R 19  D2R 16  SL  2  RR  9
+
+patch AD  0x3713
+  algorithm 6  feedback 5
+  op1  DT 0  MUL  3  TL  22 fixed   KS 0  AR 31  AM 0  D1R 17  D2R  0  SL 15  RR  8
+  op2  DT 0  MUL  1  TL   5 scaled  KS 0  AR 31  AM 0  D1R 16  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  2  TL   5 scaled  KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR  8
+  op4  DT 0  MUL  3  TL   5 scaled  KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR  8
+
+patch AE  0x372C
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL  34 fixed   KS 3  AR 25  AM 0  D1R 18  D2R 10  SL 15  RR  3
+  op2  DT 0  MUL  3  TL   7 fixed   KS 3  AR 31  AM 0  D1R 17  D2R  0  SL 15  RR  6
+  op3  DT 0  MUL  2  TL  39 fixed   KS 0  AR 31  AM 0  D1R 20  D2R 10  SL 15  RR  3
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R 13  SL 15  RR  8
+
+patch AF  0x3745
+  algorithm 0  feedback 7
+  op1  DT 0  MUL 15  TL  20 fixed   KS 0  AR 31  AM 0  D1R 14  D2R  0  SL 10  RR  3
+  op2  DT 0  MUL 10  TL   0 fixed   KS 0  AR 16  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op3  DT 0  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op4  DT 0  MUL 15  TL   0 scaled  KS 0  AR 20  AM 0  D1R 15  D2R 25  SL  1  RR 10
+
+patch B0  0x375E
+  algorithm 0  feedback 7
+  op1  DT 0  MUL  1  TL  44 fixed   KS 0  AR 31  AM 0  D1R 20  D2R  0  SL 15  RR  3
+  op2  DT 0  MUL  0  TL  34 fixed   KS 0  AR 31  AM 0  D1R 20  D2R  0  SL 15  RR  3
+  op3  DT 0  MUL  2  TL  30 fixed   KS 0  AR 31  AM 0  D1R 20  D2R  0  SL 15  RR  3
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 20  D2R  0  SL 15  RR 10
+
+patch B1  0x3777
+  algorithm 4  feedback 7
+  op1  DT 0  MUL 11  TL  32 fixed   KS 0  AR 31  AM 0  D1R 15  D2R 19  SL  2  RR  4
+  op2  DT 0  MUL  2  TL   0 scaled  KS 0  AR 30  AM 0  D1R 14  D2R 15  SL  0  RR  7
+  op3  DT 0  MUL 10  TL  27 fixed   KS 0  AR 31  AM 0  D1R 17  D2R 17  SL  1  RR  7
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R 16  D2R 14  SL  0  RR  8
+
+patch B2  0x3790
+  algorithm 4  feedback 4
+  op1  DT 0  MUL  1  TL  25 fixed   KS 0  AR 26  AM 0  D1R  4  D2R  1  SL  4  RR  1
+  op2  DT 3  MUL  1  TL  10 scaled  KS 2  AR 28  AM 0  D1R  6  D2R  4  SL  8  RR  2
+  op3  DT 3  MUL  1  TL  22 fixed   KS 2  AR 21  AM 0  D1R 14  D2R  0  SL  2  RR  0
+  op4  DT 7  MUL  1  TL  10 scaled  KS 2  AR 24  AM 0  D1R 24  D2R  3  SL  1  RR  1
+
+patch B3  0x37A9
+  algorithm 3  feedback 1
+  op1  DT 0  MUL  0  TL  23 fixed   KS 0  AR  6  AM 0  D1R 11  D2R  4  SL  0  RR  4
+  op2  DT 0  MUL  3  TL  22 fixed   KS 1  AR  3  AM 0  D1R  2  D2R  7  SL  3  RR  2
+  op3  DT 0  MUL  1  TL  34 fixed   KS 2  AR 31  AM 0  D1R  6  D2R  0  SL  2  RR  2
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R 21  D2R  6  SL  2  RR  4
+
+patch B4  0x37C2
+  algorithm 4  feedback 4
+  op1  DT 0  MUL  1  TL  25 fixed   KS 0  AR 26  AM 0  D1R  4  D2R  1  SL  4  RR  1
+  op2  DT 3  MUL  1  TL  10 scaled  KS 2  AR 28  AM 0  D1R  6  D2R  4  SL  8  RR  2
+  op3  DT 3  MUL  1  TL  22 fixed   KS 2  AR 21  AM 0  D1R 14  D2R  0  SL  2  RR  0
+  op4  DT 7  MUL  1  TL  10 scaled  KS 2  AR 24  AM 0  D1R 24  D2R  3  SL  1  RR  1
+
+patch B5  0x37DB
+  algorithm 6  feedback 2
+  op1  DT 5  MUL  5  TL  30 fixed   KS 0  AR 31  AM 0  D1R  5  D2R  5  SL  2  RR  5
+  op2  DT 5  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R  8  D2R  5  SL 15  RR  7
+  op3  DT 3  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R  6  D2R  7  SL  5  RR  7
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  8  D2R  5  SL  2  RR  5
+
+patch B6  0x37F4
+  algorithm 4  feedback 5
+  op1  DT 5  MUL  5  TL  20 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 3  MUL  3  TL   0 scaled  KS 0  AR 19  AM 0  D1R 13  D2R  4  SL  3  RR  8
+  op3  DT 5  MUL  7  TL  25 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  4  SL 10  RR  0
+  op4  DT 3  MUL  3  TL   0 scaled  KS 0  AR 16  AM 0  D1R 13  D2R  4  SL  8  RR  8
+
+patch B7  0x380D
+  algorithm 6  feedback 2
+  op1  DT 5  MUL 10  TL  15 fixed   KS 0  AR 31  AM 0  D1R  5  D2R  7  SL  2  RR  5
+  op2  DT 5  MUL  7  TL  20 scaled  KS 0  AR 31  AM 0  D1R  8  D2R  5  SL 10  RR  7
+  op3  DT 3  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R  6  D2R  7  SL  5  RR  7
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  5  SL  5  RR  5
+
+patch B8  0x3826
+  algorithm 6  feedback 7
+  op1  DT 3  MUL  7  TL  28 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  8  SL  0  RR  4
+  op2  DT 3  MUL  2  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R 10  SL  0  RR  7
+  op3  DT 5  MUL  2  TL   0 scaled  KS 0  AR 20  AM 0  D1R  0  D2R 10  SL  0  RR  7
+  op4  DT 5  MUL  2  TL   0 scaled  KS 0  AR 20  AM 0  D1R  0  D2R 10  SL  0  RR  7
+
+patch B9  0x383F
+  algorithm 6  feedback 2
+  op1  DT 5  MUL 10  TL  20 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  7  SL  2  RR  5
+  op2  DT 5  MUL  4  TL   5 scaled  KS 0  AR 31  AM 0  D1R  8  D2R 10  SL 10  RR  7
+  op3  DT 3  MUL 12  TL  10 scaled  KS 0  AR 31  AM 0  D1R 12  D2R  7  SL 10  RR  7
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  5  SL  5  RR  5
+
+patch BA  0x3858
+  algorithm 2  feedback 0
+  op1  DT 0  MUL 13  TL  30 fixed   KS 0  AR 31  AM 0  D1R 27  D2R  0  SL 15  RR  5
+  op2  DT 0  MUL  7  TL  41 fixed   KS 0  AR 31  AM 0  D1R 13  D2R  0  SL 15  RR  5
+  op3  DT 0  MUL  7  TL  41 fixed   KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR  4
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 12  D2R  0  SL 15  RR  6
+
+patch BB  0x3871
+  algorithm 7  feedback 3
+  op1  DT 3  MUL  3  TL   0 scaled  KS 0  AR 31  AM 0  D1R 13  D2R  1  SL 15  RR 11
+  op2  DT 3  MUL  6  TL   0 scaled  KS 0  AR 31  AM 0  D1R 18  D2R 14  SL  0  RR 10
+  op3  DT 7  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  1  SL  0  RR 10
+  op4  DT 3  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 31  D2R  1  SL  0  RR 10
+
+patch BC  0x388A
+  algorithm 6  feedback 7
+  op1  DT 3  MUL  4  TL  40 fixed   KS 1  AR 25  AM 0  D1R 15  D2R  2  SL 10  RR  7
+  op2  DT 0  MUL  0  TL   0 scaled  KS 3  AR 25  AM 0  D1R  4  D2R  2  SL 10  RR  2
+  op3  DT 5  MUL  5  TL  35 scaled  KS 1  AR 31  AM 0  D1R 15  D2R  5  SL 15  RR 10
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 28  AM 0  D1R 10  D2R  5  SL 15  RR  6
+
+patch BD  0x38A3
+  algorithm 2  feedback 0
+  op1  DT 0  MUL 13  TL  30 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  5
+  op2  DT 0  MUL  7  TL  41 fixed   KS 0  AR 31  AM 0  D1R  4  D2R  0  SL 15  RR  5
+  op3  DT 0  MUL  7  TL  41 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  4
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  0  SL 15  RR  6
+
+patch BE  0x38BC
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  5  TL  31 fixed   KS 1  AR 22  AM 0  D1R 14  D2R  9  SL  4  RR  6
+  op2  DT 0  MUL  1  TL   8 scaled  KS 1  AR 28  AM 0  D1R 17  D2R 10  SL  3  RR  5
+  op3  DT 0  MUL 10  TL  43 fixed   KS 1  AR 28  AM 0  D1R 17  D2R  6  SL  3  RR  6
+  op4  DT 0  MUL  1  TL   8 scaled  KS 1  AR 28  AM 0  D1R 17  D2R 10  SL  3  RR  5
+
+patch BF  0x38D5
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  6  TL  28 fixed   KS 1  AR 31  AM 0  D1R 22  D2R  9  SL  6  RR  9
+  op2  DT 0  MUL  1  TL   8 scaled  KS 2  AR 31  AM 0  D1R 31  D2R 15  SL  0  RR  9
+  op3  DT 0  MUL  7  TL  22 fixed   KS 2  AR 31  AM 0  D1R 22  D2R 22  SL 10  RR 12
+  op4  DT 0  MUL  4  TL   8 scaled  KS 1  AR 31  AM 0  D1R 31  D2R 17  SL  0  RR  8
+
+patch C0  0x38EE
+  algorithm 2  feedback 0
+  op1  DT 3  MUL 12  TL  45 fixed   KS 0  AR 31  AM 0  D1R 15  D2R 14  SL  5  RR 10
+  op2  DT 3  MUL  2  TL  45 fixed   KS 2  AR 24  AM 0  D1R 17  D2R  5  SL  0  RR  4
+  op3  DT 7  MUL  5  TL  47 fixed   KS 0  AR 31  AM 0  D1R 14  D2R  8  SL  6  RR  6
+  op4  DT 7  MUL  1  TL   0 scaled  KS 2  AR 31  AM 0  D1R 17  D2R  5  SL  0  RR  4
+
+patch C1  0x3907
+  algorithm 6  feedback 7
+  op1  DT 0  MUL  7  TL  38 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  7  SL 10  RR  5
+  op2  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R 12  D2R  0  SL  5  RR  7
+  op3  DT 6  MUL  1  TL   0 scaled  KS 0  AR 28  AM 0  D1R  4  D2R  0  SL  5  RR  7
+  op4  DT 2  MUL  1  TL   0 scaled  KS 0  AR 28  AM 0  D1R  4  D2R  2  SL  5  RR  5
+
+patch C2  0x3920
+  algorithm 6  feedback 6
+  op1  DT 5  MUL 10  TL  30 fixed   KS 0  AR 31  AM 0  D1R 10  D2R  7  SL 10  RR  5
+  op2  DT 3  MUL  2  TL  11 scaled  KS 0  AR 31  AM 0  D1R 13  D2R  0  SL  5  RR  7
+  op3  DT 7  MUL  1  TL   1 scaled  KS 1  AR 25  AM 0  D1R  6  D2R  2  SL  5  RR  5
+  op4  DT 1  MUL  1  TL   0 scaled  KS 0  AR 28  AM 0  D1R 10  D2R  2  SL  5  RR  5
+
+patch C3  0x3939
+  algorithm 4  feedback 4
+  op1  DT 3  MUL 14  TL  42 fixed   KS 0  AR 31  AM 0  D1R 15  D2R 14  SL  5  RR 10
+  op2  DT 3  MUL  1  TL   8 scaled  KS 2  AR 24  AM 0  D1R 17  D2R  5  SL  0  RR  4
+  op3  DT 7  MUL  6  TL  47 fixed   KS 0  AR 31  AM 0  D1R 14  D2R  8  SL  6  RR  6
+  op4  DT 7  MUL  1  TL   8 scaled  KS 2  AR 31  AM 0  D1R 17  D2R  5  SL  0  RR  4
+
+patch C4  0x3952
+  algorithm 4  feedback 6
+  op1  DT 0  MUL  6  TL  21 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL 15  TL   2 scaled  KS 0  AR 31  AM 0  D1R 11  D2R  5  SL 15  RR  9
+  op3  DT 0  MUL  4  TL  22 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL 14  TL   2 scaled  KS 0  AR 31  AM 0  D1R 11  D2R  6  SL 15  RR  9
+
+patch C5  0x396B
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  0  TL  39 fixed   KS 0  AR 29  AM 0  D1R 28  D2R  0  SL 15  RR  3
+  op2  DT 0  MUL  0  TL  15 fixed   KS 0  AR 31  AM 0  D1R 15  D2R 18  SL  3  RR  3
+  op3  DT 0  MUL  0  TL  43 fixed   KS 0  AR 31  AM 0  D1R 25  D2R 12  SL  0  RR  4
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 25  D2R 12  SL  0  RR  4
+
+patch C6  0x3984
+  algorithm 2  feedback 0
+  op1  DT 0  MUL  2  TL  25 fixed   KS 0  AR 31  AM 0  D1R 28  D2R  0  SL 15  RR  8
+  op2  DT 0  MUL 10  TL  40 fixed   KS 0  AR 31  AM 0  D1R 28  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  0  TL  10 fixed   KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  8
+
+patch C7  0x399D
+  algorithm 4  feedback 7
+  op1  DT 0  MUL 15  TL   7 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  1  RR  8
+  op2  DT 0  MUL  0  TL  57 scaled  KS 0  AR 31  AM 0  D1R 18  D2R 15  SL  9  RR  8
+  op3  DT 0  MUL  1  TL   0 fixed   KS 0  AR 31  AM 0  D1R 24  D2R 20  SL  9  RR  8
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 28  AM 0  D1R 14  D2R 16  SL  2  RR  9
+
+patch C8  0x39B6
+  algorithm 3  feedback 7
+  op1  DT 0  MUL 12  TL  13 fixed   KS 1  AR 31  AM 0  D1R  4  D2R  0  SL  0  RR  1
+  op2  DT 3  MUL  2  TL  40 fixed   KS 1  AR 30  AM 0  D1R  1  D2R  4  SL  6  RR  1
+  op3  DT 0  MUL  4  TL  30 fixed   KS 1  AR 30  AM 0  D1R 16  D2R  0  SL 15  RR 15
+  op4  DT 0  MUL  2  TL   7 scaled  KS 1  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  7
+
+patch C9  0x39CF
+  algorithm 4  feedback 5
+  op1  DT 7  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 28  D2R  0  SL  0  RR  6
+  op2  DT 7  MUL  2  TL   5 scaled  KS 1  AR 31  AM 0  D1R 25  D2R 17  SL  3  RR 10
+  op3  DT 0  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 25  D2R  0  SL  2  RR  8
+  op4  DT 0  MUL  7  TL   5 scaled  KS 0  AR 31  AM 0  D1R 25  D2R 19  SL  5  RR 12
+
+patch CA  0x39E8
+  algorithm 3  feedback 7
+  op1  DT 3  MUL  0  TL  24 fixed   KS 0  AR 30  AM 0  D1R 23  D2R 23  SL 15  RR  6
+  op2  DT 5  MUL  0  TL  34 fixed   KS 0  AR 31  AM 0  D1R 23  D2R 23  SL 15  RR  6
+  op3  DT 3  MUL  0  TL   7 fixed   KS 0  AR 31  AM 0  D1R 20  D2R 20  SL 15  RR  3
+  op4  DT 3  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R 14  D2R 13  SL 15  RR  7
+
+patch CB  0x3A01
+  algorithm 3  feedback 7
+  op1  DT 3  MUL 15  TL   2 fixed   KS 0  AR 31  AM 0  D1R 10  D2R 20  SL  1  RR 10
+  op2  DT 3  MUL  3  TL  40 fixed   KS 1  AR 31  AM 0  D1R 15  D2R 11  SL  3  RR  6
+  op3  DT 0  MUL  0  TL  30 fixed   KS 2  AR 31  AM 0  D1R 18  D2R 13  SL  3  RR  6
+  op4  DT 0  MUL  2  TL  15 scaled  KS 2  AR 31  AM 0  D1R 15  D2R 15  SL  2  RR  9
+
+patch CC  0x3A1A
+  algorithm 3  feedback 7
+  op1  DT 3  MUL 15  TL   2 fixed   KS 0  AR 31  AM 0  D1R 10  D2R 20  SL  1  RR 10
+  op2  DT 3  MUL  3  TL  40 fixed   KS 1  AR 31  AM 0  D1R 15  D2R 11  SL  3  RR  6
+  op3  DT 0  MUL  0  TL  30 fixed   KS 2  AR 31  AM 0  D1R 18  D2R 13  SL  3  RR  6
+  op4  DT 0  MUL  2  TL  15 scaled  KS 2  AR 31  AM 0  D1R 15  D2R 15  SL  2  RR  9
+
+patch CD  0x3A33
+  algorithm 4  feedback 7
+  op1  DT 3  MUL 15  TL  10 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  3  SL  2  RR  8
+  op2  DT 0  MUL  5  TL   0 scaled  KS 1  AR 31  AM 0  D1R 15  D2R 16  SL  3  RR 12
+  op3  DT 7  MUL  1  TL   0 fixed   KS 1  AR 31  AM 0  D1R 15  D2R 16  SL  3  RR 12
+  op4  DT 0  MUL 15  TL  10 scaled  KS 1  AR 31  AM 0  D1R 25  D2R 15  SL  8  RR  8
+
+patch CE  0x3A4C
+  algorithm 4  feedback 7
+  op1  DT 3  MUL 15  TL   0 fixed   KS 1  AR 31  AM 0  D1R  5  D2R  3  SL  2  RR  8
+  op2  DT 0  MUL  2  TL   0 scaled  KS 1  AR 31  AM 0  D1R 18  D2R 16  SL  3  RR  3
+  op3  DT 0  MUL  2  TL  10 fixed   KS 0  AR 31  AM 0  D1R 25  D2R  3  SL  8  RR  3
+  op4  DT 0  MUL  3  TL   0 scaled  KS 1  AR 31  AM 0  D1R 30  D2R 15  SL  8  RR  3
+
+patch CF  0x3A65
+  algorithm 4  feedback 5
+  op1  DT 3  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 26  D2R  0  SL  0  RR  6
+  op2  DT 4  MUL  2  TL   5 scaled  KS 0  AR 31  AM 0  D1R 20  D2R 17  SL  3  RR 10
+  op3  DT 4  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 24  D2R  0  SL  2  RR  8
+  op4  DT 3  MUL  7  TL   5 scaled  KS 0  AR 31  AM 0  D1R 20  D2R 19  SL  5  RR 12
+
+patch D0  0x3A7E
+  algorithm 4  feedback 4
+  op1  DT 3  MUL  3  TL  25 fixed   KS 1  AR 27  AM 0  D1R  4  D2R  1  SL 10  RR  6
+  op2  DT 4  MUL  1  TL   0 scaled  KS 1  AR 31  AM 0  D1R  8  D2R  1  SL 10  RR  7
+  op3  DT 7  MUL 14  TL  31 fixed   KS 1  AR 31  AM 0  D1R  7  D2R  1  SL 10  RR  4
+  op4  DT 7  MUL  4  TL   0 scaled  KS 1  AR 31  AM 0  D1R  9  D2R  1  SL 10  RR  4
+
+patch D1  0x3A97
+  algorithm 4  feedback 7
+  op1  DT 0  MUL  3  TL   9 fixed   KS 0  AR 31  AM 0  D1R 31  D2R  0  SL  1  RR  0
+  op2  DT 0  MUL  5  TL  31 scaled  KS 2  AR 31  AM 0  D1R 31  D2R  4  SL  1  RR  2
+  op3  DT 7  MUL  1  TL  14 fixed   KS 0  AR 25  AM 0  D1R 28  D2R  5  SL  3  RR  3
+  op4  DT 0  MUL  7  TL   4 scaled  KS 2  AR 31  AM 0  D1R 31  D2R  5  SL  7  RR  2
+
+patch D2  0x3AB0
+  algorithm 0  feedback 5
+  op1  DT 3  MUL  0  TL  15 fixed   KS 1  AR 30  AM 0  D1R 14  D2R  0  SL 11  RR  6
+  op2  DT 3  MUL  0  TL  55 fixed   KS 1  AR 26  AM 0  D1R 10  D2R  0  SL 11  RR  6
+  op3  DT 3  MUL  0  TL  22 fixed   KS 1  AR 28  AM 0  D1R  8  D2R  0  SL 11  RR  6
+  op4  DT 3  MUL  1  TL   4 scaled  KS 1  AR 28  AM 0  D1R  9  D2R  0  SL 11  RR  6
+
+patch D3  0x3AC9
+  algorithm 0  feedback 5
+  op1  DT 7  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 20  D2R  0  SL  0  RR  6
+  op2  DT 7  MUL 10  TL   5 fixed   KS 1  AR 31  AM 0  D1R 20  D2R 17  SL  3  RR 10
+  op3  DT 0  MUL 12  TL   0 fixed   KS 0  AR 31  AM 0  D1R 20  D2R  0  SL  2  RR  8
+  op4  DT 0  MUL  7  TL   0 scaled  KS 0  AR 31  AM 0  D1R 21  D2R 19  SL  5  RR 15
+
+patch D4  0x3AE2
+  algorithm 0  feedback 4
+  op1  DT 3  MUL  8  TL  16 fixed   KS 3  AR 31  AM 0  D1R  7  D2R  9  SL  2  RR  7
+  op2  DT 3  MUL  7  TL  60 fixed   KS 2  AR 31  AM 0  D1R  6  D2R  9  SL  1  RR  6
+  op3  DT 3  MUL  0  TL  12 fixed   KS 3  AR 31  AM 0  D1R  9  D2R  9  SL  1  RR  6
+  op4  DT 3  MUL  1  TL   0 scaled  KS 3  AR 31  AM 0  D1R  6  D2R  9  SL 15  RR  8
+
+patch D5  0x3AFB
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  1  TL  25 fixed   KS 2  AR 13  AM 0  D1R  6  D2R  2  SL  1  RR  8
+  op2  DT 2  MUL  3  TL  32 fixed   KS 1  AR 15  AM 0  D1R  8  D2R  0  SL  1  RR  8
+  op3  DT 0  MUL  1  TL  42 fixed   KS 0  AR 21  AM 0  D1R  7  D2R  0  SL  2  RR  8
+  op4  DT 1  MUL  1  TL   4 scaled  KS 1  AR 18  AM 0  D1R  4  D2R  0  SL  2  RR  8
+
+patch D6  0x3B14
+  algorithm 2  feedback 6
+  op1  DT 0  MUL  2  TL  50 fixed   KS 1  AR 17  AM 0  D1R  5  D2R  5  SL 15  RR  4
+  op2  DT 5  MUL  4  TL  35 fixed   KS 1  AR 17  AM 0  D1R  0  D2R  5  SL 15  RR  4
+  op3  DT 3  MUL  8  TL  25 fixed   KS 1  AR 17  AM 0  D1R  5  D2R  5  SL  9  RR  4
+  op4  DT 0  MUL  2  TL   0 scaled  KS 0  AR 17  AM 0  D1R  7  D2R  5  SL  0  RR  4
+
+patch D7  0x3B2D
+  algorithm 0  feedback 6
+  op1  DT 3  MUL  2  TL  20 fixed   KS 2  AR 30  AM 0  D1R 14  D2R  8  SL 11  RR  0
+  op2  DT 3  MUL  2  TL  50 fixed   KS 3  AR 24  AM 0  D1R 10  D2R  8  SL 11  RR  5
+  op3  DT 3  MUL  0  TL  20 fixed   KS 3  AR 28  AM 0  D1R  4  D2R  8  SL 11  RR  1
+  op4  DT 3  MUL  0  TL   0 scaled  KS 3  AR 28  AM 0  D1R  5  D2R 10  SL 15  RR 10
+
+patch D8  0x3B46
+  algorithm 0  feedback 0
+  op1  DT 3  MUL  2  TL  20 fixed   KS 2  AR 31  AM 0  D1R 13  D2R  8  SL 11  RR  0
+  op2  DT 3  MUL  2  TL  50 fixed   KS 3  AR 31  AM 0  D1R 10  D2R  8  SL 11  RR  5
+  op3  DT 3  MUL  0  TL  20 fixed   KS 3  AR 18  AM 0  D1R  4  D2R  8  SL 11  RR  0
+  op4  DT 3  MUL  0  TL   0 scaled  KS 3  AR 31  AM 0  D1R  5  D2R 10  SL 15  RR 10
+
+patch D9  0x3B5F
+  algorithm 3  feedback 7
+  op1  DT 0  MUL 12  TL  13 fixed   KS 1  AR 31  AM 0  D1R  4  D2R  0  SL  0  RR  1
+  op2  DT 3  MUL  2  TL  40 fixed   KS 1  AR 30  AM 0  D1R 14  D2R  4  SL  6  RR  1
+  op3  DT 0  MUL  4  TL  30 fixed   KS 1  AR 30  AM 0  D1R 15  D2R  0  SL 15  RR 15
+  op4  DT 0  MUL  2  TL   7 scaled  KS 1  AR 31  AM 0  D1R 15  D2R  0  SL 15  RR  7
+
+patch DA  0x3B78
+  algorithm 1  feedback 7
+  op1  DT 5  MUL  2  TL  25 fixed   KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR  0
+  op2  DT 7  MUL  1  TL  30 fixed   KS 0  AR 31  AM 0  D1R 17  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  0  TL  23 fixed   KS 0  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  8
+  op4  DT 3  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  8
+
+patch DB  0x3B91
+  algorithm 4  feedback 4
+  op1  DT 4  MUL 14  TL  25 fixed   KS 1  AR 27  AM 0  D1R  8  D2R  1  SL 10  RR  0
+  op2  DT 4  MUL  4  TL   0 scaled  KS 1  AR 31  AM 0  D1R  0  D2R  1  SL 10  RR  6
+  op3  DT 3  MUL 14  TL  31 fixed   KS 1  AR 31  AM 0  D1R  7  D2R  1  SL 10  RR  0
+  op4  DT 3  MUL  4  TL   0 scaled  KS 1  AR 31  AM 0  D1R  0  D2R  1  SL 10  RR  6
+
+patch DC  0x3BAA
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch DD  0x3BC3
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch DE  0x3BDC
+  algorithm 0  feedback 7
+  op1  DT 7  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  6
+  op2  DT 7  MUL  2  TL   5 fixed   KS 1  AR 31  AM 0  D1R  0  D2R 17  SL  3  RR 10
+  op3  DT 0  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  2  RR  8
+  op4  DT 0  MUL  0  TL  10 scaled  KS 0  AR 31  AM 0  D1R 10  D2R 20  SL  5  RR 15
+
+patch DF  0x3BF5
+  algorithm 0  feedback 7
+  op1  DT 7  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 25  D2R  0  SL  0  RR  6
+  op2  DT 7  MUL  2  TL   5 fixed   KS 1  AR 31  AM 0  D1R 25  D2R 17  SL  3  RR 10
+  op3  DT 0  MUL 15  TL   0 fixed   KS 0  AR 31  AM 0  D1R 25  D2R  0  SL  2  RR  8
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 30  D2R 20  SL  5  RR 15
+
+patch E0  0x3C0E
+  algorithm 4  feedback 4
+  op1  DT 7  MUL  4  TL  27 fixed   KS 0  AR 15  AM 0  D1R  1  D2R  0  SL 11  RR  0
+  op2  DT 0  MUL  2  TL   5 scaled  KS 0  AR 20  AM 0  D1R  7  D2R  3  SL  2  RR  7
+  op3  DT 3  MUL  4  TL  30 fixed   KS 0  AR 15  AM 0  D1R  1  D2R  0  SL 11  RR  0
+  op4  DT 0  MUL  2  TL   5 scaled  KS 0  AR 20  AM 0  D1R  5  D2R  3  SL  2  RR  7
+
+patch E1  0x3C27
+  algorithm 5  feedback 7
+  op1  DT 3  MUL  2  TL  25 fixed   KS 0  AR 30  AM 0  D1R 31  D2R  0  SL  2  RR  2
+  op2  DT 0  MUL  1  TL  17 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  0  SL  2  RR  7
+  op3  DT 7  MUL  2  TL  12 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  0  SL  2  RR  7
+  op4  DT 3  MUL  1  TL  12 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  0  SL  2  RR  7
+
+patch E2  0x3C40
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  1  TL  23 fixed   KS 1  AR 18  AM 0  D1R  8  D2R  4  SL  1  RR  4
+  op2  DT 7  MUL  3  TL   9 scaled  KS 1  AR 19  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 7  MUL  1  TL  14 fixed   KS 1  AR 18  AM 0  D1R  8  D2R  4  SL  1  RR  4
+  op4  DT 3  MUL  1  TL   9 scaled  KS 1  AR 19  AM 0  D1R  0  D2R  0  SL  0  RR  6
+
+patch E3  0x3C59
+  algorithm 4  feedback 6
+  op1  DT 7  MUL  4  TL  26 fixed   KS 0  AR 30  AM 0  D1R  1  D2R  0  SL 11  RR  0
+  op2  DT 0  MUL  2  TL   8 scaled  KS 0  AR 20  AM 0  D1R  7  D2R  3  SL  2  RR  7
+  op3  DT 3  MUL  2  TL  10 fixed   KS 0  AR 31  AM 0  D1R  1  D2R  0  SL 11  RR  0
+  op4  DT 0  MUL  4  TL   8 scaled  KS 0  AR 20  AM 0  D1R  5  D2R  3  SL  2  RR  7
+
+patch E4  0x3C72
+  algorithm 5  feedback 7
+  op1  DT 3  MUL  2  TL  30 fixed   KS 0  AR 30  AM 0  D1R  5  D2R  0  SL  2  RR  2
+  op2  DT 0  MUL  7  TL  17 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  0  SL  2  RR  7
+  op3  DT 7  MUL  4  TL  15 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  0  SL  2  RR  7
+  op4  DT 3  MUL  1  TL  15 scaled  KS 0  AR 20  AM 0  D1R  2  D2R  0  SL  2  RR  7
+
+patch E5  0x3C8B
+  algorithm 4  feedback 7
+  op1  DT 3  MUL  5  TL  20 fixed   KS 1  AR 31  AM 0  D1R  8  D2R  4  SL  1  RR  4
+  op2  DT 7  MUL  3  TL   9 scaled  KS 1  AR 28  AM 0  D1R  0  D2R  0  SL  0  RR  7
+  op3  DT 7  MUL  2  TL   4 fixed   KS 1  AR 31  AM 0  D1R  0  D2R  4  SL  1  RR  4
+  op4  DT 3  MUL  1  TL   9 scaled  KS 1  AR 28  AM 0  D1R  0  D2R  0  SL  0  RR  6
+
+patch E6  0x3CA4
+  algorithm 1  feedback 7
+  op1  DT 5  MUL  2  TL  25 fixed   KS 0  AR 31  AM 0  D1R 18  D2R  0  SL 15  RR  0
+  op2  DT 7  MUL  1  TL  30 fixed   KS 0  AR 31  AM 0  D1R 17  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  0  TL  23 fixed   KS 0  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  8
+  op4  DT 3  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R  9  D2R  0  SL 15  RR  8
+
+patch E7  0x3CBD
+  algorithm 1  feedback 7
+  op1  DT 5  MUL  2  TL  25 fixed   KS 0  AR 31  AM 1  D1R 18  D2R  0  SL 15  RR  0
+  op2  DT 7  MUL  2  TL  23 fixed   KS 0  AR 31  AM 1  D1R  9  D2R  0  SL 15  RR  8
+  op3  DT 0  MUL  0  TL  30 fixed   KS 0  AR 31  AM 1  D1R 17  D2R  0  SL 15  RR  8
+  op4  DT 3  MUL  0  TL   0 scaled  KS 0  AR 31  AM 1  D1R  9  D2R  0  SL 15  RR  8
+
+patch E8  0x3CD6
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  2  TL  20 fixed   KS 2  AR 14  AM 0  D1R 14  D2R  0  SL  1  RR  3
+  op2  DT 0  MUL  5  TL  40 fixed   KS 2  AR 14  AM 0  D1R 14  D2R  0  SL 15  RR 10
+  op3  DT 0  MUL  1  TL  10 fixed   KS 2  AR 13  AM 0  D1R 14  D2R  0  SL  1  RR  3
+  op4  DT 0  MUL  5  TL   0 scaled  KS 1  AR 19  AM 0  D1R  3  D2R  0  SL  0  RR 10
+
+patch E9  0x3CEF
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch EA  0x3D08
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch EB  0x3D21
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch EC  0x3D3A
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch ED  0x3D53
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch EE  0x3D6C
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch EF  0x3D85
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F0  0x3D9E
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F1  0x3DB7
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F2  0x3DD0
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F3  0x3DE9
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F4  0x3E02
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F5  0x3E1B
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F6  0x3E34
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F7  0x3E4D
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F8  0x3E66
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch F9  0x3E7F
+  algorithm 2  feedback 0
+  op1  DT 0  MUL 15  TL 120 fixed   KS 0  AR  5  AM 0  D1R 31  D2R  0  SL 10  RR  0
+  op2  DT 0  MUL 15  TL   0 fixed   KS 2  AR  5  AM 0  D1R 31  D2R  0  SL  0  RR  0
+  op3  DT 7  MUL 15  TL   0 fixed   KS 0  AR 10  AM 0  D1R 31  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL  10 scaled  KS 2  AR  5  AM 0  D1R 31  D2R  0  SL  0  RR  7
+
+patch FA  0x3E98
+  algorithm 2  feedback 7
+  op1  DT 0  MUL  2  TL  45 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  9
+  op2  DT 0  MUL  1  TL  50 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  9
+  op3  DT 0  MUL  2  TL  45 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  9
+  op4  DT 0  MUL  1  TL   0 scaled  KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR 10
+
+patch FB  0x3EB1
+  algorithm 2  feedback 3
+  op1  DT 3  MUL  3  TL  10 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  2
+  op2  DT 5  MUL 13  TL  25 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  3
+  op3  DT 1  MUL  4  TL  10 fixed   KS 0  AR 31  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 4  MUL  0  TL   0 scaled  KS 0  AR 31  AM 0  D1R 10  D2R  0  SL  3  RR  4
+
+patch FC  0x3ECA
+  algorithm 2  feedback 0
+  op1  DT 0  MUL 15  TL 120 fixed   KS 0  AR  5  AM 0  D1R 31  D2R  0  SL 10  RR  0
+  op2  DT 0  MUL 15  TL   0 fixed   KS 2  AR  5  AM 0  D1R 31  D2R  0  SL  0  RR  0
+  op3  DT 7  MUL  0  TL   0 fixed   KS 0  AR 10  AM 0  D1R 31  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL  20 scaled  KS 2  AR  5  AM 0  D1R 31  D2R  0  SL  0  RR  7
+
+patch FD  0x3EE3
+  algorithm 0  feedback 0
+  op1  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op2  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op3  DT 0  MUL  0  TL   0 fixed   KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+  op4  DT 0  MUL  0  TL   0 scaled  KS 0  AR  0  AM 0  D1R  0  D2R  0  SL  0  RR  0
+
+patch FE  0x3EFC
+  algorithm 3  feedback 4
+  op1  DT 1  MUL  8  TL  16 fixed   KS 2  AR 27  AM 0  D1R 11  D2R  0  SL 12  RR  0
+  op2  DT 5  MUL  1  TL  22 fixed   KS 3  AR 31  AM 0  D1R  9  D2R  1  SL  2  RR  0
+  op3  DT 0  MUL  2  TL  12 fixed   KS 1  AR 31  AM 0  D1R  7  D2R 11  SL  2  RR  0
+  op4  DT 0  MUL  1  TL   0 scaled  KS 1  AR 14  AM 0  D1R  8  D2R 13  SL 15  RR  5
+
+patch FF  0x3F15
+  algorithm 3  feedback 7
+  op1  DT 2  MUL  0  TL   8 fixed   KS 0  AR 22  AM 0  D1R 20  D2R  8  SL  1  RR  2
+  op2  DT 7  MUL  4  TL  56 fixed   KS 0  AR 17  AM 0  D1R 16  D2R  0  SL  1  RR  2
+  op3  DT 3  MUL  2  TL  34 fixed   KS 2  AR 12  AM 0  D1R  4  D2R  0  SL  1  RR  4
+  op4  DT 7  MUL  1  TL   0 scaled  KS 1  AR 15  AM 0  D1R  4  D2R  0  SL  1  RR  6
+
+======== drum_kits (003F2E, z80_drum_kits) ========
+# drum_kits: by program - F0 (drums N in the part templates), a pointer to the kit: 128 notes by MIDI
+# note number (not transposed; C4 = 60), 4 bytes each: step (the RF5C68 FD the sample plays at, in
+# 1/2048ths: 0x0800 its own rate, 0x0400 an octave down), pan (left and right levels 0-15), sample
+# (the pcm_sample_headers number, hex: the WAV assets/sound/samples/sample_NN.wav; none: FF, the
+# note is silent). 'none' alone is step 0x0400, pan L0 R0, no sample. The note before the colon is
+# a label: the notes go back in the order written.
+drums 0  0x3F34
+note   0 C-1 : none
+note   1 C#-1: none
+note   2 D-1 : none
+note   3 D#-1: none
+note   4 E-1 : none
+note   5 F-1 : none
+note   6 F#-1: none
+note   7 G-1 : none
+note   8 G#-1: none
+note   9 A-1 : none
+note  10 A#-1: none
+note  11 B-1 : none
+note  12 C0  : none
+note  13 C#0 : none
+note  14 D0  : none
+note  15 D#0 : none
+note  16 E0  : none
+note  17 F0  : none
+note  18 F#0 : none
+note  19 G0  : none
+note  20 G#0 : none
+note  21 A0  : none
+note  22 A#0 : none
+note  23 B0  : none
+note  24 C1  : none
+note  25 C#1 : none
+note  26 D1  : none
+note  27 D#1 : none
+note  28 E1  : step 0x0400  pan L15 R15  sample 07
+note  29 F1  : step 0x0400  pan L15 R15  sample 06
+note  30 F#1 : step 0x0400  pan L15 R15  sample 05
+note  31 G1  : step 0x0400  pan L15 R15  sample 09
+note  32 G#1 : step 0x0400  pan L6 R12   sample 0A
+note  33 A1  : step 0x0400  pan L15 R15  sample 0B
+note  34 A#1 : step 0x0400  pan L15 R15  sample 0C
+note  35 B1  : step 0x0400  pan L15 R15  sample 0D
+note  36 C2  : step 0x0400  pan L15 R15  sample 08
+note  37 C#2 : step 0x0400  pan L15 R15  sample 1B
+note  38 D2  : step 0x0400  pan L15 R14  sample 0E
+note  39 D#2 : step 0x0400  pan L12 R3   sample 1A
+note  40 E2  : step 0x0400  pan L15 R15  sample 11
+note  41 F2  : step 0x0400  pan L1 R15   sample 14
+note  42 F#2 : step 0x0400  pan L15 R15  sample 0F
+note  43 G2  : none
+note  44 G#2 : step 0x0400  pan L8 R10   sample 15
+note  45 A2  : step 0x0400  pan L13 R13  sample 12
+note  46 A#2 : step 0x0400  pan L8 R10   sample 16
+note  47 B2  : none
+note  48 C3  : step 0x0400  pan L15 R1   sample 13
+note  49 C#3 : step 0x0400  pan L3 R12   sample 1F
+note  50 D3  : step 0x0400  pan L3 R15   sample 18
+note  51 D#3 : step 0x0400  pan L15 R3   sample 17
+note  52 E3  : step 0x0400  pan L12 R8   sample 19
+note  53 F3  : step 0x0400  pan L5 R15   sample 10
+note  54 F#3 : step 0x0400  pan L15 R5   sample 1E
+note  55 G3  : step 0x0400  pan L12 R6   sample 1C
+note  56 G#3 : step 0x0400  pan L5 R12   sample 1D
+note  57 A3  : step 0x0400  pan L15 R15  sample 20
+note  58 A#3 : none
+note  59 B3  : none
+note  60 C4  : step 0x0400  pan L10 R10  sample 00
+note  61 C#4 : step 0x0400  pan L15 R0   sample 01
+note  62 D4  : step 0x0400  pan L15 R15  sample 02
+note  63 D#4 : step 0x0400  pan L0 R15   sample 03
+note  64 E4  : step 0x0400  pan L12 R12  sample 04
+note  65 F4  : none
+note  66 F#4 : step 0x0400  pan L15 R15  sample 25
+note  67 G4  : step 0x0400  pan L12 R5   sample 26
+note  68 G#4 : step 0x0400  pan L15 R15  sample 27
+note  69 A4  : step 0x0400  pan L12 R3   sample 28
+note  70 A#4 : step 0x0400  pan L3 R12   sample 29
+note  71 B4  : none
+note  72 C5  : step 0x0400  pan L12 R5   sample 2D
+note  73 C#5 : step 0x0400  pan L15 R6   sample 2E
+note  74 D5  : step 0x0400  pan L6 R15   sample 2F
+note  75 D#5 : step 0x0400  pan L4 R13   sample AB
+note  76 E5  : step 0x0400  pan L15 R15  sample AC
+note  77 F5  : step 0x0400  pan L15 R12  sample AD
+note  78 F#5 : step 0x0400  pan L12 R15  sample AE
+note  79 G5  : none
+note  80 G#5 : none
+note  81 A5  : none
+note  82 A#5 : none
+note  83 B5  : none
+note  84 C6  : none
+note  85 C#6 : none
+note  86 D6  : none
+note  87 D#6 : none
+note  88 E6  : none
+note  89 F6  : none
+note  90 F#6 : none
+note  91 G6  : none
+note  92 G#6 : none
+note  93 A6  : none
+note  94 A#6 : none
+note  95 B6  : none
+note  96 C7  : none
+note  97 C#7 : none
+note  98 D7  : none
+note  99 D#7 : none
+note 100 E7  : none
+note 101 F7  : none
+note 102 F#7 : none
+note 103 G7  : none
+note 104 G#7 : none
+note 105 A7  : none
+note 106 A#7 : none
+note 107 B7  : none
+note 108 C8  : none
+note 109 C#8 : none
+note 110 D8  : none
+note 111 D#8 : none
+note 112 E8  : none
+note 113 F8  : none
+note 114 F#8 : none
+note 115 G8  : none
+note 116 G#8 : none
+note 117 A8  : none
+note 118 A#8 : none
+note 119 B8  : none
+note 120 C9  : none
+note 121 C#9 : none
+note 122 D9  : none
+note 123 D#9 : none
+note 124 E9  : none
+note 125 F9  : none
+note 126 F#9 : none
+note 127 G9  : none
+
+drums 1  0x4134
+note   0 C-1 : step 0x0400  pan L15 R15  sample 30
+note   1 C#-1: step 0x0400  pan L15 R15  sample 31
+note   2 D-1 : step 0x0400  pan L15 R15  sample 32
+note   3 D#-1: step 0x0400  pan L15 R15  sample 33
+note   4 E-1 : step 0x0400  pan L15 R15  sample 34
+note   5 F-1 : step 0x0400  pan L15 R15  sample 35
+note   6 F#-1: step 0x0400  pan L15 R15  sample 36
+note   7 G-1 : step 0x0400  pan L15 R15  sample 37
+note   8 G#-1: step 0x0400  pan L15 R15  sample 38
+note   9 A-1 : step 0x0400  pan L15 R15  sample 39
+note  10 A#-1: step 0x0400  pan L15 R15  sample 3A
+note  11 B-1 : step 0x0400  pan L15 R15  sample 3B
+note  12 C0  : step 0x0400  pan L15 R15  sample 3C
+note  13 C#0 : step 0x0400  pan L15 R15  sample 3D
+note  14 D0  : step 0x0400  pan L15 R15  sample 3E
+note  15 D#0 : step 0x0400  pan L15 R15  sample 3F
+note  16 E0  : step 0x0400  pan L15 R15  sample 40
+note  17 F0  : step 0x0400  pan L15 R15  sample 41
+note  18 F#0 : step 0x0400  pan L15 R15  sample 42
+note  19 G0  : step 0x0400  pan L15 R15  sample 43
+note  20 G#0 : step 0x0400  pan L15 R15  sample 44
+note  21 A0  : step 0x0400  pan L15 R15  sample 45
+note  22 A#0 : step 0x0400  pan L15 R15  sample 46
+note  23 B0  : step 0x0400  pan L15 R15  sample 47
+note  24 C1  : step 0x0400  pan L15 R15  sample 48
+note  25 C#1 : step 0x0400  pan L15 R15  sample 49
+note  26 D1  : step 0x0400  pan L15 R15  sample 4A
+note  27 D#1 : step 0x0400  pan L15 R15  sample 4B
+note  28 E1  : step 0x0400  pan L15 R15  sample 4C
+note  29 F1  : step 0x0400  pan L15 R15  sample 4D
+note  30 F#1 : step 0x0400  pan L15 R15  sample 4E
+note  31 G1  : step 0x0400  pan L15 R15  sample 4F
+note  32 G#1 : step 0x02C0  pan L15 R15  sample 50
+note  33 A1  : step 0x0400  pan L15 R15  sample 51
+note  34 A#1 : step 0x0400  pan L15 R15  sample 52
+note  35 B1  : step 0x0400  pan L15 R15  sample 53
+note  36 C2  : step 0x0400  pan L15 R15  sample 54
+note  37 C#2 : step 0x0400  pan L15 R15  sample 55
+note  38 D2  : step 0x0400  pan L15 R15  sample 56
+note  39 D#2 : step 0x0400  pan L15 R15  sample 57
+note  40 E2  : step 0x0400  pan L15 R15  sample 58
+note  41 F2  : step 0x0400  pan L15 R15  sample 59
+note  42 F#2 : step 0x0400  pan L15 R15  sample 5A
+note  43 G2  : step 0x0400  pan L15 R15  sample 5B
+note  44 G#2 : step 0x0400  pan L15 R15  sample 5C
+note  45 A2  : step 0x0950  pan L15 R15  sample 5D
+note  46 A#2 : step 0x0800  pan L15 R15  sample 5E
+note  47 B2  : none
+note  48 C3  : none
+note  49 C#3 : none
+note  50 D3  : none
+note  51 D#3 : none
+note  52 E3  : none
+note  53 F3  : none
+note  54 F#3 : none
+note  55 G3  : none
+note  56 G#3 : none
+note  57 A3  : none
+note  58 A#3 : none
+note  59 B3  : none
+note  60 C4  : none
+note  61 C#4 : none
+note  62 D4  : none
+note  63 D#4 : none
+note  64 E4  : none
+note  65 F4  : none
+note  66 F#4 : none
+note  67 G4  : none
+note  68 G#4 : none
+note  69 A4  : none
+note  70 A#4 : none
+note  71 B4  : none
+note  72 C5  : none
+note  73 C#5 : none
+note  74 D5  : none
+note  75 D#5 : none
+note  76 E5  : none
+note  77 F5  : none
+note  78 F#5 : none
+note  79 G5  : none
+note  80 G#5 : none
+note  81 A5  : none
+note  82 A#5 : none
+note  83 B5  : none
+note  84 C6  : none
+note  85 C#6 : none
+note  86 D6  : none
+note  87 D#6 : none
+note  88 E6  : none
+note  89 F6  : none
+note  90 F#6 : none
+note  91 G6  : none
+note  92 G#6 : none
+note  93 A6  : none
+note  94 A#6 : none
+note  95 B6  : none
+note  96 C7  : none
+note  97 C#7 : none
+note  98 D7  : none
+note  99 D#7 : none
+note 100 E7  : none
+note 101 F7  : none
+note 102 F#7 : none
+note 103 G7  : none
+note 104 G#7 : none
+note 105 A7  : none
+note 106 A#7 : none
+note 107 B7  : none
+note 108 C8  : none
+note 109 C#8 : none
+note 110 D8  : none
+note 111 D#8 : none
+note 112 E8  : none
+note 113 F8  : none
+note 114 F#8 : none
+note 115 G8  : none
+note 116 G#8 : none
+note 117 A8  : none
+note 118 A#8 : none
+note 119 B8  : none
+note 120 C9  : none
+note 121 C#9 : none
+note 122 D9  : none
+note 123 D#9 : none
+note 124 E9  : none
+note 125 F9  : none
+note 126 F#9 : none
+note 127 G9  : none
+
+drums 2  0x4334
+note   0 C-1 : step 0x02A0  pan L15 R15  sample 5F
+note   1 C#-1: step 0x02A0  pan L15 R15  sample 60
+note   2 D-1 : step 0x02A0  pan L15 R15  sample 61
+note   3 D#-1: step 0x02A0  pan L15 R15  sample 62
+note   4 E-1 : step 0x02A0  pan L15 R15  sample 63
+note   5 F-1 : step 0x02A0  pan L15 R15  sample 64
+note   6 F#-1: step 0x02A0  pan L15 R15  sample 65
+note   7 G-1 : step 0x02A0  pan L15 R15  sample 66
+note   8 G#-1: step 0x02A0  pan L15 R15  sample 67
+note   9 A-1 : step 0x02A0  pan L15 R15  sample 68
+note  10 A#-1: step 0x02A0  pan L15 R15  sample 69
+note  11 B-1 : step 0x02A0  pan L15 R15  sample 6A
+note  12 C0  : step 0x02A0  pan L15 R15  sample 6B
+note  13 C#0 : step 0x02A0  pan L15 R15  sample 6C
+note  14 D0  : step 0x02A0  pan L15 R15  sample 6D
+note  15 D#0 : step 0x02A0  pan L15 R15  sample 6E
+note  16 E0  : step 0x02A0  pan L15 R15  sample 6F
+note  17 F0  : step 0x02A0  pan L15 R15  sample 70
+note  18 F#0 : step 0x02A0  pan L15 R15  sample 71
+note  19 G0  : step 0x02A0  pan L15 R15  sample 72
+note  20 G#0 : step 0x02A0  pan L15 R15  sample 73
+note  21 A0  : step 0x02A0  pan L15 R15  sample 74
+note  22 A#0 : step 0x02A0  pan L15 R15  sample 75
+note  23 B0  : step 0x02A0  pan L15 R15  sample 76
+note  24 C1  : step 0x02A0  pan L15 R15  sample 77
+note  25 C#1 : step 0x02A0  pan L15 R15  sample 78
+note  26 D1  : step 0x02A0  pan L15 R15  sample 79
+note  27 D#1 : step 0x02A0  pan L15 R15  sample 7A
+note  28 E1  : step 0x02A0  pan L15 R15  sample 7B
+note  29 F1  : step 0x02A0  pan L15 R15  sample 7C
+note  30 F#1 : step 0x02A0  pan L15 R15  sample 7D
+note  31 G1  : step 0x02A0  pan L15 R15  sample 7E
+note  32 G#1 : step 0x02A0  pan L15 R15  sample 7F
+note  33 A1  : step 0x02A0  pan L15 R15  sample 80
+note  34 A#1 : step 0x02A0  pan L15 R15  sample 81
+note  35 B1  : step 0x02A0  pan L15 R15  sample 82
+note  36 C2  : step 0x02A0  pan L15 R15  sample 83
+note  37 C#2 : step 0x02A0  pan L15 R15  sample 84
+note  38 D2  : step 0x02A0  pan L15 R15  sample 85
+note  39 D#2 : step 0x02A0  pan L15 R15  sample 86
+note  40 E2  : step 0x02A0  pan L15 R15  sample 87
+note  41 F2  : step 0x02A0  pan L15 R15  sample 88
+note  42 F#2 : step 0x02A0  pan L15 R15  sample 89
+note  43 G2  : step 0x02A0  pan L15 R15  sample 8A
+note  44 G#2 : step 0x02A0  pan L15 R15  sample 8B
+note  45 A2  : step 0x02A0  pan L15 R15  sample 8C
+note  46 A#2 : step 0x02A0  pan L15 R15  sample 8D
+note  47 B2  : step 0x02A0  pan L15 R15  sample 8E
+note  48 C3  : step 0x02A0  pan L15 R15  sample 8F
+note  49 C#3 : step 0x02A0  pan L15 R15  sample 90
+note  50 D3  : step 0x02A0  pan L15 R15  sample 91
+note  51 D#3 : step 0x02A0  pan L15 R15  sample 92
+note  52 E3  : step 0x02A0  pan L15 R15  sample 93
+note  53 F3  : step 0x02A0  pan L15 R15  sample 94
+note  54 F#3 : step 0x02A0  pan L15 R15  sample 95
+note  55 G3  : step 0x02A0  pan L15 R15  sample 96
+note  56 G#3 : step 0x02A0  pan L15 R15  sample 97
+note  57 A3  : step 0x02A0  pan L15 R15  sample 98
+note  58 A#3 : step 0x02A0  pan L15 R15  sample 99
+note  59 B3  : step 0x02A0  pan L15 R15  sample 9A
+note  60 C4  : step 0x02A0  pan L15 R15  sample 9B
+note  61 C#4 : step 0x02A0  pan L15 R15  sample 9C
+note  62 D4  : step 0x02A0  pan L15 R15  sample 9D
+note  63 D#4 : step 0x02A0  pan L15 R15  sample 9E
+note  64 E4  : step 0x02A0  pan L15 R15  sample 9F
+note  65 F4  : step 0x02A0  pan L15 R15  sample A0
+note  66 F#4 : step 0x02A0  pan L15 R15  sample A1
+note  67 G4  : step 0x02A0  pan L15 R15  sample A2
+note  68 G#4 : step 0x02A0  pan L15 R15  sample A3
+note  69 A4  : step 0x02A0  pan L15 R15  sample A4
+note  70 A#4 : step 0x02A0  pan L15 R15  sample A5
+note  71 B4  : step 0x02A0  pan L15 R15  sample A6
+note  72 C5  : step 0x02A0  pan L15 R15  sample A7
+note  73 C#5 : step 0x02A0  pan L15 R15  sample A8
+note  74 D5  : step 0x02A0  pan L15 R15  sample A9
+note  75 D#5 : step 0x02A0  pan L15 R15  sample AA
+note  76 E5  : none
+note  77 F5  : none
+note  78 F#5 : none
+note  79 G5  : none
+note  80 G#5 : none
+note  81 A5  : none
+note  82 A#5 : none
+note  83 B5  : none
+note  84 C6  : none
+note  85 C#6 : none
+note  86 D6  : none
+note  87 D#6 : none
+note  88 E6  : none
+note  89 F6  : none
+note  90 F#6 : none
+note  91 G6  : none
+note  92 G#6 : none
+note  93 A6  : none
+note  94 A#6 : none
+note  95 B6  : none
+note  96 C7  : none
+note  97 C#7 : none
+note  98 D7  : none
+note  99 D#7 : none
+note 100 E7  : none
+note 101 F7  : none
+note 102 F#7 : none
+note 103 G7  : none
+note 104 G#7 : none
+note 105 A7  : none
+note 106 A#7 : none
+note 107 B7  : none
+note 108 C8  : none
+note 109 C#8 : none
+note 110 D8  : none
+note 111 D#8 : none
+note 112 E8  : none
+note 113 F8  : none
+note 114 F#8 : none
+note 115 G8  : none
+note 116 G#8 : none
+note 117 A8  : none
+note 118 A#8 : none
+note 119 B8  : none
+note 120 C9  : none
+note 121 C#9 : none
+note 122 D9  : none
+note 123 D#9 : none
+note 124 E9  : none
+note 125 F9  : none
+note 126 F#9 : none
+note 127 G9  : none
+
+======== vibrato_presets (0045E2, z80_vibrato_presets) ========
+# vibrato_presets: by CC 11's value (a channel's preset; at note on 0 means no vibrato), a pointer to
+# the 7 bytes copied to an FM voice's vibrato (step_fm_vibrato runs it, one voice a main loop pass):
+# delay (the voice's turns before it starts), wait (turns between steps), depth (how far the
+# F-number swings from the note's, 0-2047: byte 3, and bits 0-2 of byte 2), range (the rest of byte
+# 2: bits 4-6, uncertain, how many blocks the swing may cross; its high nibble is also added to
+# phase at note on), rise and fall (F-number units a step going up and down), phase (bit 0: going
+# down; bits 4-6 what range gets back at each turn).
+preset 0  0x45F8
+delay   5  wait   2  depth   64  range 0x00  rise   2  fall   2  phase 0x01
+
+preset 1  0x45FF
+delay   5  wait   2  depth  128  range 0x00  rise   4  fall   4  phase 0x00
+
+preset 2  0x4606
+delay   5  wait   1  depth  273  range 0xF0  rise   3  fall   3  phase 0x01
+
+preset 3  0x460D
+delay   5  wait   5  depth  257  range 0x10  rise 255  fall   1  phase 0x01
+
+preset 4  0x4614
+delay   5  wait  48  depth  288  range 0x10  rise  64  fall 127  phase 0x01
+
+preset 5  0x461B
+delay   5  wait  48  depth  277  range 0x10  rise   3  fall 134  phase 0x01
+
+preset 6  0x4622
+delay 255  wait  48  depth   21  range 0x00  rise   2  fall   2  phase 0x01
+
+preset 7  0x4629
+delay  32  wait  48  depth    1  range 0x98  rise  80  fall   2  phase 0x01
+
+preset 8  0x4630
+delay   5  wait  48  depth   21  range 0x30  rise 255  fall 255  phase 0x01
+
+preset 9  0x4637
+delay   5  wait   1  depth 1301  range 0x30  rise   6  fall  32  phase 0x00
+
+preset 10  0x463E
+delay 255  wait 255  depth 2047  range 0xF8  rise 255  fall 255  phase 0x01
+
+======== pcm_sample_headers (006429, z80_pcm_sample_headers) ========
+# pcm_sample_headers: by sample number (hex: the number instruments and drum kits give), a pointer to
+# the sample's 6-byte header; the headers follow in the order they lie in the ROM, each under the
+# numbers that point at it. bank: byte 0 (to port B0, the bank's high bits) and byte 1 (to port A0,
+# its low 6 bits); page: byte 2, where the sample starts in the A000-BFFF window (A0-BF); unread:
+# bytes 3-5 (a byte and an address in the window), copied to the voice and never read. The comment
+# gives the sample's WAV (assets/sound/samples) and where it starts in the sound region (the
+# sample plays up to an FFh byte).
+sample 00  0x6587
+header  bank 01 00  page A0  unread 00 A918    # sample_00.wav, sound region 100000
+
+sample 01  0x658D
+header  bank 01 00  page B3  unread 00 B1AF    # sample_01.wav, sound region 101300
+
+sample 02  0x6593
+header  bank 01 01  page B7  unread 00 B0D7    # sample_02.wav, sound region 103700
+
+sample 03  0x6599
+header  bank 01 02  page B9  unread 00 AF10    # sample_03.wav, sound region 105900
+
+sample 04  0x659F
+header  bank 01 03  page B8  unread 00 B877    # sample_04.wav, sound region 107800
+
+sample 05  0x65A5
+header  bank 01 05  page A9  unread 00 B1A8    # sample_05.wav, sound region 10A900
+
+sample 06  0x65AB
+header  bank 01 05  page BC  unread 00 A8E2    # sample_06.wav, sound region 10BC00
+
+sample 07  0x65B1
+header  bank 01 06  page A9  unread 00 B205    # sample_07.wav, sound region 10C900
+
+sample 08  0x65B7
+header  bank 01 07  page A2  unread 00 A000    # sample_08.wav, sound region 10E200
+
+sample 09  0x65BD
+header  bank 01 07  page AB  unread 00 B80B    # sample_09.wav, sound region 10EB00
+
+sample 0A  0x65C3
+header  bank 01 08  page AD  unread 00 AEAF    # sample_0A.wav, sound region 110D00
+
+sample 0B  0x65C9
+header  bank 01 09  page A7  unread 00 BB7A    # sample_0B.wav, sound region 112700
+
+sample 0C  0x65CF
+header  bank 01 0A  page A4  unread 00 A985    # sample_0C.wav, sound region 114400
+
+sample 0D  0x65D5
+header  bank 01 0A  page B7  unread 00 B94A    # sample_0D.wav, sound region 115700
+
+sample 0E  0x65DB
+header  bank 01 0B  page B2  unread 00 A000    # sample_0E.wav, sound region 117200
+
+sample 0F  0x65E1
+header  bank 01 0C  page A1  unread 00 A000    # sample_0F.wav, sound region 118100
+
+sample 10  0x65E7
+header  bank 01 0C  page AF  unread 00 B4FC    # sample_10.wav, sound region 118F00
+
+sample 11  0x65ED
+header  bank 01 0D  page BA  unread 01 A937    # sample_11.wav, sound region 11BA00
+
+sample 12  0x65F3
+header  bank 01 0F  page AC  unread 00 B745    # sample_12.wav, sound region 11EC00
+
+sample 13  0x65F9
+header  bank 01 10  page B6  unread 01 A4D8    # sample_13.wav, sound region 121600
+
+sample 14  0x65FF
+header  bank 01 12  page AF  unread 00 A000    # sample_14.wav, sound region 124F00
+
+sample 15  0x6605
+header  bank 01 13  page AD  unread 00 A57C    # sample_15.wav, sound region 126D00
+
+sample 16  0x660B
+header  bank 01 13  page B9  unread 01 A77C    # sample_16.wav, sound region 127900
+
+sample 17  0x6611
+header  bank 01 16  page A9  unread 01 A23D    # sample_17.wav, sound region 12C900
+
+sample 18  0x6617
+header  bank 01 17  page BA  unread 01 A4C1    # sample_18.wav, sound region 12FA00
+
+sample 19  0x661D
+header  bank 01 19  page B7  unread 00 AF97    # sample_19.wav, sound region 133700
+
+sample 1A  0x6623
+header  bank 01 1A  page B3  unread 00 A000    # sample_1A.wav, sound region 135300
+
+sample 1B  0x6629
+header  bank 01 1A  page BD  unread 00 A583    # sample_1B.wav, sound region 135D00
+
+sample 1C  0x662F
+header  bank 01 1B  page A8  unread 00 A01D    # sample_1C.wav, sound region 136800
+
+sample 1D  0x6635
+header  bank 01 1B  page B6  unread 00 A000    # sample_1D.wav, sound region 137600
+
+sample 1E  0x663B
+header  bank 01 1C  page A4  unread 00 A000    # sample_1E.wav, sound region 138400
+
+sample 1F  0x6641
+header  bank 01 1C  page AD  unread 00 ABCE    # sample_1F.wav, sound region 138D00
+
+sample 20  0x6647
+header  bank 01 1D  page A4  unread 01 A378    # sample_20.wav, sound region 13A400
+
+sample 21  0x664D
+header  bank 01 1F  page A1  unread 01 A9EC    # sample_21.wav, sound region 13E100
+
+sample 22  0x6653
+header  bank 01 22  page B4  unread 05 BE76    # sample_22.wav, sound region 145400
+
+sample 23  0x6659
+header  bank 01 26  page AD  unread 00 AAED    # sample_23.wav, sound region 14CD00
+
+sample 24  0x665F
+header  bank 01 27  page A3  unread 01 B3EA    # sample_24.wav, sound region 14E300
+
+sample 25  0x6665
+header  bank 01 2C  page AD  unread 00 B1D9    # sample_25.wav, sound region 158D00
+
+sample 26  0x666B
+header  bank 01 2D  page B1  unread 00 B31A    # sample_26.wav, sound region 15B100
+
+sample 27  0x6671
+header  bank 01 2E  page B8  unread 00 A9DF    # sample_27.wav, sound region 15D800
+
+sample 28  0x6677
+header  bank 01 2F  page AC  unread 00 A001    # sample_28.wav, sound region 15EC00
+
+sample 29  0x667D
+header  bank 01 31  page B9  unread 00 A208    # sample_29.wav, sound region 163900
+
+sample 2A  0x6683
+header  bank 01 31  page BE  unread 02 B743    # sample_2A.wav, sound region 163E00
+
+sample 2B  0x6689
+header  bank 01 35  page A6  unread 00 A8F7    # sample_2B.wav, sound region 16A600
+
+sample 2C  0x668F
+header  bank 01 35  page B1  unread 03 BBB2    # sample_2C.wav, sound region 16B100
+
+sample 2D  0x6695
+header  bank 01 3A  page BA  unread 00 B86F    # sample_2D.wav, sound region 175A00
+
+sample 2E  0x669B
+header  bank 01 3C  page A9  unread 00 B065    # sample_2E.wav, sound region 178900
+
+sample 2F  0x66A1
+header  bank 01 3C  page BE  unread 00 B4E6    # sample_2F.wav, sound region 179E00
+
+sample AB  0x66A7
+header  bank 01 3E  page A7  unread 00 B0DF    # sample_AB.wav, sound region 17C700
+
+sample AC  0x66AD
+header  bank 01 3E  page BE  unread 00 AE78    # sample_AC.wav, sound region 17DE00
+
+sample AD  0x66B3
+header  bank 05 40  page A0  unread 00 B133    # sample_AD.wav, sound region 180000
+
+sample AE  0x66B9
+header  bank 05 40  page B2  unread 00 AA18    # sample_AE.wav, sound region 181200
+
+sample 30  0x66BF
+header  bank 02 00  page A0  unread 02 BB16    # sample_30.wav, sound region 200000
+
+sample 31  0x66C5
+header  bank 02 05  page B6  unread 02 ADB8    # sample_31.wav, sound region 20B600
+
+sample 32  0x66CB
+header  bank 02 0A  page AB  unread 00 A001    # sample_32.wav, sound region 214B00
+
+sample 33  0x66D1
+header  bank 02 0E  page BD  unread 01 B864    # sample_33.wav, sound region 21DD00
+
+sample 34  0x66D7
+header  bank 02 12  page AE  unread 00 A044    # sample_34.wav, sound region 224E00
+
+sample 35  0x66DD
+header  bank 02 15  page BC  unread 01 AE7B    # sample_35.wav, sound region 22BC00
+
+sample 36  0x66E3
+header  bank 02 18  page B9  unread 02 AEEB    # sample_36.wav, sound region 231900
+
+sample 37  0x66E9
+header  bank 02 1B  page B4  unread 01 BDD9    # sample_37.wav, sound region 237400
+
+sample 38  0x66EF
+header  bank 02 1E  page A9  unread 01 BDD9    # sample_38.wav, sound region 23C900
+
+sample 39  0x66F5
+header  bank 02 20  page BE  unread 01 AC8E    # sample_39.wav, sound region 241E00
+
+sample 3A  0x66FB
+header  bank 02 23  page B0  unread 01 A844    # sample_3A.wav, sound region 247000
+
+sample 3B  0x6701
+header  bank 02 26  page A1  unread 01 A9E2    # sample_3B.wav, sound region 24C100
+
+sample 3C  0x6707
+header  bank 02 28  page AC  unread 00 A00D    # sample_3C.wav, sound region 250C00
+
+sample 3D  0x670D
+header  bank 02 2A  page B4  unread 01 A270    # sample_3D.wav, sound region 255400
+
+sample 3E  0x6713
+header  bank 02 2C  page B9  unread 01 AE93    # sample_3E.wav, sound region 259900
+
+sample 3F  0x6719
+header  bank 02 2E  page B7  unread 00 B8CD    # sample_3F.wav, sound region 25D700
+
+sample 40  0x671F
+header  bank 02 30  page A5  unread 00 B64A    # sample_40.wav, sound region 260500
+
+sample 41  0x6725
+header  bank 02 31  page B2  unread 01 A3E4    # sample_41.wav, sound region 263200
+
+sample 42  0x672B
+header  bank 02 32  page BD  unread 00 B8BA    # sample_42.wav, sound region 265D00
+
+sample 43  0x6731
+header  bank 02 34  page A7  unread 00 A018    # sample_43.wav, sound region 268700
+
+sample 44  0x6737
+header  bank 02 35  page B1  unread 00 A017    # sample_44.wav, sound region 26B100
+
+sample 45  0x673D
+header  bank 02 36  page B3  unread 00 AD22    # sample_45.wav, sound region 26D300
+
+sample 46  0x6743
+header  bank 02 37  page B1  unread 00 AE60    # sample_46.wav, sound region 26F100
+
+sample 47  0x6749
+header  bank 02 38  page AE  unread 00 ADAD    # sample_47.wav, sound region 270E00
+
+sample 48  0x674F
+header  bank 02 39  page AA  unread 00 A000    # sample_48.wav, sound region 272A00
+
+sample 49  0x6755
+header  bank 02 3A  page A1  unread 00 ABA7    # sample_49.wav, sound region 274100
+
+sample 4A  0x675B
+header  bank 02 3A  page B6  unread 00 AB93    # sample_4A.wav, sound region 275600
+
+sample 4B  0x6761
+header  bank 02 3B  page AB  unread 00 AD93    # sample_4B.wav, sound region 276B00
+
+sample 4C  0x6767
+header  bank 02 3C  page A0  unread 00 A916    # sample_4C.wav, sound region 278000
+
+sample 4D  0x676D
+header  bank 02 3C  page B3  unread 00 A000    # sample_4D.wav, sound region 279300
+
+sample 4E  0x6773
+header  bank 02 3D  page A5  unread 00 A814    # sample_4E.wav, sound region 27A500
+
+sample 4F  0x6779
+header  bank 02 3D  page B6  unread 00 A000    # sample_4F.wav, sound region 27B600
+
+sample 50  0x677F
+header  bank 02 3E  page A4  unread 00 A900    # sample_50.wav, sound region 27C400
+
+sample 51  0x6785
+header  bank 02 3E  page AF  unread 00 A798    # sample_51.wav, sound region 27CF00
+
+sample 52  0x678B
+header  bank 02 3E  page BB  unread 00 A001    # sample_52.wav, sound region 27DB00
+
+sample 53  0x6791
+header  bank 02 3F  page A6  unread 00 A3FE    # sample_53.wav, sound region 27E600
+
+sample 54  0x6797
+header  bank 02 3F  page B0  unread 00 A3EC    # sample_54.wav, sound region 27F000
+
+sample 55  0x679D
+header  bank 06 40  page A0  unread 00 A000    # sample_55.wav, sound region 280000
+
+sample 56  0x67A3
+header  bank 06 43  page AA  unread 05 BEBE    # sample_56.wav, sound region 286A00
+
+sample 57  0x67A9
+header  bank 06 4B  page AB  unread 02 B408    # sample_57.wav, sound region 296B00
+
+sample 58  0x67AF
+header  bank 06 50  page B3  unread 01 BB32    # sample_58.wav, sound region 2A1300
+
+sample 59  0x67B5
+header  bank 06 53  page B3  unread 02 AA4D    # sample_59.wav, sound region 2A7300
+
+sample 5A  0x67BB
+header  bank 06 57  page B0  unread 07 BC87    # sample_5A.wav, sound region 2AF000
+
+sample 5B  0x67C1
+header  bank 06 62  page A5  unread 03 BDE3    # sample_5B.wav, sound region 2C4500
+
+sample 5C  0x67C7
+header  bank 06 6A  page A1  unread 01 B92B    # sample_5C.wav, sound region 2D4100
+
+sample 5D  0x67CD
+header  bank 06 6D  page B4  unread 00 A000    # sample_5D.wav, sound region 2DB400
+
+sample 5E  0x67D3
+header  bank 06 76  page A6  unread 00 A000    # sample_5E.wav, sound region 2EC600
+
+sample 5F  0x67D9
+header  bank 03 00  page A0  unread 01 A49C    # sample_5F.wav, sound region 300000
+
+sample 60  0x67DF
+header  bank 03 02  page A9  unread 01 A429    # sample_60.wav, sound region 304900
+
+sample 61  0x67E5
+header  bank 03 04  page AD  unread 01 A914    # sample_61.wav, sound region 308D00
+
+sample 62  0x67EB
+header  bank 03 06  page AA  unread 01 AD1C    # sample_62.wav, sound region 30CA00
+
+sample 63  0x67F1
+header  bank 03 08  page A7  unread 01 AC6A    # sample_63.wav, sound region 310700
+
+sample 64  0x67F7
+header  bank 03 0A  page A2  unread 01 A6DE    # sample_64.wav, sound region 314200
+
+sample 65  0x67FD
+header  bank 03 0B  page BD  unread 00 BE45    # sample_65.wav, sound region 317D00
+
+sample 66  0x6803
+header  bank 03 0D  page B7  unread 00 BF69    # sample_66.wav, sound region 31B700
+
+sample 67  0x6809
+header  bank 03 0F  page B0  unread 00 BCB3    # sample_67.wav, sound region 31F000
+
+sample 68  0x680F
+header  bank 03 11  page A8  unread 00 BDBE    # sample_68.wav, sound region 322800
+
+sample 69  0x6815
+header  bank 03 12  page BD  unread 00 BE91    # sample_69.wav, sound region 325D00
+
+sample 6A  0x681B
+header  bank 03 14  page B2  unread 00 BB61    # sample_6A.wav, sound region 329200
+
+sample 6B  0x6821
+header  bank 03 16  page A5  unread 01 A527    # sample_6B.wav, sound region 32C500
+
+sample 6C  0x6827
+header  bank 03 17  page B7  unread 01 A4E2    # sample_6C.wav, sound region 32F700
+
+sample 6D  0x682D
+header  bank 03 19  page A9  unread 00 B99C    # sample_6D.wav, sound region 332900
+
+sample 6E  0x6833
+header  bank 03 1A  page B9  unread 01 A21E    # sample_6E.wav, sound region 335900
+
+sample 6F  0x6839
+header  bank 03 1C  page A9  unread 01 A2FE    # sample_6F.wav, sound region 338900
+
+sample 70  0x683F
+header  bank 03 1D  page B7  unread 00 B46A    # sample_70.wav, sound region 33B700
+
+sample 71  0x6845
+header  bank 03 1F  page A0  unread 01 A100    # sample_71.wav, sound region 33E000
+
+sample 72  0x684B
+header  bank 03 20  page A8  unread 00 B45B    # sample_72.wav, sound region 340800
+
+sample 73  0x6851
+header  bank 03 21  page AE  unread 01 A382    # sample_73.wav, sound region 342E00
+
+sample 74  0x6857
+header  bank 03 22  page B2  unread 00 B265    # sample_74.wav, sound region 345200
+
+sample 75  0x685D
+header  bank 03 23  page B6  unread 00 B715    # sample_75.wav, sound region 347600
+
+sample 76  0x6863
+header  bank 03 24  page B9  unread 00 B493    # sample_76.wav, sound region 349900
+
+sample 77  0x6869
+header  bank 03 25  page BC  unread 00 B176    # sample_77.wav, sound region 34BC00
+
+sample 78  0x686F
+header  bank 03 26  page BC  unread 00 B171    # sample_78.wav, sound region 34DC00
+
+sample 79  0x6875
+header  bank 03 27  page BB  unread 00 AEF7    # sample_79.wav, sound region 34FB00
+
+sample 7A  0x687B
+header  bank 03 28  page B6  unread 00 B938    # sample_7A.wav, sound region 351600
+
+sample 7B  0x6881
+header  bank 03 29  page B0  unread 00 AE45    # sample_7B.wav, sound region 353000
+
+sample 7C  0x6887
+header  bank 03 2A  page AA  unread 00 AEC2    # sample_7C.wav, sound region 354A00
+
+sample 7D  0x688D
+header  bank 03 2B  page A4  unread 00 ADC2    # sample_7D.wav, sound region 356400
+
+sample 7E  0x6893
+header  bank 03 2B  page BC  unread 00 AD0E    # sample_7E.wav, sound region 357C00
+
+sample 7F  0x6899
+header  bank 03 2C  page B4  unread 00 ADB6    # sample_7F.wav, sound region 359400
+
+sample 80  0x689F
+header  bank 03 2D  page AC  unread 00 B021    # sample_80.wav, sound region 35AC00
+
+sample 81  0x68A5
+header  bank 03 2E  page A4  unread 00 AFBA    # sample_81.wav, sound region 35C400
+
+sample 82  0x68AB
+header  bank 03 2E  page BB  unread 00 AE41    # sample_82.wav, sound region 35DB00
+
+sample 83  0x68B1
+header  bank 03 2F  page B2  unread 00 ABC7    # sample_83.wav, sound region 35F200
+
+sample 84  0x68B7
+header  bank 03 30  page A9  unread 00 AD91    # sample_84.wav, sound region 360900
+
+sample 85  0x68BD
+header  bank 03 31  page A0  unread 00 ABC3    # sample_85.wav, sound region 362000
+
+sample 86  0x68C3
+header  bank 03 31  page B6  unread 00 ACC9    # sample_86.wav, sound region 363600
+
+sample 87  0x68C9
+header  bank 03 32  page AC  unread 00 AD2A    # sample_87.wav, sound region 364C00
+
+sample 88  0x68CF
+header  bank 03 33  page A2  unread 00 AD2C    # sample_88.wav, sound region 366200
+
+sample 89  0x68D5
+header  bank 03 33  page B8  unread 00 AF01    # sample_89.wav, sound region 367800
+
+sample 8A  0x68DB
+header  bank 03 34  page AE  unread 00 AD81    # sample_8A.wav, sound region 368E00
+
+sample 8B  0x68E1
+header  bank 03 35  page A4  unread 00 ADC7    # sample_8B.wav, sound region 36A400
+
+sample 8C  0x68E7
+header  bank 03 35  page B9  unread 00 A9DB    # sample_8C.wav, sound region 36B900
+
+sample 8D  0x68ED
+header  bank 03 36  page AD  unread 00 AB4C    # sample_8D.wav, sound region 36CD00
+
+sample 8E  0x68F3
+header  bank 03 37  page A1  unread 00 AD85    # sample_8E.wav, sound region 36E100
+
+sample 8F  0x68F9
+header  bank 03 37  page B4  unread 00 AE41    # sample_8F.wav, sound region 36F400
+
+sample 90  0x68FF
+header  bank 03 38  page A7  unread 00 A06D    # sample_90.wav, sound region 370700
+
+sample 91  0x6905
+header  bank 03 38  page BA  unread 00 ADA6    # sample_91.wav, sound region 371A00
+
+sample 92  0x690B
+header  bank 03 39  page AC  unread 00 A95B    # sample_92.wav, sound region 372C00
+
+sample 93  0x6911
+header  bank 03 39  page BE  unread 00 ABB2    # sample_93.wav, sound region 373E00
+
+sample 94  0x6917
+header  bank 03 3A  page AF  unread 00 AA33    # sample_94.wav, sound region 374F00
+
+sample 95  0x691D
+header  bank 03 3B  page A0  unread 00 A94F    # sample_95.wav, sound region 376000
+
+sample 96  0x6923
+header  bank 03 3B  page B1  unread 00 AA82    # sample_96.wav, sound region 377100
+
+sample 97  0x6929
+header  bank 03 3C  page A2  unread 00 A943    # sample_97.wav, sound region 378200
+
+sample 98  0x692F
+header  bank 03 3C  page B2  unread 00 AB52    # sample_98.wav, sound region 379200
+
+sample 99  0x6935
+header  bank 03 3D  page A2  unread 00 AA3F    # sample_99.wav, sound region 37A200
+
+sample 9A  0x693B
+header  bank 03 3D  page B2  unread 00 A91B    # sample_9A.wav, sound region 37B200
+
+sample 9B  0x6941
+header  bank 03 3E  page A0  unread 00 AB96    # sample_9B.wav, sound region 37C000
+
+sample 9C  0x6947
+header  bank 03 3E  page AE  unread 00 A06D    # sample_9C.wav, sound region 37CE00
+
+sample 9D  0x694D
+header  bank 03 3E  page BB  unread 00 A64D    # sample_9D.wav, sound region 37DB00
+
+sample 9E  0x6953
+header  bank 03 3F  page A8  unread 00 A712    # sample_9E.wav, sound region 37E800
+
+sample 9F  0x6959
+header  bank 03 3F  page B4  unread 00 A78A    # sample_9F.wav, sound region 37F400
+
+sample A0  0x695F
+header  bank 07 40  page A0  unread 03 AB1A    # sample_A0.wav, sound region 380000
+
+sample A1  0x6965
+header  bank 07 46  page B7  unread 04 A077    # sample_A1.wav, sound region 38D700
+
+sample A2  0x696B
+header  bank 07 4B  page AE  unread 01 AAB2    # sample_A2.wav, sound region 396E00
+
+sample A3  0x6971
+header  bank 07 4F  page B3  unread 01 BB07    # sample_A3.wav, sound region 39F300
+
+sample A4  0x6977
+header  bank 07 53  page A6  unread 01 BD82    # sample_A4.wav, sound region 3A6600
+
+sample A5  0x697D
+header  bank 07 56  page AC  unread 01 B885    # sample_A5.wav, sound region 3ACC00
+
+sample A6  0x6983
+header  bank 07 59  page AB  unread 01 AC27    # sample_A6.wav, sound region 3B2B00
+
+sample A7  0x6989
+header  bank 07 5B  page BB  unread 01 A997    # sample_A7.wav, sound region 3B7B00
+
+sample A8  0x698F
+header  bank 07 5E  page A9  unread 01 AB61    # sample_A8.wav, sound region 3BC900
+
+sample A9  0x6995
+header  bank 07 60  page B3  unread 00 A76A    # sample_A9.wav, sound region 3C1300
+
+sample AA  0x699B
+header  bank 07 60  page BD  unread 01 AE73    # sample_AA.wav, sound region 3C1D00
+fill FF x 13919
