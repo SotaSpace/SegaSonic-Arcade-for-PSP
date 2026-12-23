@@ -1,0 +1,9 @@
+build/
+build-psp/
+assets/
+build*/
+__pycache__/
+*.psp
+*.assets
+rom/
+*.zip

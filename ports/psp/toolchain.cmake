@@ -1,0 +1,8 @@
+set(CMAKE_MAKE_PROGRAM "C:/msys64/ucrt64/bin/ninja.exe" CACHE FILEPATH "Ninja")
+include("$ENV{PSPDEV}/psp/share/pspdev.cmake")
+if(CMAKE_HOST_WIN32)
+    set(CMAKE_C_COMPILER "${PSPDEV}/bin/psp-gcc.exe")
+    set(CMAKE_CXX_COMPILER "${PSPDEV}/bin/psp-g++.exe")
+    set(CMAKE_AR "${PSPDEV}/bin/psp-ar.exe" CACHE FILEPATH "ar")
+    set(CMAKE_RANLIB "${PSPDEV}/bin/psp-ranlib.exe" CACHE FILEPATH "ranlib")
+endif()
