@@ -1,5 +1,5 @@
 # SegaSonic-Arcade-for-PSP
-Hello, my name is Sota. I’m a beginner, and I’m currently working on a port of one of my favorite games. Today, I’m sharing a test build—created with significant help from AI of a PSP port of the 1993 arcade game *SegaSonic*. This project is based on a PC decompilation of the same game, originally produced by a user named Cheviman.
+Hello, my name is Sota. I’m a beginner, and I’m currently working on a port of one of my favorite games. Today, I’m sharing a test build, created with significant help from AI of a PSP port of the 1993 arcade game *SegaSonic*. This project is based on a PC decompilation of the same game, originally produced by a user named Cheviman.
 https://github.com/cheviman/segasonic-port
 
 In addition to AI, I also received assistance from a user named Ghurone, the programmer behind one of the PSP ports of *Sonic R*, whom you can follow on his GitHub page:
