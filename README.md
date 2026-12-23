@@ -1,4 +1,6 @@
 # SegaSonic-Arcade-for-PSP
+<img width="450" height="774,5" alt="SEGASONIC PSP" src="https://github.com/user-attachments/assets/1a542993-bc1d-414b-a2fb-7d22c3a82a2d" />
+
 Hello, my name is Sota. I’m a beginner, and I’m currently working on a port of one of my favorite games. Today, I’m sharing a test build, created with significant help from AI of a PSP port of the 1993 arcade game *SegaSonic*. This project is based on a PC decompilation of the same game, originally produced by a user named Cheviman.
 https://github.com/cheviman/segasonic-port
 
